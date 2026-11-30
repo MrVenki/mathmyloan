@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-30T04:18:52.561Z",
+  "updatedAt": "2026-11-30T08:50:30.787Z",
   "lastEmailDigest": null,
   "summary": {
     "suspect": 5,
     "changed": 7,
     "new": 30,
-    "failed": 2,
+    "failed": 3,
     "manual": 0,
-    "same": 87
+    "same": 86
   },
   "items": [
     {
@@ -363,13 +363,13 @@
       "live": null,
       "liveHeld": false,
       "checkedOn": "2026-11-30",
-      "found": 7.55,
+      "found": 7.8,
       "method": "keywords",
       "via": "http",
-      "evidence": "Vehicle Loans\nStarting from\n7.55%",
+      "evidence": "Vehicle Loans\nStarting from\n7.80%",
       "status": "new",
       "proposed": {
-        "rateFrom": 7.55,
+        "rateFrom": 7.8,
         "conditions": "",
         "effectiveFrom": null,
         "fee": null,
@@ -778,13 +778,13 @@
       "live": null,
       "liveHeld": false,
       "checkedOn": "2026-11-30",
-      "found": 7.2,
+      "found": 7.45,
       "method": "keywords",
       "via": "http",
-      "evidence": "Home Loans\nStarting from\n7.20%",
+      "evidence": "Home Loans\nStarting from\n7.45%",
       "status": "new",
       "proposed": {
-        "rateFrom": 7.2,
+        "rateFrom": 7.45,
         "conditions": "",
         "effectiveFrom": null,
         "fee": null,
@@ -1107,13 +1107,13 @@
       "live": null,
       "liveHeld": false,
       "checkedOn": "2026-11-30",
-      "found": 10.25,
+      "found": 10.5,
       "method": "keywords",
       "via": "http",
-      "evidence": "Personal Loans\nStarting from\n10.25%",
+      "evidence": "Personal Loans\nStarting from\n10.50%",
       "status": "new",
       "proposed": {
-        "rateFrom": 10.25,
+        "rateFrom": 10.5,
         "conditions": "",
         "effectiveFrom": null,
         "fee": null,
@@ -1397,6 +1397,30 @@
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "bank-of-maharashtra|home-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "home-loan",
+      "url": "https://bankofmaharashtra.bank.in/personal-banking/loans/home-loan",
+      "live": 7.25,
+      "liveHeld": false,
+      "checkedOn": "2026-11-30",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 7.25,
+        "conditions": "Based on credit score, loan amount and profession",
+        "effectiveFrom": null,
+        "fee": "0.25% of the loan amount + GST",
+        "prepayment": "No pre-payment, pre-closure or part-payment charges",
+        "maxTenureYears": 30
       },
       "review": "pending"
     },
@@ -2117,29 +2141,6 @@
         "effectiveFrom": null,
         "fee": null,
         "prepayment": "The bank states there are no prepayment charges on home loans",
-        "maxTenureYears": 30
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|home-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "home-loan",
-      "url": "https://bankofmaharashtra.bank.in/personal-banking/loans/home-loan",
-      "live": 7.25,
-      "liveHeld": false,
-      "checkedOn": "2026-11-30",
-      "found": 7.25,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Bank of Maharashtra helps you buy your dream home with low EMIs. The EMI Calculator on the website works this out for you. Check your eligibility, upload your documents and obtain instant in-principle sanction.\nHousing Loan Interest Rate\n7.25 %P.A*",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7.25,
-        "conditions": "Based on credit score, loan amount and profession",
-        "effectiveFrom": null,
-        "fee": "0.25% of the loan amount + GST",
-        "prepayment": "No pre-payment, pre-closure or part-payment charges",
         "maxTenureYears": 30
       },
       "review": "pending"
