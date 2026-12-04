@@ -558,13 +558,13 @@
     "learnedOn": "2026-11-09"
   },
   "indian-bank|loan-against-property": {
-    "shape": "ind mortgage (term loan) | loan amount upto rs.# cr: # % to #% loan amount above rs. # cr:#% to #%",
-    "prev": "ib home loan plus | #% to #% / ind mortgage loan",
-    "head": "ind mortgage loan",
+    "shape": "ib rental | #% to #%",
+    "prev": "loan against rent receivables / ib rent encash | #% to #%",
+    "head": "reverse mortgage loan | #%",
     "nth": 0,
     "index": 0,
     "pct": true,
-    "learnedOn": "2026-11-09"
+    "learnedOn": "2026-12-04"
   },
   "indian-bank|personal-loan": {
     "shape": "clean loan to salaried class - term loan | #% to #%",

@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-04T01:19:56.262Z",
+  "updatedAt": "2026-12-04T14:49:02.878Z",
   "lastEmailDigest": null,
   "summary": {
     "suspect": 6,
-    "changed": 8,
+    "changed": 17,
     "new": 30,
     "failed": 2,
     "manual": 0,
-    "same": 85
+    "same": 76
   },
   "items": [
     {
@@ -191,6 +191,52 @@
       "review": "pending"
     },
     {
+      "id": "indian-bank|car-loan",
+      "bank": "indian-bank",
+      "loan": "car-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 7.75,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 8.25,
+      "method": "rule",
+      "via": "http",
+      "evidence": "IB SKILL Loan | 10.20%\nVehicle Loan\nIB Vehicle Loan | 8.25% to 9.60%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 8.25,
+        "conditions": "IB Vehicle Loan: 7.75% to 9.10%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "indian-bank|education-loan",
+      "bank": "indian-bank",
+      "loan": "education-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 7.3,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 7.8,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Overdraft facility will attract interest rate at 1% higher than term loan rate If the lessee(s) is(are) our Bank / PSB / Pvt sector Bank / Reputed Financial Institution / Government Organization / PSU / Company & Firm (Externally rated “A” / equivalent and above), concession of 0.50% is application on effective ROI\nEducation Loan\nPM VIDYALAXMI | 7.80% to 9.20%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 7.8,
+        "conditions": "Education loan: 7.30% to 10.40%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "bank-of-maharashtra|gold-loan",
       "bank": "bank-of-maharashtra",
       "loan": "gold-loan",
@@ -231,6 +277,52 @@
         "conditions": "Loans given Apr to Jun 2026 ranged from 9.3% to 19%",
         "effectiveFrom": null,
         "fee": "Up to 1% of the amount disbursed, plus taxes",
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "indian-bank|gold-loan",
+      "bank": "indian-bank",
+      "loan": "gold-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 8.75,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 9.25,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Pension Loan | 10.65% to 10.90%\nJewel Loan\nJewel Loan (Non-Priority) - OD against Gold Jewels | 9.25% to 9.55%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 9.25,
+        "conditions": "Overdraft against gold jewels, 8.75% to 9.05%; term loan with bullet repayment 9.35%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "indian-bank|home-loan",
+      "bank": "indian-bank",
+      "loan": "home-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 7.35,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 7.85,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Product Name\nHome Loan\nIB Home Loan, IB Home Loan (NRI) | 7.85% to 9.30%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 7.85,
+        "conditions": "IB Home Loan floating rate range 7.35% to 8.80%",
+        "effectiveFrom": null,
+        "fee": null,
         "prepayment": null,
         "maxTenureYears": null
       },
@@ -306,6 +398,52 @@
       "review": "pending"
     },
     {
+      "id": "indian-bank|personal-loan",
+      "bank": "indian-bank",
+      "loan": "personal-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 9.9,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 10.4,
+      "method": "rule",
+      "via": "http",
+      "evidence": "IB Insta Cash | 9.75%\nSalary Loan & IBCLS Plus\nClean Loan to Salaried Class - Term Loan | 10.40% to 10.90%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 10.4,
+        "conditions": "Clean loan to salaried class: 9.90% to 10.40%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "kotak-mahindra-bank|personal-loan",
+      "bank": "kotak-mahindra-bank",
+      "loan": "personal-loan",
+      "url": "https://www.kotak.bank.in/en/personal-banking/loans/personal-loan.html",
+      "live": 10.99,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 9.99,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Apply Now\nPersonal Loan\nApply for Personal Loan Online Starting at 9.99% p.a.*",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 9.99,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": 6
+      },
+      "review": "pending"
+    },
+    {
       "id": "hdfc-bank|plot-loan",
       "bank": "hdfc-bank",
       "loan": "plot-loan",
@@ -321,6 +459,29 @@
       "proposed": {
         "rateFrom": 8.1,
         "conditions": "Policy repo rate + 2.50% to 7.95% (8% to 13.45%); up to 80% of the plot cost, 70% outside city limits",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "indian-bank|plot-loan",
+      "bank": "indian-bank",
+      "loan": "plot-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 8.4,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 8.9,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Home Loan to Corporate Entity | 8.35% to 9.85%\nPlot Loan\nPlot Loan & Plot Loan (NRI) | 8.90% to 10.30%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 8.9,
+        "conditions": "Plot Loan, 8.40% to 9.80%",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -368,6 +529,52 @@
         "rateFrom": 7.9,
         "conditions": "Union Mortgage Plus (top-up): 0.75% above your Union Home loan rate, which starts at 7.40%",
         "effectiveFrom": "2026-10-08",
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "indian-bank|two-wheeler-loan",
+      "bank": "indian-bank",
+      "loan": "two-wheeler-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 9.15,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 9.65,
+      "method": "rule",
+      "via": "http",
+      "evidence": "IB Vehicle Loan (Eco Vahan ) | 8.25% to 9.55%\nIB Vehicle Loan for Purchase of User Car $ | 10.30% to 12.40%\nVehicle Loan for Purchase of 2 Wheeler | 9.65% to 11.15%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 9.65,
+        "conditions": "Vehicle loan for a two-wheeler, 9.15% to 10.65%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "indian-bank|used-car-loan",
+      "bank": "indian-bank",
+      "loan": "used-car-loan",
+      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
+      "live": 9.8,
+      "liveHeld": false,
+      "checkedOn": "2026-12-04",
+      "found": 10.3,
+      "method": "rule",
+      "via": "http",
+      "evidence": "IB Vehicle Loan | 8.25% to 9.60%\nIB Vehicle Loan (Eco Vahan ) | 8.25% to 9.55%\nIB Vehicle Loan for Purchase of User Car $ | 10.30% to 12.40%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 10.3,
+        "conditions": "Vehicle loan for a used car, 9.80% to 11.90%",
+        "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -1639,29 +1846,6 @@
       "review": "pending"
     },
     {
-      "id": "indian-bank|car-loan",
-      "bank": "indian-bank",
-      "loan": "car-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 7.75,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 7.75,
-      "method": "rule",
-      "via": "http",
-      "evidence": "IB SKILL Loan | 9.70%\nVehicle Loan\nIB Vehicle Loan | 7.75% to 9.10%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7.75,
-        "conditions": "IB Vehicle Loan: 7.75% to 9.10%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "punjab-national-bank|car-loan",
       "bank": "punjab-national-bank",
       "loan": "car-loan",
@@ -1842,29 +2026,6 @@
         "fee": null,
         "prepayment": "No foreclosure charges",
         "maxTenureYears": 15
-      },
-      "review": "pending"
-    },
-    {
-      "id": "indian-bank|education-loan",
-      "bank": "indian-bank",
-      "loan": "education-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 7.3,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 7.3,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Overdraft facility will attract interest rate at 1% higher than term loan rate If the lessee(s) is(are) our Bank / PSB / Pvt sector Bank / Reputed Financial Institution / Government Organization / PSU / Company & Firm (Externally rated “A” / equivalent and above), concession of 0.50% is application on effective ROI\nEducation Loan\nPM VIDYALAXMI | 7.30% to 8.70%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7.3,
-        "conditions": "Education loan: 7.30% to 10.40%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
       },
       "review": "pending"
     },
@@ -2053,29 +2214,6 @@
       "review": "pending"
     },
     {
-      "id": "indian-bank|gold-loan",
-      "bank": "indian-bank",
-      "loan": "gold-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 8.75,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 8.75,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Pension Loan | 10.15% to 10.40%\nJewel Loan\nJewel Loan (Non-Priority) - OD against Gold Jewels | 8.75% to 9.05%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 8.75,
-        "conditions": "Overdraft against gold jewels, 8.75% to 9.05%; term loan with bullet repayment 9.35%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "sbi|gold-loan",
       "bank": "sbi",
       "loan": "gold-loan",
@@ -2243,29 +2381,6 @@
       "review": "pending"
     },
     {
-      "id": "indian-bank|home-loan",
-      "bank": "indian-bank",
-      "loan": "home-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 7.35,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 7.35,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Product Name\nHome Loan\nIB Home Loan, IB Home Loan (NRI) | 7.35% to 8.80%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7.35,
-        "conditions": "IB Home Loan floating rate range 7.35% to 8.80%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "kotak-mahindra-bank|home-loan",
       "bank": "kotak-mahindra-bank",
       "loan": "home-loan",
@@ -2274,7 +2389,7 @@
       "liveHeld": false,
       "checkedOn": "2026-12-04",
       "found": 7.6,
-      "method": "learned",
+      "method": "rule",
       "via": "http",
       "evidence": "good news, find comfort on hard days, and build memories year after year. With a Kotak Home Loan, you can take a confident step towards the home you have been planning.\nOwn the home you have been planning sooner with Kotak Home Loan, built to help you inch closer to your dream house. With a competitive Home Loan Interest Rate starting at 7.60%* p.a. and funding of up to 90% of your property value.",
       "status": "same",
@@ -2527,9 +2642,9 @@
       "liveHeld": false,
       "checkedOn": "2026-12-04",
       "found": 9.2,
-      "method": "rule",
+      "method": "learned",
       "via": "http",
-      "evidence": "IB Home Loan Plus | 7.90% to 10.05%\nInd Mortgage Loan\nInd Mortgage (Term Loan) | Loan Amount upto Rs.7.50 Cr: 9.20 % to 10.60% Loan Amount Above Rs. 7.50 Cr:9.25% to 11.10%",
+      "evidence": "Loan against Rent Receivables\nIB Rent Encash | 9.50% to 11.00%\nIB Rental | 9.20% to 11.20%",
       "status": "same",
       "proposed": {
         "rateFrom": 9.2,
@@ -2910,52 +3025,6 @@
       "review": "pending"
     },
     {
-      "id": "indian-bank|personal-loan",
-      "bank": "indian-bank",
-      "loan": "personal-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 9.9,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 9.9,
-      "method": "rule",
-      "via": "http",
-      "evidence": "IB Insta Cash | 9.25%\nSalary Loan & IBCLS Plus\nClean Loan to Salaried Class - Term Loan | 9.90% to 10.40%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 9.9,
-        "conditions": "Clean loan to salaried class: 9.90% to 10.40%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "kotak-mahindra-bank|personal-loan",
-      "bank": "kotak-mahindra-bank",
-      "loan": "personal-loan",
-      "url": "https://www.kotak.bank.in/en/personal-banking/loans/personal-loan.html",
-      "live": 10.99,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 10.99,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Apply Now\nPersonal Loan\nApply for Personal Loan Online Starting at 10.99% p.a.*",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 10.99,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": 6
-      },
-      "review": "pending"
-    },
-    {
       "id": "punjab-national-bank|personal-loan",
       "bank": "punjab-national-bank",
       "loan": "personal-loan",
@@ -3041,29 +3110,6 @@
         "rateFrom": 9.3,
         "conditions": "Canara Site, best credit grade; up to 75% of the site cost, repaid within 10 years or the construction period allowed",
         "effectiveFrom": "2026-10-09",
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "indian-bank|plot-loan",
-      "bank": "indian-bank",
-      "loan": "plot-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 8.4,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 8.4,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Home Loan to Corporate Entity | 7.85% to 9.35%\nPlot Loan\nPlot Loan & Plot Loan (NRI) | 8.40% to 9.80%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 8.4,
-        "conditions": "Plot Loan, 8.40% to 9.80%",
-        "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -3232,29 +3278,6 @@
       "review": "pending"
     },
     {
-      "id": "indian-bank|two-wheeler-loan",
-      "bank": "indian-bank",
-      "loan": "two-wheeler-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 9.15,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 9.15,
-      "method": "rule",
-      "via": "http",
-      "evidence": "IB Vehicle Loan (Eco Vahan ) | 7.75% to 9.05%\nIB Vehicle Loan for Purchase of User Car $ | 9.80% to 11.90%\nVehicle Loan for Purchase of 2 Wheeler | 9.15% to 10.65%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 9.15,
-        "conditions": "Vehicle loan for a two-wheeler, 9.15% to 10.65%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "punjab-national-bank|two-wheeler-loan",
       "bank": "punjab-national-bank",
       "loan": "two-wheeler-loan",
@@ -3385,29 +3408,6 @@
       "proposed": {
         "rateFrom": 9.75,
         "conditions": "Used car loans, advertised starting rate",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "indian-bank|used-car-loan",
-      "bank": "indian-bank",
-      "loan": "used-car-loan",
-      "url": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-      "live": 9.8,
-      "liveHeld": false,
-      "checkedOn": "2026-12-04",
-      "found": 9.8,
-      "method": "rule",
-      "via": "http",
-      "evidence": "IB Vehicle Loan | 7.75% to 9.10%\nIB Vehicle Loan (Eco Vahan ) | 7.75% to 9.05%\nIB Vehicle Loan for Purchase of User Car $ | 9.80% to 11.90%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 9.8,
-        "conditions": "Vehicle loan for a used car, 9.80% to 11.90%",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
