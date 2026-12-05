@@ -198,13 +198,13 @@
     "learnedOn": "2026-11-17"
   },
   "canara-bank|education-loan": {
-    "shape": "pm vidyalaxmi scheme | \"aaa\" category institutitons | # | -# | #",
-    "prev": "coll. security #% & above (less than #%). | # | # | # / coll. security #% & above (less than #%). | # | # | #",
-    "head": "^new education loan scheme for pursuing master’s degree in abroad from select top ranking universities of world | coll. security #% & above | # | # | #",
+    "shape": "b. above rs. # lakh | # | # | #",
+    "prev": "# | education loans: / i. vidya sagar scheme (loan quantum) *$ | a. upto rs.# lakh | # | # | #",
+    "head": "i. vidya sagar scheme (loan quantum) *$ | a. upto rs.# lakh | # | # | #",
     "nth": 0,
-    "index": 2,
+    "index": 0,
     "pct": false,
-    "learnedOn": "2026-11-09"
+    "learnedOn": "2026-12-05"
   },
   "canara-bank|home-loan": {
     "shape": "#. for housing loan (all variants), additional # bps concession for takeover/ready to move hl proposals & # bps concession for salaried employees working in central/state govt./psus/mncs/blue chip companies & corporates maintaining/switching salary a/c wth us including canara sb premium payroll package payroll a/cs is applicable in all loan slabs. (the rate of interest including all concessions shall not fall below #%)",
