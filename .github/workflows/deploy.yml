@@ -3,6 +3,10 @@ name: deploy
 on:
   push:
     branches: [main]
+    # Scraper drafts are not shown on the site, so pushing only them needs no rebuild.
+    paths-ignore:
+      - data/drafts.json
+      - data/scrape-rules.json
   schedule:
     - cron: "0 3 * * 1"   # weekly rebuild, Monday 08:30 IST, so dates and month names stay current
   workflow_dispatch:
@@ -22,7 +26,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,6 +38,15 @@ jobs:
         with:
           path: dist
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub Pages sometimes fails this step on its side ("Fetching artifact metadata
+      # failed"); one retry a minute later usually goes through.
+      - name: Wait before retrying the publish
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Ping search engines
         run: node src/indexnow.js
