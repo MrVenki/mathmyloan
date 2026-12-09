@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-09T11:50:22.439Z",
+  "updatedAt": "2026-12-09T16:16:09.541Z",
   "lastEmailDigest": null,
   "summary": {
     "suspect": 6,
     "changed": 43,
-    "new": 26,
-    "failed": 23,
+    "new": 29,
+    "failed": 24,
     "manual": 0,
-    "same": 29
+    "same": 28
   },
   "items": [
     {
@@ -1213,6 +1213,29 @@
       "review": "pending"
     },
     {
+      "id": "indian-overseas-bank|car-loan",
+      "bank": "indian-overseas-bank",
+      "loan": "car-loan",
+      "url": "https://www.iob.bank.in/en/emi-calculator",
+      "live": null,
+      "liveHeld": false,
+      "checkedOn": "2026-12-09",
+      "found": 7.8,
+      "method": "keywords",
+      "via": "http",
+      "evidence": "Vehicle Loans\nStarting from\n7.80%",
+      "status": "new",
+      "proposed": {
+        "rateFrom": 7.8,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "tamilnad-mercantile-bank|car-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "car-loan",
@@ -1605,6 +1628,29 @@
       "review": "pending"
     },
     {
+      "id": "indian-overseas-bank|home-loan",
+      "bank": "indian-overseas-bank",
+      "loan": "home-loan",
+      "url": "https://www.iob.bank.in/en/emi-calculator",
+      "live": null,
+      "liveHeld": false,
+      "checkedOn": "2026-12-09",
+      "found": 7.45,
+      "method": "keywords",
+      "via": "http",
+      "evidence": "Home Loans\nStarting from\n7.45%",
+      "status": "new",
+      "proposed": {
+        "rateFrom": 7.45,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "tamilnad-mercantile-bank|home-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "home-loan",
@@ -1911,6 +1957,29 @@
       "review": "pending"
     },
     {
+      "id": "indian-overseas-bank|personal-loan",
+      "bank": "indian-overseas-bank",
+      "loan": "personal-loan",
+      "url": "https://www.iob.bank.in/en/emi-calculator",
+      "live": null,
+      "liveHeld": false,
+      "checkedOn": "2026-12-09",
+      "found": 10.5,
+      "method": "keywords",
+      "via": "http",
+      "evidence": "Personal Loans\nStarting from\n10.50%",
+      "status": "new",
+      "proposed": {
+        "rateFrom": 10.5,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "indusind-bank|personal-loan",
       "bank": "indusind-bank",
       "loan": "personal-loan",
@@ -2160,7 +2229,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 7.9,
         "conditions": "Cent Vehicle (4-wheeler): 7.90% to 9.55% depending on CIC score",
@@ -2208,7 +2277,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "could not load the page (fetch failed)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 404)",
       "proposed": {
         "rateFrom": 8.55,
         "conditions": "CIC score 800 or more, tenure 3 to 5 years; range 8.55% to 9.50% (3-month MCLR 8.40%)",
@@ -2232,7 +2301,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 6.95,
         "conditions": "AAA-rated institutes; Cent Vidyarthi up to ₹7.5 lakh 9.75%",
@@ -2280,7 +2349,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "could not load the page (fetch failed)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 404)",
       "proposed": {
         "rateFrom": 7,
         "conditions": "Premier institutes such as IITs and IIMs, until 31 December 2026; up to ₹7.5 lakh without collateral 10.15%",
@@ -2304,7 +2373,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 8.75,
         "conditions": "Cent Gold Loan (retail): RBLR + 0.25%",
@@ -2352,7 +2421,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 7.45,
         "conditions": "Cent Home, 7.45% to 9.00% based on credit score; Cent Grih Lakshmi (women borrowers) from 7.25%",
@@ -2405,6 +2474,30 @@
         "rateFrom": 7.45,
         "conditions": "CIBIL score 800+ and loan-to-value up to 80%; festive campaign rate valid 01.10.2026 to 31.12.2026",
         "effectiveFrom": "2026-10-01",
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "union-bank-of-india|home-loan",
+      "bank": "union-bank-of-india",
+      "loan": "home-loan",
+      "url": "https://www.unionbankofindia.bank.in/en/details/home-loan-interest-rate",
+      "live": 8.6,
+      "liveHeld": true,
+      "checkedOn": "2026-12-09",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 500)",
+      "proposed": {
+        "rateFrom": 8.6,
+        "conditions": "",
+        "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -2472,7 +2565,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 8.9,
         "conditions": "Cent Mortgage: 8.90% to 12.50% depending on CIC score",
@@ -2544,7 +2637,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 11.5,
         "conditions": "Cent Personal: RBLR + 3.00% or + 3.50% depending on internal risk rating",
@@ -2592,7 +2685,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "could not load the page (fetch failed)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 404)",
       "proposed": {
         "rateFrom": 10,
         "conditions": "SBI Personal Loan scheme: 2-year MCLR (8.75%) plus 1.25% to 6.25%, so 10.00% to 15.00%",
@@ -2616,7 +2709,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 8.2,
         "conditions": "Cent Top Up, 8.20% to 9.55% by CIC score",
@@ -2640,7 +2733,7 @@
       "via": null,
       "evidence": null,
       "status": "failed",
-      "error": "the bank's site refused automated access; check this page by hand (HTTP 403)",
+      "error": "the bank's site refused automated access; check this page by hand (HTTP 503)",
       "proposed": {
         "rateFrom": 10.5,
         "conditions": "Cent Vehicle (2-wheeler), 10.50% to 11.60% by CIC score; electric two-wheelers for women from 9.10%",
@@ -3001,29 +3094,6 @@
         "fee": null,
         "prepayment": "The bank advertises freedom from prepayment charges",
         "maxTenureYears": 25
-      },
-      "review": "pending"
-    },
-    {
-      "id": "union-bank-of-india|home-loan",
-      "bank": "union-bank-of-india",
-      "loan": "home-loan",
-      "url": "https://www.unionbankofindia.bank.in/en/details/home-loan-interest-rate",
-      "live": 8.6,
-      "liveHeld": true,
-      "checkedOn": "2026-12-09",
-      "found": 8.6,
-      "method": "keywords",
-      "via": "http",
-      "evidence": "Frequently Asked Questions (FAQs)\nWhat is the interest rate of a Union Home Loan?\nThe interest rate on Union Home Loan starts at 8.60% pa. The final interest rate will be determined by various factors like your CIBIL score, loan amount, monthly income, etc.",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 8.6,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
       },
       "review": "pending"
     },
