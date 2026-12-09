@@ -17,7 +17,7 @@
     "prepayment": "The bank advertises freedom from prepayment charges",
     "maxTenureYears": 25,
     "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/loans/home-loan.html",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "sbi",
@@ -40,7 +40,7 @@
     "prepayment": null,
     "maxTenureYears": 30,
     "sourceUrl": "https://homeloans.hdfc.bank.in/",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "axis-bank",
@@ -51,7 +51,7 @@
     "prepayment": "Nil on floating-rate loans; 2% of the amount prepaid on fixed-rate loans",
     "maxTenureYears": null,
     "sourceUrl": "https://www.axis.bank.in/loans/home-loan/interest-rates-charges",
-    "retrievedOn": "2026-11-01",
+    "retrievedOn": "2026-12-09",
     "note": "Taken from the bank's rate table. An FAQ on the same page says rates start 'as low as 8.75%'."
   },
   {
@@ -62,7 +62,7 @@
     "prepayment": "The bank states there are no prepayment charges on home loans",
     "maxTenureYears": 30,
     "sourceUrl": "https://www.bankofbaroda.bank.in/personal-banking/loans/home-loan",
-    "retrievedOn": "2026-11-01",
+    "retrievedOn": "2026-12-09",
     "review": true,
     "note": "The page banner says 7.40% but the page title says 7.5%. Hidden until confirmed."
   },
@@ -82,37 +82,36 @@
   {
     "bank": "canara-bank",
     "loan": "home-loan",
-    "rateFrom": 7.4,
-    "effectiveFrom": "2026-10-09",
-    "conditions": "Floor rate: women borrowers in the best credit grade, loans above ₹1 crore",
+    "rateFrom": 7.9,
+    "conditions": "Floor rate after all concessions",
     "fee": "0.50% of the loan (min ₹1,500, max ₹10,000) + GST; waived 01.10.2026 to 31.12.2026",
     "prepayment": "No prepayment penalty",
     "maxTenureYears": 30,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-01",
+    "retrievedOn": "2026-12-09",
     "note": "Fee, prepayment and tenure from the bank's housing loan page."
   },
   {
     "bank": "federal-bank",
     "loan": "home-loan",
-    "rateFrom": 7.5,
-    "conditions": "Term loans above ₹35 lakh (7.50% to 9.25%); 1% higher for smaller loans",
+    "rateFrom": 7.6,
+    "conditions": "Term loan, 7.60% to 9.25%",
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "indian-bank",
     "loan": "home-loan",
-    "rateFrom": 7.35,
-    "conditions": "IB Home Loan floating rate range 7.35% to 8.80%",
+    "rateFrom": 7.85,
+    "conditions": "IB Home Loan floating rate range 7.85% to 9.30%",
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "central-bank-of-india",
@@ -128,14 +127,13 @@
   {
     "bank": "bank-of-maharashtra",
     "loan": "home-loan",
-    "rateFrom": 7.25,
+    "rateFrom": 7.75,
     "conditions": "Based on credit score, loan amount and profession",
     "fee": "0.25% of the loan amount + GST",
     "prepayment": "No pre-payment, pre-closure or part-payment charges",
     "maxTenureYears": 30,
     "sourceUrl": "https://bankofmaharashtra.bank.in/personal-banking/loans/home-loan",
-    "retrievedOn": "2026-11-01",
-    "note": "The bank's blog mentions 7.10%; we use the rate shown on its home loan page."
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "idfc-first-bank",
@@ -162,22 +160,22 @@
   {
     "bank": "icici-bank",
     "loan": "personal-loan",
-    "rateFrom": 9.99,
+    "rateFrom": 10.25,
     "fee": "Up to 2% of the loan amount, plus applicable taxes",
     "prepayment": "Zero foreclosure charges after 24 EMIs",
     "maxTenureYears": 7,
     "sourceUrl": "https://www.icici.bank.in/personal-banking/loans/personal-loan",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "kotak-mahindra-bank",
     "loan": "personal-loan",
-    "rateFrom": 10.99,
+    "rateFrom": 9.99,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": 6,
     "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/loans/personal-loan.html",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "icici-bank",
@@ -188,7 +186,7 @@
     "prepayment": null,
     "maxTenureYears": 7,
     "sourceUrl": "https://www.icici.bank.in/personal-banking/loans/car-loan",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "icici-bank",
@@ -199,7 +197,7 @@
     "prepayment": "No foreclosure charges",
     "maxTenureYears": 15,
     "sourceUrl": "https://www.icici.bank.in/personal-banking/loans/education-loan",
-    "retrievedOn": "2026-11-01"
+    "retrievedOn": "2026-12-09"
   },
   {
     "bank": "sbi",
@@ -216,13 +214,13 @@
   {
     "bank": "hdfc-bank",
     "loan": "personal-loan",
-    "rateFrom": 9.99,
+    "rateFrom": 10.25,
     "fee": "Up to ₹6,500 plus GST",
     "prepayment": "Foreclosure charge 4% up to 24 EMIs, 3% from 25 to 36 EMIs, 2% after 36 EMIs",
     "maxTenureYears": null,
     "sourceUrl": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
-    "retrievedOn": "2026-11-02",
-    "conditions": "Salaried: 9.99% to 24.00%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Salaried: 10.25% to 24.00%"
   },
   {
     "bank": "axis-bank",
@@ -232,7 +230,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.axis.bank.in/loans/personal-loan/interest-rates-charges",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Effective rate 9.99% to 22% a year"
   },
   {
@@ -249,13 +247,12 @@
   {
     "bank": "canara-bank",
     "loan": "personal-loan",
-    "rateFrom": 9.95,
+    "rateFrom": 10.45,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-09",
+    "retrievedOn": "2026-12-09",
     "conditions": "Canara Budget-Prime for employees of companies with a salary tie-up with the bank"
   },
   {
@@ -266,32 +263,31 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "effectiveFrom": "2026-10-08",
     "conditions": "Salaried borrowers with a salary account at Bank of Baroda: 10.90% to 15.75%, linked to CIBIL score"
   },
   {
     "bank": "union-bank-of-india",
     "loan": "personal-loan",
-    "rateFrom": 9.3,
+    "rateFrom": 9.8,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.unionbankofindia.bank.in/pdf/retail_roi.pdf",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-08",
+    "retrievedOn": "2026-12-09",
     "conditions": "Salaried (other than government employees) with a CIBIL score of 800 or more"
   },
   {
     "bank": "indian-bank",
     "loan": "personal-loan",
-    "rateFrom": 9.9,
+    "rateFrom": 10.4,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-02",
-    "conditions": "Clean loan to salaried class: 9.90% to 10.40%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Clean loan to salaried class: 10.40% to 10.90%"
   },
   {
     "bank": "central-bank-of-india",
@@ -307,13 +303,13 @@
   {
     "bank": "bank-of-maharashtra",
     "loan": "personal-loan",
-    "rateFrom": 10,
+    "rateFrom": 10.5,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-02",
-    "conditions": "Government and PSU employees with a salary account and a CIBIL score of 800 or more; private-sector employees from 10.50%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Government and PSU employees with a salary account and a CIBIL score of 800 or more"
   },
   {
     "bank": "federal-bank",
@@ -323,7 +319,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Fixed rate 11.75% to 18.99%"
   },
   {
@@ -334,7 +330,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.idfcfirst.bank.in/personal-banking/loans/personal-loan/personal-loan-interest-rates",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Advertised starting rate"
   },
   {
@@ -356,19 +352,19 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.hdfc.bank.in/car-loan/interest-rates-and-charges",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Depends on loan amount, tenure and bureau score"
   },
   {
     "bank": "axis-bank",
     "loan": "car-loan",
-    "rateFrom": 8.8,
+    "rateFrom": 8.85,
     "fee": "Up to 2% of the loan amount plus GST",
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.axis.bank.in/loans/car-loan/interest-rates-charges",
-    "retrievedOn": "2026-11-02",
-    "conditions": "Effective rate 8.80% to 11.70%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Effective rate 8.85% to 11.70%"
   },
   {
     "bank": "punjab-national-bank",
@@ -384,49 +380,46 @@
   {
     "bank": "canara-bank",
     "loan": "car-loan",
-    "rateFrom": 7.8,
+    "rateFrom": 8.3,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-09",
-    "conditions": "Loans above ₹15 lakh in the best credit grade; 7.75% for women borrowers"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Loans above ₹15 lakh in the best credit grade"
   },
   {
     "bank": "bank-of-baroda",
     "loan": "car-loan",
-    "rateFrom": 7.85,
+    "rateFrom": 8.35,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-08",
-    "conditions": "New car, floating rate 7.85% to 11.55%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "New car, floating rate 8.35% to 12.05%"
   },
   {
     "bank": "union-bank-of-india",
     "loan": "car-loan",
-    "rateFrom": 7.85,
+    "rateFrom": 8.35,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.unionbankofindia.bank.in/pdf/retail_roi.pdf",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-08",
-    "conditions": "Salaried, CIBIL score 800 or more; electric cars from 7.75%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Salaried, CIC score 825 or more"
   },
   {
     "bank": "indian-bank",
     "loan": "car-loan",
-    "rateFrom": 7.75,
+    "rateFrom": 8.25,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-02",
-    "conditions": "IB Vehicle Loan: 7.75% to 9.10%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "IB Vehicle Loan: 8.25% to 9.60%"
   },
   {
     "bank": "central-bank-of-india",
@@ -442,24 +435,24 @@
   {
     "bank": "bank-of-maharashtra",
     "loan": "car-loan",
-    "rateFrom": 7.7,
+    "rateFrom": 8.2,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Maha Super Car Loan, salaried with a CIBIL score of 800 or more"
   },
   {
     "bank": "federal-bank",
     "loan": "car-loan",
-    "rateFrom": 7.85,
+    "rateFrom": 8.1,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-02",
-    "conditions": "New car, fixed rate 7.85% to 9.00%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "New car, fixed rate 8.10% to 10.25%"
   },
   {
     "bank": "sbi",
@@ -492,32 +485,31 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "effectiveFrom": "2026-10-09",
     "conditions": "AAA-category institutions under PM Vidyalaxmi; Vidya Turant with co-borrower 8.25%"
   },
   {
     "bank": "union-bank-of-india",
     "loan": "education-loan",
-    "rateFrom": 7.35,
+    "rateFrom": 7.85,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.unionbankofindia.bank.in/pdf/retail_roi.pdf",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-08",
-    "conditions": "AAA-category institutions under PM Vidyalaxmi, and ISB; other loans up to ₹7.5 lakh 10.25% (9.75% for women)"
+    "retrievedOn": "2026-12-09",
+    "conditions": "AAA-category institutions under PM Vidyalaxmi"
   },
   {
     "bank": "indian-bank",
     "loan": "education-loan",
-    "rateFrom": 7.3,
+    "rateFrom": 7.8,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-02",
-    "conditions": "Education loan: 7.30% to 10.40%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "PM Vidyalaxmi: 7.80% to 9.20%"
   },
   {
     "bank": "central-bank-of-india",
@@ -533,13 +525,13 @@
   {
     "bank": "bank-of-maharashtra",
     "loan": "education-loan",
-    "rateFrom": 7.1,
+    "rateFrom": 7.6,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-02",
-    "conditions": "AAA institutions under PM Vidyalaxmi; other loans above ₹7.5 lakh 9.95%, up to ₹7.5 lakh 10.30%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Advertised starting rate for education loans"
   },
   {
     "bank": "federal-bank",
@@ -549,7 +541,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Floating rate 9.75% to 13.75%, linked to the repo rate"
   },
   {
@@ -560,7 +552,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.kotak.bank.in/en/rates/interest-rates.html",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Range 11% to 17%"
   },
   {
@@ -571,7 +563,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.axis.bank.in/loans/loan-against-property/interest-rate-on-loans",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Term loan, floating rate, priority-sector category: repo rate (5.25%) + 3.90% to 4.75%"
   },
   {
@@ -582,7 +574,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.kotak.bank.in/en/rates/interest-rates.html",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Range 9.15% to 16%"
   },
   {
@@ -600,25 +592,23 @@
   {
     "bank": "canara-bank",
     "loan": "loan-against-property",
-    "rateFrom": 9.3,
+    "rateFrom": 9.8,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-09",
+    "retrievedOn": "2026-12-09",
     "conditions": "Canara Mortgage, best credit grade, security above 300% of the loan"
   },
   {
     "bank": "union-bank-of-india",
     "loan": "loan-against-property",
-    "rateFrom": 9.3,
+    "rateFrom": 9.8,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.unionbankofindia.bank.in/pdf/retail_roi.pdf",
-    "retrievedOn": "2026-11-02",
-    "effectiveFrom": "2026-10-08",
+    "retrievedOn": "2026-12-09",
     "conditions": "Self-occupied residential property, CIBIL score 800 or more"
   },
   {
@@ -629,7 +619,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Ind Mortgage Loan up to ₹7.5 crore: 9.20% to 10.60%"
   },
   {
@@ -646,24 +636,24 @@
   {
     "bank": "bank-of-maharashtra",
     "loan": "loan-against-property",
-    "rateFrom": 9.95,
+    "rateFrom": 10.45,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Loan against property (individual), CIBIL score 750 or more"
   },
   {
     "bank": "federal-bank",
     "loan": "loan-against-property",
-    "rateFrom": 8.45,
+    "rateFrom": 8.6,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-02",
-    "conditions": "Property Power term loan, 8.45% to 10.25%; 1% higher for loans below ₹35 lakh"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Property Power term loan, 8.60% to 10.25%; overdraft 9.00% to 10.75%"
   },
   {
     "bank": "idfc-first-bank",
@@ -673,7 +663,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.idfcfirst.bank.in/personal-banking/loans/loan-against-property/lap-interest-rate",
-    "retrievedOn": "2026-11-02",
+    "retrievedOn": "2026-12-09",
     "conditions": "Advertised starting rate"
   },
   {
@@ -690,23 +680,23 @@
   {
     "bank": "indian-bank",
     "loan": "gold-loan",
-    "rateFrom": 8.75,
+    "rateFrom": 9.25,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-05",
-    "conditions": "Overdraft against gold jewels, 8.75% to 9.05%; term loan with bullet repayment 9.35%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Overdraft against gold jewels, 9.25% to 9.55%"
   },
   {
     "bank": "bank-of-maharashtra",
     "loan": "gold-loan",
-    "rateFrom": 8.75,
+    "rateFrom": 9.25,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Maha Gold Loan, advertised rate"
   },
   {
@@ -717,7 +707,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Fixed-rate option; floating demand loan at BRLLR + spread + 0.75%"
   },
   {
@@ -728,7 +718,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.icici.bank.in/personal-banking/loans/gold-loan/interest-rate-and-charges",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Loans given Jul to Sep 2026 ranged from 9% to 16%"
   },
   {
@@ -745,13 +735,13 @@
   {
     "bank": "hdfc-bank",
     "loan": "gold-loan",
-    "rateFrom": 9.3,
+    "rateFrom": 9.1,
     "fee": "Up to 1% of the amount disbursed, plus taxes",
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.hdfc.bank.in/gold-loan/interest-rates-and-charges",
-    "retrievedOn": "2026-11-05",
-    "conditions": "Loans given Apr to Jun 2026 ranged from 9.3% to 19%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Loans given Jul to Sep 2026 ranged from 9.10% to 24%"
   },
   {
     "bank": "axis-bank",
@@ -761,19 +751,19 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.axis.bank.in/loans/gold-loan/interest-rates-charges",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Range 9.75% to 17%"
   },
   {
     "bank": "indian-bank",
     "loan": "two-wheeler-loan",
-    "rateFrom": 9.15,
+    "rateFrom": 9.65,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-05",
-    "conditions": "Vehicle loan for a two-wheeler, 9.15% to 10.65%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Vehicle loan for a two-wheeler, 9.65% to 11.15%"
   },
   {
     "bank": "central-bank-of-india",
@@ -789,14 +779,13 @@
   {
     "bank": "canara-bank",
     "loan": "two-wheeler-loan",
-    "rateFrom": 10.4,
+    "rateFrom": 10.9,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-05",
-    "effectiveFrom": "2026-10-09",
-    "conditions": "Best credit grade; 10.35% for women borrowers"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Best credit grade"
   },
   {
     "bank": "punjab-national-bank",
@@ -812,36 +801,34 @@
   {
     "bank": "union-bank-of-india",
     "loan": "two-wheeler-loan",
-    "rateFrom": 11.35,
+    "rateFrom": 11.85,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.unionbankofindia.bank.in/pdf/retail_roi.pdf",
-    "retrievedOn": "2026-11-05",
-    "effectiveFrom": "2026-10-08",
+    "retrievedOn": "2026-12-09",
     "conditions": "New two-wheeler, CIC score 700 or more"
   },
   {
     "bank": "bank-of-maharashtra",
     "loan": "two-wheeler-loan",
-    "rateFrom": 11.45,
+    "rateFrom": 11.95,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "CIBIL score 750 or more"
   },
   {
     "bank": "bank-of-baroda",
     "loan": "two-wheeler-loan",
-    "rateFrom": 12.65,
+    "rateFrom": 13.15,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-05",
-    "effectiveFrom": "2026-10-08",
+    "retrievedOn": "2026-12-09",
     "conditions": "BRLLR + spread + 4.25%"
   },
   {
@@ -852,7 +839,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Fixed rate, 13.50% to 16.00%"
   },
   {
@@ -874,19 +861,19 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.icici.bank.in/personal-banking/loans/car-loan",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Used car loans, advertised starting rate"
   },
   {
     "bank": "indian-bank",
     "loan": "used-car-loan",
-    "rateFrom": 9.8,
+    "rateFrom": 10.3,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-05",
-    "conditions": "Vehicle loan for a used car, 9.80% to 11.90%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Vehicle loan for a used car, 10.30% to 12.40%"
   },
   {
     "bank": "federal-bank",
@@ -896,54 +883,52 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Fixed rate, 10.25% to 14.00%"
   },
   {
     "bank": "bank-of-baroda",
     "loan": "used-car-loan",
-    "rateFrom": 10.9,
+    "rateFrom": 11.4,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-05",
-    "effectiveFrom": "2026-10-08",
-    "conditions": "Pre-owned car, 10.90% to 13.65%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Pre-owned car, 11.40% to 14.15%"
   },
   {
     "bank": "bank-of-maharashtra",
     "loan": "used-car-loan",
-    "rateFrom": 11.45,
+    "rateFrom": 11.95,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Second-hand car, CIBIL score 750 or more"
   },
   {
     "bank": "union-bank-of-india",
     "loan": "used-car-loan",
-    "rateFrom": 11.85,
+    "rateFrom": 12.35,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.unionbankofindia.bank.in/pdf/retail_roi.pdf",
-    "retrievedOn": "2026-11-05",
-    "effectiveFrom": "2026-10-08",
+    "retrievedOn": "2026-12-09",
     "conditions": "Car not older than 3 years, CIC score 700 or more"
   },
   {
     "bank": "bank-of-maharashtra",
     "loan": "home-loan-overdraft",
-    "rateFrom": 7.5,
+    "rateFrom": 8,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-05",
-    "conditions": "Maha Super Flexi Housing Loan, linked to a savings account: 0.25% above the Maha Super Housing rate of 7.25%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Maha Super Flexi Housing Loan, linked to a savings account: 0.25% above the Maha Super Housing rate of 7.75%"
   },
   {
     "bank": "punjab-national-bank",
@@ -971,25 +956,24 @@
   {
     "bank": "federal-bank",
     "loan": "home-loan-overdraft",
-    "rateFrom": 7.7,
+    "rateFrom": 8,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-05",
-    "conditions": "Home loan overdraft, 7.70% to 9.75%; 1% higher for loans below ₹35 lakh"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Home loan overdraft, 8.00% to 9.75%"
   },
   {
     "bank": "canara-bank",
     "loan": "loan-against-securities",
-    "rateFrom": 9.25,
+    "rateFrom": 9.75,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-05",
-    "effectiveFrom": "2026-10-09",
-    "conditions": "Canara Insta MF Loan (mutual funds); other approved securities from 8.50%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Canara Insta MF Loan (mutual funds)"
   },
   {
     "bank": "sbi",
@@ -1011,18 +995,18 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.axis.bank.in/loans/loan-against-securities/interest-rates-charges",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Sanctions above ₹50 lakh; 10.25% to 10.75% (repo rate + spread)"
   },
   {
     "bank": "bank-of-maharashtra",
     "loan": "loan-against-securities",
-    "rateFrom": 10.45,
+    "rateFrom": 10.95,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Loan against paper securities"
   },
   {
@@ -1044,64 +1028,63 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-05",
+    "retrievedOn": "2026-12-09",
     "conditions": "Term loan against own securities; loan against demat shares 12.50%"
   },
   {
     "bank": "federal-bank",
     "loan": "plot-loan",
-    "rateFrom": 7.5,
+    "rateFrom": 7.6,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.federal.bank.in/retail-loans-interest-rates",
-    "retrievedOn": "2026-11-06",
-    "conditions": "Home loan for plot purchase plus construction, 7.50% to 9.25%; 1% higher below ₹35 lakh"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Home loan for plot purchase plus construction, 7.60% to 9.25%"
   },
   {
     "bank": "hdfc-bank",
     "loan": "plot-loan",
-    "rateFrom": 8.0,
+    "rateFrom": 8.6,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://homeloans.hdfc.bank.in/housing-loans/plot-loans",
-    "retrievedOn": "2026-11-06",
-    "conditions": "Policy repo rate + 2.50% to 7.95% (8% to 13.45%); up to 80% of the plot cost, 70% outside city limits"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Policy repo rate + 2.60% to 8.05% (8.60% to 14.05%); up to 80% of the plot cost, 70% outside city limits"
   },
   {
     "bank": "indian-bank",
     "loan": "plot-loan",
-    "rateFrom": 8.4,
+    "rateFrom": 8.9,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://indianbank.bank.in/en/interest-rates-on-personal-segment-loan-products",
-    "retrievedOn": "2026-11-06",
-    "conditions": "Plot Loan, 8.40% to 9.80%"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Plot Loan, 8.90% to 10.30%"
   },
   {
     "bank": "canara-bank",
     "loan": "plot-loan",
-    "rateFrom": 9.3,
+    "rateFrom": 9.8,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr",
-    "retrievedOn": "2026-11-06",
-    "effectiveFrom": "2026-10-09",
+    "retrievedOn": "2026-12-09",
     "conditions": "Canara Site, best credit grade; up to 75% of the site cost, repaid within 10 years or the construction period allowed"
   },
   {
     "bank": "bank-of-maharashtra",
     "loan": "top-up-home-loan",
-    "rateFrom": 7.75,
+    "rateFrom": 8.25,
     "fee": null,
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-    "retrievedOn": "2026-11-06",
-    "conditions": "Top-up for existing home loan borrowers: 0.50% above the Maha Super Housing rate of 7.25%, CIBIL score 800 or more"
+    "retrievedOn": "2026-12-09",
+    "conditions": "Top-up for existing home loan borrowers: 0.50% above the Maha Super Housing rate of 7.75%, CIBIL score 800 or more"
   },
   {
     "bank": "union-bank-of-india",
@@ -1145,7 +1128,7 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.hdfc.bank.in/loan-against-securities",
-    "retrievedOn": "2026-11-06",
+    "retrievedOn": "2026-12-09",
     "conditions": "Advertised starting rate; up to 50% of the value of equity mutual funds"
   },
   {
@@ -1156,7 +1139,260 @@
     "prepayment": null,
     "maxTenureYears": null,
     "sourceUrl": "https://www.kotak.bank.in/en/rates.html",
-    "retrievedOn": "2026-11-06",
+    "retrievedOn": "2026-12-09",
     "conditions": "10.50% to 12.00%; an overdraft where interest is charged on the amount used"
+  },
+  {
+    "bank": "csb-bank",
+    "loan": "car-loan",
+    "rateFrom": 8.9,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Lowest rate on auto loans disbursed last quarter (8.90% to 11.00%)",
+    "sourceUrl": "https://www.csb.bank.in/base-rateservice-charges",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "csb-bank",
+    "loan": "education-loan",
+    "rateFrom": 9.02,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Lowest rate on education loans disbursed last quarter (9.02% to 12.07%)",
+    "sourceUrl": "https://www.csb.bank.in/base-rateservice-charges",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "csb-bank",
+    "loan": "gold-loan",
+    "rateFrom": 9.8,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Gold loans disbursed Jul to Sep 2026: 9.80% to 12.99%",
+    "sourceUrl": "https://www.csb.bank.in/general-gold-loan",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "csb-bank",
+    "loan": "home-loan",
+    "rateFrom": 8.75,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Lowest rate on housing loans disbursed last quarter (8.75% to 11.50%)",
+    "sourceUrl": "https://www.csb.bank.in/base-rateservice-charges",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "csb-bank",
+    "loan": "personal-loan",
+    "rateFrom": 10.99,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Lowest rate on personal loans disbursed last quarter (10.99% to 14.00%)",
+    "sourceUrl": "https://www.csb.bank.in/base-rateservice-charges",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "indian-overseas-bank",
+    "loan": "car-loan",
+    "rateFrom": 7.8,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Vehicle loans, starting rate shown by the bank",
+    "sourceUrl": "https://www.iob.bank.in/en/emi-calculator",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "indian-overseas-bank",
+    "loan": "home-loan",
+    "rateFrom": 7.45,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Home loans, starting rate shown by the bank",
+    "sourceUrl": "https://www.iob.bank.in/en/emi-calculator",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "indian-overseas-bank",
+    "loan": "personal-loan",
+    "rateFrom": 10.5,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Personal loans, starting rate shown by the bank",
+    "sourceUrl": "https://www.iob.bank.in/en/emi-calculator",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "tamilnad-mercantile-bank",
+    "loan": "car-loan",
+    "rateFrom": 8.4,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Range of rates charged on car loans: 8.40% to 10.70%",
+    "sourceUrl": "https://www.tmb.bank.in/personal/loans/tmb-home-loan",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "tamilnad-mercantile-bank",
+    "loan": "education-loan",
+    "rateFrom": 9,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Range of rates charged on education loans: 9.00% to 11.35%",
+    "sourceUrl": "https://www.tmb.bank.in/personal/loans/tmb-home-loan",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "tamilnad-mercantile-bank",
+    "loan": "home-loan",
+    "rateFrom": 7.9,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Range of rates charged on home loans: 7.90% to 13.25%",
+    "sourceUrl": "https://www.tmb.bank.in/personal/loans/tmb-home-loan",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "tamilnad-mercantile-bank",
+    "loan": "personal-loan",
+    "rateFrom": 14.4,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Rate charged on personal loans",
+    "sourceUrl": "https://www.tmb.bank.in/personal/loans/tmb-home-loan",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "tamilnad-mercantile-bank",
+    "loan": "loan-against-property",
+    "rateFrom": 9.5,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Range of rates charged on loans against property: 9.50% to 11.65%",
+    "sourceUrl": "https://www.tmb.bank.in/personal/loans/tmb-home-loan",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "uco-bank",
+    "loan": "car-loan",
+    "rateFrom": 8.1,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Borrowers with a salary account at UCO Bank",
+    "sourceUrl": "https://www.uco.bank.in/repo",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "uco-bank",
+    "loan": "education-loan",
+    "rateFrom": 7.5,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "List 'A' institutes with at least 100% collateral",
+    "sourceUrl": "https://www.uco.bank.in/repo",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "uco-bank",
+    "loan": "gold-loan",
+    "rateFrom": 8.5,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Gold loan with a 40% margin",
+    "sourceUrl": "https://www.uco.bank.in/repo",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "uco-bank",
+    "loan": "home-loan",
+    "rateFrom": 7.4,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "CIBIL score 850 or more (UCO Super Platina customers)",
+    "sourceUrl": "https://www.uco.bank.in/repo",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "uco-bank",
+    "loan": "top-up-home-loan",
+    "rateFrom": 8.4,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "CIBIL score 850 or more (UCO Platina customers)",
+    "sourceUrl": "https://www.uco.bank.in/repo",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "bank-of-baroda",
+    "loan": "loan-against-property",
+    "rateFrom": 9.65,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Loans up to ₹7.5 crore, 9.65% to 12.25% by risk rating",
+    "sourceUrl": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "city-union-bank",
+    "loan": "home-loan",
+    "rateFrom": 8.25,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Bureau score above 800, loans up to ₹30 lakh",
+    "sourceUrl": "https://cityunionbank.bank.in/city-union-bank-rates",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "city-union-bank",
+    "loan": "loan-against-property",
+    "rateFrom": 11,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Bureau score above 800",
+    "sourceUrl": "https://cityunionbank.bank.in/city-union-bank-rates",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "indusind-bank",
+    "loan": "personal-loan",
+    "rateFrom": 10.49,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Starting rate shown by the bank",
+    "sourceUrl": "https://www.indusind.bank.in/in/en/personal/loans/personal-loan-interest-rate.html",
+    "retrievedOn": "2026-12-09"
+  },
+  {
+    "bank": "rbl-bank",
+    "loan": "personal-loan",
+    "rateFrom": 18,
+    "fee": null,
+    "prepayment": null,
+    "maxTenureYears": null,
+    "conditions": "Rate stated on the bank's personal loan page",
+    "sourceUrl": "https://www.rbl.bank.in/product/loans/personal-loan",
+    "retrievedOn": "2026-12-09"
   }
 ]
