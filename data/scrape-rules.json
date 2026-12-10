@@ -1,4 +1,13 @@
 {
+  "axis-bank|car-loan": {
+    "shape": "up to # months | #% | #% - #% | #% - #% | no reset | upto #% of the loan amount + gst as applicable | ₹# + gst as applicable",
+    "prev": "we offer only fixed car loan rate which remains constant throughout the loan tenure. it is unaffected by any fluctuations in the financial markets. fixed interest rates are a go-to choice when one expects financial instability in the market. / loan tenure | # yr mclr | spread over mclr | effective roi range | reset | processing fee | documentation charges",
+    "head": "we offer only fixed car loan rate which remains constant throughout the loan tenure. it is unaffected by any fluctuations in the financial markets. fixed intere",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
   "axis-bank|gold-loan": {
     "shape": "interest rate | #% | #%",
     "prev": "completely transparent and kept to a minimum so that you pay less upfront. here's what you have to pay: / parameters | min | max",
@@ -61,6 +70,15 @@
     "index": 2,
     "pct": true,
     "learnedOn": "2026-11-09"
+  },
+  "bank-of-baroda|loan-against-property": {
+    "shape": "baroda mortgage loan - individuals | conditions tenor up to # months | up to rs. # crore | repo rate + spread from brllr + sp + #% to brllr + sp + #% (as per risk rating of the applicant/s.) | effective rate of interest* from #% to #%",
+    "prev": "floating rates: / product | conditions | repo rate + spread | effective rate of interest*",
+    "head": "baroda mortgage loan",
+    "nth": 0,
+    "index": 2,
+    "pct": true,
+    "learnedOn": "2026-12-10"
   },
   "bank-of-baroda|personal-loan": {
     "shape": "baroda personal loan | conditions govt employees / defence personnel maintaining salary account with our bank under scheme code sb # & # | repo rate + spread linked with cibil score of the individual,ranges from brllr + s.p. + #% to brllr + sp + #% | effective rate of interest from #% to #%",
@@ -126,13 +144,13 @@
     "learnedOn": "2026-11-09"
   },
   "bank-of-maharashtra|home-loan-overdraft#base": {
-    "shape": "concession of # % in the applicable roi of maha super housing loan scheme subject to minimum floor rate i.e. rllr -#% i.e. #% at present no additional concession in any form will be applicable in the scheme.",
-    "prev": "#% higher than that of applicable roi for maha super housing loan scheme. / maha super green building - (for green building)",
-    "head": "#% higher than that of applicable roi for maha super housing loan scheme.",
+    "shape": "concession in roi for housing loan: the rate of interest concession (including #% concession for women borrower) will be applicable to borrower having cibil score below # slab only, subject to minimum floor rate of the scheme for general public i.e. rllr -#% i.e. #% at present. no interest rate concession will be allowed to borrower category of cibil score # & above",
+    "prev": "housing loan to general public salaried non salaried cibil score benchmark spread er benchmark spread er # & above rllr -#% #% rllr -#% #% # to # rllr -#% #% rllr -#% #% # to # rllr -#% #% rllr -#% #% # to # rllr -#% #% rllr -#% #% # to # rllr #% #% rllr #% #% # to # rllr #% #% rllr #% #% below # rllr #% #% rllr #% #% -# to # /ntc rllr -#% #% rllr -#% #% / housing loan to salaried employees (minimum gross monthly salary rs #/-) of central govt./state govt. /public sector undertaking/ govt. aided education institutions. (not routed through dsa) cibil score rate of interest er # & above rllr - #% #% note - above rate of interest structure will be applicable only if proposal is not routed through dsas",
+    "head": "housing loan to salaried employees (minimum gross monthly salary rs #/-) of central govt./state govt. /public sector undertaking/ govt. aided education institut",
     "nth": 0,
     "index": 2,
     "pct": true,
-    "learnedOn": "2026-11-09"
+    "learnedOn": "2026-12-10"
   },
   "bank-of-maharashtra|loan-against-property": {
     "shape": "cibil score benchmark spread er # and above rllr #% #% # to # rllr #% #% # to # rllr #% #% # to # rllr #% #% below # rllr #% #% -# or # and # to # rllr #% #%",
@@ -162,13 +180,13 @@
     "learnedOn": "2026-11-09"
   },
   "bank-of-maharashtra|top-up-home-loan#base": {
-    "shape": "concession of # % in the applicable roi of maha super housing loan scheme subject to minimum floor rate i.e. rllr -#% i.e. #% at present no additional concession in any form will be applicable in the scheme.",
-    "prev": "#% higher than that of applicable roi for maha super housing loan scheme. / maha super green building - (for green building)",
-    "head": "#% higher than that of applicable roi for maha super housing loan scheme.",
+    "shape": "concession in roi for housing loan: the rate of interest concession (including #% concession for women borrower) will be applicable to borrower having cibil score below # slab only, subject to minimum floor rate of the scheme for general public i.e. rllr -#% i.e. #% at present. no interest rate concession will be allowed to borrower category of cibil score # & above",
+    "prev": "housing loan to general public salaried non salaried cibil score benchmark spread er benchmark spread er # & above rllr -#% #% rllr -#% #% # to # rllr -#% #% rllr -#% #% # to # rllr -#% #% rllr -#% #% # to # rllr -#% #% rllr -#% #% # to # rllr #% #% rllr #% #% # to # rllr #% #% rllr #% #% below # rllr #% #% rllr #% #% -# to # /ntc rllr -#% #% rllr -#% #% / housing loan to salaried employees (minimum gross monthly salary rs #/-) of central govt./state govt. /public sector undertaking/ govt. aided education institutions. (not routed through dsa) cibil score rate of interest er # & above rllr - #% #% note - above rate of interest structure will be applicable only if proposal is not routed through dsas",
+    "head": "housing loan to salaried employees (minimum gross monthly salary rs #/-) of central govt./state govt. /public sector undertaking/ govt. aided education institut",
     "nth": 0,
     "index": 2,
     "pct": true,
-    "learnedOn": "2026-11-09"
+    "learnedOn": "2026-12-10"
   },
   "bank-of-maharashtra|two-wheeler-loan": {
     "shape": "cibil score benchmark spread er # and above rllr #% #% # to # rllr #% #% # to # rllr #% #% # to # rllr #% #% below # rllr #% #% -# or # and # to # rllr #% #%",
@@ -332,6 +350,78 @@
     "pct": true,
     "learnedOn": "2026-11-09"
   },
+  "city-union-bank|home-loan": {
+    "shape": "above # | #% | #% | #% | #% | #% | #% | affordable home loan #%+ gst",
+    "prev": "bureau score^^ | upto rs.# lakh | >rs.# lakh - rs.# lakh | >rs.# lakh -rs. # cr / min | max | min | max | min | max",
+    "head": "roi - floating rates : | affordable home loan | prime home loan | premium home loan",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "city-union-bank|loan-against-property": {
+    "shape": "above # | #% | loan above # crore - # %",
+    "prev": "bureau score^^ | ^^ borrower+ co borrower+ co-applicant (if income considered for | loan upto # crore - # % / loan eligibility).",
+    "head": "loan against property",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "csb-bank|car-loan": {
+    "shape": "auto loan | #% | #% | #%",
+    "prev": "product | rate of interest disbursed | mean rate / min roi | max roi",
+    "head": "interest rates for auto loans",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "csb-bank|education-loan": {
+    "shape": "education loan | #% | #% | #%",
+    "prev": "product | rate of interest disbursed | mean rate / min roi | max roi",
+    "head": "education loan | #% | #% | #%",
+    "nth": 1,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "csb-bank|gold-loan": {
+    "shape": "six months mclr | #%",
+    "prev": "one month mclr | #% / three months mclr | #%",
+    "head": "",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "csb-bank|home-loan": {
+    "shape": "# | housing loan | #% | #% | #% | #% | #% | #%",
+    "prev": "s.no | parameters | interest rate of contracted loans | annual percentage rate (apr) / minimum % | maximum % | mean % | minimum % | maximum % | mean %",
+    "head": "housing loans | maximum #% of loan amount (min of rs. #/-) + gst (as per applicable)",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "csb-bank|personal-loan": {
+    "shape": "personal loan | #% | #% | #%",
+    "prev": "product | rate of interest disbursed | mean rate / min roi | max roi",
+    "head": "interest rates for personal loans",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "federal-bank|car-loan": {
+    "shape": "car loan (new) | from #% to #%",
+    "prev": "retail loans with fixed interest rates / loan scheme/ product | interest rate (% p.a)*",
+    "head": "note - the above rates are for loans above rs # lakhs. for loans from #lacs to # lacs a #% higher rates will be applicable and for loan amount below rs. # lacs ",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
   "federal-bank|education-loan": {
     "shape": "home loan | term loan - from #% to #% overdraft - from #% to #%",
     "prev": "floating rate loans (interest rates on retail portfolio linked to rbi repo rate) / loan scheme/ product | interest rate (%) *",
@@ -340,6 +430,24 @@
     "index": 3,
     "pct": true,
     "learnedOn": "2026-11-13"
+  },
+  "federal-bank|home-loan-overdraft": {
+    "shape": "home loan | term loan - from #% to #% overdraft - from #% to #%",
+    "prev": "floating rate loans (interest rates on retail portfolio linked to rbi repo rate) / loan scheme/ product | interest rate (%) *",
+    "head": "",
+    "nth": 0,
+    "index": 2,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "federal-bank|loan-against-property": {
+    "shape": "property power loan (lap) | term loan - from #% to #% overdraft - from #% to #%",
+    "prev": "home loan | term loan - from #% to #% overdraft - from #% to #% / home loan plot + construction | term loan - from #% to #%",
+    "head": "home loan plot + construction | term loan - from #% to #%",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
   },
   "federal-bank|loan-against-securities": {
     "shape": "loan against demat shares | #%",
@@ -358,6 +466,15 @@
     "index": 0,
     "pct": true,
     "learnedOn": "2026-11-13"
+  },
+  "federal-bank|plot-loan": {
+    "shape": "home loan plot + construction | term loan - from #% to #%",
+    "prev": "loan scheme/ product | interest rate (%) * / home loan | term loan - from #% to #% overdraft - from #% to #%",
+    "head": "home loan | term loan - from #% to #% overdraft - from #% to #%",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
   },
   "federal-bank|two-wheeler-loan": {
     "shape": "two-wheeler loan | from #% to #%",
@@ -602,6 +719,33 @@
     "pct": true,
     "learnedOn": "2026-11-09"
   },
+  "indian-overseas-bank|car-loan": {
+    "shape": "#%",
+    "prev": "vehicle loans / starting from",
+    "head": "vehicle loans",
+    "nth": 1,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "indian-overseas-bank|home-loan": {
+    "shape": "#%",
+    "prev": "home loans / starting from",
+    "head": "home loans",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "indian-overseas-bank|personal-loan": {
+    "shape": "#%",
+    "prev": "personal loans / starting from",
+    "head": "personal loans",
+    "nth": 2,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
   "kotak-mahindra-bank|education-loan": {
     "shape": "educational loan | #% - #% | fixed rate | upto #% + applicable taxes",
     "prev": "loan against securities | individual or non individual | #% - #% | #% + #% #% + #% | for digital cases - rs. #/- for equity (non-digital), debt - mf/fmp/, bonds - up to #% of the loan/sanctioned credit limit subject to minimum of rs. #/-) for other physical securities (lic / pvt insurance policies) - up to #% of the loan/sanctioned credit limit subject to minimum of rs. #/- / consumer durables | individual | #% - #% (cirr) | fixed rate | rs. # onwards on select products, merchants, payment mode is applicable. there are wide range of schemes with nil processing fee for consumers.",
@@ -719,6 +863,15 @@
     "pct": true,
     "learnedOn": "2026-11-09"
   },
+  "rbl-bank|personal-loan": {
+    "shape": "unlock your financial potential with rbl bank's exclusive personal loan offer, tailored just for our valued existing customers with salary and savings accounts. seamlessly navigate life's twists and turns with a swift and hassle-free loan experience. need funds for home renovations, education, or a dream vacation? we've got you covered with a generous maximum loan limit of up to # lakhs at a competitive interest rate of #%. embrace the freedom to pursue your aspirations without compromising on your financial stability. your journey to financial empowerment begins with rbl bank - where your dreams find the support they deserve.",
+    "prev": "quick links / personal loan",
+    "head": "personal loan",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
   "sbi|car-loan": {
     "shape": "sbi car loan, nri car loan, assured car loan | from #% to #%",
     "prev": "auto loans interest rates (fixed rate-interest rate applied at the time of disbursement will remain same for the entire loan period) / scheme | (#-month mclr: #%)",
@@ -763,6 +916,96 @@
     "index": 2,
     "pct": true,
     "learnedOn": "2026-11-09"
+  },
+  "tamilnad-mercantile-bank|car-loan": {
+    "shape": "car loan | #% | #% | #%",
+    "prev": "minimum roi (#) | maximum roi (#) / home loan | #% | #% | #%",
+    "head": "home loan | #% | #% | #%",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "tamilnad-mercantile-bank|education-loan": {
+    "shape": "education loan | #% | #% | #%",
+    "prev": "loan against property | #% | #% | #% / personal loan | #% | #% | #%",
+    "head": "personal loan | #% | #% | #%",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "tamilnad-mercantile-bank|home-loan": {
+    "shape": "home loan | #% | #% | #%",
+    "prev": "loan product (#) | range of rate of interest | mean roi (#) / minimum roi (#) | maximum roi (#)",
+    "head": "",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "tamilnad-mercantile-bank|loan-against-property": {
+    "shape": "loan against property | #% | #% | #%",
+    "prev": "home loan | #% | #% | #% / car loan | #% | #% | #%",
+    "head": "car loan | #% | #% | #%",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "tamilnad-mercantile-bank|personal-loan": {
+    "shape": "personal loan | #% | #% | #%",
+    "prev": "car loan | #% | #% | #% / loan against property | #% | #% | #%",
+    "head": "loan against property | #% | #% | #%",
+    "nth": 0,
+    "index": 0,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "uco-bank|car-loan": {
+    "shape": "maintaining salary account with our bank | #% | -#% | #%",
+    "prev": "rate of interest in electric vehicle loan scheme for employees of central government/ state government/ central and state psus shall be as under: / a i) | for customers with consumer cibil score from # to #, ntc (cibil score of #, -# or <#)- the rate shall be applicable for accounts without dsa payout only | spread | strategic discount | effective rate",
+    "head": "rate of interest in electric vehicle loan scheme for employees of central government/ state government/ central and state psus shall be as under:",
+    "nth": 2,
+    "index": 2,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "uco-bank|education-loan": {
+    "shape": "for list 'a' institute with at least #% collateral | -#% | #%",
+    "prev": "for list 'b' institute with nil collateral | #% | #% / for list 'c' institute with nil collateral | #% | #%",
+    "head": "c | education loan: uco udaan | spread | effective roi",
+    "nth": 0,
+    "index": 2,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "uco-bank|gold-loan": {
+    "shape": "#% | #% | #%",
+    "prev": "margin offered / #% | #% | #%",
+    "head": "# | uco gold loan scheme (priority sector & non priorty sector) | spread | effective roi",
+    "nth": 7,
+    "index": 2,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "uco-bank|home-loan": {
+    "shape": "for home loan (borrowers with cibil score or equivalent ≥#) (uco super platina customers) | #% | -#% | #%",
+    "prev": "# | home loan | spread | strategic discount | effective rate / a | individuals",
+    "head": "# | home loan | spread | strategic discount | effective rate",
+    "nth": 0,
+    "index": 2,
+    "pct": true,
+    "learnedOn": "2026-12-10"
+  },
+  "uco-bank|top-up-home-loan": {
+    "shape": "for customers with cibil ≥# (uco platina customer) | #% | #% | #%",
+    "prev": "for others | #% | #% / c | uco top up home loan | spread | strategic discount | effective rate",
+    "head": "c | uco top up home loan | spread | strategic discount | effective rate",
+    "nth": 0,
+    "index": 2,
+    "pct": true,
+    "learnedOn": "2026-12-10"
   },
   "union-bank-of-india|car-loan": {
     "shape": "# & above | eblr - #% = #%",
