@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-11T15:32:54.365Z",
+  "updatedAt": "2026-12-11T16:07:35.064Z",
   "lastEmailDigest": null,
   "summary": {
     "suspect": 4,
     "changed": 10,
     "new": 6,
-    "failed": 15,
+    "failed": 10,
     "manual": 0,
-    "same": 95
+    "same": 100
   },
   "items": [
     {
@@ -605,30 +605,6 @@
       "review": "pending"
     },
     {
-      "id": "indian-overseas-bank|car-loan",
-      "bank": "indian-overseas-bank",
-      "loan": "car-loan",
-      "url": "https://www.iob.bank.in/en/emi-calculator",
-      "live": 7.8,
-      "liveHeld": false,
-      "checkedOn": "2026-12-11",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 7.8,
-        "conditions": "Vehicle loans, starting rate shown by the bank",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "punjab-national-bank|car-loan",
       "bank": "punjab-national-bank",
       "loan": "car-loan",
@@ -645,30 +621,6 @@
       "proposed": {
         "rateFrom": 7.9,
         "conditions": "CIBIL score 750 or more, or women borrowers; electric cars from 7.85%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "sbi|car-loan",
-      "bank": "sbi",
-      "loan": "car-loan",
-      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
-      "live": 8.55,
-      "liveHeld": false,
-      "checkedOn": "2026-12-11",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 8.55,
-        "conditions": "CIC score 800 or more, tenure 3 to 5 years; range 8.55% to 9.50% (3-month MCLR 8.40%)",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -717,30 +669,6 @@
       "proposed": {
         "rateFrom": 7.6,
         "conditions": "Term loan, 7.60% to 9.25%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "indian-overseas-bank|home-loan",
-      "bank": "indian-overseas-bank",
-      "loan": "home-loan",
-      "url": "https://www.iob.bank.in/en/emi-calculator",
-      "live": 7.45,
-      "liveHeld": false,
-      "checkedOn": "2026-12-11",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 7.45,
-        "conditions": "Home loans, starting rate shown by the bank",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -821,30 +749,6 @@
       "review": "pending"
     },
     {
-      "id": "indian-overseas-bank|personal-loan",
-      "bank": "indian-overseas-bank",
-      "loan": "personal-loan",
-      "url": "https://www.iob.bank.in/en/emi-calculator",
-      "live": 10.5,
-      "liveHeld": false,
-      "checkedOn": "2026-12-11",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 10.5,
-        "conditions": "Personal loans, starting rate shown by the bank",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "indusind-bank|personal-loan",
       "bank": "indusind-bank",
       "loan": "personal-loan",
@@ -886,30 +790,6 @@
         "rateFrom": 10.85,
         "conditions": "Digital personal loan for salaried borrowers with a CIBIL score of 800 or more",
         "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "sbi|personal-loan",
-      "bank": "sbi",
-      "loan": "personal-loan",
-      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/personal-loans-schemes",
-      "live": 10,
-      "liveHeld": false,
-      "checkedOn": "2026-12-11",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 10,
-        "conditions": "SBI Personal Loan scheme: 2-year MCLR (8.75%) plus 1.25% to 6.25%, so 10.00% to 15.00%",
-        "effectiveFrom": "2025-12-15",
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -1179,6 +1059,52 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "indian-overseas-bank|car-loan",
+      "bank": "indian-overseas-bank",
+      "loan": "car-loan",
+      "url": "https://www.iob.bank.in/en/emi-calculator",
+      "live": 7.8,
+      "liveHeld": false,
+      "checkedOn": "2026-12-11",
+      "found": 7.8,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Vehicle Loans\nStarting from\n7.80%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 7.8,
+        "conditions": "Vehicle loans, starting rate shown by the bank",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "sbi|car-loan",
+      "bank": "sbi",
+      "loan": "car-loan",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "live": 8.55,
+      "liveHeld": false,
+      "checkedOn": "2026-12-11",
+      "found": 8.55,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Auto Loans Interest Rates (Fixed Rate-Interest Rate applied at the time of disbursement will remain same for the entire loan period)\nScheme | (3-month MCLR: 8.40%)\nSBI Car Loan, NRI Car Loan, Assured Car Loan | From 8.55% to 9.50%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 8.55,
+        "conditions": "CIC score 800 or more, tenure 3 to 5 years; range 8.55% to 9.50% (3-month MCLR 8.40%)",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "tamilnad-mercantile-bank|car-loan",
@@ -1927,6 +1853,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "indian-overseas-bank|home-loan",
+      "bank": "indian-overseas-bank",
+      "loan": "home-loan",
+      "url": "https://www.iob.bank.in/en/emi-calculator",
+      "live": 7.45,
+      "liveHeld": false,
+      "checkedOn": "2026-12-11",
+      "found": 7.45,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Home Loans\nStarting from\n7.45%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 7.45,
+        "conditions": "Home loans, starting rate shown by the bank",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "kotak-mahindra-bank|home-loan",
@@ -2719,6 +2668,29 @@
       "reviewedOn": "2026-12-09"
     },
     {
+      "id": "indian-overseas-bank|personal-loan",
+      "bank": "indian-overseas-bank",
+      "loan": "personal-loan",
+      "url": "https://www.iob.bank.in/en/emi-calculator",
+      "live": 10.5,
+      "liveHeld": false,
+      "checkedOn": "2026-12-11",
+      "found": 10.5,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Personal Loans\nStarting from\n10.50%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 10.5,
+        "conditions": "Personal loans, starting rate shown by the bank",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "kotak-mahindra-bank|personal-loan",
       "bank": "kotak-mahindra-bank",
       "loan": "personal-loan",
@@ -2765,6 +2737,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "sbi|personal-loan",
+      "bank": "sbi",
+      "loan": "personal-loan",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/personal-loans-schemes",
+      "live": 10,
+      "liveHeld": false,
+      "checkedOn": "2026-12-11",
+      "found": 10,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Mean ROI (Q1 FY 2026-27): 11.54%\nSpread over 2-year MCLR | Effective Interest Rate\n1.25% - 6.25% | 10.00% - 15.00%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 10,
+        "conditions": "SBI Personal Loan scheme: 2-year MCLR (8.75%) plus 1.25% to 6.25%, so 10.00% to 15.00%",
+        "effectiveFrom": "2025-12-15",
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "tamilnad-mercantile-bank|personal-loan",
