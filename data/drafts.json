@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-14T02:11:38.010Z",
+  "updatedAt": "2026-12-14T14:41:07.427Z",
   "lastEmailDigest": null,
   "summary": {
     "suspect": 4,
-    "changed": 10,
+    "changed": 11,
     "new": 6,
-    "failed": 10,
+    "failed": 11,
     "manual": 0,
-    "same": 100
+    "same": 98
   },
   "items": [
     {
@@ -274,6 +274,29 @@
         "effectiveFrom": "2025-08-15",
         "fee": null,
         "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "hdfc-bank|personal-loan",
+      "bank": "hdfc-bank",
+      "loan": "personal-loan",
+      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
+      "live": 10.25,
+      "liveHeld": false,
+      "checkedOn": "2026-12-14",
+      "found": 10.5,
+      "method": "rule",
+      "via": "http",
+      "evidence": "<th>Amount to be Paid</th>\n</tr></thead><tbody><tr><td>Rack Interest Rate</td>\n<td>Salaried: 10.50% - 24.00%</td>",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 10.5,
+        "conditions": "Salaried: 10.25% to 24.00%",
+        "effectiveFrom": null,
+        "fee": "Up to ₹6,500 plus GST",
+        "prepayment": "Foreclosure charge 4% up to 24 EMIs, 3% from 25 to 36 EMIs, 2% after 36 EMIs",
         "maxTenureYears": null
       },
       "review": "pending"
@@ -646,6 +669,30 @@
         "rateFrom": 7.1,
         "conditions": "Listed premier institutes (IIMs, IITs and others); loans up to ₹7.5 lakh from 8.60%",
         "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "sbi|education-loan",
+      "bank": "sbi",
+      "loan": "education-loan",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "live": 7,
+      "liveHeld": false,
+      "checkedOn": "2026-12-14",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 7,
+        "conditions": "Premier institutes such as IITs and IIMs, until 31 December 2026; up to ₹7.5 lakh without collateral 10.15%",
+        "effectiveFrom": "2026-10-15",
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -1347,29 +1394,6 @@
       "reviewedOn": "2026-12-09"
     },
     {
-      "id": "sbi|education-loan",
-      "bank": "sbi",
-      "loan": "education-loan",
-      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
-      "live": 7,
-      "liveHeld": false,
-      "checkedOn": "2026-12-14",
-      "found": 7,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Education Loan Portal\n\" Special Concessional Interest Rate: 7.00% p.a.\nSBI Offers a concessional interest rate of 7.00% to students securing admission to premier institutes:",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7,
-        "conditions": "Premier institutes such as IITs and IIMs, until 31 December 2026; up to ₹7.5 lakh without collateral 10.15%",
-        "effectiveFrom": "2026-10-15",
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "tamilnad-mercantile-bank|education-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "education-loan",
@@ -2030,7 +2054,7 @@
       "found": 9.15,
       "method": "rule",
       "via": "http",
-      "evidence": "For Term Loans\nType | Repo Rate + Spread | Effective Rate of Interest\nFloating Rate - PSL Category | Repo Rate + 3.90% to Repo Rate + 4.75% | 9.15% - 10.00% p.a.",
+      "evidence": "For Term Loans\nType | Repo Rate + Spread | Effective Rate of Interest\nFloating Rate - PSL Category | Repo Rate + 3.15% to Repo Rate + 4.25% | 9.15% - 10.25% p.a.",
       "status": "same",
       "proposed": {
         "rateFrom": 9.15,
@@ -2566,30 +2590,6 @@
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "hdfc-bank|personal-loan",
-      "bank": "hdfc-bank",
-      "loan": "personal-loan",
-      "url": "https://www.hdfc.bank.in/personal-loan/interest-rates-and-charges",
-      "live": 10.25,
-      "liveHeld": false,
-      "checkedOn": "2026-12-14",
-      "found": 10.25,
-      "method": "rule",
-      "via": "http",
-      "evidence": "<th>Amount to be Paid</th>\n</tr></thead><tbody><tr><td>Rack Interest Rate</td>\n<td>Salaried: 10.25% - 24.00%</td>",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 10.25,
-        "conditions": "Salaried: 10.25% to 24.00%",
-        "effectiveFrom": null,
-        "fee": "Up to ₹6,500 plus GST",
-        "prepayment": "Foreclosure charge 4% up to 24 EMIs, 3% from 25 to 36 EMIs, 2% after 36 EMIs",
         "maxTenureYears": null
       },
       "review": "approved",
