@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-15T01:40:45.834Z",
+  "updatedAt": "2026-12-15T19:45:04.795Z",
   "lastEmailDigest": null,
   "summary": {
     "suspect": 4,
-    "changed": 11,
+    "changed": 12,
     "new": 6,
-    "failed": 21,
+    "failed": 10,
     "manual": 0,
-    "same": 88
+    "same": 98
   },
   "items": [
     {
@@ -156,6 +156,29 @@
       "proposed": {
         "rateFrom": 8.4,
         "conditions": "Cent Vehicle (4-wheeler): 7.90% to 9.55% depending on CIC score",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "sbi|car-loan",
+      "bank": "sbi",
+      "loan": "car-loan",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "live": 8.55,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 8.65,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Auto Loans Interest Rates (Fixed Rate-Interest Rate applied at the time of disbursement will remain same for the entire loan period)\nScheme | (3-month MCLR: 8.50%)\nSBI Car Loan, NRI Car Loan, Assured Car Loan | From 8.65% to 9.60%",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 8.65,
+        "conditions": "CIC score 800 or more, tenure 3 to 5 years; range 8.55% to 9.50% (3-month MCLR 8.40%)",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -628,30 +651,6 @@
       "review": "pending"
     },
     {
-      "id": "bank-of-maharashtra|car-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "car-loan",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 8.2,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 8.2,
-        "conditions": "Maha Super Car Loan, salaried with a CIBIL score of 800 or more",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "punjab-national-bank|car-loan",
       "bank": "punjab-national-bank",
       "loan": "car-loan",
@@ -668,30 +667,6 @@
       "proposed": {
         "rateFrom": 7.9,
         "conditions": "CIBIL score 750 or more, or women borrowers; electric cars from 7.85%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|education-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "education-loan",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 7.6,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 7.6,
-        "conditions": "Advertised starting rate for education loans",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -720,54 +695,6 @@
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|gold-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "gold-loan",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 9.25,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 9.25,
-        "conditions": "Maha Gold Loan, advertised rate",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|home-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "home-loan",
-      "url": "https://bankofmaharashtra.bank.in/personal-banking/loans/home-loan",
-      "live": 7.75,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 7.75,
-        "conditions": "Based on credit score, loan amount and profession",
-        "effectiveFrom": null,
-        "fee": "0.25% of the loan amount + GST",
-        "prepayment": "No pre-payment, pre-closure or part-payment charges",
-        "maxTenureYears": 30
       },
       "review": "pending"
     },
@@ -820,30 +747,6 @@
       "review": "pending"
     },
     {
-      "id": "bank-of-maharashtra|home-loan-overdraft",
-      "bank": "bank-of-maharashtra",
-      "loan": "home-loan-overdraft",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 8,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": "margin",
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 8,
-        "conditions": "Maha Super Flexi Housing Loan, linked to a savings account: 0.25% above the Maha Super Housing rate of 7.75%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "punjab-national-bank|home-loan-overdraft",
       "bank": "punjab-national-bank",
       "loan": "home-loan-overdraft",
@@ -860,30 +763,6 @@
       "proposed": {
         "rateFrom": 7.6,
         "conditions": "PNB Max Saver (term loan or overdraft), advertised starting rate",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|loan-against-property",
-      "bank": "bank-of-maharashtra",
-      "loan": "loan-against-property",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 10.45,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 10.45,
-        "conditions": "Loan against property (individual), CIBIL score 750 or more",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -909,54 +788,6 @@
         "rateFrom": 9.2,
         "conditions": "PNB myPROPERTY, CIC score above 800, property value above twice the loan; festive rate valid to 31.12.2026",
         "effectiveFrom": "2026-10-01",
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|loan-against-securities",
-      "bank": "bank-of-maharashtra",
-      "loan": "loan-against-securities",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 10.95,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 10.95,
-        "conditions": "Loan against paper securities",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|personal-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "personal-loan",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 10.5,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 10.5,
-        "conditions": "Government and PSU employees with a salary account and a CIBIL score of 800 or more",
-        "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -1012,54 +843,6 @@
       "review": "pending"
     },
     {
-      "id": "bank-of-maharashtra|top-up-home-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "top-up-home-loan",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 8.25,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": "margin",
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 8.25,
-        "conditions": "Top-up for existing home loan borrowers: 0.50% above the Maha Super Housing rate of 7.75%, CIBIL score 800 or more",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|two-wheeler-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "two-wheeler-loan",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 11.95,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 11.95,
-        "conditions": "CIBIL score 750 or more",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "punjab-national-bank|two-wheeler-loan",
       "bank": "punjab-national-bank",
       "loan": "two-wheeler-loan",
@@ -1076,30 +859,6 @@
       "proposed": {
         "rateFrom": 11.1,
         "conditions": "PNB Saarthi / Power Ride, advertised starting rate",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-maharashtra|used-car-loan",
-      "bank": "bank-of-maharashtra",
-      "loan": "used-car-loan",
-      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
-      "live": 11.95,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 11.95,
-        "conditions": "Second-hand car, CIBIL score 750 or more",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -1178,6 +937,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-maharashtra|car-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "car-loan",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 8.2,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 8.2,
+      "method": "rule",
+      "via": "http",
+      "evidence": "ER Benchmark Spread ER 800 & above RLLR -0.60% 8.20% RLLR -0.50% 8.30% 776 to 799 RLLR -0.40% 8.40% RLLR -0.30% 8.50% 750 to 775 RLLR -0.30% 8.50% RLLR -0.20% 8.60% 700 to 749 RLLR 0.00% 8.80% RLLR 0.20% 9.00% 650 to 699 RLLR 1.55% 10.35% RLLR 1.75% 10.55% 600 to 649 RLLR 1.85% 10.65% RLLR 2.20% 11.00% Below 600 RLLR 2.60% 11.40% RLLR 3.70% 12.50% -1 or 0 and NTC RLLR 0.70% 9.50% RLLR 2.20% 11.00%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 8.2,
+        "conditions": "Maha Super Car Loan, salaried with a CIBIL score of 800 or more",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "canara-bank|car-loan",
@@ -1347,29 +1129,6 @@
       "review": "pending"
     },
     {
-      "id": "sbi|car-loan",
-      "bank": "sbi",
-      "loan": "car-loan",
-      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
-      "live": 8.55,
-      "liveHeld": false,
-      "checkedOn": "2026-12-15",
-      "found": 8.55,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Auto Loans Interest Rates (Fixed Rate-Interest Rate applied at the time of disbursement will remain same for the entire loan period)\nScheme | (3-month MCLR: 8.40%)\nSBI Car Loan, NRI Car Loan, Assured Car Loan | From 8.55% to 9.50%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 8.55,
-        "conditions": "CIC score 800 or more, tenure 3 to 5 years; range 8.55% to 9.50% (3-month MCLR 8.40%)",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "tamilnad-mercantile-bank|car-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "car-loan",
@@ -1440,6 +1199,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-maharashtra|education-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "education-loan",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 7.6,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 7.6,
+      "method": "rule",
+      "via": "http",
+      "evidence": "9.25 % P.A* Apply Now!\nEducation Loan\n7.60 % P.A* Apply Now!",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 7.6,
+        "conditions": "Advertised starting rate for education loans",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "canara-bank|education-loan",
@@ -1729,6 +1511,29 @@
       "reviewedOn": "2026-12-09"
     },
     {
+      "id": "bank-of-maharashtra|gold-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "gold-loan",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 9.25,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 9.25,
+      "method": "rule",
+      "via": "http",
+      "evidence": "8.20 % P.A* Apply Now!\nGold Loan\n9.25 % P.A* Apply Now!",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 9.25,
+        "conditions": "Maha Gold Loan, advertised rate",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "csb-bank|gold-loan",
       "bank": "csb-bank",
       "loan": "gold-loan",
@@ -1924,6 +1729,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-maharashtra|home-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "home-loan",
+      "url": "https://bankofmaharashtra.bank.in/personal-banking/loans/home-loan",
+      "live": 7.75,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 7.75,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Bank of Maharashtra helps you buy your dream home with low EMIs. The EMI Calculator on the website works this out for you. Check your eligibility, upload your documents and obtain instant in-principle sanction.\nHousing Loan Interest Rate\n7.75 %P.A*",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 7.75,
+        "conditions": "Based on credit score, loan amount and profession",
+        "effectiveFrom": null,
+        "fee": "0.25% of the loan amount + GST",
+        "prepayment": "No pre-payment, pre-closure or part-payment charges",
+        "maxTenureYears": 30
+      },
+      "review": "pending"
     },
     {
       "id": "canara-bank|home-loan",
@@ -2164,6 +1992,29 @@
       "review": "pending"
     },
     {
+      "id": "bank-of-maharashtra|home-loan-overdraft",
+      "bank": "bank-of-maharashtra",
+      "loan": "home-loan-overdraft",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 8,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 8,
+      "method": "margin",
+      "via": "http",
+      "evidence": "outed through DSAs\nConcession in ROI for Housing loan: The Rate of interest concession (including 0.05% concession for women borrower) will be applicable to borrower having CIBIL score below 725 slab only, subject to minimum floor Rate of the scheme for General public i.e. RLLR -1.05% i.e. 7.75% at present. No interest rate concession will be allowed to borrower category of CIBIL score 725 & above\n=> home-loan rate 7.75% + 0.25% margin stated by the bank (check the margin is unchanged)",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 8,
+        "conditions": "Maha Super Flexi Housing Loan, linked to a savings account: 0.25% above the Maha Super Housing rate of 7.75%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "federal-bank|home-loan-overdraft",
       "bank": "federal-bank",
       "loan": "home-loan-overdraft",
@@ -2233,6 +2084,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-maharashtra|loan-against-property",
+      "bank": "bank-of-maharashtra",
+      "loan": "loan-against-property",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 10.45,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 10.45,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Benchmark Spread ER RLLR 1.50% 10.30%\nLoan against Property-Individual\nCIBIL Score Benchmark Spread ER 750 and above RLLR 1.65% 10.45% 700 to 749 RLLR 2.00% 10.80% 650 to 699 RLLR 2.15% 10.95% 600 to 649 RLLR 2.40% 11.20% Below 600 RLLR 2.65% 11.45% -1 or 0 and 01 to 05 RLLR 2.15% 10.95%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 10.45,
+        "conditions": "Loan against property (individual), CIBIL score 750 or more",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "canara-bank|loan-against-property",
@@ -2451,6 +2325,29 @@
       "reviewedOn": "2026-12-09"
     },
     {
+      "id": "bank-of-maharashtra|loan-against-securities",
+      "bank": "bank-of-maharashtra",
+      "loan": "loan-against-securities",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 10.95,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 10.95,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Benchmark Spread ER RLLR 3.15% 11.95%\nLoan against paper security\nBenchmark Spread ER RLLR 2.15% 10.95%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 10.95,
+        "conditions": "Loan against paper securities",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "canara-bank|loan-against-securities",
       "bank": "canara-bank",
       "loan": "loan-against-securities",
@@ -2593,6 +2490,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-maharashtra|personal-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "personal-loan",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 10.5,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 10.5,
+      "method": "rule",
+      "via": "http",
+      "evidence": "Borrowers . Category -A i.e. Confirmed Employees of Central Govt. / State Govt. / Public Sector Undertakings/ Govt. Educational Institutions: Having Salary Account with Bank of Maharashtra\nCIBIL Score Benchmark Spread ER 800 & above RLLR 1.70% 10.50% 776 to 799 RLLR 1.90% 10.70% 750 to 775 RLLR 2.45% 11.25% 681 to 749 RLLR 3.05% 11.85% 680 & below RLLR 5.50% 14.30% NTC or -1 or 0 RLLR 2.45% 11.25%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 10.5,
+        "conditions": "Government and PSU employees with a salary account and a CIBIL score of 800 or more",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "canara-bank|personal-loan",
@@ -2977,6 +2897,29 @@
       "reviewedOn": "2026-12-09"
     },
     {
+      "id": "bank-of-maharashtra|top-up-home-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "top-up-home-loan",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 8.25,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 8.25,
+      "method": "margin",
+      "via": "http",
+      "evidence": "outed through DSAs\nConcession in ROI for Housing loan: The Rate of interest concession (including 0.05% concession for women borrower) will be applicable to borrower having CIBIL score below 725 slab only, subject to minimum floor Rate of the scheme for General public i.e. RLLR -1.05% i.e. 7.75% at present. No interest rate concession will be allowed to borrower category of CIBIL score 725 & above\n=> home-loan rate 7.75% + 0.5% margin stated by the bank (check the margin is unchanged)",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 8.25,
+        "conditions": "Top-up for existing home loan borrowers: 0.50% above the Maha Super Housing rate of 7.75%, CIBIL score 800 or more",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "uco-bank|top-up-home-loan",
       "bank": "uco-bank",
       "loan": "top-up-home-loan",
@@ -3023,6 +2966,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-maharashtra|two-wheeler-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "two-wheeler-loan",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 11.95,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 11.95,
+      "method": "rule",
+      "via": "http",
+      "evidence": "699 RLLR 4.00% 12.80% 600 to 649 RLLR 5.00% 13.80% Below 600 RLLR 6.00% 14.80% -1 or 0 and 01 to 05 RLLR 4.00% 12.80%\nMahabank Vehicle Loan Scheme: For purchasing two wheelers loans:\nCIBIL score Benchmark Spread ER 750 and above RLLR 3.15% 11.95% 700 to 749 RLLR 3.50% 12.30% 650 to 699 RLLR 4.00% 12.80% 600 to 649 RLLR 5.00% 13.80% Below 600 RLLR 6.00% 14.80% -1 or 0 and 01 to 05 RLLR 4.00% 12.80%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 11.95,
+        "conditions": "CIBIL score 750 or more",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "canara-bank|two-wheeler-loan",
@@ -3143,6 +3109,29 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-maharashtra|used-car-loan",
+      "bank": "bank-of-maharashtra",
+      "loan": "used-car-loan",
+      "url": "https://bankofmaharashtra.bank.in/retail-interest-rates",
+      "live": 11.95,
+      "liveHeld": false,
+      "checkedOn": "2026-12-15",
+      "found": 11.95,
+      "method": "rule",
+      "via": "http",
+      "evidence": "n Green Car Loan (E-Vehicle) subject to lowest ROI under the scheme i.e. RLLR - 0.60% at present.\nMahabank Vehicle Loan Scheme: For purchasing Second Hand Car Loan (Pre -Owned Cars):\nCIBIL score Benchmark Spread ER 750 and above RLLR 3.15% 11.95% 700 to 749 RLLR 3.50% 12.30% 650 to 699 RLLR 4.00% 12.80% 600 to 649 RLLR 5.00% 13.80% Below 600 RLLR 6.00% 14.80% -1 or 0 and 01 to 05 RLLR 4.00% 12.80%",
+      "status": "same",
+      "proposed": {
+        "rateFrom": 11.95,
+        "conditions": "Second-hand car, CIBIL score 750 or more",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
     },
     {
       "id": "federal-bank|used-car-loan",
