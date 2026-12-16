@@ -86,7 +86,7 @@ export function cardsForClient(cards, cardUrl, href) {
     if (c.feeWaiver) o.feeWaiver = c.feeWaiver;
     if (c.forexMarkupPct != null) o.forexMarkupPct = c.forexMarkupPct;
     if (c.lounge) o.lounge = c.lounge;
-    if (c.baseReward) o.baseReward = c.baseReward;
+    if (c.baseRewardPct ?? c.rewardRatePct) o.basePct = c.baseRewardPct ?? c.rewardRatePct;
     if (c.interestMonthlyPct != null) o.interestMonthlyPct = c.interestMonthlyPct;
     if (c.rewardRatePct != null) o.rewardRatePct = c.rewardRatePct;
     if (c.status) o.status = c.status;

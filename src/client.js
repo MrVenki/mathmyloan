@@ -945,7 +945,7 @@
       ['Annual fee', function (c) { return feeTxt(c.annualFee); }],
       ['Fee waiver', function (c) { return c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—'; }],
       ['Rewards', function (c) { return c.rewards.map(esc).join('<br>') || '—'; }],
-      ['Base reward rate', function (c) { return c.baseReward ? esc(c.baseReward) : '—'; }],
+      ['Base reward', function (c) { return c.basePct != null ? c.basePct + '%' : '—'; }],
       ['Forex markup', function (c) { return c.forexMarkupPct != null ? c.forexMarkupPct + '%' : '—'; }],
       ['Lounge access', function (c) { return c.lounge ? esc(c.lounge) : '—'; }],
       ['Interest on unpaid balance', function (c) { return c.interestMonthlyPct != null ? c.interestMonthlyPct + '% a month' : '—'; }],

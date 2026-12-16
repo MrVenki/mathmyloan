@@ -114,12 +114,27 @@ def base_reward(bl):
         if re.search(r'value back of about', b, re.I): return b
     return None
 
+def base_pct(bl):
+    # Effective % on everyday spends, only where the card states it as a percentage.
+    for b in bl:
+        m = re.search(r'value back of about ([0-9.]+)%', b, re.I)
+        if m: return float(m.group(1))
+    for b in bl:
+        for part in re.split(r'[,;]', b):
+            if re.search(r'elsewhere|other spends|all spends|other retail|all other|offline|on spends|eligible spends|everything else', part, re.I):
+                m = re.search(r'([0-9.]+)%', part)
+                if m: return float(m.group(1))
+    return None
+
 def enrich(c, extra=None):
     extra = extra or {}
     name, f = c['name'], c.get('features', {})
     br = base_reward(c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else []))
     if br: c['baseReward'] = br
     else: c.pop('baseReward', None)
+    pct = base_pct(c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else []))
+    if pct is not None: c['baseRewardPct'] = pct
+    else: c.pop('baseRewardPct', None)
     if PERKS.get(name):
         c['perks'] = PERKS[name]
         if not c.get('lounge'):

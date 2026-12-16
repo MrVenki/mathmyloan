@@ -869,6 +869,7 @@
     "rewards": 0.6
    },
    "baseReward": "1.5% NeuCoins elsewhere",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -941,6 +942,7 @@
     "online": 0.8
    },
    "baseReward": "1% cashback offline",
+   "baseRewardPct": 1.0,
    "perks": [
     "Up to 2 add-on cards with no annual fee",
     "Annual fee reversed on ₹2 lakh yearly spend",
@@ -1036,6 +1038,7 @@
     "rewards": 0.6
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -1101,6 +1104,7 @@
     "travel": 0.7
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -1130,6 +1134,7 @@
     "travel": 0.7
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -1166,6 +1171,7 @@
     "travel": 0.7
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "₹250 Flipkart voucher on joining",
     "Annual fee reversed on ₹3.5 lakh yearly spend",
@@ -2008,6 +2014,7 @@
     "dining": 0.8
    },
    "baseReward": "1.5% on other spends",
+   "baseRewardPct": 1.5,
    "perks": [
     "4 domestic lounge visits a year",
     "1% fuel surcharge waiver, up to ₹500 a month"
@@ -2424,6 +2431,7 @@
     "fuel": 0.7
    },
    "baseReward": "0.5% elsewhere",
+   "baseRewardPct": 0.5,
    "perks": [
     "1,000 points when you spend ₹500 in the first 30 days",
     "₹2 lakh personal accident cover"
@@ -3427,6 +3435,7 @@
     "rewards": 0.6
    },
    "baseReward": "2% elsewhere",
+   "baseRewardPct": 2.0,
    "perks": [
     "₹1,500 voucher and Shoppers Stop Black membership",
     "Lounge access in India and abroad every quarter",
@@ -3465,6 +3474,7 @@
     "online": 0.8
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "Fuel surcharge waiver up to ₹250 a month"
    ],
@@ -3496,6 +3506,7 @@
     "cashback": 0.8
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "Fuel surcharge waiver up to ₹250 a month"
    ],
@@ -3531,6 +3542,7 @@
     "insurance": 0.6
    },
    "baseReward": "1.5% NeuCoins elsewhere",
+   "baseRewardPct": 1.5,
    "perks": [
     "1,499 NeuCoins on your first spend",
     "Up to 8 domestic lounge visits a year on ₹50,000 quarterly spend, plus international visits",
@@ -3573,6 +3585,7 @@
     "rewards": 0.6
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "499 NeuCoins on your first spend",
     "Up to 4 domestic lounge visits a year",
@@ -3648,6 +3661,7 @@
     "rewards": 0.6
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "₹500 Shoppers Stop voucher and First Citizen membership"
    ],
@@ -4844,6 +4858,7 @@
    "forexMarkupPct": 0,
    "features": {},
    "baseReward": "1% back as Uni Coins on all spends",
+   "baseRewardPct": 1.0,
    "perks": [
     "No forex markup on spends abroad",
     "1% back as Uni Coins on all spends"
@@ -5440,6 +5455,7 @@
     "online": 0.8
    },
    "baseReward": "1% cashback offline",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 65",
     "Living in a city where the bank issues cards",
@@ -6521,6 +6537,7 @@
     "online": 0.8
    },
    "baseReward": "1% on other spends",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 65"
    ],
@@ -8308,6 +8325,7 @@
    ],
    "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
    "baseReward": "Value back of about 3.3% to 33% depending on where you spend",
+   "baseRewardPct": 3.3,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8358,6 +8376,7 @@
    ],
    "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
    "baseReward": "Value back of about 3.3% to 33% depending on where you spend",
+   "baseRewardPct": 3.3,
    "perks": [
     "Priority Pass with access to 1,000+ airport lounges worldwide",
     "Free golf games and green fee waivers at select courses",
@@ -8418,6 +8437,7 @@
     "online": 0.8
    },
    "baseReward": "1% on other spends",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8449,6 +8469,7 @@
     "upi": 0.6
    },
    "baseReward": "Value back of about 1% to 10% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8477,6 +8498,7 @@
     "upi": 0.6
    },
    "baseReward": "Value back of about 1% to 2% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8507,6 +8529,7 @@
     "travel": 0.8
    },
    "baseReward": "Value back of about 1% to 6% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8539,6 +8562,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1.3% to 13% depending on where you spend",
+   "baseRewardPct": 1.3,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8568,6 +8592,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8595,6 +8620,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 3% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8625,6 +8651,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8653,6 +8680,7 @@
     "upi": 1
    },
    "baseReward": "Value back of about 1% to 3% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8680,6 +8708,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8707,6 +8736,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.6% to 5% depending on where you spend",
+   "baseRewardPct": 0.6,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8735,6 +8765,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 10% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8763,6 +8794,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8792,6 +8824,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8821,6 +8854,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8851,6 +8885,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.25% to 2% depending on where you spend",
+   "baseRewardPct": 0.25,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8881,6 +8916,7 @@
     "travel": 0.8
    },
    "baseReward": "Value back of about 2% to 5% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -8912,6 +8948,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 2% to 5% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -8957,6 +8994,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1.5% to 14% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -8994,6 +9032,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 25% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9027,6 +9066,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 2% to 16% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9058,6 +9098,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "perks": [
     "12,500 EDGE points on joining",
     "₹5,000 vouchers for every ₹2.5 lakh spend"
@@ -9107,6 +9148,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 1% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9137,6 +9179,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 3% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9167,6 +9210,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 4% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9200,6 +9244,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9228,6 +9273,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9256,6 +9302,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9286,6 +9333,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 4% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9316,6 +9364,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.2% to 4% depending on where you spend",
+   "baseRewardPct": 0.2,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9345,6 +9394,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 2% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9375,6 +9425,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.32% to 3.3% depending on where you spend",
+   "baseRewardPct": 0.32,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9420,6 +9471,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 1.5% to 3% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9568,6 +9620,7 @@
    ],
    "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
    "baseReward": "Value back of about 1.5% to 4% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9598,6 +9651,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 2% to 10% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9628,6 +9682,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 3% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9657,6 +9712,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 2% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9684,6 +9740,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.2% to 1% depending on where you spend",
+   "baseRewardPct": 0.2,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9890,6 +9947,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 1.5% to 7.5% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -9920,6 +9978,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -9981,6 +10040,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 6% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
@@ -10017,6 +10077,7 @@
     "upi": 1
    },
    "baseReward": "Value back of about 1% to 10% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -10047,6 +10108,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 0.75% to 3% depending on where you spend",
+   "baseRewardPct": 0.75,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -10134,6 +10196,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1.5% to 4% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
@@ -10165,6 +10228,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -10194,6 +10258,7 @@
     "travel": 0.8
    },
    "baseReward": "Value back of about 0.25% to 5% depending on where you spend",
+   "baseRewardPct": 0.25,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
@@ -10283,6 +10348,7 @@
     "travel": 1
    },
    "baseReward": "10% back as Scapia Coins on eligible spends",
+   "baseRewardPct": 10.0,
    "sourceUrl": "https://bankbazaar.com/credit-card/federal-bank-scapia-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",

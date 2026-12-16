@@ -53,6 +53,7 @@ export function cardSite(h) {
     .map((i) => ({ ...i, list: cards.filter((c) => c.issuer === i.slug) }))
     .sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name));
   const stars = (r, big = false) => `<span class="rating${big ? ' big' : ''}"><span class="stars" style="--r:${(r / 5) * 100}%" role="img" aria-label="Rated ${r} out of 5"></span><b>${r.toFixed(1)}</b><span class="small">/5</span></span>`;
+  const basePct = (c) => c.baseRewardPct ?? c.rewardRatePct ?? null;
   const TERMS_NOTE = 'Card features, fees and offers change from time to time. Confirm the current terms with the card issuer before you apply.';
 
   const toolCards = (tools = CARD_TOOLS) =>
@@ -215,7 +216,7 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
 <div class="row">${field('Processing fee (₹)', 'fees', 199)}${field('GST (%)', 'gst', 18, '1')}${field('Card monthly interest rate if not converted (%)', 'mrate', 3.5, '0.05')}</div>
 <div class="out" aria-live="polite"></div></div>`;
   const rewardsWidget = (c) => `<div class="card" data-ccvalue>
-<div class="row">${field('Your monthly card spend (₹)', 'income', 30000)}${field('Value back on spend (%)', 'rpct', c?.rewardRatePct ?? 1, '0.05')}${field('Annual fee (₹)', 'existing', c ? c.annualFee : 500)}</div>
+<div class="row">${field('Your monthly card spend (₹)', 'income', 30000)}${field('Value back on spend (%)', 'rpct', c ? basePct(c) ?? 1 : 1, '0.05')}${field('Annual fee (₹)', 'existing', c ? c.annualFee : 500)}</div>
 <div class="row">${field('Fee waived if yearly spend is at least (₹, 0 if none)', 'outstanding', c?.waiverSpend ?? 0)}${field('GST on the fee (%)', 'gst', 18, '1')}</div>
 <div class="out" aria-live="polite"></div></div>`;
 
@@ -395,9 +396,7 @@ ${trust(list)}`,
       c.joiningFee != null && ['Joining fee', fee(c.joiningFee) + (c.joiningFee ? ' + GST' : '')],
       c.annualFee != null && ['Annual fee', fee(c.annualFee) + (c.annualFee ? ' + GST' : '')],
       c.feeWaiver && ['Annual fee waiver', esc(c.feeWaiver)],
-      c.rewards && ['Main reward', esc(c.rewards)],
-      c.baseReward && ['Base reward rate', esc(c.baseReward)],
-      c.rewardRatePct != null && ['Value back on spend', `${c.rewardRatePct}%`],
+      basePct(c) != null && ['Base reward', `${basePct(c)}% on everyday spends`],
       c.interestMonthlyPct != null && ['Interest on unpaid balance', `${c.interestMonthlyPct}% a month`],
       c.forexMarkupPct != null && ['Foreign currency markup', `${c.forexMarkupPct}%`],
       c.lounge && ['Lounge access', esc(c.lounge)],
@@ -516,7 +515,7 @@ ${trust(cards)}`,
       ['Annual fee', (c) => fee(c.annualFee)],
       ['Fee waiver', (c) => (c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—')],
       ['Rewards', (c) => ((c.rewardBullets ?? [c.rewards]).filter(Boolean).slice(0, 4).map(esc).join('<br>') || '—')],
-      ['Base reward rate', (c) => esc(c.baseReward ?? '—')],
+      ['Base reward', (c) => (basePct(c) != null ? `${basePct(c)}%` : '—')],
       ['Forex markup', (c) => (c.forexMarkupPct != null ? `${c.forexMarkupPct}%` : '—')],
       ['Lounge access', (c) => esc(c.lounge ?? '—')],
       ['Interest on unpaid balance', (c) => (c.interestMonthlyPct != null ? `${c.interestMonthlyPct}% a month` : '—')],
