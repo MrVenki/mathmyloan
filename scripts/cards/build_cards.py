@@ -143,7 +143,8 @@ def enrich(c, extra=None):
         m = next((re.search(r'Forex markup of just ([0-9.]+)%', x) for x in PERKS[name] if 'Forex markup of just' in x), None)
         if m and c.get('forexMarkupPct') is None: c['forexMarkupPct'] = float(m.group(1))
     elig = list(ELIG.get(c['issuer'], []))
-    if INCOME.get(name): elig.append(f'Minimum income: {INCOME[name]}')
+    inc = INCOME.get(name)
+    if inc: elig.append(inc if re.match(r'(HSBC|Age|By invitation)', inc) and inc != 'By invitation' else f'Minimum income: {inc}' if inc != 'By invitation' else 'By invitation only')
     if f.get('easy', 0) >= 0.9: elig.append('A fixed deposit with the bank, which secures the card')
     if extra.get('note'): elig.append(extra['note'])
     if elig: c['eligibility'] = elig

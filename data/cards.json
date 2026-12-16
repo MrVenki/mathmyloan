@@ -402,7 +402,7 @@
     "Annual fee waived on ₹2 lakh yearly spend"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "Minimum income: ₹4 lakh a year"
    ]
@@ -630,7 +630,7 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
    "transfer": {
     "programme": "SBI Card reward points",
@@ -1872,7 +1872,7 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
@@ -4931,7 +4931,7 @@
    "eligibility": [
     "Age 21 to 60",
     "Salaried or self-employed with a stable income",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
@@ -5232,7 +5232,7 @@
     "Fuel surcharge waiver up to ₹3,000 a year"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "Minimum income: ₹4 lakh a year"
    ],
@@ -5271,8 +5271,9 @@
     "Buy one, get one movie tickets twice a month"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
-    "Living in a city where the bank issues cards"
+    "Age 18 to 65",
+    "Living in a city where the bank issues cards",
+    "Age 25 to 75, Indian citizens only"
    ],
    "transfer": {
     "direct": "Taj InnerCircle"
@@ -5314,7 +5315,7 @@
     "Buy one, get one movie tickets twice a month"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "Minimum income: ₹4 lakh a year"
    ],
@@ -5346,22 +5347,41 @@
    "categories": [
     "premium"
    ],
-   "joiningFee": null,
-   "annualFee": null,
-   "rewards": "Card for HSBC Premier customers",
+   "joiningFee": 12000,
+   "annualFee": 20000,
+   "rewards": "3 reward points per ₹100, and points move 1:1 to airline and hotel partners",
    "rewardBullets": [
-    "Card for HSBC Premier customers",
-    "3% back on insurance premiums and school fees, up to ₹1 lakh spend a month"
+    "3 reward points per ₹100 on all spends",
+    "Up to 12X points on hotels, flights and car rentals booked through HSBC Travel with Points",
+    "Points move 1:1 to airline and hotel partners and never expire",
+    "Insurance, utilities and education earn the base rate, on up to ₹1 lakh a month"
    ],
    "features": {
+    "rewards": 0.95,
+    "travel": 0.95,
     "premium": 1,
     "insurance": 0.8,
-    "education": 0.8
+    "education": 0.8,
+    "bills": 0.6,
+    "welcome": 0.7
    },
-   "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
-    "Living in a city where the bank issues cards"
+   "perks": [
+    "20,000 bonus points once you start using the card",
+    "Forex markup of just 0.99%",
+    "Unlimited lounge access in India and abroad, with 8 guest visits",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000",
+    "International travel insurance for lost luggage and delays",
+    "Buy one, get one movie tickets on BookMyShow and District"
    ],
+   "lounge": "Unlimited domestic and international lounge access, plus 8 international guest visits a year",
+   "forexMarkupPct": 0.99,
+   "eligibility": [
+    "Age 18 to 65",
+    "Living in a city where the bank issues cards",
+    "HSBC Premier customers only, with ₹50 lakh average quarterly balance, or ₹3 lakh net monthly salary credited to HSBC, or an HSBC home loan of ₹1.15 crore"
+   ],
+   "feeWaiver": "Renewal fee waived while you remain a qualifying HSBC Premier customer",
+   "baseRewardPct": 3,
    "transfer": {
     "programme": "HSBC reward points",
     "partners": [
@@ -5373,7 +5393,8 @@
      "Marriott Bonvoy",
      "Accor ALL",
      "Shangri-La Circle"
-    ]
+    ],
+    "note": "Most partners at 1:1. Points never expire."
    },
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/",
    "sourceType": "official",
@@ -5397,7 +5418,7 @@
     "upi": 1
    },
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards"
    ],
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/",
@@ -5424,7 +5445,7 @@
     "upi": 1
    },
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards"
    ],
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/",
@@ -8389,7 +8410,7 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
    "transfer": {
     "programme": "HDFC reward points",
@@ -11212,7 +11233,7 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year",
-    "Minimum income: By invitation",
+    "By invitation only",
     "By invitation, for ICICI private banking clients"
    ],
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
@@ -11265,7 +11286,7 @@
    "eligibility": [
     "Age 18 or older",
     "Salaried or self-employed",
-    "Minimum income: By invitation",
+    "By invitation only",
     "By invitation, for IDFC FIRST wealth and private banking clients"
    ],
    "baseRewardPct": 1.67,
@@ -11308,7 +11329,7 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month",
-    "Minimum income: By invitation",
+    "By invitation only",
     "By invitation, for Axis Burgundy Private clients"
    ],
    "transfer": {
