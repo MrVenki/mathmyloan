@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-16T03:37:01.895Z",
+  "updatedAt": "2026-12-16T11:52:02.497Z",
   "lastEmailDigest": null,
   "summary": {
-    "suspect": 4,
+    "suspect": 5,
     "changed": 12,
-    "new": 6,
-    "failed": 10,
+    "new": 3,
+    "failed": 19,
     "manual": 0,
-    "same": 98
+    "same": 88
   },
   "items": [
     {
@@ -49,6 +49,51 @@
         "rateFrom": 7.45,
         "conditions": "AAA-rated institutes; Cent Vidyarthi up to ₹7.5 lakh 9.75%",
         "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "sbi|education-loan",
+      "bank": "sbi",
+      "loan": "education-loan",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
+      "live": 7,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": 7.5,
+      "method": "keywords",
+      "via": "http",
+      "evidence": "rates are linked to External Benchmark rate* (EBR) and will be floating for entire period of loan.\nSBI Offers a concessional interest rate of 7.50% to students securing admission to premier institutes: All IIMs, All IITs, BITS Pilani (including Goa & Hyderabad campuses), IIFT (Delhi & Kolkata), ISB (Hyderabad & Mohali), XIM University Bhubaneswar (all PG courses), and XLRI (Jamshedpur & Delhi-NCR)",
+      "alternatives": [
+        {
+          "value": 7.65,
+          "evidence": "Name of Schemes | Rate of Interest per Anum\nGirls Student | All others\nSBI PM Vidyalaxmi Scheme | PMVL - Utkarsh | 7.65% | 7.65%"
+        },
+        {
+          "value": 7.9,
+          "evidence": "PMVL - Uday | 9.15% | 9.15%\nSBI Scholar Loan Scheme | List AA | 7.65% | 7.65%\nList A | 7.90% | 7.90%"
+        },
+        {
+          "value": 7.95,
+          "evidence": "Girls Student | All others\nSBI PM Vidyalaxmi Scheme | PMVL - Utkarsh | 7.65% | 7.65%\nPMVL - Uttam | 7.95% | 7.95%"
+        },
+        {
+          "value": 8.15,
+          "evidence": "SBI Scholar Loan Scheme | List AA | 7.65% | 7.65%\nList A | 7.90% | 7.90%\nList B | 8.15% | 8.15%"
+        },
+        {
+          "value": 8.4,
+          "evidence": "List A | 7.90% | 7.90%\nList B | 8.15% | 8.15%\nList C | 8.40% | 8.40%"
+        }
+      ],
+      "status": "suspect",
+      "proposed": {
+        "rateFrom": 7.5,
+        "conditions": "Premier institutes such as IITs and IIMs, until 31 December 2026; up to ₹7.5 lakh without collateral 10.15%",
+        "effectiveFrom": "2026-10-15",
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -164,29 +209,6 @@
       "review": "pending"
     },
     {
-      "id": "sbi|car-loan",
-      "bank": "sbi",
-      "loan": "car-loan",
-      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
-      "live": 8.55,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 8.65,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Auto Loans Interest Rates (Fixed Rate-Interest Rate applied at the time of disbursement will remain same for the entire loan period)\nScheme | (3-month MCLR: 8.50%)\nSBI Car Loan, NRI Car Loan, Assured Car Loan | From 8.65% to 9.60%",
-      "status": "changed",
-      "proposed": {
-        "rateFrom": 8.65,
-        "conditions": "CIC score 800 or more, tenure 3 to 5 years; range 8.55% to 9.50% (3-month MCLR 8.40%)",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "central-bank-of-india|gold-loan",
       "bank": "central-bank-of-india",
       "loan": "gold-loan",
@@ -229,6 +251,29 @@
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "kotak-mahindra-bank|home-loan",
+      "bank": "kotak-mahindra-bank",
+      "loan": "home-loan",
+      "url": "https://www.kotak.bank.in/en/personal-banking/loans/home-loan.html",
+      "live": 7.6,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": 8.25,
+      "method": "rule",
+      "via": "http",
+      "evidence": "good news, find comfort on hard days, and build memories year after year. With a Kotak Home Loan, you can take a confident step towards the home you have been planning.\nOwn the home you have been planning sooner with Kotak Home Loan, built to help you inch closer to your dream house. With a competitive Home Loan Interest Rate starting at 8.25%* p.a. and funding of up to 90% of your property value.",
+      "status": "changed",
+      "proposed": {
+        "rateFrom": 8.25,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": "The bank advertises freedom from prepayment charges",
+        "maxTenureYears": 25
       },
       "review": "pending"
     },
@@ -417,117 +462,6 @@
       "review": "pending"
     },
     {
-      "id": "bank-of-baroda|education-loan",
-      "bank": "bank-of-baroda",
-      "loan": "education-loan",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": null,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 7.1,
-      "method": "keywords",
-      "via": "http",
-      "evidence": "Product | Conditions | Repo Rate + Spread | Effective Rate of Interest\nPM VIDYALAXMI SCHEME\nConditions Top 100 Institutions | Repo Rate + Spread BRLLR - 1.05% | Effective Rate of Interest 7.10%",
-      "alternatives": [
-        {
-          "value": 7.35,
-          "evidence": "PM VIDYALAXMI SCHEME\nConditions Top 100 Institutions | Repo Rate + Spread BRLLR - 1.05% | Effective Rate of Interest 7.10%\nConditions AA | Repo Rate + Spread BRLLR - 0.80% | Effective Rate of Interest 7.35%"
-        },
-        {
-          "value": 7.45,
-          "evidence": "Conditions Top 100 Institutions | Repo Rate + Spread BRLLR - 1.05% | Effective Rate of Interest 7.10%\nConditions AA | Repo Rate + Spread BRLLR - 0.80% | Effective Rate of Interest 7.35%\nConditions A | Repo Rate + Spread BRLLR - 0.70% | Effective Rate of Interest 7.45%"
-        },
-        {
-          "value": 8.15,
-          "evidence": "Conditions AA | Repo Rate + Spread BRLLR - 0.80% | Effective Rate of Interest 7.35%\nConditions A | Repo Rate + Spread BRLLR - 0.70% | Effective Rate of Interest 7.45%\nConditions B | Repo Rate + Spread BRLLR + 0.00% | Effective Rate of Interest 8.15%"
-        },
-        {
-          "value": 8.65,
-          "evidence": "Conditions A | Repo Rate + Spread BRLLR - 0.70% | Effective Rate of Interest 7.45%\nConditions B | Repo Rate + Spread BRLLR + 0.00% | Effective Rate of Interest 8.15%\nConditions C | Repo Rate + Spread BRLLR+ 0.50% | Effective Rate of Interest 8.65%"
-        },
-        {
-          "value": 8.7,
-          "evidence": "of Interest for Children of defence personal Under Baroda Yoddha EDP education Loan (For Studies in India) Scheme is same as Baroda Executive Development Premier Institutions (For Studies in India).\nBaroda Scholar | Education loan to Premier Institution in Abroad (specified in the list of Premier Institutions):\nConditions Abroad | Repo Rate + Spread BRLLR + 0.55% | Effective Rate of Interest 8.70%"
-        }
-      ],
-      "status": "new",
-      "proposed": {
-        "rateFrom": 7.1,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-baroda|home-loan-overdraft",
-      "bank": "bank-of-baroda",
-      "loan": "home-loan-overdraft",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": null,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 10.9,
-      "method": "keywords",
-      "via": "http",
-      "evidence": "Baroda Loan Against Future Rent Receivables\nPeriod of Loan | Floating ROI | Effective ROI (floating) | Fixed ROI | Effective ROI (fixed)\nUpto 10 Years | BRLLR + Strategic Premium + 2.00% | 10.90% | BRLLR + Strategic Premium + 4.00% | 12.90%",
-      "alternatives": [
-        {
-          "value": 12.9,
-          "evidence": "Baroda Loan Against Future Rent Receivables\nPeriod of Loan | Floating ROI | Effective ROI (floating) | Fixed ROI | Effective ROI (fixed)\nUpto 10 Years | BRLLR + Strategic Premium + 2.00% | 10.90% | BRLLR + Strategic Premium + 4.00% | 12.90%"
-        },
-        {
-          "value": 11.15,
-          "evidence": "Period of Loan | Floating ROI | Effective ROI (floating) | Fixed ROI | Effective ROI (fixed)\nUpto 10 Years | BRLLR + Strategic Premium + 2.00% | 10.90% | BRLLR + Strategic Premium + 4.00% | 12.90%\nAbove 10 year | BRLLR + Strategic Premium + 2.25% | 11.15% | BRLLR + Strategic Premium + 4.25% | 13.15%"
-        },
-        {
-          "value": 13.15,
-          "evidence": "Period of Loan | Floating ROI | Effective ROI (floating) | Fixed ROI | Effective ROI (fixed)\nUpto 10 Years | BRLLR + Strategic Premium + 2.00% | 10.90% | BRLLR + Strategic Premium + 4.00% | 12.90%\nAbove 10 year | BRLLR + Strategic Premium + 2.25% | 11.15% | BRLLR + Strategic Premium + 4.25% | 13.15%"
-        }
-      ],
-      "status": "new",
-      "proposed": {
-        "rateFrom": 10.9,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
-      "id": "bank-of-baroda|loan-against-securities",
-      "bank": "bank-of-baroda",
-      "loan": "loan-against-securities",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": null,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 9.9,
-      "method": "keywords",
-      "via": "http",
-      "evidence": "i.e., 1.25% over KVP rate or BRLLR + S.P. + 1.75%, whichever is higher. | Effective Rate of Interest -\nConditions Staff | Repo Rate + Spread 0.50% over KVP rate | Effective Rate of Interest -\nLoan against Life Insurance Policies, Loan against securities of Relief Bonds / Government Bonds | Conditions Demand Loan / Term Loan | Repo Rate + Spread BRLLR + SP + 1.50% | Effective Rate of Interest 9.90%",
-      "alternatives": [
-        {
-          "value": 10.15,
-          "evidence": "r KVP rate | Effective Rate of Interest -\nLoan against Life Insurance Policies, Loan against securities of Relief Bonds / Government Bonds | Conditions Demand Loan / Term Loan | Repo Rate + Spread BRLLR + SP + 1.50% | Effective Rate of Interest 9.90%\nConditions Overdraft | Repo Rate + Spread 0.25% higher than the ROI applicable to DL / TL i.e. BRLLR + SP + 1.75% | Effective Rate of Interest 10.15%"
-        }
-      ],
-      "status": "new",
-      "proposed": {
-        "rateFrom": 9.9,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "tamilnad-mercantile-bank|two-wheeler-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "two-wheeler-loan",
@@ -651,6 +585,30 @@
       "review": "pending"
     },
     {
+      "id": "bank-of-baroda|car-loan",
+      "bank": "bank-of-baroda",
+      "loan": "car-loan",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "live": 8.35,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 8.35,
+        "conditions": "New car, floating rate 8.35% to 12.05%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "punjab-national-bank|car-loan",
       "bank": "punjab-national-bank",
       "loan": "car-loan",
@@ -667,6 +625,30 @@
       "proposed": {
         "rateFrom": 7.9,
         "conditions": "CIBIL score 750 or more, or women borrowers; electric cars from 7.85%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "sbi|car-loan",
+      "bank": "sbi",
+      "loan": "car-loan",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/auto-loans",
+      "live": 8.55,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 8.55,
+        "conditions": "CIC score 800 or more, tenure 3 to 5 years; range 8.55% to 9.50% (3-month MCLR 8.40%)",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -695,6 +677,54 @@
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "bank-of-baroda|gold-loan",
+      "bank": "bank-of-baroda",
+      "loan": "gold-loan",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "live": 9,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 9,
+        "conditions": "Fixed-rate option; floating demand loan at BRLLR + spread + 0.75%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "bank-of-baroda|home-loan",
+      "bank": "bank-of-baroda",
+      "loan": "home-loan",
+      "url": "https://www.bankofbaroda.bank.in/personal-banking/loans/home-loan",
+      "live": 7.4,
+      "liveHeld": true,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 7.4,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": "The bank states there are no prepayment charges on home loans",
+        "maxTenureYears": 30
       },
       "review": "pending"
     },
@@ -747,6 +777,30 @@
       "review": "pending"
     },
     {
+      "id": "union-bank-of-india|home-loan",
+      "bank": "union-bank-of-india",
+      "loan": "home-loan",
+      "url": "https://www.unionbankofindia.bank.in/en/details/home-loan-interest-rate",
+      "live": 8.6,
+      "liveHeld": true,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 8.6,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "punjab-national-bank|home-loan-overdraft",
       "bank": "punjab-national-bank",
       "loan": "home-loan-overdraft",
@@ -763,6 +817,30 @@
       "proposed": {
         "rateFrom": 7.6,
         "conditions": "PNB Max Saver (term loan or overdraft), advertised starting rate",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "bank-of-baroda|loan-against-property",
+      "bank": "bank-of-baroda",
+      "loan": "loan-against-property",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "live": 9.65,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 9.65,
+        "conditions": "Loans up to ₹7.5 crore, 9.65% to 12.25% by risk rating",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -788,6 +866,30 @@
         "rateFrom": 9.2,
         "conditions": "PNB myPROPERTY, CIC score above 800, property value above twice the loan; festive rate valid to 31.12.2026",
         "effectiveFrom": "2026-10-01",
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "bank-of-baroda|personal-loan",
+      "bank": "bank-of-baroda",
+      "loan": "personal-loan",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "live": 10.9,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 10.9,
+        "conditions": "Salaried borrowers with a salary account at Bank of Baroda: 10.90% to 15.75%, linked to CIBIL score",
+        "effectiveFrom": "2026-10-08",
         "fee": null,
         "prepayment": null,
         "maxTenureYears": null
@@ -843,6 +945,30 @@
       "review": "pending"
     },
     {
+      "id": "bank-of-baroda|two-wheeler-loan",
+      "bank": "bank-of-baroda",
+      "loan": "two-wheeler-loan",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "live": 13.15,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 13.15,
+        "conditions": "BRLLR + spread + 4.25%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "punjab-national-bank|two-wheeler-loan",
       "bank": "punjab-national-bank",
       "loan": "two-wheeler-loan",
@@ -859,6 +985,30 @@
       "proposed": {
         "rateFrom": 11.1,
         "conditions": "PNB Saarthi / Power Ride, advertised starting rate",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "bank-of-baroda|used-car-loan",
+      "bank": "bank-of-baroda",
+      "loan": "used-car-loan",
+      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
+      "live": 11.4,
+      "liveHeld": false,
+      "checkedOn": "2026-12-16",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 11.4,
+        "conditions": "Pre-owned car, 11.40% to 14.15%",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -908,30 +1058,6 @@
         "conditions": "Effective rate 8.85% to 11.70%",
         "effectiveFrom": null,
         "fee": "Up to 2% of the loan amount plus GST",
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "bank-of-baroda|car-loan",
-      "bank": "bank-of-baroda",
-      "loan": "car-loan",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": 8.35,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 8.35,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Floating Rate: (For Fixed Rate; kindly visit 'Interest Rate linked to MCLR' section.)\nProduct | Conditions | Repo Rate + Spread | Effective Rate of Interest\nCar Loan | Conditions New Car | Repo Rate + Spread From BRLLR -0.30% to BRLLR + SP + 3.15% | Effective Rate of Interest From 8.35% to 12.05%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 8.35,
-        "conditions": "New car, floating rate 8.35% to 12.05%",
-        "effectiveFrom": "2026-10-08",
-        "fee": null,
         "prepayment": null,
         "maxTenureYears": null
       },
@@ -1368,29 +1494,6 @@
       "reviewedOn": "2026-12-09"
     },
     {
-      "id": "sbi|education-loan",
-      "bank": "sbi",
-      "loan": "education-loan",
-      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme",
-      "live": 7,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 7,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Education Loan Portal\n\" Special Concessional Interest Rate: 7.00% p.a.\nSBI Offers a concessional interest rate of 7.00% to students securing admission to premier institutes:",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7,
-        "conditions": "Premier institutes such as IITs and IIMs, until 31 December 2026; up to ₹7.5 lakh without collateral 10.15%",
-        "effectiveFrom": "2026-10-15",
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "tamilnad-mercantile-bank|education-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "education-loan",
@@ -1480,30 +1583,6 @@
         "conditions": "Range 9.75% to 17%",
         "effectiveFrom": null,
         "fee": "Up to 1.5% of the sanctioned amount, plus taxes",
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "bank-of-baroda|gold-loan",
-      "bank": "bank-of-baroda",
-      "loan": "gold-loan",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": 9,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 9,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Retail Gold Loan\nProduct | Effective Rate of Interest\nInterest Rate | Effective Rate of Interest Demand loan/EMI : BRLLR + SP + 0.75% Overdraft : BRLLR + SP + 0.85% OR Fixed : 9.00% p.a",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 9,
-        "conditions": "Fixed-rate option; floating demand loan at BRLLR + spread + 0.75%",
-        "effectiveFrom": null,
-        "fee": null,
         "prepayment": null,
         "maxTenureYears": null
       },
@@ -1701,36 +1780,6 @@
       "reviewedOn": "2026-12-09"
     },
     {
-      "id": "bank-of-baroda|home-loan",
-      "bank": "bank-of-baroda",
-      "loan": "home-loan",
-      "url": "https://www.bankofbaroda.bank.in/personal-banking/loans/home-loan",
-      "live": 7.4,
-      "liveHeld": true,
-      "checkedOn": "2026-12-16",
-      "found": 7.4,
-      "method": "keywords",
-      "via": "http",
-      "evidence": "to top\nLowest interest rates & EMI\nGive happiness a whole new meaning with home loan starting @7.40%",
-      "alternatives": [
-        {
-          "value": 7.5,
-          "evidence": "Home Loan - Apply Housing Loan up to ₹20 Cr at 7.5% Interest | Bank of Baroda"
-        }
-      ],
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7.4,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": "The bank states there are no prepayment charges on home loans",
-        "maxTenureYears": 30
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
       "id": "bank-of-maharashtra|home-loan",
       "bank": "bank-of-maharashtra",
       "loan": "home-loan",
@@ -1897,30 +1946,6 @@
       "review": "pending"
     },
     {
-      "id": "kotak-mahindra-bank|home-loan",
-      "bank": "kotak-mahindra-bank",
-      "loan": "home-loan",
-      "url": "https://www.kotak.bank.in/en/personal-banking/loans/home-loan.html",
-      "live": 7.6,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 7.6,
-      "method": "rule",
-      "via": "http",
-      "evidence": "good news, find comfort on hard days, and build memories year after year. With a Kotak Home Loan, you can take a confident step towards the home you have been planning.\nOwn the home you have been planning sooner with Kotak Home Loan, built to help you inch closer to your dream house. With a competitive Home Loan Interest Rate starting at 7.60%* p.a. and funding of up to 90% of your property value.",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 7.6,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": "The bank advertises freedom from prepayment charges",
-        "maxTenureYears": 25
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
       "id": "tamilnad-mercantile-bank|home-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "home-loan",
@@ -1967,29 +1992,6 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "union-bank-of-india|home-loan",
-      "bank": "union-bank-of-india",
-      "loan": "home-loan",
-      "url": "https://www.unionbankofindia.bank.in/en/details/home-loan-interest-rate",
-      "live": 8.6,
-      "liveHeld": true,
-      "checkedOn": "2026-12-16",
-      "found": 8.6,
-      "method": "keywords",
-      "via": "http",
-      "evidence": "Frequently Asked Questions (FAQs)\nWhat is the interest rate of a Union Home Loan?\nThe interest rate on Union Home Loan starts at 8.60% pa. The final interest rate will be determined by various factors like your CIBIL score, loan amount, monthly income, etc.",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 8.6,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
     },
     {
       "id": "bank-of-maharashtra|home-loan-overdraft",
@@ -2053,30 +2055,6 @@
       "proposed": {
         "rateFrom": 9.15,
         "conditions": "Term loan, floating rate, priority-sector category: repo rate (5.25%) + 3.90% to 4.75%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "bank-of-baroda|loan-against-property",
-      "bank": "bank-of-baroda",
-      "loan": "loan-against-property",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": 9.65,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 9.65,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Floating Rates:\nProduct | Conditions | Repo Rate + Spread | Effective Rate of Interest*\nBaroda Mortgage Loan - Individuals | Conditions Tenor up to 120 Months | Up to Rs. 7.5 crore | Repo Rate + Spread From BRLLR + SP + 0.75% To BRLLR + SP + 3.35% (As per Risk Rating of the applicant/s.) | Effective Rate of Interest* From 9.65% to 12.25%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 9.65,
-        "conditions": "Loans up to ₹7.5 crore, 9.65% to 12.25% by risk rating",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -2239,7 +2217,7 @@
       "found": 9.15,
       "method": "rule",
       "via": "http",
-      "evidence": "Business Loan | Individual | 9.50% - 30.50% | Fixed Rate | Upto 2% + GST\nPersonal Loan | Salaried individuals | 9.99% - 30% | Fixed Rate | Upto 5.00% + applicable taxes\nLoan Against Property and Affordable LAP | Individual or Non individual | 9.15% - 16% | RR+ (2.9-8.75) | Upto 2.00%",
+      "evidence": "Business Loan | Individual | 9.50% - 30.50% | Fixed Rate | Maximum Upto 3% + GST\nPersonal Loan | Salaried individuals | 9.99% - 30% | Fixed Rate | Upto 5.00% + applicable taxes\nLoan Against Property and Affordable LAP | Individual or Non individual | 9.15% - 16% | RR+ (2.9-8.75) | Upto 2.00%",
       "status": "same",
       "proposed": {
         "rateFrom": 9.15,
@@ -2461,30 +2439,6 @@
         "conditions": "Effective rate 9.99% to 22% a year",
         "effectiveFrom": null,
         "fee": "Up to 2% of the loan amount plus GST",
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "bank-of-baroda|personal-loan",
-      "bank": "bank-of-baroda",
-      "loan": "personal-loan",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": 10.9,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 10.9,
-      "method": "rule",
-      "via": "http",
-      "evidence": "aroda Personal Loan\nProduct | Conditions | Repo Rate + Spread | Effective Rate of Interest\nBaroda Personal Loan | Conditions Govt Employees / defence personnel maintaining salary account with our Bank under scheme code SB 182 & 186 | Repo Rate + Spread Linked with CIBIL Score of the individual,ranges from BRLLR + S.P. + 2.00% to BRLLR + SP + 2.50% | Effective Rate of Interest From 10.40% to 10.90%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 10.9,
-        "conditions": "Salaried borrowers with a salary account at Bank of Baroda: 10.90% to 15.75%, linked to CIBIL score",
-        "effectiveFrom": "2026-10-08",
-        "fee": null,
         "prepayment": null,
         "maxTenureYears": null
       },
@@ -2944,30 +2898,6 @@
       "reviewedOn": "2026-12-09"
     },
     {
-      "id": "bank-of-baroda|two-wheeler-loan",
-      "bank": "bank-of-baroda",
-      "loan": "two-wheeler-loan",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": 13.15,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 13.15,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Conditions Pre Owned Car | Repo Rate + Spread From BRLLR + SP +2.50% to BRLLR + SP + 5.25% | Effective Rate of Interest From 11.40% to 14.15%\nDigital Car Loan | Conditions New Car | Repo Rate + Spread From BRLLR -0.30% to BRLLR + SP + 0.60% | Effective Rate of Interest From 8.35% to 9.50%\nTwo Wheeler Loan | Repo Rate + Spread BRLLR + SP + 4.25% | Effective Rate of Interest 13.15%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 13.15,
-        "conditions": "BRLLR + spread + 4.25%",
-        "effectiveFrom": "2026-10-08",
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
       "id": "bank-of-maharashtra|two-wheeler-loan",
       "bank": "bank-of-maharashtra",
       "loan": "two-wheeler-loan",
@@ -3078,30 +3008,6 @@
       "proposed": {
         "rateFrom": 11.85,
         "conditions": "New two-wheeler, CIC score 700 or more",
-        "effectiveFrom": "2026-10-08",
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "bank-of-baroda|used-car-loan",
-      "bank": "bank-of-baroda",
-      "loan": "used-car-loan",
-      "url": "https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates",
-      "live": 11.4,
-      "liveHeld": false,
-      "checkedOn": "2026-12-16",
-      "found": 11.4,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Product | Conditions | Repo Rate + Spread | Effective Rate of Interest\nCar Loan | Conditions New Car | Repo Rate + Spread From BRLLR -0.30% to BRLLR + SP + 3.15% | Effective Rate of Interest From 8.35% to 12.05%\nConditions Pre Owned Car | Repo Rate + Spread From BRLLR + SP +2.50% to BRLLR + SP + 5.25% | Effective Rate of Interest From 11.40% to 14.15%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 11.4,
-        "conditions": "Pre-owned car, 11.40% to 14.15%",
         "effectiveFrom": "2026-10-08",
         "fee": null,
         "prepayment": null,
