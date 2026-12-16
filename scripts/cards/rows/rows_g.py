@@ -1,0 +1,22 @@
+# Premium and private-banking variants added 2026-12-16, each checked on two listings where possible.
+ROWS = [
+('icici-bank', 'ICICI Bank Emeralde Private Metal Credit Card', 12499, 12499, 1000000,
+ '6 points per ₹200 on retail spends;Up to 18 points per ₹100 on travel booked through ICICI iShop, within monthly caps;Groceries, utilities and education earn up to 1,000 points each a statement cycle;Insurance earns up to 5,000 points a statement cycle',
+ 'Unlimited domestic and international lounge access (Priority Pass) for the main and add-on cardholders', 2,
+ 'https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card',
+ {'src': 'official', 'premium': 1, 'travel': 0.9, 'insurance': 0.6, 'education': 0.5,
+  'note': 'By invitation, for ICICI private banking clients',
+  'excl': ['Fuel', 'Rent', 'Wallet loads', 'Government and tax payments', 'EMI conversions', 'Cash withdrawals']}),
+('idfc-first-bank', 'IDFC FIRST Private Credit Card', 50000, 25000, None,
+ '10 points per ₹150 on domestic spends, about 1.67% back;5 points per ₹150 on spends abroad;1 point per ₹150 on rent, education, utilities, insurance and government payments;Points never expire',
+ 'Unlimited domestic, international and railway lounge access', 0,
+ 'https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/first-private/FIRST-Private-Credit-Card-Consolidated-TnC-17072026.pdf',
+ {'src': 'official', 'premium': 1, 'travel': 0.9, 'insurance': 0.3, 'education': 0.3, 'govt': 0.3,
+  'note': 'By invitation, for IDFC FIRST wealth and private banking clients',
+  'excl': ['Fuel', 'EMI conversions', 'Cash withdrawals']}),
+('axis-bank', 'Axis Bank Burgundy Private Credit Card', None, None, None,
+ '7.5 EDGE Reward Points per ₹100 spent',
+ 'Unlimited domestic and international lounge access for the main and add-on cardholders, plus 12 guest visits a year', 0,
+ 'https://cardadvisor.in/cards/axis-burgundy-private',
+ {'premium': 1, 'travel': 0.9, 'note': 'By invitation, for Axis Burgundy Private clients'}),
+]

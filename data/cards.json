@@ -11159,6 +11159,176 @@
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
    "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "icici-bank-emeralde-private-metal-credit-card",
+   "issuer": "icici-bank",
+   "name": "ICICI Bank Emeralde Private Metal Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 12499,
+   "annualFee": 12499,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "6 points per ₹200 on retail spends",
+   "rewardBullets": [
+    "6 points per ₹200 on retail spends",
+    "Up to 18 points per ₹100 on travel booked through ICICI iShop, within monthly caps",
+    "Groceries, utilities and education earn up to 1,000 points each a statement cycle",
+    "Insurance earns up to 5,000 points a statement cycle"
+   ],
+   "lounge": "Unlimited domestic and international lounge access (Priority Pass) for the main and add-on cardholders",
+   "forexMarkupPct": 2,
+   "features": {
+    "bills": 0.7,
+    "education": 0.5,
+    "insurance": 0.6,
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.9
+   },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Government and tax payments",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "note": "By invitation, for ICICI private banking clients",
+   "baseReward": "6 points per ₹200 on retail spends",
+   "perks": [
+    "Taj Epicure Plus and EazyDiner Prime memberships and 12,500 points on joining",
+    "Unlimited golf rounds or lessons every month",
+    "EaseMyTrip vouchers at ₹4 lakh and ₹8 lakh yearly spend",
+    "Buy one, get one movie tickets on BookMyShow twice a month",
+    "No cancellation charges on domestic flight and hotel bookings up to ₹12,000",
+    "Annual fee waived on ₹10 lakh yearly spend"
+   ],
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year",
+    "Minimum income: By invitation",
+    "By invitation, for ICICI private banking clients"
+   ],
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "idfc-first-private-credit-card",
+   "issuer": "idfc-first-bank",
+   "name": "IDFC FIRST Private Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 50000,
+   "annualFee": 25000,
+   "rewards": "10 points per ₹150 on domestic spends, about 1.67% back",
+   "rewardBullets": [
+    "10 points per ₹150 on domestic spends, about 1.67% back",
+    "5 points per ₹150 on spends abroad",
+    "1 point per ₹150 on rent, education, utilities, insurance and government payments",
+    "Points never expire"
+   ],
+   "lounge": "Unlimited domestic, international and railway lounge access",
+   "forexMarkupPct": 0,
+   "features": {
+    "bills": 0.7,
+    "education": 0.3,
+    "govt": 0.3,
+    "insurance": 0.3,
+    "premium": 1,
+    "rewards": 0.8,
+    "travel": 0.9
+   },
+   "exclusions": [
+    "Fuel",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "note": "By invitation, for IDFC FIRST wealth and private banking clients",
+   "baseReward": "5 points per ₹150 on spends abroad",
+   "perks": [
+    "No forex markup on spends abroad",
+    "Unlimited golf in India and an international round every quarter",
+    "Welcome points worth ₹12,500 when the first-year fee is paid",
+    "Points worth ₹1 each on travel booked in the IDFC FIRST app"
+   ],
+   "eligibility": [
+    "Age 18 or older",
+    "Salaried or self-employed",
+    "Minimum income: By invitation",
+    "By invitation, for IDFC FIRST wealth and private banking clients"
+   ],
+   "baseRewardPct": 1.67,
+   "sourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/first-private/FIRST-Private-Credit-Card-Consolidated-TnC-17072026.pdf",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "axis-bank-burgundy-private-credit-card",
+   "issuer": "axis-bank",
+   "name": "Axis Bank Burgundy Private Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "7.5 EDGE Reward Points per ₹100 spent",
+   "rewardBullets": [
+    "7.5 EDGE Reward Points per ₹100 spent"
+   ],
+   "lounge": "Unlimited domestic and international lounge access for the main and add-on cardholders, plus 12 guest visits a year",
+   "forexMarkupPct": 0,
+   "features": {
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.9
+   },
+   "note": "By invitation, for Axis Burgundy Private clients",
+   "baseReward": "7.5 EDGE Reward Points per ₹100 spent",
+   "perks": [
+    "No annual fee while you hold an Axis Burgundy Private relationship",
+    "No forex markup on spends abroad",
+    "50 domestic and 4 international golf rounds or lessons a year",
+    "8 airport meet-and-assist services a year"
+   ],
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month",
+    "Minimum income: By invitation",
+    "By invitation, for Axis Burgundy Private clients"
+   ],
+   "transfer": {
+    "programme": "EDGE Reward Points",
+    "partners": [
+     "Air India Maharaja Club",
+     "Singapore Airlines KrisFlyer",
+     "Qatar Airways Privilege Club",
+     "Etihad Guest",
+     "Air Canada Aeroplan",
+     "Marriott Bonvoy",
+     "Accor ALL",
+     "Club ITC"
+    ],
+    "note": "Points move at 5 to 4, the best rate on any Axis card."
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/axis-burgundy-private",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
   }
  ]
 }

@@ -25,7 +25,7 @@ NEW_ISSUERS = [
     ('indian-bank', 'Indian Bank', 'Indian Bank'),
 ]
 
-SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail'}
+SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor'}
 
 # Notes from comparison sites about insurance, education and government payments.
 # CardMaven, "Best Credit Cards for Insurance Payments" (published 15 Mar 2026, updated 10 Dec 2026).
