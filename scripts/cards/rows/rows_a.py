@@ -99,8 +99,8 @@ ROWS=[
 # ---- HDFC ----
 ('hdfc-bank','HDFC Bank Diners Club Privilege Credit Card',1000,1000,300000,'5X points on Swiggy and Zomato;4 points per ₹200 elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','Shoppers Stop Black HDFC Bank Credit Card',4500,4500,None,'7% back as points at Shoppers Stop;2% elsewhere',None,None,BB_HDFC,{}),
-('hdfc-bank','HDFC Bank PIXEL Play Credit Card',0,0,None,'5% cashback on brand packs you choose and SmartBuy;3% on one e-commerce platform you pick;1% elsewhere',None,None,BB_HDFC,{}),
-('hdfc-bank','HDFC Bank PIXEL Go Credit Card',0,0,None,'5% cashback on SmartBuy;1% elsewhere',None,None,BB_HDFC,{}),
+('hdfc-bank','HDFC Bank PIXEL Play Credit Card',500,500,100000,'5% cashback on brand packs you choose and SmartBuy;3% on one e-commerce platform you pick;1% elsewhere',None,None,BB_HDFC,{}),
+('hdfc-bank','HDFC Bank PIXEL Go Credit Card',250,250,50000,'5% cashback on SmartBuy;1% elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','Tata Neu Infinity HDFC Bank Credit Card',1499,1499,300000,'5% NeuCoins on Tata Neu and partner brands;1.5% NeuCoins elsewhere',None,None,BB_HDFC,{'official':'https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card'}),
 ('hdfc-bank','Tata Neu Plus HDFC Bank Credit Card',499,499,100000,'2% NeuCoins on Tata Neu and partner brands;1% elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','IndianOil HDFC Bank Credit Card',500,500,50000,'5% back as fuel points on IndianOil fuel;5% on groceries and bills;Up to 50 litres of free fuel a year',None,None,BB_HDFC,{'official':'https://hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card'}),

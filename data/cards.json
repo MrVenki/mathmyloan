@@ -402,7 +402,7 @@
     "Annual fee waived on ₹2 lakh yearly spend"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "Minimum income: ₹4 lakh a year"
    ]
@@ -453,6 +453,7 @@
    "retrievedOn": "2026-12-16",
    "sourceType": "official",
    "lounge": "₹1,000 voucher or a lounge visit on ₹1 lakh spend in a quarter",
+   "forexMarkupPct": 3.5,
    "perks": [
     "1,000 points when you pay the joining fee",
     "₹1,000 voucher or a lounge visit on ₹1 lakh spend in a quarter",
@@ -461,7 +462,8 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
-   ]
+   ],
+   "baseRewardPct": 1.0
   },
   {
    "slug": "simplyclick-sbi-card",
@@ -630,8 +632,9 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
+   "waiverSpend": 1200000,
    "transfer": {
     "programme": "SBI Card reward points",
     "partners": [
@@ -721,6 +724,7 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "waiverSpend": 200000,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -869,6 +873,7 @@
     "rewards": 0.6
    },
    "baseReward": "1.5% NeuCoins elsewhere",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -941,6 +946,7 @@
     "online": 0.8
    },
    "baseReward": "1% cashback offline",
+   "baseRewardPct": 1.0,
    "perks": [
     "Up to 2 add-on cards with no annual fee",
     "Annual fee reversed on ₹2 lakh yearly spend",
@@ -1036,6 +1042,7 @@
     "rewards": 0.6
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -1101,10 +1108,12 @@
     "travel": 0.7
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "waiverSpend": 200000,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1130,6 +1139,7 @@
     "travel": 0.7
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -1166,6 +1176,7 @@
     "travel": 0.7
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "₹250 Flipkart voucher on joining",
     "Annual fee reversed on ₹3.5 lakh yearly spend",
@@ -1600,6 +1611,7 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "lounge": "Airport and railway lounge visits",
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1707,6 +1719,7 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "lounge": "Lounge access, ₹75k/quarter spend",
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1807,6 +1820,7 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "lounge": "Lounge access, ₹75k/quarter spend",
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1838,6 +1852,7 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "lounge": "16 lounge visits at Adani-run airports",
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1866,8 +1881,9 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
+   "lounge": "Unlimited lounges in India and abroad",
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1943,6 +1959,7 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "lounge": "Domestic and international lounges",
    "transfer": {
     "direct": "Emirates Skywards"
    },
@@ -2008,6 +2025,7 @@
     "dining": 0.8
    },
    "baseReward": "1.5% on other spends",
+   "baseRewardPct": 1.5,
    "perks": [
     "4 domestic lounge visits a year",
     "1% fuel surcharge waiver, up to ₹500 a month"
@@ -2424,6 +2442,7 @@
     "fuel": 0.7
    },
    "baseReward": "0.5% elsewhere",
+   "baseRewardPct": 0.5,
    "perks": [
     "1,000 points when you spend ₹500 in the first 30 days",
     "₹2 lakh personal accident cover"
@@ -2506,6 +2525,7 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
+   "waiverSpend": 150000,
    "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -2634,6 +2654,7 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
+   "lounge": "Up to 4 domestic visits a year after ₹60,000 spend in the previous quarter",
    "transfer": {
     "programme": "Air Miles",
     "partners": [
@@ -2761,6 +2782,7 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
+   "lounge": "8 domestic lounge visits a year",
    "transfer": {
     "direct": "IndiGo BluChips"
    },
@@ -2870,6 +2892,7 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
+   "lounge": "Unlimited domestic and international lounge access",
    "transfer": {
     "programme": "Air Miles",
     "partners": [
@@ -3158,6 +3181,7 @@
     "Age 18 or older",
     "Salaried or self-employed"
    ],
+   "lounge": "Up to 4 domestic and 4 international visits a quarter after ₹20,000 monthly spend",
    "sourceUrl": "https://www.idfcfirst.bank.in/credit-card",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -3263,6 +3287,7 @@
     "Age 18 or older",
     "Salaried or self-employed"
    ],
+   "lounge": "Lounge access after ₹20,000 monthly spend",
    "sourceUrl": "https://www.idfcfirst.bank.in/credit-card",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -3365,6 +3390,7 @@
     "Age 18 or older",
     "Salaried or self-employed"
    ],
+   "lounge": "Airport and railway lounge visits",
    "sourceUrl": "https://www.bankbazaar.com/idfc-first-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3403,6 +3429,8 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
+   "baseRewardPct": 1.33,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3427,6 +3455,7 @@
     "rewards": 0.6
    },
    "baseReward": "2% elsewhere",
+   "baseRewardPct": 2.0,
    "perks": [
     "₹1,500 voucher and Shoppers Stop Black membership",
     "Lounge access in India and abroad every quarter",
@@ -3438,6 +3467,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3452,8 +3482,10 @@
     "cashback",
     "shopping"
    ],
-   "joiningFee": 0,
-   "annualFee": 0,
+   "joiningFee": 500,
+   "annualFee": 500,
+   "waiverSpend": 100000,
+   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
    "rewards": "5% cashback on brand packs you choose and SmartBuy",
    "rewardBullets": [
     "5% cashback on brand packs you choose and SmartBuy",
@@ -3465,6 +3497,7 @@
     "online": 0.8
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "Fuel surcharge waiver up to ₹250 a month"
    ],
@@ -3472,6 +3505,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3485,8 +3519,10 @@
    "categories": [
     "cashback"
    ],
-   "joiningFee": 0,
-   "annualFee": 0,
+   "joiningFee": 250,
+   "annualFee": 250,
+   "waiverSpend": 50000,
+   "feeWaiver": "Annual fee waived if you spend ₹50,000 or more in a year",
    "rewards": "5% cashback on SmartBuy",
    "rewardBullets": [
     "5% cashback on SmartBuy",
@@ -3496,6 +3532,7 @@
     "cashback": 0.8
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "Fuel surcharge waiver up to ₹250 a month"
    ],
@@ -3503,6 +3540,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3531,6 +3569,7 @@
     "insurance": 0.6
    },
    "baseReward": "1.5% NeuCoins elsewhere",
+   "baseRewardPct": 1.5,
    "perks": [
     "1,499 NeuCoins on your first spend",
     "Up to 8 domestic lounge visits a year on ₹50,000 quarterly spend, plus international visits",
@@ -3542,6 +3581,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 2.0,
    "transfer": {
     "direct": "Tata NeuCoins"
    },
@@ -3573,6 +3613,7 @@
     "rewards": 0.6
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "499 NeuCoins on your first spend",
     "Up to 4 domestic lounge visits a year",
@@ -3583,6 +3624,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "transfer": {
     "direct": "Tata NeuCoins"
    },
@@ -3623,6 +3665,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3648,6 +3691,7 @@
     "rewards": 0.6
    },
    "baseReward": "1% elsewhere",
+   "baseRewardPct": 1.0,
    "perks": [
     "₹500 Shoppers Stop voucher and First Citizen membership"
    ],
@@ -3655,6 +3699,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3690,6 +3735,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3727,6 +3773,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3766,6 +3813,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "transfer": {
     "direct": "Marriott Bonvoy"
    },
@@ -3814,6 +3862,7 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "baseRewardPct": 1.33,
    "forexMarkupPct": 2,
    "cons": [
     "Lounge visits are unlocked only after ₹60,000 spend in the previous quarter"
@@ -3880,6 +3929,8 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 2.0,
+   "baseRewardPct": 3.33,
    "transfer": {
     "programme": "HDFC reward points",
     "partners": [
@@ -4844,6 +4895,7 @@
    "forexMarkupPct": 0,
    "features": {},
    "baseReward": "1% back as Uni Coins on all spends",
+   "baseRewardPct": 1.0,
    "perks": [
     "No forex markup on spends abroad",
     "1% back as Uni Coins on all spends"
@@ -4916,8 +4968,9 @@
    "eligibility": [
     "Age 21 to 60",
     "Salaried or self-employed with a stable income",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
+   "lounge": "Unlimited lounge access",
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4942,6 +4995,7 @@
     "premium": 1,
     "travel": 0.7
    },
+   "lounge": "Lounge access with no minimum spend",
    "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -4965,6 +5019,7 @@
     "premium": 1,
     "travel": 0.7
    },
+   "lounge": "8 domestic visits a year and 8 international with Priority Pass",
    "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -4986,6 +5041,7 @@
    "features": {
     "rewards": 0.6
    },
+   "lounge": "Airport and railway lounge visits",
    "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -5007,6 +5063,7 @@
    "features": {
     "cashback": 0.6
    },
+   "lounge": "2 railway lounge visits a quarter",
    "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -5030,6 +5087,7 @@
     "cashback": 0.6,
     "rewards": 0.6
    },
+   "lounge": "Railway lounge access",
    "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -5155,6 +5213,7 @@
     "Card listed on AU's site"
    ],
    "features": {},
+   "lounge": "8 lounge visits a year",
    "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -5217,7 +5276,7 @@
     "Fuel surcharge waiver up to ₹3,000 a year"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "Minimum income: ₹4 lakh a year"
    ],
@@ -5256,8 +5315,8 @@
     "Buy one, get one movie tickets twice a month"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
-    "Living in a city where the bank issues cards"
+    "Living in a city where the bank issues cards",
+    "Age 25 to 75, Indian citizens only"
    ],
    "transfer": {
     "direct": "Taj InnerCircle"
@@ -5299,7 +5358,7 @@
     "Buy one, get one movie tickets twice a month"
    ],
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "Minimum income: ₹4 lakh a year"
    ],
@@ -5331,22 +5390,41 @@
    "categories": [
     "premium"
    ],
-   "joiningFee": null,
-   "annualFee": null,
-   "rewards": "Card for HSBC Premier customers",
+   "joiningFee": 12000,
+   "annualFee": 20000,
+   "rewards": "3 reward points per ₹100, and points move 1:1 to airline and hotel partners",
    "rewardBullets": [
-    "Card for HSBC Premier customers",
-    "3% back on insurance premiums and school fees, up to ₹1 lakh spend a month"
+    "3 reward points per ₹100 on all spends",
+    "Up to 12X points on hotels, flights and car rentals booked through HSBC Travel with Points",
+    "Points move 1:1 to airline and hotel partners and never expire",
+    "Insurance, utilities and education earn the base rate, on up to ₹1 lakh a month"
    ],
    "features": {
+    "rewards": 0.95,
+    "travel": 0.95,
     "premium": 1,
     "insurance": 0.8,
-    "education": 0.8
+    "education": 0.8,
+    "bills": 0.6,
+    "welcome": 0.7
    },
-   "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
-    "Living in a city where the bank issues cards"
+   "perks": [
+    "20,000 bonus points once you start using the card",
+    "Forex markup of just 0.99%",
+    "Unlimited lounge access in India and abroad, with 8 guest visits",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000",
+    "International travel insurance for lost luggage and delays",
+    "Buy one, get one movie tickets on BookMyShow and District"
    ],
+   "lounge": "Unlimited domestic and international lounge access, plus 8 international guest visits a year",
+   "forexMarkupPct": 0.99,
+   "eligibility": [
+    "Age 18 to 65",
+    "Living in a city where the bank issues cards",
+    "HSBC Premier customers only, with ₹50 lakh average quarterly balance, or ₹3 lakh net monthly salary credited to HSBC, or an HSBC home loan of ₹1.15 crore"
+   ],
+   "feeWaiver": "Renewal fee waived while you remain a qualifying HSBC Premier customer",
+   "baseRewardPct": 3,
    "transfer": {
     "programme": "HSBC reward points",
     "partners": [
@@ -5358,7 +5436,8 @@
      "Marriott Bonvoy",
      "Accor ALL",
      "Shangri-La Circle"
-    ]
+    ],
+    "note": "Most partners at 1:1. Points never expire."
    },
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/",
    "sourceType": "official",
@@ -5382,7 +5461,7 @@
     "upi": 1
    },
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards"
    ],
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/",
@@ -5409,7 +5488,7 @@
     "upi": 1
    },
    "eligibility": [
-    "Age 18 to 65 (Taj card: 25 to 75)",
+    "Age 18 to 65",
     "Living in a city where the bank issues cards"
    ],
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/",
@@ -5440,6 +5519,7 @@
     "online": 0.8
    },
    "baseReward": "1% cashback offline",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 65",
     "Living in a city where the bank issues cards",
@@ -5754,6 +5834,7 @@
     "Living in a city where the bank issues cards",
     "A regular monthly income"
    ],
+   "lounge": "Unlimited domestic and international lounge access",
    "sourceUrl": "https://www.sc.bank.in/credit-cards/",
    "sourceType": "official",
    "officialUrl": "https://www.sc.bank.in/credit-cards/beyond-credit-card/",
@@ -5932,6 +6013,7 @@
     "travel": 0.7
    },
    "status": "American Express says it is not taking new card applications in India for now",
+   "lounge": "Global Lounge Collection with 1,550+ lounges",
    "transfer": {
     "programme": "Membership Rewards points",
     "partners": [
@@ -6521,6 +6603,7 @@
     "online": 0.8
    },
    "baseReward": "1% on other spends",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 65"
    ],
@@ -8308,6 +8391,7 @@
    ],
    "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
    "baseReward": "Value back of about 3.3% to 33% depending on where you spend",
+   "baseRewardPct": 3.3,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8338,7 +8422,7 @@
     "premium",
     "rewards"
    ],
-   "joiningFee": null,
+   "joiningFee": 12500,
    "annualFee": 12500,
    "rewards": "Value back of about 3.3% to 33% depending on where you spend",
    "rewardBullets": [
@@ -8358,6 +8442,7 @@
    ],
    "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
    "baseReward": "Value back of about 3.3% to 33% depending on where you spend",
+   "baseRewardPct": 3.3,
    "perks": [
     "Priority Pass with access to 1,000+ airport lounges worldwide",
     "Free golf games and green fee waivers at select courses",
@@ -8370,8 +8455,9 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income",
-    "Minimum income: By invitation"
+    "By invitation only"
    ],
+   "waiverSpend": 1000000,
    "transfer": {
     "programme": "HDFC reward points",
     "partners": [
@@ -8401,7 +8487,7 @@
     "shopping",
     "travel"
    ],
-   "joiningFee": null,
+   "joiningFee": 500,
    "annualFee": 500,
    "waiverSpend": 200000,
    "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
@@ -8418,10 +8504,12 @@
     "online": 0.8
    },
    "baseReward": "1% on other spends",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8437,7 +8525,7 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": null,
+   "joiningFee": 999,
    "annualFee": 999,
    "rewards": "Value back of about 1% to 10% depending on where you spend",
    "rewardBullets": [
@@ -8449,10 +8537,13 @@
     "upi": 0.6
    },
    "baseReward": "Value back of about 1% to 10% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "waiverSpend": 200000,
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8466,7 +8557,7 @@
    "categories": [
     "rewards"
    ],
-   "joiningFee": null,
+   "joiningFee": 499,
    "annualFee": 499,
    "rewards": "Value back of about 1% to 2% depending on where you spend",
    "rewardBullets": [
@@ -8477,10 +8568,13 @@
     "upi": 0.6
    },
    "baseReward": "Value back of about 1% to 2% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "waiverSpend": 100000,
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8507,6 +8601,7 @@
     "travel": 0.8
    },
    "baseReward": "Value back of about 1% to 6% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8539,6 +8634,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1.3% to 13% depending on where you spend",
+   "baseRewardPct": 1.3,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8568,6 +8664,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8595,6 +8692,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 3% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8613,7 +8711,7 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": null,
+   "joiningFee": 500,
    "annualFee": 500,
    "rewards": "Value back of about 1% to 5% depending on where you spend",
    "rewardBullets": [
@@ -8625,10 +8723,13 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "waiverSpend": 150000,
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8642,7 +8743,7 @@
    "categories": [
     "rewards"
    ],
-   "joiningFee": null,
+   "joiningFee": 99,
    "annualFee": 99,
    "rewards": "Value back of about 1% to 3% depending on where you spend",
    "rewardBullets": [
@@ -8653,10 +8754,13 @@
     "upi": 1
    },
    "baseReward": "Value back of about 1% to 3% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "waiverSpend": 25000,
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8680,6 +8784,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8707,6 +8812,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.6% to 5% depending on where you spend",
+   "baseRewardPct": 0.6,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8724,7 +8830,7 @@
    "categories": [
     "rewards"
    ],
-   "joiningFee": null,
+   "joiningFee": 1000,
    "annualFee": 1000,
    "rewards": "Value back of about 1% to 10% depending on where you spend",
    "rewardBullets": [
@@ -8735,10 +8841,13 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 10% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "waiverSpend": 200000,
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8752,7 +8861,7 @@
    "categories": [
     "rewards"
    ],
-   "joiningFee": null,
+   "joiningFee": 500,
    "annualFee": 500,
    "rewards": "Value back of about 1% to 5% depending on where you spend",
    "rewardBullets": [
@@ -8763,10 +8872,13 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "waiverSpend": 150000,
+   "forexMarkupPct": 3.5,
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8792,6 +8904,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8821,6 +8934,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8851,6 +8965,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.25% to 2% depending on where you spend",
+   "baseRewardPct": 0.25,
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
@@ -8881,6 +8996,7 @@
     "travel": 0.8
    },
    "baseReward": "Value back of about 2% to 5% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -8912,6 +9028,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 2% to 5% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -8957,6 +9074,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1.5% to 14% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -8994,6 +9112,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 25% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9027,6 +9146,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 2% to 16% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9058,6 +9178,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "perks": [
     "12,500 EDGE points on joining",
     "₹5,000 vouchers for every ₹2.5 lakh spend"
@@ -9107,6 +9228,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 1% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9137,6 +9259,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 3% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9167,6 +9290,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 4% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9200,6 +9324,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9228,6 +9353,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9256,6 +9382,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9286,6 +9413,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 4% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9316,6 +9444,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.2% to 4% depending on where you spend",
+   "baseRewardPct": 0.2,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9345,6 +9474,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 2% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9375,6 +9505,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.32% to 3.3% depending on where you spend",
+   "baseRewardPct": 0.32,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9420,6 +9551,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 1.5% to 3% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
@@ -9568,10 +9700,12 @@
    ],
    "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
    "baseReward": "Value back of about 1.5% to 4% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "lounge": "Unlimited domestic lounges, Priority Pass",
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9598,6 +9732,7 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 2% to 10% depending on where you spend",
+   "baseRewardPct": 2.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9628,6 +9763,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 3% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9657,6 +9793,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 2% depending on where you spend",
+   "baseRewardPct": 0.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9684,6 +9821,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.2% to 1% depending on where you spend",
+   "baseRewardPct": 0.2,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
@@ -9879,7 +10017,7 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": null,
+   "joiningFee": 2999,
    "annualFee": 2999,
    "rewards": "Value back of about 1.5% to 7.5% depending on where you spend",
    "rewardBullets": [
@@ -9890,10 +10028,12 @@
     "rewards": 0.75
    },
    "baseReward": "Value back of about 1.5% to 7.5% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "waiverSpend": 300000,
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9908,7 +10048,7 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": null,
+   "joiningFee": 4999,
    "annualFee": 4999,
    "rewards": "Value back of about 1% to 5% depending on where you spend",
    "rewardBullets": [
@@ -9920,6 +10060,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -9940,8 +10081,8 @@
    "categories": [
     "travel"
    ],
-   "joiningFee": null,
-   "annualFee": null,
+   "joiningFee": 1499,
+   "annualFee": 1499,
    "rewards": "IndiGo BluChips on spends",
    "rewardBullets": [
     "IndiGo BluChips on spends"
@@ -9981,6 +10122,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1% to 6% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
@@ -10017,6 +10159,7 @@
     "upi": 1
    },
    "baseReward": "Value back of about 1% to 10% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -10035,7 +10178,7 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": null,
+   "joiningFee": 2999,
    "annualFee": 2999,
    "rewards": "Value back of about 0.75% to 3% depending on where you spend",
    "rewardBullets": [
@@ -10047,10 +10190,12 @@
     "travel": 1
    },
    "baseReward": "Value back of about 0.75% to 3% depending on where you spend",
+   "baseRewardPct": 0.75,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "waiverSpend": 1000000,
    "transfer": {
     "programme": "Travel Credits",
     "partners": [
@@ -10080,8 +10225,8 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": null,
-   "annualFee": null,
+   "joiningFee": 1499,
+   "annualFee": 1499,
    "rewards": "Travel credits on spends",
    "rewardBullets": [
     "Travel credits on spends"
@@ -10094,6 +10239,7 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "waiverSpend": 600000,
    "transfer": {
     "programme": "Travel Credits",
     "partners": [
@@ -10134,6 +10280,7 @@
     "travel": 1
    },
    "baseReward": "Value back of about 1.5% to 4% depending on where you spend",
+   "baseRewardPct": 1.5,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
@@ -10165,6 +10312,7 @@
     "rewards": 0.6
    },
    "baseReward": "Value back of about 1% to 5% depending on where you spend",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -10194,6 +10342,7 @@
     "travel": 0.8
    },
    "baseReward": "Value back of about 0.25% to 5% depending on where you spend",
+   "baseRewardPct": 0.25,
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
@@ -10212,7 +10361,7 @@
    "categories": [
     "rewards"
    ],
-   "joiningFee": null,
+   "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 300000,
    "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
@@ -10243,8 +10392,8 @@
    "categories": [
     "rewards"
    ],
-   "joiningFee": null,
-   "annualFee": null,
+   "joiningFee": 499,
+   "annualFee": 499,
    "rewards": "PhonePe rewards on spends",
    "rewardBullets": [
     "PhonePe rewards on spends"
@@ -10257,6 +10406,7 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "waiverSpend": 100000,
    "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -10283,6 +10433,7 @@
     "travel": 1
    },
    "baseReward": "10% back as Scapia Coins on eligible spends",
+   "baseRewardPct": 10.0,
    "sourceUrl": "https://bankbazaar.com/credit-card/federal-bank-scapia-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11092,6 +11243,1299 @@
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "icici-bank-emeralde-private-metal-credit-card",
+   "issuer": "icici-bank",
+   "name": "ICICI Bank Emeralde Private Metal Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 12499,
+   "annualFee": 12499,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "6 points per ₹200 on retail spends",
+   "rewardBullets": [
+    "6 points per ₹200 on retail spends",
+    "Up to 18 points per ₹100 on travel booked through ICICI iShop, within monthly caps",
+    "Groceries, utilities and education earn up to 1,000 points each a statement cycle",
+    "Insurance earns up to 5,000 points a statement cycle"
+   ],
+   "lounge": "Unlimited domestic and international lounge access (Priority Pass) for the main and add-on cardholders",
+   "forexMarkupPct": 2,
+   "features": {
+    "bills": 0.7,
+    "education": 0.5,
+    "insurance": 0.6,
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.9
+   },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Government and tax payments",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "note": "By invitation, for ICICI private banking clients",
+   "baseReward": "6 points per ₹200 on retail spends",
+   "perks": [
+    "Taj Epicure Plus and EazyDiner Prime memberships and 12,500 points on joining",
+    "Unlimited golf rounds or lessons every month",
+    "EaseMyTrip vouchers at ₹4 lakh and ₹8 lakh yearly spend",
+    "Buy one, get one movie tickets on BookMyShow twice a month",
+    "No cancellation charges on domestic flight and hotel bookings up to ₹12,000",
+    "Annual fee waived on ₹10 lakh yearly spend"
+   ],
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year",
+    "By invitation only",
+    "By invitation, for ICICI private banking clients"
+   ],
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "idfc-first-private-credit-card",
+   "issuer": "idfc-first-bank",
+   "name": "IDFC FIRST Private Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 50000,
+   "annualFee": 25000,
+   "rewards": "10 points per ₹150 on domestic spends, about 1.67% back",
+   "rewardBullets": [
+    "10 points per ₹150 on domestic spends, about 1.67% back",
+    "5 points per ₹150 on spends abroad",
+    "1 point per ₹150 on rent, education, utilities, insurance and government payments",
+    "Points never expire"
+   ],
+   "lounge": "Unlimited domestic, international and railway lounge access",
+   "forexMarkupPct": 0,
+   "features": {
+    "bills": 0.7,
+    "education": 0.3,
+    "govt": 0.3,
+    "insurance": 0.3,
+    "premium": 1,
+    "rewards": 0.8,
+    "travel": 0.9
+   },
+   "exclusions": [
+    "Fuel",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "note": "By invitation, for IDFC FIRST wealth and private banking clients",
+   "baseReward": "10 points per ₹150 on domestic spends, about 1.67% back",
+   "perks": [
+    "No forex markup on spends abroad",
+    "Unlimited golf in India and an international round every quarter",
+    "Welcome points worth ₹12,500 when the first-year fee is paid",
+    "Points worth ₹1 each on travel booked in the IDFC FIRST app"
+   ],
+   "eligibility": [
+    "Age 18 or older",
+    "Salaried or self-employed",
+    "By invitation only",
+    "By invitation, for IDFC FIRST wealth and private banking clients"
+   ],
+   "baseRewardPct": 1.67,
+   "sourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/first-private/FIRST-Private-Credit-Card-Consolidated-TnC-17072026.pdf",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "axis-bank-burgundy-private-credit-card",
+   "issuer": "axis-bank",
+   "name": "Axis Bank Burgundy Private Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "7.5 EDGE Reward Points per ₹100 spent",
+   "rewardBullets": [
+    "7.5 EDGE Reward Points per ₹100 spent"
+   ],
+   "lounge": "Unlimited domestic and international lounge access for the main and add-on cardholders, plus 12 guest visits a year",
+   "forexMarkupPct": 0,
+   "features": {
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.9
+   },
+   "note": "By invitation, for Axis Burgundy Private clients",
+   "baseReward": "7.5 EDGE Reward Points per ₹100 spent",
+   "perks": [
+    "No annual fee while you hold an Axis Burgundy Private relationship",
+    "No forex markup on spends abroad",
+    "50 domestic and 4 international golf rounds or lessons a year",
+    "8 airport meet-and-assist services a year"
+   ],
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month",
+    "By invitation only",
+    "By invitation, for Axis Burgundy Private clients"
+   ],
+   "transfer": {
+    "programme": "EDGE Reward Points",
+    "partners": [
+     "Air India Maharaja Club",
+     "Singapore Airlines KrisFlyer",
+     "Qatar Airways Privilege Club",
+     "Etihad Guest",
+     "Air Canada Aeroplan",
+     "Marriott Bonvoy",
+     "Accor ALL",
+     "Club ITC"
+    ],
+    "note": "Points move at 5 to 4, the best rate on any Axis card."
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/axis-burgundy-private",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "samsung-axis-bank-infinite-credit-card",
+   "issuer": "axis-bank",
+   "name": "Samsung Axis Bank Infinite Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "shopping"
+   ],
+   "joiningFee": 5000,
+   "annualFee": 5000,
+   "waiverSpend": 700000,
+   "feeWaiver": "Annual fee waived if you spend ₹700,000 or more in a year",
+   "rewards": "10% back on Samsung products, up to ₹5,000 a month and ₹20,000 a year",
+   "rewardBullets": [
+    "10% back on Samsung products, up to ₹5,000 a month and ₹20,000 a year",
+    "3% on spends abroad",
+    "3% on BigBasket, Tata 1mg, Urban Company, Myntra and Zomato"
+   ],
+   "features": {
+    "bills": 0.7,
+    "dining": 0.8,
+    "online": 0.7,
+    "premium": 0.8
+   },
+   "status": "The bank is not taking new applications for this card right now",
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/axis-samsung-infinite",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "miles-and-more-axis-bank-world-select-credit-card",
+   "issuer": "axis-bank",
+   "name": "Miles & More Axis Bank World Select Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 10000,
+   "annualFee": 4500,
+   "rewards": "6 Miles & More award miles per ₹200 on all spends, about 3% back",
+   "rewardBullets": [
+    "6 Miles & More award miles per ₹200 on all spends, about 3% back",
+    "15,000 bonus miles as a welcome gift",
+    "Miles work with Lufthansa and other Star Alliance airlines"
+   ],
+   "lounge": "4 Priority Pass lounge visits a year",
+   "features": {
+    "premium": 0.8,
+    "rewards": 0.6,
+    "travel": 0.9,
+    "welcome": 0.6
+   },
+   "baseReward": "6 Miles & More award miles per ₹200 on all spends",
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "baseRewardPct": 3,
+   "transfer": {
+    "direct": "Lufthansa Miles & More"
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/axis-miles-more-select",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "axis-bank-cashback-credit-card",
+   "issuer": "axis-bank",
+   "name": "Axis Bank Cashback Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "shopping"
+   ],
+   "joiningFee": 1000,
+   "annualFee": 1000,
+   "waiverSpend": 400000,
+   "feeWaiver": "Annual fee waived if you spend ₹400,000 or more in a year",
+   "rewards": "Online cashback that climbs to 7% as monthly spend grows, up to ₹4,000 a month",
+   "rewardBullets": [
+    "Online cashback that climbs to 7% as monthly spend grows, up to ₹4,000 a month",
+    "0.75% back on offline spends",
+    "0.5% back on utility bills"
+   ],
+   "features": {
+    "bills": 0.7,
+    "cashback": 0.9,
+    "online": 0.8
+   },
+   "status": "The bank is not taking new applications for this card right now",
+   "baseReward": "0.75% back on offline spends",
+   "baseRewardPct": 0.75,
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/axis-cashback",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "axis-bank-shoppers-stop-credit-card",
+   "issuer": "axis-bank",
+   "name": "Axis Bank Shoppers Stop Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 500,
+   "annualFee": 500,
+   "waiverSpend": 100000,
+   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "rewards": "20 First Citizen points per ₹200 on Shoppers Stop exclusive brands",
+   "rewardBullets": [
+    "20 First Citizen points per ₹200 on Shoppers Stop exclusive brands",
+    "12 points per ₹200 on other brands at Shoppers Stop",
+    "2 points per ₹200 on other spends",
+    "Points are used at Shoppers Stop, HomeStop and the group’s beauty stores"
+   ],
+   "features": {
+    "rewards": 0.6
+   },
+   "baseReward": "2 points per ₹200 on other spends",
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/axis-shoppers-stop",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "google-pay-flex-axis-bank-credit-card",
+   "issuer": "axis-bank",
+   "name": "Google Pay Flex Axis Bank Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free RuPay card that works with UPI on Google Pay",
+   "rewardBullets": [
+    "Lifetime free RuPay card that works with UPI on Google Pay",
+    "About 0.4% back as stars worth ₹1 each, up to 1,500 stars a cycle",
+    "Stars are used for payments on Google Pay"
+   ],
+   "features": {
+    "upi": 0.9
+   },
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "baseRewardPct": 0.4,
+   "sourceUrl": "https://cardadvisor.in/cards/axis-google-pay-flex",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "axis-bank-freecharge-plus-credit-card",
+   "issuer": "axis-bank",
+   "name": "Axis Bank Freecharge Plus Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback"
+   ],
+   "joiningFee": 350,
+   "annualFee": 350,
+   "waiverSpend": 50000,
+   "feeWaiver": "Annual fee waived if you spend ₹50,000 or more in a year",
+   "rewards": "5% cashback on recharges and bill payments in the Freecharge app",
+   "rewardBullets": [
+    "5% cashback on recharges and bill payments in the Freecharge app",
+    "2% cashback on taxis, buses and car rentals",
+    "1% cashback on other spends"
+   ],
+   "features": {
+    "bills": 0.7,
+    "cashback": 0.8
+   },
+   "status": "Not open to direct applications; the bank offers it by invitation",
+   "baseReward": "1% cashback on other spends",
+   "baseRewardPct": 1.0,
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/axis-freecharge-plus",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "lic-axis-bank-signature-credit-card",
+   "issuer": "axis-bank",
+   "name": "LIC Axis Bank Signature Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "2 points per ₹100 on LIC premiums, about 2% back",
+    "Points are worth about ₹1 each in the LIC rewards catalogue",
+    "Low 1.9% markup on spends abroad"
+   ],
+   "forexMarkupPct": 1.9,
+   "features": {
+    "insurance": 0.8,
+    "rewards": 0.6
+   },
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/axis-lic",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "idfc-first-hpcl-power-plus-credit-card",
+   "issuer": "idfc-first-bank",
+   "name": "IDFC FIRST HPCL Power+ Credit Card",
+   "generated": true,
+   "categories": [
+    "fuel",
+    "travel"
+   ],
+   "joiningFee": 499,
+   "annualFee": 499,
+   "waiverSpend": 150000,
+   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "rewards": "5% back on HPCL fuel",
+   "rewardBullets": [
+    "5% back on HPCL fuel",
+    "5% back on utility bills",
+    "5% back on groceries",
+    "Zero markup on spends abroad"
+   ],
+   "lounge": "One lounge visit each quarter",
+   "forexMarkupPct": 0,
+   "features": {
+    "bills": 0.8,
+    "fuel": 0.9
+   },
+   "eligibility": [
+    "Age 18 or older",
+    "Salaried or self-employed"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/idfc-hpcl-power",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "idfc-first-wow-black-credit-card",
+   "issuer": "idfc-first-bank",
+   "name": "IDFC FIRST WOW! Black Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 750,
+   "annualFee": 750,
+   "waiverSpend": 150000,
+   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "rewards": "Secured by a fixed deposit, so no income proof or credit score is needed",
+   "rewardBullets": [
+    "Secured by a fixed deposit, so no income proof or credit score is needed",
+    "About 0.67% back on all spends",
+    "Zero markup on spends abroad"
+   ],
+   "forexMarkupPct": 0,
+   "features": {
+    "easy": 0.9
+   },
+   "baseReward": "About 0.67% back on all spends",
+   "baseRewardPct": 0.67,
+   "eligibility": [
+    "Age 18 or older",
+    "Salaried or self-employed",
+    "A fixed deposit with the bank, which secures the card"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/idfc-wow-black",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "indusind-bank-pioneer-private-credit-card",
+   "issuer": "indusind-bank",
+   "name": "IndusInd Bank Pioneer Private Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": 25000,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "3 points per ₹100 on all spends, about 3% back, with points worth ₹1 each",
+   "rewardBullets": [
+    "3 points per ₹100 on all spends, about 3% back, with points worth ₹1 each",
+    "About 0.7% back on utilities, insurance, education, government payments and rent",
+    "Zero markup on spends abroad"
+   ],
+   "lounge": "Unlimited lounge access",
+   "forexMarkupPct": 0,
+   "features": {
+    "bills": 0.7,
+    "education": 0.4,
+    "govt": 0.4,
+    "insurance": 0.4,
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.8
+   },
+   "note": "By invitation, for IndusInd Pioneer Private clients",
+   "baseReward": "3 points per ₹100 on all spends",
+   "eligibility": [
+    "By invitation, for IndusInd Pioneer Private clients"
+   ],
+   "baseRewardPct": 3,
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-pioneer-private",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "indusind-bank-pioneer-heritage-credit-card",
+   "issuer": "indusind-bank",
+   "name": "IndusInd Bank Pioneer Heritage Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 100000,
+   "annualFee": 25000,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "Up to 2.5% back on spends abroad",
+   "rewardBullets": [
+    "Up to 2.5% back on spends abroad",
+    "About 0.7% back on utilities, insurance, education and government payments",
+    "Points are worth ₹1 each as statement credit",
+    "Zero markup on spends abroad"
+   ],
+   "lounge": "Unlimited domestic and international lounge access",
+   "forexMarkupPct": 0,
+   "features": {
+    "bills": 0.7,
+    "education": 0.4,
+    "govt": 0.4,
+    "insurance": 0.4,
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.8
+   },
+   "note": "By invitation, for IndusInd Pioneer banking clients",
+   "eligibility": [
+    "By invitation, for IndusInd Pioneer banking clients"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-pioneer-heritage",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "indusind-bank-indus-solitaire-credit-card",
+   "issuer": "indusind-bank",
+   "name": "IndusInd Bank Indus Solitaire Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "travel"
+   ],
+   "joiningFee": 30000,
+   "annualFee": 10000,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "0.5% back on all spends",
+   "rewardBullets": [
+    "0.5% back on all spends",
+    "0.35% back on utilities, insurance, education and government payments",
+    "Zero markup on spends abroad"
+   ],
+   "lounge": "Up to 32 lounge visits a year",
+   "forexMarkupPct": 0,
+   "features": {
+    "bills": 0.7,
+    "insurance": 0.5,
+    "premium": 0.9,
+    "travel": 0.6
+   },
+   "baseReward": "0.5% back on all spends",
+   "baseRewardPct": 0.5,
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-solitaire",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "indusind-bank-crest-credit-card",
+   "issuer": "indusind-bank",
+   "name": "IndusInd Bank Crest Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 75000,
+   "annualFee": 10000,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "Up to 1.88% back on spends abroad",
+   "rewardBullets": [
+    "Up to 1.88% back on spends abroad",
+    "About 0.53% back on utilities, insurance, education and government payments",
+    "Points are worth ₹0.75 each"
+   ],
+   "lounge": "Airport lounge access, with domestic visits after ₹5 lakh spend in a quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "insurance": 0.5,
+    "premium": 1,
+    "rewards": 0.6
+   },
+   "note": "By invitation",
+   "eligibility": [
+    "By invitation"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-crest",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "indusind-bank-celesta-credit-card",
+   "issuer": "indusind-bank",
+   "name": "IndusInd Bank Celesta Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "travel"
+   ],
+   "joiningFee": 25000,
+   "annualFee": 5000,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "Up to 2.25% back on spends abroad",
+   "rewardBullets": [
+    "Up to 2.25% back on spends abroad",
+    "About 0.53% back on utilities, insurance, education and government payments"
+   ],
+   "lounge": "Unlimited domestic lounge visits and 2 Priority Pass visits abroad a quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "insurance": 0.5,
+    "premium": 0.9,
+    "travel": 0.7
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-celesta",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "indusind-bank-indulge-credit-card",
+   "issuer": "indusind-bank",
+   "name": "IndusInd Bank Indulge Credit Card",
+   "generated": true,
+   "categories": [
+    "premium"
+   ],
+   "joiningFee": 75000,
+   "annualFee": 10000,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "1.5% back on all spends",
+   "rewardBullets": [
+    "1.5% back on all spends",
+    "About 0.7% back on utilities, insurance, education and government payments",
+    "Low 1.8% markup on spends abroad"
+   ],
+   "forexMarkupPct": 1.8,
+   "features": {
+    "bills": 0.7,
+    "insurance": 0.5,
+    "premium": 1
+   },
+   "note": "By invitation",
+   "baseReward": "1.5% back on all spends",
+   "baseRewardPct": 1.5,
+   "eligibility": [
+    "By invitation"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-indulge",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "indusind-bank-jio-bp-mobility-plus-credit-card",
+   "issuer": "indusind-bank",
+   "name": "IndusInd Bank Jio-bp Mobility+ Credit Card",
+   "generated": true,
+   "categories": [
+    "fuel"
+   ],
+   "joiningFee": 499,
+   "annualFee": 0,
+   "rewards": "3% back on fuel at Jio-bp",
+   "rewardBullets": [
+    "3% back on fuel at Jio-bp",
+    "1.25% back on dining and groceries",
+    "No annual fee after the first year"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "dining": 0.8,
+    "fuel": 0.9,
+    "upi": 0.6
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-jio-bp",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-lumi-re-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank Lumière Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 50000,
+   "annualFee": 50000,
+   "rewards": "2% back on all spends, with points worth ₹1 each",
+   "rewardBullets": [
+    "2% back on all spends, with points worth ₹1 each",
+    "Points move 1:1 to airline partners such as Air India and IndiGo",
+    "Zero markup on spends abroad"
+   ],
+   "lounge": "Unlimited lounge access",
+   "forexMarkupPct": 0,
+   "features": {
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.9
+   },
+   "note": "By invitation",
+   "baseReward": "2% back on all spends",
+   "baseRewardPct": 2.0,
+   "eligibility": [
+    "By invitation"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-lumiere",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-nova-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank Nova Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "travel"
+   ],
+   "joiningFee": 12500,
+   "annualFee": 12500,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "2% back on all spends",
+   "rewardBullets": [
+    "2% back on all spends",
+    "6% back on flights and hotels booked on the Nova portal",
+    "Low 2% markup on spends abroad"
+   ],
+   "forexMarkupPct": 2,
+   "features": {
+    "premium": 0.9,
+    "travel": 0.8
+   },
+   "note": "By invitation",
+   "baseReward": "2% back on all spends",
+   "baseRewardPct": 2.0,
+   "eligibility": [
+    "By invitation"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-nova",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-indianoil-xtra-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank IndianOil XTRA Credit Card",
+   "generated": true,
+   "categories": [
+    "fuel",
+    "rewards"
+   ],
+   "joiningFee": 1500,
+   "annualFee": 1500,
+   "waiverSpend": 275000,
+   "feeWaiver": "Annual fee waived if you spend ₹275,000 or more in a year",
+   "rewards": "About 7.5% back on fuel at IndianOil, up to 2,000 points a month",
+   "rewardBullets": [
+    "About 7.5% back on fuel at IndianOil, up to 2,000 points a month",
+    "1% back on other spends"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "fuel": 1,
+    "rewards": 0.6
+   },
+   "baseReward": "1% back on other spends",
+   "baseRewardPct": 1.0,
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-indianoil-xtra",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-indianoil-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank IndianOil Credit Card",
+   "generated": true,
+   "categories": [
+    "fuel"
+   ],
+   "joiningFee": 500,
+   "annualFee": 500,
+   "waiverSpend": 175000,
+   "feeWaiver": "Annual fee waived if you spend ₹175,000 or more in a year",
+   "rewards": "5% back on fuel at IndianOil",
+   "rewardBullets": [
+    "5% back on fuel at IndianOil",
+    "0.5% back on other spends"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "fuel": 0.9
+   },
+   "baseReward": "0.5% back on other spends",
+   "baseRewardPct": 0.5,
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-indianoil",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-apex-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank Apex Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "rewards",
+    "shopping",
+    "travel"
+   ],
+   "joiningFee": 1000,
+   "annualFee": 1000,
+   "rewards": "2% cashback with no cap on flights, hotels, shopping and vouchers on the RBL rewards portal",
+   "rewardBullets": [
+    "2% cashback with no cap on flights, hotels, shopping and vouchers on the RBL rewards portal",
+    "1% cashback on everyday spends, up to ₹500 a month"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "cashback": 0.7,
+    "online": 0.8,
+    "rewards": 0.6,
+    "travel": 0.7
+   },
+   "baseRewardPct": 1,
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-apex",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-irctc-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank IRCTC Credit Card",
+   "generated": true,
+   "categories": [
+    "travel"
+   ],
+   "joiningFee": 500,
+   "annualFee": 500,
+   "rewards": "2.5% back on IRCTC train tickets",
+   "rewardBullets": [
+    "2.5% back on IRCTC train tickets",
+    "1.5% back on FASTag recharges",
+    "1% back on flights and hotels booked on IRCTC",
+    "RuPay card that works with UPI"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "rail": 0.9,
+    "travel": 0.7,
+    "upi": 0.8
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-irctc",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-binge-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank Binge Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "shopping"
+   ],
+   "joiningFee": 999,
+   "annualFee": 999,
+   "waiverSpend": 100000,
+   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "rewards": "3% back on online shopping, up to 800 points a month",
+   "rewardBullets": [
+    "3% back on online shopping, up to 800 points a month",
+    "Buy one get one movie ticket offer every month"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "movies": 0.8,
+    "online": 0.8,
+    "rewards": 0.6
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-binge",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-paisabazaar-duet-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank Paisabazaar Duet Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "1% cashback on all spends, up to ₹500 a month",
+    "Comes with a separate cash credit line"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "cashback": 0.6
+   },
+   "baseReward": "1% cashback on all spends",
+   "baseRewardPct": 1.0,
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-paisabazaar-duet",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-paisabazaar-duet-plus-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank Paisabazaar Duet Plus Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "travel"
+   ],
+   "joiningFee": 1499,
+   "annualFee": 1499,
+   "waiverSpend": 400000,
+   "feeWaiver": "Annual fee waived if you spend ₹400,000 or more in a year",
+   "rewards": "2.5% cashback on travel and dining, up to ₹500 a month",
+   "rewardBullets": [
+    "2.5% cashback on travel and dining, up to ₹500 a month",
+    "Comes with a separate cash credit line"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "cashback": 0.6,
+    "dining": 0.8,
+    "travel": 0.7
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-paisabazaar-duet-plus",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "krisflyer-sbi-card-apex-credit-card",
+   "issuer": "sbi-card",
+   "name": "KrisFlyer SBI Card Apex",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 9999,
+   "annualFee": 9999,
+   "rewards": "3 miles per ₹100 on other spends, about 3% back",
+   "rewardBullets": [
+    "3 miles per ₹100 on other spends, about 3% back",
+    "5 KrisFlyer miles per ₹100 on Singapore Airlines",
+    "4 miles per ₹100 on spends abroad"
+   ],
+   "lounge": "2 domestic lounge visits a quarter, plus 8 Priority Pass visits abroad a year for the first 2 years",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 1
+   },
+   "exclusions": [
+    "Fuel",
+    "Wallet loads",
+    "Rent",
+    "Utilities",
+    "Government and tax payments",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "baseReward": "3 miles per ₹100 on other spends",
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "baseRewardPct": 3,
+   "sourceUrl": "https://cardadvisor.in/cards/sbi-krisflyer-apex",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "officialUrl": "https://sbicard.com/en/personal/credit-cards/travel/krisflyer-sbi-card-apex.page",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "krisflyer-sbi-card",
+   "issuer": "sbi-card",
+   "name": "KrisFlyer SBI Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 2999,
+   "annualFee": 2999,
+   "rewards": "5 KrisFlyer miles per ₹200 on Singapore Airlines",
+   "rewardBullets": [
+    "5 KrisFlyer miles per ₹200 on Singapore Airlines",
+    "About 2.5% back in miles on spends abroad",
+    "2 miles per ₹200 on other spends, about 1% back",
+    "3,000 miles as a welcome gift"
+   ],
+   "lounge": "1 domestic lounge visit a quarter, plus 4 Priority Pass visits abroad a year for the first 2 years",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "rewards": 0.6,
+    "travel": 0.9,
+    "welcome": 0.6
+   },
+   "exclusions": [
+    "Fuel",
+    "Wallet loads",
+    "Rent",
+    "Utilities",
+    "Government and tax payments",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "baseReward": "2 miles per ₹200 on other spends",
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "baseRewardPct": 1,
+   "sourceUrl": "https://cardadvisor.in/cards/sbi-krisflyer",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "officialUrl": "https://www.sbicard.com/en/personal/credit-cards/travel/krisflyer-sbi-card.page",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "tata-card-select-credit-card",
+   "issuer": "sbi-card",
+   "name": "Tata Card SELECT",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 2999,
+   "annualFee": 2999,
+   "rewards": "1 point per ₹100 on all spends, about 1% back",
+   "rewardBullets": [
+    "1 point per ₹100 on all spends, about 1% back",
+    "3 times the points, about 3% back, at department stores, groceries, dining and on spends abroad",
+    "Up to 5 times the points at select Tata outlets",
+    "Milestone vouchers worth about ₹3,000 at ₹2 lakh, ₹4 lakh and ₹5 lakh yearly spend"
+   ],
+   "lounge": "8 domestic lounge visits a year, 2 a quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "dining": 0.7,
+    "premium": 0.6,
+    "rewards": 0.6,
+    "travel": 0.7
+   },
+   "baseReward": "1 point per ₹100 on all spends",
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "baseRewardPct": 1,
+   "sourceUrl": "https://cardadvisor.in/cards/sbi-tata-select",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "tata-card",
+   "issuer": "sbi-card",
+   "name": "Tata Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 499,
+   "annualFee": 499,
+   "waiverSpend": 100000,
+   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "rewards": "1 point per ₹100 on all spends, about 1% back",
+   "rewardBullets": [
+    "1 point per ₹100 on all spends, about 1% back",
+    "3 times the points, about 3% back, at department stores and groceries",
+    "Up to 5% value back at select Tata outlets",
+    "Points are worth ₹1 each on Tata vouchers"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "rewards": 0.6
+   },
+   "baseReward": "1 point per ₹100 on all spends",
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "baseRewardPct": 1,
+   "sourceUrl": "https://cardadvisor.in/cards/sbi-tata",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "tata-neu-plus-sbi-card",
+   "issuer": "sbi-card",
+   "name": "Tata Neu Plus SBI Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "shopping",
+    "travel"
+   ],
+   "joiningFee": 499,
+   "annualFee": 499,
+   "waiverSpend": 100000,
+   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "rewards": "2% back as NeuCoins on Tata Neu and Tata brands, with no cap",
+   "rewardBullets": [
+    "2% back as NeuCoins on Tata Neu and Tata brands, with no cap",
+    "1% back on other spends, including UPI, up to 500 NeuCoins a cycle",
+    "1% back on groceries, utilities and insurance, within monthly caps",
+    "RuPay card that works with UPI"
+   ],
+   "lounge": "4 domestic lounge visits a year, 1 a quarter, after ₹50,000 spend in the previous quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "insurance": 0.5,
+    "online": 0.8,
+    "rewards": 0.6,
+    "upi": 0.8
+   },
+   "exclusions": [
+    "Fuel",
+    "Wallet loads",
+    "Rent",
+    "Government and tax payments",
+    "Education",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "baseReward": "1% back on other spends",
+   "baseRewardPct": 1.0,
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "transfer": {
+    "direct": "Tata NeuCoins"
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/sbi-tata-neu-plus",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "officialUrl": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/tata-neu-plus-sbi-card.page",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "eternal-sbi-card",
+   "issuer": "sbi-card",
+   "name": "ETERNAL SBI Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "shopping"
+   ],
+   "joiningFee": 499,
+   "annualFee": 499,
+   "waiverSpend": 200000,
+   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "rewards": "5% cashback on Uber, ixigo, Urban Company and Apollo 24|7, up to ₹1,000 a month",
+   "rewardBullets": [
+    "5% cashback on Uber, ixigo, Urban Company and Apollo 24|7, up to ₹1,000 a month",
+    "1% cashback on other spends, up to ₹500 a month",
+    "10% off on Zomato, District and Bistro, and up to 10% on Blinkit, within a shared ₹2,000 monthly cap"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "cashback": 0.8,
+    "dining": 0.9,
+    "online": 0.7
+   },
+   "baseReward": "1% cashback on other spends",
+   "baseRewardPct": 1.0,
+   "eligibility": [
+    "Age 21 or older",
+    "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "sourceUrl": "https://www.insideflyer.com/posts/sbi-card-and-eternal-introduce-ecosystem-linked-credit-card/",
+   "sourceType": "comparison",
+   "sourceName": "InsideFlyer",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "yes-private-credit-card",
+   "issuer": "yes-bank",
+   "name": "YES Private Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "travel"
+   ],
+   "joiningFee": 50000,
+   "annualFee": 10000,
+   "waiverSpend": 2500000,
+   "feeWaiver": "Annual fee waived if you spend ₹2,500,000 or more in a year",
+   "rewards": "About 2.5% back on all spends in India",
+   "rewardBullets": [
+    "About 2.5% back on all spends in India",
+    "About 5% back on spends abroad",
+    "Low 0.5% markup on spends abroad"
+   ],
+   "lounge": "Unlimited lounge access, plus 12 guest visits a year",
+   "forexMarkupPct": 0.5,
+   "features": {
+    "premium": 1,
+    "travel": 0.9
+   },
+   "note": "By invitation, for YES Private wealth clients",
+   "baseReward": "About 2.5% back on all spends in India",
+   "baseRewardPct": 2.5,
+   "eligibility": [
+    "Age 21 to 60",
+    "Salaried or self-employed with a stable income",
+    "By invitation, for YES Private wealth clients"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/yes-private",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
    "retrievedOn": "2026-12-16"
   }
  ]

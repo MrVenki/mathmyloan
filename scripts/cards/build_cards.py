@@ -11,6 +11,7 @@ import glob, importlib.util, json, os, re
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rows'))
 from perks import PERKS, INCOME, ELIG, TRANSFER, DIRECT, PATCH  # noqa: E402
+from second import SECOND  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CHECKED = '2026-12-16'
@@ -25,7 +26,7 @@ NEW_ISSUERS = [
     ('indian-bank', 'Indian Bank', 'Indian Bank'),
 ]
 
-SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail'}
+SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor', 'insideflyer.com': 'InsideFlyer'}
 
 # Notes from comparison sites about insurance, education and government payments.
 # CardMaven, "Best Credit Cards for Insurance Payments" (published 15 Mar 2026, updated 10 Dec 2026).
@@ -106,12 +107,26 @@ def categories(f, annual, lounge):
 
 def base_reward(bl):
     for b in bl:
-        if re.search(r'\b(elsewhere|other spends|all spends|other retail|everything else|all other|offline|on spends|eligible spends|on retail spends|per ₹[\d,]+ spent)\b', b, re.I) and re.search(r'per ₹|%', b):
+        if re.search(r'abroad|markup|international', b, re.I): continue
+        if re.search(r'\b(elsewhere|other spends|all spends|other retail|everything else|all other|offline|on spends|eligible spends|domestic spends|on retail spends|per ₹[\d,]+ spent)\b', b, re.I) and re.search(r'per ₹|%', b):
             parts = [x.strip() for x in b.split(',')]
             hit = next((x for x in parts if re.search(r'elsewhere|other|all spends|offline', x, re.I)), b)
             return hit[0].upper() + hit[1:]
     for b in bl:
         if re.search(r'value back of about', b, re.I): return b
+    return None
+
+def base_pct(bl):
+    # Effective % on everyday spends, only where the card states it as a percentage.
+    for b in bl:
+        m = re.search(r'value back of about ([0-9.]+)%', b, re.I)
+        if m: return float(m.group(1))
+    for b in bl:
+        for part in re.split(r'[,;]', b):
+            if re.search(r'abroad|markup|international', part, re.I): continue
+            if re.search(r'elsewhere|other spends|all spends|other retail|all other|offline|on spends|eligible spends|domestic spends|everything else', part, re.I):
+                m = re.search(r'([0-9.]+)%', part)
+                if m: return float(m.group(1))
     return None
 
 def enrich(c, extra=None):
@@ -120,6 +135,9 @@ def enrich(c, extra=None):
     br = base_reward(c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else []))
     if br: c['baseReward'] = br
     else: c.pop('baseReward', None)
+    pct = base_pct(c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else []))
+    if pct is not None: c['baseRewardPct'] = pct
+    else: c.pop('baseRewardPct', None)
     if PERKS.get(name):
         c['perks'] = PERKS[name]
         if not c.get('lounge'):
@@ -128,10 +146,15 @@ def enrich(c, extra=None):
         m = next((re.search(r'Forex markup of just ([0-9.]+)%', x) for x in PERKS[name] if 'Forex markup of just' in x), None)
         if m and c.get('forexMarkupPct') is None: c['forexMarkupPct'] = float(m.group(1))
     elig = list(ELIG.get(c['issuer'], []))
-    if INCOME.get(name): elig.append(f'Minimum income: {INCOME[name]}')
+    inc = INCOME.get(name)
+    if inc and inc.startswith('Age'): elig = [x for x in elig if not x.startswith('Age')]
+    if inc: elig.append(inc if re.match(r'(HSBC|Age|By invitation)', inc) and inc != 'By invitation' else f'Minimum income: {inc}' if inc != 'By invitation' else 'By invitation only')
     if f.get('easy', 0) >= 0.9: elig.append('A fixed deposit with the bank, which secures the card')
     if extra.get('note'): elig.append(extra['note'])
     if elig: c['eligibility'] = elig
+    for k, v in SECOND.get(name, {}).items():
+        if c.get(k) in (None, ''):
+            c[k] = v
     c.update(PATCH.get(name, {}))
     if name in TRANSFER:
         prog, partners, tnote = TRANSFER[name]

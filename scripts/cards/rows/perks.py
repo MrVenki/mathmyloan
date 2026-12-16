@@ -32,6 +32,7 @@ PERKS = {
  'HDFC Bank Regalia Gold Credit Card': ['Swiggy One and MMT Black memberships', '₹1,500 Myntra or Nykaa voucher on ₹1.5 lakh spend in a quarter', 'Flight vouchers worth ₹5,000 at ₹5 lakh and ₹7.5 lakh yearly spend', 'Domestic and Priority Pass international lounge visits', 'Annual fee waived on ₹4 lakh yearly spend'],
  'HDFC Bank Diners Club Black Metal Edition': ['Unlimited airport lounge access', '6 golf games a quarter', '10,000 bonus points on ₹4 lakh spend in a quarter', 'Club Marriott, Amazon Prime and Swiggy One memberships', 'Annual fee waived on ₹8 lakh yearly spend'],
  # ICICI Bank
+ 'ICICI Bank Emeralde Private Metal Credit Card': ['Taj Epicure Plus and EazyDiner Prime memberships and 12,500 points on joining', 'Unlimited golf rounds or lessons every month', 'EaseMyTrip vouchers at ₹4 lakh and ₹8 lakh yearly spend', 'Buy one, get one movie tickets on BookMyShow twice a month', 'No cancellation charges on domestic flight and hotel bookings up to ₹12,000', 'Annual fee waived on ₹10 lakh yearly spend'],
  'ICICI Bank Coral Credit Card': ['A free railway lounge visit every quarter', 'A free airport lounge visit every quarter on ₹75,000 quarterly spend', '25% off movie tickets on BookMyShow and INOX, twice a month'],
  'ICICI Bank Rubyx Credit Card': ['25% off movie tickets, twice a month'],
  'ICICI Bank Sapphiro Credit Card': ['Domestic airport lounge access 4 times a quarter', '2 international lounge visits a year'],
@@ -43,6 +44,7 @@ PERKS = {
  'Emirates Skywards ICICI Bank Sapphiro Credit Card': ['5,000 Skywards Miles every year'],
  'Emirates Skywards ICICI Bank Rubyx Credit Card': ['A free domestic lounge visit every quarter'],
  # Axis Bank
+ 'Axis Bank Burgundy Private Credit Card': ['No annual fee while you hold an Axis Burgundy Private relationship', 'No forex markup on spends abroad', '50 domestic and 4 international golf rounds or lessons a year', '8 airport meet-and-assist services a year'],
  'Axis Bank ACE Credit Card': ['4 domestic lounge visits a year', '1% fuel surcharge waiver, up to ₹500 a month'],
  'Flipkart Axis Bank Credit Card': ['₹250 Flipkart voucher on your first spend', 'Annual fee waived on ₹3.5 lakh yearly spend', '1% fuel surcharge waiver'],
  'Axis Bank NEO Credit Card': ['₹300 cashback on your first utility bill payment'],
@@ -63,6 +65,7 @@ PERKS = {
  'NRI Royale Signature Credit Card': ['Domestic lounge access in India', 'Fuel and railway surcharge waivers'],
  'Metro Kotak Credit Card': ['Cashback at METRO wholesale stores', 'Up to 48 days interest free'],
  # IDFC FIRST
+ 'IDFC FIRST Private Credit Card': ['No forex markup on spends abroad', 'Unlimited golf in India and an international round every quarter', 'Welcome points worth ₹12,500 when the first-year fee is paid', 'Points worth ₹1 each on travel booked in the IDFC FIRST app'],
  'IDFC FIRST Millennia Credit Card': ['₹500 voucher on ₹50,000 spend in the first 30 days', '4 railway lounge visits a quarter', '25% off movie tickets every month', '₹2 lakh personal accident cover'],
  'IDFC FIRST Classic Credit Card': ['₹500 voucher on ₹5,000 spend in the first 30 days', '4 railway lounge visits a quarter', '25% off movie tickets every month'],
  'IDFC FIRST Select Credit Card': ['₹500 voucher on ₹5,000 spend in the first 30 days', 'Airport and railway lounge visits every quarter', '₹1 crore air accident cover and trip cancellation cover', 'Buy one, get one movie tickets'],
@@ -94,6 +97,7 @@ PERKS = {
  # HSBC
  'HSBC Visa Platinum Credit Card': ['₹500 cashback on ₹5,000 spend in the first month', '5X points once yearly spend crosses ₹4 lakh', 'Fuel surcharge waiver up to ₹3,000 a year'],
  'HSBC Live+ Credit Card': ['₹1,000 cashback on ₹20,000 spend in the first 30 days', '4 domestic lounge visits a year', 'Annual fee waived on ₹2 lakh yearly spend'],
+ 'HSBC Premier Credit Card': ['20,000 bonus points once you start using the card', 'Forex markup of just 0.99%', 'Unlimited lounge access in India and abroad, with 8 guest visits', '1% fuel surcharge waiver on ₹400 to ₹4,000', 'International travel insurance for lost luggage and delays', 'Buy one, get one movie tickets on BookMyShow and District'],
  'HSBC Taj Credit Card': ['Taj InnerCircle Platinum membership and free stays at Taj hotels', 'Unlimited international lounge access', 'Buy one, get one movie tickets twice a month'],
  'HSBC TravelOne Credit Card': ['₹1,000 cashback and a ₹3,000 hotel voucher on ₹10,000 spend in 30 days', '6 domestic and 4 international lounge visits a year', '4 golf rounds and 12 lessons a year', 'Buy one, get one movie tickets twice a month'],
  # BOBCARD
@@ -115,6 +119,9 @@ PERKS = {
 }
 # Minimum income where a listing gives one for the card.
 INCOME = {
+ 'HSBC Taj Credit Card': 'Age 25 to 75, Indian citizens only',
+ 'HSBC Premier Credit Card': 'HSBC Premier customers only, with ₹50 lakh average quarterly balance, or ₹3 lakh net monthly salary credited to HSBC, or an HSBC home loan of ₹1.15 crore',
+ 'ICICI Bank Emeralde Private Metal Credit Card': 'By invitation', 'IDFC FIRST Private Credit Card': 'By invitation', 'Axis Bank Burgundy Private Credit Card': 'By invitation',
  'HDFC Bank INFINIA Credit Card': 'By invitation',
  'SBI Card ELITE': '₹60,000 a month', 'Air India SBI Signature Credit Card': '₹60,000 a month', 'Etihad Guest SBI Card': '₹40,000 a month',
  'SBI Card PRIME': '₹32,000 a month', 'SimplyCLICK SBI Card': '₹20,000 a month', 'SimplySAVE UPI SBI Card': '₹20,000 a month',
@@ -132,7 +139,7 @@ ELIG = {
  'idfc-first-bank': ['Age 18 or older', 'Salaried or self-employed'],
  'yes-bank': ['Age 21 to 60', 'Salaried or self-employed with a stable income'],
  'standard-chartered': ['Age 18 to 65', 'Living in a city where the bank issues cards', 'A regular monthly income'],
- 'hsbc': ['Age 18 to 65 (Taj card: 25 to 75)', 'Living in a city where the bank issues cards'],
+ 'hsbc': ['Age 18 to 65', 'Living in a city where the bank issues cards'],
  'bank-of-baroda': ['Age 18 to 65'],
 }
 
@@ -144,6 +151,7 @@ _AMEX = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airwa
 _SBIT = ['Air India Maharaja Club', 'Air Canada Aeroplan', 'Cathay Asia Miles', 'Qantas Frequent Flyer', 'Emirates Skywards', 'Turkish Airlines Miles&Smiles', 'United MileagePlus', 'Accor ALL', 'Club ITC']
 _KOTAK = ['Air India Maharaja Club', 'Accor ALL', 'Air Canada Aeroplan', 'Qatar Airways Privilege Club', 'United MileagePlus', 'Marriott Bonvoy']
 TRANSFER = {
+ 'Axis Bank Burgundy Private Credit Card': ('EDGE Reward Points', _AXIS, 'Points move at 5 to 4, the best rate on any Axis card.'),
  'HDFC Bank INFINIA Credit Card': ('HDFC reward points', _HDFC, 'Up to 1.5 lakh points a month across transfers and SmartBuy redemptions.'),
  'HDFC Bank Diners Club Black Credit Card': ('HDFC reward points', _HDFC, ''),
  'HDFC Bank Diners Club Black Metal Edition': ('HDFC reward points', _HDFC, ''),
@@ -156,7 +164,7 @@ TRANSFER = {
  'Axis Bank Privilege Credit Card': ('EDGE Reward Points', _AXIS, 'Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit.'),
  'Axis Bank Rewards Credit Card': ('EDGE Reward Points', _AXIS, 'Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit.'),
  'HSBC TravelOne Credit Card': ('HSBC reward points', _HSBC, 'Most partners at 1:1.'),
- 'HSBC Premier Credit Card': ('HSBC reward points', _HSBC, ''),
+ 'HSBC Premier Credit Card': ('HSBC reward points', _HSBC, 'Most partners at 1:1. Points never expire.'),
  'American Express Membership Rewards Credit Card': ('Membership Rewards points', _AMEX, ''),
  'American Express Platinum Travel Credit Card': ('Membership Rewards points', _AMEX, ''),
  'American Express Platinum Reserve Credit Card': ('Membership Rewards points', _AMEX, ''),
@@ -184,6 +192,12 @@ DIRECT = [
 
 # Field corrections checked against more than one listing (2026-12-16).
 PATCH = {
+ 'HSBC Premier Credit Card': {'joiningFee': 12000, 'annualFee': 20000, 'feeWaiver': 'Renewal fee waived while you remain a qualifying HSBC Premier customer',
+   'forexMarkupPct': 0.99, 'lounge': 'Unlimited domestic and international lounge access, plus 8 international guest visits a year', 'baseRewardPct': 3,
+   'rewards': '3 reward points per ₹100, and points move 1:1 to airline and hotel partners',
+   'rewardBullets': ['3 reward points per ₹100 on all spends', 'Up to 12X points on hotels, flights and car rentals booked through HSBC Travel with Points', 'Points move 1:1 to airline and hotel partners and never expire', 'Insurance, utilities and education earn the base rate, on up to ₹1 lakh a month'],
+   'features': {'rewards': 0.95, 'travel': 0.95, 'premium': 1, 'insurance': 0.8, 'education': 0.8, 'bills': 0.6, 'welcome': 0.7}},
+ 'IDFC FIRST Private Credit Card': {'baseRewardPct': 1.67},
  'HDFC Bank Regalia Gold Credit Card': {'forexMarkupPct': 2, 'lounge': 'Up to 3 domestic visits a quarter after ₹60,000 spend in the previous quarter, plus Priority Pass visits abroad',
    'baseReward': '5 points per ₹200, including insurance, utilities and education (insurance capped at 2,000 points a month)',
    'features': {'online': 0.8, 'rewards': 0.8, 'insurance': 0.6, 'education': 0.6, 'bills': 0.6, 'travel': 0.6},
