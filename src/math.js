@@ -161,3 +161,41 @@ export function lakhLabel(lakh) {
   if (lakh < 1) return `₹${Math.round(lakh * 100000).toLocaleString('en-IN')}`;
   return lakh >= 100 ? `₹${lakh / 100} crore` : `₹${lakh} lakh`;
 }
+
+// Credit card balance paid down month by month. Interest is charged at the monthly rate on the balance,
+// GST is added on that interest (not itself charged interest), and payFor(due) gives each month's payment.
+// Returns null when the payment never covers the month's interest and GST.
+export function cardPayoff(balance, monthlyRatePct, gstPct, payFor, maxMonths = 600) {
+  const r = monthlyRatePct / 100;
+  const g = gstPct / 100;
+  let bal = balance;
+  let interest = 0;
+  let gst = 0;
+  let paid = 0;
+  let months = 0;
+  while (bal > 0.5 && months < maxMonths) {
+    const i = bal * r;
+    const t = i * g;
+    const due = bal + i + t;
+    const pay = Math.min(due, payFor(due));
+    if (pay <= i + t && pay < due) return null;
+    interest += i;
+    gst += t;
+    paid += pay;
+    bal = due - pay;
+    months += 1;
+  }
+  return months >= maxMonths && bal > 0.5 ? null : { months, interest, gst, paid };
+}
+
+// Minimum amount due: a share of what is due, but never less than the floor (or the whole bill if smaller).
+export const minimumDue = (due, pct, floor) => Math.min(due, Math.max(floor, (due * pct) / 100));
+
+// Yearly value of a card on a monthly spend, after the annual fee with GST (unless the spend waives it).
+export function cardValue(monthlySpend, rewardPct, annualFee, waiverSpend, gstPct) {
+  const yearly = monthlySpend * 12;
+  const earned = (yearly * rewardPct) / 100;
+  const waived = waiverSpend > 0 && yearly >= waiverSpend;
+  const fee = waived ? 0 : annualFee * (1 + gstPct / 100);
+  return { earned, fee, waived, net: earned - fee, breakEvenMonthly: rewardPct > 0 ? (annualFee * (1 + gstPct / 100)) / ((12 * rewardPct) / 100) : null };
+}
