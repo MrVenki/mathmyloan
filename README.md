@@ -40,7 +40,9 @@ A rate is published only if it has an official `https` source URL, a `retrievedO
 - **Email**: repository secrets `SMTP_USER`, `SMTP_PASS`, `MAIL_TO` (and optionally `SMTP_HOST`, default smtp.gmail.com, and `SMTP_PORT`, default 465). With Gmail, `SMTP_PASS` is an app password (Google Account → Security → 2-Step Verification → App passwords). For local runs put the same keys in a `.env` file (git-ignored).
 
 ## Credit cards (`data/cards.json`)
-The site leads with credit cards. Card pages follow the same accuracy rule as loan rates: a card is shown only with an official `https` `sourceUrl` (the issuer's own fee or card page), a `retrievedOn` date within `maxAgeDays`, numeric fees, and no `review` flag.
+The site leads with credit cards. A card is shown only with an `https` `sourceUrl`, a `retrievedOn` date within `maxAgeDays`, and no `review` flag. `sourceType` is `official` (the issuer's own page, the default) or `comparison` (BankBazaar or CardTrail, used only where the issuer's page can't be read; needs `sourceName`). Every card page says which. Fees may be `null` ("Not stated") but must be present. Loan rates stay official-only.
+
+Most cards are generated from `scripts/cards/rows/*.py` by `python3 scripts/cards/build_cards.py` (it keeps hand-entered official cards and replaces the generated ones, marked `"generated": true`). Optional fields: `rewardBullets`, `exclusions` (+ `exclusionsSource`), `officialUrl`, `note` (eligibility), `status` (e.g. applications paused), `extraSource`. Card pages show a review built from these facts: pros, cons, reward bullets and exclusions (the card's own list when known, otherwise a labelled list of commonly excluded spends).
 
 `issuers` lists card issuers (`slug`, `name`, `short`; a slug that matches a bank in `banks.json` reuses its logo). Each entry in `cards`:
 
@@ -51,9 +53,9 @@ The site leads with credit cards. Card pages follow the same accuracy rule as lo
  "lounge": "text", "highlights": ["..."], "applyUrl": "https://...", "sourceUrl": "https://...", "retrievedOn": "2026-12-16"}
 ```
 
-`features` (optional) feeds the card finder: a strength from 0 to 1 for `cashback`, `rewards`, `online`, `dining`, `travel`, `fuel`, `movies`, `bills`, `easy` (first card, e.g. FD-backed) and `welcome`. "No annual fee", "low forex markup" and lounge access are worked out from the card's own numbers. Scoring lives in `src/finder.js` and is mirrored in `src/client.js`.
+`features` (optional) feeds the card finder: a strength from 0 to 1 for `cashback`, `rewards`, `online`, `dining`, `travel`, `fuel`, `movies`, `bills`, `easy` (first card, e.g. FD-backed), `welcome`, `upi`, `rail`, `premium`, `insurance`, `education` and `govt`. The finder groups its 18 priorities into Save money, Everyday spends, Travel and Big payments. "No annual fee", "low forex markup" and lounge access are worked out from the card's own numbers. Scoring lives in `src/finder.js` and is mirrored in `src/client.js`.
 
-Card pages: `/credit-cards/card-finder/` (pick up to 5 priorities, cards ranked by match, plus static "best for" lists), `/credit-cards/compare/` (up to 3 cards side by side; `#c=slug1,slug2` preselects). Site search: the header box and `/search/` read `search-index.json` (every indexed page except EMI-amount and bank-vs-bank pages).
+Card pages: `/credit-cards/card-finder/` (pick up to 5 priorities, cards ranked by match, plus static "best for" lists), `/credit-cards/compare/` (at most 3 cards, each picked by bank then card; `#c=slug1,slug2` preselects; the table is drawn from `/cards-data.json`), `/credit-cards/banks/` and `/credit-cards/{issuer}/` (every card of one bank). Long card lists have a search box and bank, fee and type filters. Site search: the header box and `/search/` read `search-index.json` (every indexed page except EMI-amount and bank-vs-bank pages).
 
 Look and feel: the indiapropertytalk palette (saffron `#E8650A`, navy `#1A3A5C`, teal `#00897B`), Plus Jakarta Sans headings and Inter body text.
 

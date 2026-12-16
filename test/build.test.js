@@ -31,7 +31,7 @@ test('build produces the keyword-target pages with no broken values', () => {
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
   for (const file of walk(dist('')).filter((f) => f.endsWith('.html'))) {
     const html = fs.readFileSync(file, 'utf8');
-    assert.ok(!/NaN|undefined|\[object Object\]|Infinity/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `bad value in ${file}`);
+    assert.ok(!/NaN|undefined|\[object Object\]|(?<!Neu )Infinity/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `bad value in ${file}`);
     assert.ok(/<title>[^<]{10,}<\/title>/.test(html), `missing title in ${file}`);
   }
 

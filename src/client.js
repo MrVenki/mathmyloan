@@ -839,14 +839,21 @@
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
 
+  // ---------- card data (shared by the finder and compare) ----------
+  var cardsWait = {};
+  function loadCards(src) {
+    if (!cardsWait[src]) cardsWait[src] = fetch(src).then(function (r) { return r.json(); }).catch(function () { return { cards: [], priorities: [] }; });
+    return cardsWait[src];
+  }
+
   // ---------- card finder ----------
   // Mirrors strength() and scoreCard() in src/finder.js.
-  var CARDS = (function () { var el = document.getElementById('cards-data'); try { return el ? JSON.parse(el.textContent) : []; } catch (e) { return []; } })();
   var WEIGHTS = [5, 4, 3, 2, 1];
   function strength(c, k) {
     var f = c.features || {};
     if (k === 'nofee') {
       if (c.joiningFee === 0 && c.annualFee === 0) return 1;
+      if (c.annualFee == null) return 0.1;
       if (c.waiverSpend != null && c.waiverSpend <= 150000) return 0.5;
       if (c.annualFee <= 500) return 0.4;
       return 0.1;
@@ -865,14 +872,17 @@
     picks.forEach(function (k, i) { max += WEIGHTS[i]; got += WEIGHTS[i] * strength(c, k); });
     return max ? Math.round(got / max * 100) : 0;
   }
+  var feeSum = function (c) { return c.joiningFee == null || c.annualFee == null ? 1e9 : c.joiningFee + c.annualFee; };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
-  var feeTxt = function (n) { return n === 0 ? 'Free' : inr(n); };
+  var feeTxt = function (n) { return n == null ? 'Not stated' : n === 0 ? 'Free' : inr(n); };
   document.querySelectorAll('[data-finder]').forEach(function (box) {
+    var CARDS = [];
     var chips = [].slice.call(box.querySelectorAll('.fd-chip'));
-    var label = {}; chips.forEach(function (b) { label[b.getAttribute('data-p')] = $('.fd-l', b).textContent; });
+    var label = {}, notes = {};
+    chips.forEach(function (b) { var k = b.getAttribute('data-p'); label[k] = $('.fd-l', b).textContent; if (b.getAttribute('data-note')) notes[k] = b.getAttribute('data-note'); });
     var picks = [];
     try { var saved = JSON.parse(sessionStorage.getItem('fd-picks') || '[]'); if (Array.isArray(saved)) picks = saved.filter(function (k) { return label[k]; }).slice(0, 5); } catch (e) {}
-    var out = $('.fd-results', box), order = $('.fd-order', box), reset = $('[data-reset]', box);
+    var out = $('.fd-results', box), order = $('.fd-order', box), reset = $('[data-reset]', box), noteEl = $('.fd-note', box);
     var cmpUrl = box.getAttribute('data-compare');
     function render() {
       chips.forEach(function (b) {
@@ -883,11 +893,14 @@
       });
       reset.hidden = !picks.length;
       try { sessionStorage.setItem('fd-picks', JSON.stringify(picks)); } catch (e) {}
+      var ns = picks.filter(function (k) { return notes[k]; }).map(function (k) { return notes[k]; });
+      noteEl.hidden = !ns.length; noteEl.textContent = ns.join(' ');
       if (!picks.length) { order.textContent = 'Pick your first priority.'; out.innerHTML = ''; return; }
       order.innerHTML = picks.map(function (k, i) { return '<b>' + (i + 1) + '.</b> ' + esc(label[k]); }).join(' &nbsp; ') +
         (picks.length < 5 ? ' <span class="small">· pick ' + (5 - picks.length) + ' more, or see your matches below</span>' : '');
+      if (!CARDS.length) { out.innerHTML = '<li class="small">Loading cards…</li>'; return; }
       var ranked = CARDS.map(function (c) { return { c: c, s: score(c, picks) }; })
-        .sort(function (a, b) { return b.s - a.s || (a.c.annualFee + a.c.joiningFee) - (b.c.annualFee + b.c.joiningFee); })
+        .sort(function (a, b) { return b.s - a.s || (a.c.src === 'Issuer site' ? 0 : 1) - (b.c.src === 'Issuer site' ? 0 : 1) || feeSum(a.c) - feeSum(b.c); })
         .slice(0, 5);
       out.innerHTML = ranked.map(function (x, i) {
         var c = x.c;
@@ -898,8 +911,9 @@
           '<div class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></div></div>' +
           '<div class="fd-fees"><span>Joining <b>' + feeTxt(c.joiningFee) + '</b></span><span>Annual <b>' + feeTxt(c.annualFee) + '</b></span>' + (c.forexMarkupPct != null ? '<span>Forex <b>' + c.forexMarkupPct + '%</b></span>' : '') + '</div>' +
           (hits.length ? '<p class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok">✓ ' + esc(label[k]) + '</span>'; }).join(' ') + '</p>' : '') +
-          (c.rewards ? '<p class="fd-perk">' + esc(c.rewards) + '</p>' : '') +
-          '<p class="fd-links"><a href="' + c.url + '">Fees and details</a>' + (cmpUrl ? '<a href="' + cmpUrl + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',') + '">Compare top 3</a>' : '') + '</p>' +
+          (c.rewards[0] ? '<p class="fd-perk">' + esc(c.rewards[0]) + '</p>' : '') +
+          (c.status ? '<p class="fd-perk warn">' + esc(c.status) + '</p>' : '') +
+          '<p class="fd-links"><a href="' + c.url + '">Review and fees</a>' + (cmpUrl ? '<a href="' + cmpUrl + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',') + '">Compare top 3</a>' : '') + '<span class="small">' + esc(c.src === 'Issuer site' ? 'From the issuer\'s site' : 'From ' + c.src) + '</span></p>' +
           '</div></li>';
       }).join('');
     }
@@ -912,27 +926,86 @@
     });
     reset.addEventListener('click', function () { picks = []; render(); chips[0].focus(); });
     render();
+    loadCards(box.getAttribute('data-src')).then(function (d) { CARDS = d.cards || []; render(); });
   });
 
-  // ---------- compare cards ----------
+  // ---------- compare cards (at most 3) ----------
   document.querySelectorAll('[data-cmp-pick]').forEach(function (pick) {
-    var table = $('[data-cmp]'), sels = [].slice.call(pick.querySelectorAll('select'));
-    var all = [].slice.call(table.querySelectorAll('thead [data-c]')).map(function (th) { return th.getAttribute('data-c'); });
-    function fromHash() { var m = /c=([^&]+)/.exec(location.hash); return m ? decodeURIComponent(m[1]).split(',').filter(function (s) { return all.indexOf(s) >= 0; }) : []; }
+    var table = $('[data-cmp]'), sels = [].slice.call(pick.querySelectorAll('select[data-slot]'));
+    var banks = [].slice.call(pick.querySelectorAll('select[data-bank-of]'));
+    var full = sels.map(function (s) { return s.innerHTML; });
+    var BY = {}, PRI = [];
+    function fromHash() { var m = /c=([^&]+)/.exec(location.hash); return m ? decodeURIComponent(m[1]).split(',').filter(function (s) { return BY[s]; }).slice(0, 3) : []; }
+    function goodFor(c) { return PRI.filter(function (p) { return strength(c, p.key) >= 0.6; }).map(function (p) { return '<span class="pill">' + esc(p.short) + '</span>'; }).join(' ') || '—'; }
+    var ROWS = [
+      ['Bank', function (c) { return esc(c.issuerName); }],
+      ['Joining fee', function (c) { return feeTxt(c.joiningFee); }],
+      ['Annual fee', function (c) { return feeTxt(c.annualFee); }],
+      ['Fee waiver', function (c) { return c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—'; }],
+      ['Rewards', function (c) { return c.rewards.map(esc).join('<br>') || '—'; }],
+      ['Forex markup', function (c) { return c.forexMarkupPct != null ? c.forexMarkupPct + '%' : '—'; }],
+      ['Lounge access', function (c) { return c.lounge ? esc(c.lounge) : '—'; }],
+      ['Interest on unpaid balance', function (c) { return c.interestMonthlyPct != null ? c.interestMonthlyPct + '% a month' : '—'; }],
+      ['Good for', goodFor],
+      ['Source', function (c) { return esc(c.src === 'Issuer site' ? 'From the issuer\'s site' : 'From ' + c.src); }],
+    ];
     function show() {
-      var chosen = sels.map(function (s) { return s.value; }).filter(Boolean);
-      var on = chosen.length ? chosen : all;
-      [].forEach.call(table.querySelectorAll('[data-c]'), function (el) { el.hidden = on.indexOf(el.getAttribute('data-c')) < 0; });
-      // Show the columns in the order picked.
-      [].forEach.call(table.rows, function (tr) { chosen.forEach(function (slug) { var cell = tr.querySelector('[data-c="' + slug + '"]'); if (cell) tr.appendChild(cell); }); });
-      table.classList.toggle('few', chosen.length > 0);
+      var chosen = sels.map(function (s) { return s.value; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });
+      var list = chosen.map(function (s) { return BY[s]; });
+      if (!list.length) { table.innerHTML = '<tbody><tr><td class="small">Choose a card above to start.</td></tr></tbody>'; }
+      else table.innerHTML = '<thead><tr><th scope="col">Card</th>' + list.map(function (c) { return '<th scope="col">' + avatar(c.short, c.issuer) + '<a href="' + c.url + '">' + esc(c.name) + '</a>' + (c.status ? '<span class="small warn">' + esc(c.status) + '</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        ROWS.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + list.map(function (c) { return '<td>' + r[1](c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
       try { history.replaceState(null, '', chosen.length ? '#c=' + chosen.join(',') : location.pathname); } catch (e) {}
     }
-    var start = fromHash();
-    if (start.length === 1) { start = start.concat(all.filter(function (s) { return s !== start[0]; }).slice(0, 1)); }
-    if (!start.length) start = all.slice(0, 2);
-    sels.forEach(function (s, i) { s.value = start[i] || ''; s.addEventListener('change', show); });
-    show();
+    function filterSlot(i) {
+      var b = banks[i].value, keep = sels[i].value;
+      sels[i].innerHTML = full[i];
+      if (b) [].slice.call(sels[i].querySelectorAll('optgroup')).forEach(function (g) { if (g.getAttribute('data-bank') !== b) g.remove(); });
+      sels[i].value = keep && BY[keep] && (!b || BY[keep].issuer === b) ? keep : '';
+    }
+    loadCards(pick.getAttribute('data-src')).then(function (d) {
+      (d.cards || []).forEach(function (c) { BY[c.slug] = c; });
+      PRI = d.priorities || [];
+      if (!Object.keys(BY).length) return;
+      var start = fromHash();
+      if (!start.length) start = sels.map(function (s) { return s.value; }).filter(Boolean);
+      if (!start.length) start = [].slice.call(table.querySelectorAll('thead a')).map(function (a) { var m = /\/([^/]+)\/$/.exec(a.getAttribute('href')); return m ? m[1] : ''; }).filter(function (s) { return BY[s]; });
+      sels.forEach(function (s, i) {
+        s.value = start[i] || '';
+        if (s.value) banks[i].value = BY[s.value].issuer;
+        s.addEventListener('change', function () { if (s.value && !banks[i].value) banks[i].value = BY[s.value].issuer; show(); });
+        banks[i].addEventListener('change', function () { filterSlot(i); show(); if (banks[i].value) s.focus(); });
+      });
+      show();
+    });
+  });
+
+  // ---------- card list filters ----------
+  document.querySelectorAll('[data-cbrowse]').forEach(function (box) {
+    var bar = $('.cb-bar', box), items = [].slice.call(box.querySelectorAll('.ccard')), more = $('[data-cb-more]', box), count = $('.cb-count', box);
+    var q = $('[data-cb-q]', box), bank = $('[data-cb-bank]', box), fee = $('[data-cb-fee]', box), cat = $('[data-cb-cat]', box);
+    var STEP = 24, limit = STEP;
+    bar.hidden = false;
+    function run(reset) {
+      if (reset) limit = STEP;
+      var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
+      var b = bank ? bank.value : '', f = fee.value, k = cat ? cat.value : '';
+      var match = items.filter(function (el) {
+        var name = el.getAttribute('data-name'), fv = Number(el.getAttribute('data-fee'));
+        if (b && el.getAttribute('data-bank') !== b) return false;
+        if (f !== '' && (fv < 0 || fv > Number(f))) return false;
+        if (k && (' ' + el.getAttribute('data-cats') + ' ').indexOf(' ' + k + ' ') < 0) return false;
+        return words.every(function (w) { return name.indexOf(w) >= 0; });
+      });
+      items.forEach(function (el) { el.hidden = true; });
+      match.slice(0, limit).forEach(function (el) { el.hidden = false; });
+      count.textContent = match.length === items.length ? 'Showing ' + Math.min(limit, match.length) + ' of ' + items.length + ' cards, lowest fees first' : match.length + ' card' + (match.length === 1 ? '' : 's') + ' match' + (match.length === 1 ? 'es' : '');
+      more.hidden = match.length <= limit;
+      more.textContent = 'Show ' + Math.min(STEP, match.length - limit) + ' more of ' + (match.length - limit) + ' cards';
+    }
+    [q, bank, fee, cat].forEach(function (el) { if (el) el.addEventListener(el === q ? 'input' : 'change', function () { run(true); }); });
+    more.addEventListener('click', function () { limit += STEP; run(false); });
+    run(true);
   });
 
   // ---------- site search ----------
