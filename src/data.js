@@ -1,3 +1,4 @@
+import { FEATURE_KEYS } from './finder.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -60,6 +61,7 @@ export function publishableCard(c, maxAgeDays, now = Date.now()) {
   if (c.waiverSpend != null && (!Number.isFinite(c.waiverSpend) || c.waiverSpend < 0)) reasons.push('bad waiverSpend');
   if (c.applyUrl != null && !/^https:\/\//.test(c.applyUrl)) reasons.push('applyUrl must be https');
   if ((c.categories ?? []).some((x) => !CARD_CATEGORIES.includes(x))) reasons.push('unknown category');
+  for (const [k, v] of Object.entries(c.features ?? {})) if (!FEATURE_KEYS.includes(k) || !Number.isFinite(v) || v < 0 || v > 1) reasons.push(`bad feature ${k}`);
   if (c.review) reasons.push('held for review');
   return { ok: reasons.length === 0, reasons };
 }

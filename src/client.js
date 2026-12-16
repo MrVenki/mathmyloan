@@ -386,9 +386,9 @@
   var lakhS = function (n) { var t = function (x) { return String(+x.toFixed(2)); }; return n >= 1e7 ? '₹' + t(n / 1e7) + ' cr' : n >= 1e5 ? '₹' + t(n / 1e5) + ' lakh' : inr(n); };
   function plDonut(svg, P, I, e) {
     var tot = P + I, c = 2 * Math.PI * 78, p = tot ? P / tot : 1;
-    svg.innerHTML = '<circle cx="100" cy="100" r="78" fill="none" stroke="#f2b632" stroke-width="22"/>' +
-      '<circle cx="100" cy="100" r="78" fill="none" stroke="#112551" stroke-width="22" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
-      '<text x="100" y="95" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="' + (e >= 1e6 ? 22 : 27) + '" font-weight="700" fill="#112551">' + inr(e) + '</text>' +
+    svg.innerHTML = '<circle cx="100" cy="100" r="78" fill="none" stroke="#E8650A" stroke-width="22"/>' +
+      '<circle cx="100" cy="100" r="78" fill="none" stroke="#1A3A5C" stroke-width="22" stroke-dasharray="' + (c * p).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 100 100)"/>' +
+      '<text x="100" y="95" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="' + (e >= 1e6 ? 22 : 27) + '" font-weight="700" fill="#1A3A5C">' + inr(e) + '</text>' +
       '<text x="100" y="117" text-anchor="middle" font-size="12" fill="#475569">EMI per month</text>' +
       '<text x="100" y="137" text-anchor="middle" font-size="11" fill="#64748b">Interest ' + Math.round((1 - p) * 100) + '% of total</text>';
   }
@@ -404,12 +404,12 @@
     var n = ys.length, slot = cw / n, bw = Math.max(3, Math.min(34, slot * 0.68)), every = Math.ceil(n / (narrow ? 5 : 10));
     ys.forEach(function (v, j) {
       var x = l + slot * j + (slot - bw) / 2, hp = ch * v.principal / top, hi = ch * v.interest / top, base = t + ch;
-      out += '<rect x="' + x.toFixed(1) + '" y="' + (base - hp).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hp.toFixed(1) + '" fill="#112551"/>' +
-        '<rect x="' + x.toFixed(1) + '" y="' + (base - hp - hi).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hi.toFixed(1) + '" fill="#f2b632"/>';
+      out += '<rect x="' + x.toFixed(1) + '" y="' + (base - hp).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hp.toFixed(1) + '" fill="#1A3A5C"/>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + (base - hp - hi).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + hi.toFixed(1) + '" fill="#E8650A"/>';
       if (j % every === 0 || j === n - 1) out += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="11" fill="#64748b">' + v.year + '</text>';
     });
     // Highlight band for the hovered year, drawn behind the bars.
-    svg.innerHTML = '<rect data-hl x="0" y="' + t + '" width="0" height="' + ch + '" fill="#112551" opacity="0" rx="4"/>' + out;
+    svg.innerHTML = '<rect data-hl x="0" y="' + t + '" width="0" height="' + ch + '" fill="#1A3A5C" opacity="0" rx="4"/>' + out;
     svg._g = { ys: ys, W: W, l: l, slot: slot, t: t, ch: ch, top: top };
   }
   // Hover (or tap) a bar to see that year's figures.
@@ -425,8 +425,8 @@
       var v = g.ys[j], total = v.principal + v.interest;
       hl.setAttribute('x', (g.l + g.slot * j).toFixed(1)); hl.setAttribute('width', g.slot.toFixed(1)); hl.setAttribute('opacity', '.07');
       tip.innerHTML = '<b>' + v.year + (v.months < 12 ? ' · ' + v.months + ' month' + (v.months > 1 ? 's' : '') : '') + '</b>' +
-        '<span><span><i style="background:#112551"></i>Principal</span>' + inr(v.principal) + '</span>' +
-        '<span><span><i style="background:#f2b632"></i>Interest</span>' + inr(v.interest) + '</span>' +
+        '<span><span><i style="background:#1A3A5C"></i>Principal</span>' + inr(v.principal) + '</span>' +
+        '<span><span><i style="background:#E8650A"></i>Interest</span>' + inr(v.interest) + '</span>' +
         '<span class="t"><span>Total paid</span>' + inr(total) + '</span>' +
         '<span><span>Balance left</span>' + inr(v.balance) + '</span>';
       var wr = wrap.getBoundingClientRect(), cx = (g.l + g.slot * (j + 0.5)) / k + (r.left - wr.left), barTop = (g.t + g.ch - g.ch * total / g.top) / k + (r.top - wr.top);
@@ -838,4 +838,163 @@
   if (location.hash === '#callback' && openCallback()) {
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
+
+  // ---------- card finder ----------
+  // Mirrors strength() and scoreCard() in src/finder.js.
+  var CARDS = (function () { var el = document.getElementById('cards-data'); try { return el ? JSON.parse(el.textContent) : []; } catch (e) { return []; } })();
+  var WEIGHTS = [5, 4, 3, 2, 1];
+  function strength(c, k) {
+    var f = c.features || {};
+    if (k === 'nofee') {
+      if (c.joiningFee === 0 && c.annualFee === 0) return 1;
+      if (c.waiverSpend != null && c.waiverSpend <= 150000) return 0.5;
+      if (c.annualFee <= 500) return 0.4;
+      return 0.1;
+    }
+    if (k === 'forex') {
+      if (c.forexMarkupPct == null) return 0;
+      if (c.forexMarkupPct === 0) return 1;
+      if (c.forexMarkupPct <= 2) return 0.7;
+      return 0.1;
+    }
+    if (k === 'travel') return Math.max(f.travel || 0, c.lounge ? 0.6 : 0);
+    return f[k] || 0;
+  }
+  function score(c, picks) {
+    var got = 0, max = 0;
+    picks.forEach(function (k, i) { max += WEIGHTS[i]; got += WEIGHTS[i] * strength(c, k); });
+    return max ? Math.round(got / max * 100) : 0;
+  }
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
+  var feeTxt = function (n) { return n === 0 ? 'Free' : inr(n); };
+  document.querySelectorAll('[data-finder]').forEach(function (box) {
+    var chips = [].slice.call(box.querySelectorAll('.fd-chip'));
+    var label = {}; chips.forEach(function (b) { label[b.getAttribute('data-p')] = $('.fd-l', b).textContent; });
+    var picks = [];
+    try { var saved = JSON.parse(sessionStorage.getItem('fd-picks') || '[]'); if (Array.isArray(saved)) picks = saved.filter(function (k) { return label[k]; }).slice(0, 5); } catch (e) {}
+    var out = $('.fd-results', box), order = $('.fd-order', box), reset = $('[data-reset]', box);
+    var cmpUrl = box.getAttribute('data-compare');
+    function render() {
+      chips.forEach(function (b) {
+        var i = picks.indexOf(b.getAttribute('data-p'));
+        b.setAttribute('aria-pressed', String(i >= 0));
+        $('.fd-n', b).textContent = i >= 0 ? String(i + 1) : '';
+        b.disabled = i < 0 && picks.length >= 5;
+      });
+      reset.hidden = !picks.length;
+      try { sessionStorage.setItem('fd-picks', JSON.stringify(picks)); } catch (e) {}
+      if (!picks.length) { order.textContent = 'Pick your first priority.'; out.innerHTML = ''; return; }
+      order.innerHTML = picks.map(function (k, i) { return '<b>' + (i + 1) + '.</b> ' + esc(label[k]); }).join(' &nbsp; ') +
+        (picks.length < 5 ? ' <span class="small">· pick ' + (5 - picks.length) + ' more, or see your matches below</span>' : '');
+      var ranked = CARDS.map(function (c) { return { c: c, s: score(c, picks) }; })
+        .sort(function (a, b) { return b.s - a.s || (a.c.annualFee + a.c.joiningFee) - (b.c.annualFee + b.c.joiningFee); })
+        .slice(0, 5);
+      out.innerHTML = ranked.map(function (x, i) {
+        var c = x.c;
+        var hits = picks.filter(function (k) { return strength(c, k) >= 0.5; });
+        return '<li class="fd-card">' +
+          '<div class="fd-rank">' + (i + 1) + '</div>' +
+          '<div class="fd-main"><div class="fd-top">' + avatar(c.short, c.issuer) + '<div><a class="fd-name" href="' + c.url + '">' + esc(c.name) + '</a><span class="small">' + esc(c.issuerName) + '</span></div>' +
+          '<div class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></div></div>' +
+          '<div class="fd-fees"><span>Joining <b>' + feeTxt(c.joiningFee) + '</b></span><span>Annual <b>' + feeTxt(c.annualFee) + '</b></span>' + (c.forexMarkupPct != null ? '<span>Forex <b>' + c.forexMarkupPct + '%</b></span>' : '') + '</div>' +
+          (hits.length ? '<p class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok">✓ ' + esc(label[k]) + '</span>'; }).join(' ') + '</p>' : '') +
+          (c.rewards ? '<p class="fd-perk">' + esc(c.rewards) + '</p>' : '') +
+          '<p class="fd-links"><a href="' + c.url + '">Fees and details</a>' + (cmpUrl ? '<a href="' + cmpUrl + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',') + '">Compare top 3</a>' : '') + '</p>' +
+          '</div></li>';
+      }).join('');
+    }
+    chips.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-p'), i = picks.indexOf(k);
+        if (i >= 0) picks.splice(i, 1); else if (picks.length < 5) picks.push(k);
+        render();
+      });
+    });
+    reset.addEventListener('click', function () { picks = []; render(); chips[0].focus(); });
+    render();
+  });
+
+  // ---------- compare cards ----------
+  document.querySelectorAll('[data-cmp-pick]').forEach(function (pick) {
+    var table = $('[data-cmp]'), sels = [].slice.call(pick.querySelectorAll('select'));
+    var all = [].slice.call(table.querySelectorAll('thead [data-c]')).map(function (th) { return th.getAttribute('data-c'); });
+    function fromHash() { var m = /c=([^&]+)/.exec(location.hash); return m ? decodeURIComponent(m[1]).split(',').filter(function (s) { return all.indexOf(s) >= 0; }) : []; }
+    function show() {
+      var chosen = sels.map(function (s) { return s.value; }).filter(Boolean);
+      var on = chosen.length ? chosen : all;
+      [].forEach.call(table.querySelectorAll('[data-c]'), function (el) { el.hidden = on.indexOf(el.getAttribute('data-c')) < 0; });
+      // Show the columns in the order picked.
+      [].forEach.call(table.rows, function (tr) { chosen.forEach(function (slug) { var cell = tr.querySelector('[data-c="' + slug + '"]'); if (cell) tr.appendChild(cell); }); });
+      table.classList.toggle('few', chosen.length > 0);
+      try { history.replaceState(null, '', chosen.length ? '#c=' + chosen.join(',') : location.pathname); } catch (e) {}
+    }
+    var start = fromHash();
+    if (start.length === 1) { start = start.concat(all.filter(function (s) { return s !== start[0]; }).slice(0, 1)); }
+    if (!start.length) start = all.slice(0, 2);
+    sels.forEach(function (s, i) { s.value = start[i] || ''; s.addEventListener('change', show); });
+    show();
+  });
+
+  // ---------- site search ----------
+  var searchIdx = null, searchWait = null;
+  function loadIndex() {
+    if (searchIdx) return Promise.resolve(searchIdx);
+    if (!searchWait) {
+      var base = (document.querySelector('a.brand') || {}).getAttribute ? document.querySelector('a.brand').getAttribute('href').replace(/\/$/, '') : '';
+      searchWait = fetch(base + '/search-index.json').then(function (r) { return r.json(); }).then(function (d) { searchIdx = d; return d; }).catch(function () { searchIdx = []; return []; });
+    }
+    return searchWait;
+  }
+  var SYN = { lifetime: 'free', ltf: 'lifetime free', cc: 'credit card', hl: 'home loan', pl: 'personal loan', emi: 'emi', forex: 'forex', lounge: 'lounge' };
+  function find(q, n) {
+    var words = q.toLowerCase().replace(/[^a-z0-9₹%. ]+/g, ' ').split(/\s+/).filter(Boolean);
+    if (!words.length || !searchIdx) return [];
+    words = words.concat(words.map(function (w) { return SYN[w] || ''; }).filter(Boolean).join(' ').split(' ').filter(Boolean));
+    return searchIdx.map(function (p) {
+      var t = p.t.toLowerCase(), d = (p.d || '').toLowerCase(), s = 0;
+      words.forEach(function (w) { if (t.indexOf(w) >= 0) s += 3; else if (d.indexOf(w) >= 0) s += 1; });
+      if (t.indexOf(q.toLowerCase()) >= 0) s += 5;
+      if (/credit-card/.test(p.u)) s += 0.5;
+      return { p: p, s: s - p.t.length / 400 };
+    }).filter(function (x) { return x.s >= 1; }).sort(function (a, b) { return b.s - a.s; }).slice(0, n).map(function (x) { return x.p; });
+  }
+  document.querySelectorAll('form[data-search]').forEach(function (form) {
+    var inp = $('input[type=search]', form), list = $('.hs-list', form), page = form.hasAttribute('data-search-page');
+    var results = page ? $('.search-results') : null;
+    function draw() {
+      var q = inp.value.trim();
+      loadIndex().then(function () {
+        var hits = find(q, page ? 30 : 7);
+        if (page) {
+          results.innerHTML = q ? (hits.length ? hits.map(function (p) { return '<li><a href="' + p.u + '">' + esc(p.t) + '</a><span class="small">' + esc(p.d) + '</span></li>'; }).join('') : '<li>No pages match “' + esc(q) + '”. Try fewer words, or a bank or card name.</li>') : '';
+          return;
+        }
+        if (!list) return;
+        list.innerHTML = hits.map(function (p) { return '<a role="option" href="' + p.u + '">' + esc(p.t) + '</a>'; }).join('');
+        list.hidden = !q || !hits.length;
+      });
+    }
+    inp.addEventListener('input', draw);
+    inp.addEventListener('focus', loadIndex);
+    inp.addEventListener('keydown', function (ev) {
+      if (!list || list.hidden) return;
+      var opts = [].slice.call(list.querySelectorAll('a'));
+      if (ev.key === 'ArrowDown' && opts.length) { ev.preventDefault(); opts[0].focus(); }
+      if (ev.key === 'Escape') list.hidden = true;
+    });
+    if (list) {
+      list.addEventListener('keydown', function (ev) {
+        var opts = [].slice.call(list.querySelectorAll('a')), i = opts.indexOf(document.activeElement);
+        if (ev.key === 'ArrowDown' && i < opts.length - 1) { ev.preventDefault(); opts[i + 1].focus(); }
+        if (ev.key === 'ArrowUp') { ev.preventDefault(); (i > 0 ? opts[i - 1] : inp).focus(); }
+        if (ev.key === 'Escape') { list.hidden = true; inp.focus(); }
+      });
+      document.addEventListener('click', function (ev) { if (!form.contains(ev.target)) list.hidden = true; });
+    }
+    if (page) {
+      var q0 = new URLSearchParams(location.search).get('q');
+      if (q0) { inp.value = q0; draw(); }
+      form.addEventListener('submit', function (ev) { ev.preventDefault(); try { history.replaceState(null, '', '?q=' + encodeURIComponent(inp.value.trim())); } catch (e) {} draw(); });
+    }
+  });
 })();

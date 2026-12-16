@@ -196,3 +196,24 @@ test('card value nets the fee with GST unless the spend waives it', () => {
   assert.equal(cardValue(30_000, 1, 500, 300_000, 18).fee, 0);
   assert.ok(Math.abs(cardValue(30_000, 1, 500, 0, 18).breakEvenMonthly - 590 / 0.12) < 1e-9);
 });
+
+import { scoreCard, strength, bestFor, PRIORITY_KEYS } from '../src/finder.js';
+
+test('card finder weights the first priority most and scores out of 100', () => {
+  const free = { name: 'Free', joiningFee: 0, annualFee: 0, forexMarkupPct: 3.5, features: { cashback: 0.2 } };
+  const travel = { name: 'Travel', joiningFee: 999, annualFee: 999, forexMarkupPct: 0, lounge: '2 a year', features: { cashback: 1 } };
+  assert.equal(scoreCard(free, ['nofee']), 100);
+  assert.ok(scoreCard(free, ['nofee', 'forex']) > scoreCard(travel, ['nofee', 'forex']));
+  assert.ok(scoreCard(travel, ['forex', 'nofee']) > scoreCard(free, ['forex', 'nofee']));
+  assert.equal(strength(travel, 'travel'), 0.6);
+  assert.deepEqual(bestFor([free, travel], 'cashback').map((c) => c.name), ['Travel']);
+  assert.equal(scoreCard(free, []), 0);
+  assert.equal(PRIORITY_KEYS.length, 12);
+});
+
+test('cards with unknown or out-of-range finder features are not published', () => {
+  const card = { slug: 'x-card', name: 'X Card', issuer: 'hdfc-bank', joiningFee: 500, annualFee: 500, sourceUrl: 'https://bank.example/x', retrievedOn: '2026-11-01' };
+  assert.ok(publishableCard({ ...card, features: { cashback: 1 } }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, features: { magic: 1 } }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, features: { cashback: 2 } }, 90, NOW).ok);
+});

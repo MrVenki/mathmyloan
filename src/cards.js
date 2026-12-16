@@ -2,9 +2,12 @@
 // Card facts come only from data/cards.json, and each card is published only with an official
 // source and a fresh check date (see publishableCard in src/data.js).
 import { CARD_CATEGORIES } from './data.js';
+import { PRIORITIES, strength, bestFor, cardsForClient } from './finder.js';
 
 export const CARD_HUB = '/credit-cards/';
 export const CARD_GUIDE = '/credit-cards/how-credit-card-interest-works/';
+export const CARD_FINDER = '/credit-cards/card-finder/';
+export const CARD_COMPARE = '/credit-cards/compare/';
 
 export const CARD_TOOLS = [
   { url: '/credit-card-interest-calculator/', name: 'Credit card interest calculator', short: 'Interest calculator', q: 'What will my unpaid balance cost?', desc: 'Interest and GST on a balance you carry to next month, and what it adds up to over a year.' },
@@ -48,8 +51,8 @@ export function cardSite(h) {
 
   // Menu entries for the header.
   const navMenu = () =>
-    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#112551;--cd:#f2b632" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_HUB)}">All credit cards</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t) => `<a href="${href(t.url)}">${esc(t.name)}</a>`).join('')}</div></details>`;
-  const footerLinks = () => [[CARD_HUB, 'Compare credit cards'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
+    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">Compare cards side by side</a><a href="${href(CARD_HUB)}">All credit cards</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t) => `<a href="${href(t.url)}">${esc(t.name)}</a>`).join('')}</div></details>`;
+  const footerLinks = () => [[CARD_FINDER, 'Credit card finder'], [CARD_COMPARE, 'Compare cards side by side'], [CARD_HUB, 'All credit cards'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
 
   // One card in a list.
   const cardRow = (c) => `<a class="ccard" href="${href(cardUrl(c))}">
@@ -72,6 +75,21 @@ ${c.rewards ? `<span class="cc-perk">${esc(c.rewards)}</span>` : ''}
 </div><p class="small">From the <a rel="noopener" href="${RBI_URL}">RBI Master Direction on credit and debit cards</a>. Read the full rules there.</p>`;
 
   const calcNote = '<p class="note-line">Use the monthly interest rate and minimum due rule printed on your card statement or the issuer\'s fee page. The defaults are examples only.</p>';
+
+  // ---------- card finder ----------
+  const picon = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg>`;
+  const cardsJson = () => `<script type="application/json" id="cards-data">${JSON.stringify(cardsForClient(cards, cardUrl, href)).replace(/</g, '\\u003c')}</script>`;
+  const finderWidget = ({ heading = 'h2' } = {}) => cards.length ? `<div class="finder" data-finder data-compare="${href(CARD_COMPARE)}">
+<div class="fd-head"><span class="fd-k">Card finder</span><${heading} class="fd-h">What matters most to you?</${heading}><p class="fd-sub">Tap up to <b>5 priorities</b>, most important first. We rank ${cards.length} cards on how well they match.</p></div>
+<div class="fd-chips" role="group" aria-label="Your priorities">${PRIORITIES.map((p) => `<button type="button" class="fd-chip" data-p="${p.key}" aria-pressed="false"><span class="fd-n" aria-hidden="true"></span>${picon(p)}<span class="fd-l">${esc(p.label)}</span></button>`).join('')}</div>
+<div class="fd-bar"><p class="fd-order" aria-live="polite">Pick your first priority.</p><button type="button" class="fd-reset" data-reset hidden>Start again</button></div>
+<ol class="fd-results" aria-live="polite"></ol>
+<noscript><p class="small">The finder needs JavaScript. Every card is listed below and on the <a href="${href(CARD_HUB)}">credit cards page</a>.</p></noscript>
+</div>${cardsJson()}` : '';
+
+  // Static "best for" lists (crawlable, and the no-script version of the finder).
+  const bestForBlocks = () => PRIORITIES.map((p) => [p, bestFor(cards, p.key, 3)]).filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>Best for ${esc(p.label.toLowerCase())}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small"> · ${c.annualFee ? `${fee(c.annualFee)} a year` : 'no annual fee'}${c.forexMarkupPct != null && p.key === 'forex' ? ` · ${c.forexMarkupPct}% forex markup` : ''}${p.key === 'travel' && c.lounge ? ` · ${esc(c.lounge)}` : ''}</span></li>`).join('')}</ol></section>`).join('\n');
+  const goodFor = (c) => PRIORITIES.filter((p) => strength(c, p.key) >= 0.6);
 
   // ---------- calculators ----------
   const interestWidget = () => `<div class="card" data-ccint>
@@ -96,7 +114,7 @@ ${c.rewards ? `<span class="cc-perk">${esc(c.rewards)}</span>` : ''}
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: tool.short, url: tool.url }],
       jsonld: [faqLd(qa), { '@context': 'https://schema.org', '@type': 'WebApplication', name: tool.name, url: cfg.siteUrl + tool.url, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } }],
       updated: today,
-      body: `<div class="h1row"><span class="ltile big" style="--c:#112551;--t:#fdf3d0">${svg(TOOL_ICONS[CARD_TOOLS.indexOf(tool)])}</span><h1>${esc(h1)}</h1></div>
+      body: `<div class="h1row"><span class="ltile big" style="--c:#C4520A;--t:#FFF0E5">${svg(TOOL_ICONS[CARD_TOOLS.indexOf(tool)])}</span><h1>${esc(h1)}</h1></div>
 <p class="lead">${lead}</p>
 ${widget}
 ${calcNote}
@@ -224,11 +242,12 @@ ${toolChips('')}`,
     crumbs: [{ name: 'Credit cards', url: CARD_HUB }],
     jsonld: [faqLd(hubQa), ...(cards.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byFee(cards).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }] : [])],
     updated: latest ?? today,
-    body: `<div class="h1row"><span class="ltile big" style="--c:#112551;--t:#fdf3d0">${svg(CARD_ICON)}</span><h1>Compare credit cards in India</h1></div>
+    body: `<div class="h1row"><span class="ltile big" style="--c:#C4520A;--t:#FFF0E5">${svg(CARD_ICON)}</span><h1>Compare credit cards in India</h1></div>
 <p class="lead">Fees and rewards from each issuer's own website, with the date we checked. Then see what a card really costs or earns with your own numbers.</p>
-${liveCats.length ? `<p class="chips">${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)} (${inCat(k).length})</a>`).join('')}</p>` : ''}
+${liveCats.length ? `<p class="chips">${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)} (${inCat(k).length})</a>`).join('')}<a href="${href(CARD_COMPARE)}">Compare side by side</a></p>` : ''}
+${finderWidget()}
 ${cards.length
-  ? `<h2>All cards we have checked</h2>${cardList(cards)}`
+  ? `<h2>All cards we have checked</h2>${cardList(cards)}<h2>Best cards for each priority</h2><div class="bf-grid">${bestForBlocks()}</div>`
   : `<div class="answer"><p class="k">Card listings</p><p>We are checking card fees and rewards on each issuer's own website, and cards will appear here as they are verified. Meanwhile, the calculators below work with the numbers on your own card statement.</p></div>`}
 <h2>Credit card calculators</h2>
 ${toolCards()}
@@ -284,25 +303,90 @@ ${trust(list)}`,
 <p class="meta-line"><span>Checked ${esc(fmtDate(c.retrievedOn))}</span><span>From ${esc(c.issuerInfo.name)}'s official site</span></p>
 <div class="scroll"><table class="kv"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
 ${(c.highlights ?? []).length ? `<h2>Highlights</h2><ul>${c.highlights.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-${c.applyUrl ? `<p><a class="btn-lg primary" rel="nofollow noopener" href="${esc(c.applyUrl)}">See the card on ${esc(c.issuerInfo.short)}'s site</a></p>` : ''}
+${goodFor(c).length ? `<p class="goodfor"><span class="small">Good for</span> ${goodFor(c).map((p) => `<span class="pill">${esc(p.label)}</span>`).join(' ')}</p>` : ''}
+<p class="ctas"><a class="btn-lg primary" rel="nofollow noopener" href="${esc(c.applyUrl ?? c.sourceUrl)}">See the card on ${esc(c.issuerInfo.short)}'s site</a><a class="btn-lg ghost" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
 <h2>Is it worth it for you?</h2>
 <p>Enter your monthly spending to see the yearly value of this card after its fee.</p>
 ${rewardsWidget(c)}
 <h2>Frequently asked questions</h2>
 ${faqHtml(qa)}
+<p class="note-line">Weighing it up against other cards? The <a href="${href(CARD_FINDER)}">card finder</a> ranks every card we list by your own top priorities.</p>
 ${c.categories.length ? `<h2>Similar cards</h2><p class="chips">${c.categories.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)}</a>`).join('')}</p>` : ''}
 ${trust([c])}`,
+    }));
+  }
+
+  // ---------- finder page ----------
+  if (cards.length) {
+    const finderQa = [
+      ['How does the card finder rank cards?', 'Your first priority counts five times, the second four times, down to one for the fifth. Each card gets a match score from what its issuer\'s own page says about fees, cashback, rewards, lounges, forex markup and other benefits.'],
+      ['Is the top match the best card for me?', 'It is the closest match to what you picked. Before you apply, check the fees and terms on the issuer\'s site and work out the value on your own spending with the rewards calculator.'],
+      ['Do you get paid for showing these cards?', 'No issuer pays for its position in the finder. Cards are ranked only by how they match your priorities.'],
+    ];
+    add(`${CARD_FINDER.slice(1)}index.html`, () => layout({
+      title: titledGuide('Credit Card Finder: Match Cards to Your Top 5 Priorities'),
+      desc: `Pick what matters most, like no annual fee, cashback, lounges or low forex markup, and see which of ${cards.length} credit cards in India match best. Fees from issuers' own sites.`,
+      url: CARD_FINDER,
+      crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: 'Card finder', url: CARD_FINDER }],
+      jsonld: [faqLd(finderQa), { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Credit card finder', url: cfg.siteUrl + CARD_FINDER, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } }],
+      updated: latest,
+      body: `<h1>Find the credit card that fits you</h1>
+<p class="lead">Choose up to five things you want from a card, in order. Cards that do best on your top priorities rise to the top.</p>
+${finderWidget()}
+<h2>Best cards for each priority</h2>
+<p class="sub">From the ${cards.length} cards we have checked on issuers' own websites.</p>
+<div class="bf-grid">${bestForBlocks()}</div>
+<h2>Frequently asked questions</h2>
+${faqHtml(finderQa)}
+${trust(cards)}`,
+    }));
+
+    // ---------- compare page ----------
+    const cmpRows = [
+      ['Issuer', (c) => esc(c.issuerInfo.name)],
+      ['Joining fee', (c) => fee(c.joiningFee)],
+      ['Annual fee', (c) => fee(c.annualFee)],
+      ['Fee waiver', (c) => (c.feeWaiver ? esc(c.feeWaiver) : c.annualFee ? '—' : 'Not needed')],
+      ['Rewards', (c) => esc(c.rewards ?? '—')],
+      ['Value back on spend', (c) => (c.rewardRatePct != null ? `${c.rewardRatePct}%` : '—')],
+      ['Forex markup', (c) => (c.forexMarkupPct != null ? `${c.forexMarkupPct}%` : '—')],
+      ['Lounge access', (c) => esc(c.lounge ?? '—')],
+      ['Interest on unpaid balance', (c) => (c.interestMonthlyPct != null ? `${c.interestMonthlyPct}% a month` : '—')],
+      ['Good for', (c) => goodFor(c).map((p) => `<span class="pill">${esc(p.short)}</span>`).join(' ') || '—'],
+      ['Checked', (c) => `<a rel="nofollow noopener" href="${esc(c.sourceUrl)}">${esc(fmtDate(c.retrievedOn))}</a>`],
+    ];
+    const cmpQa = [
+      ['How do I compare two credit cards?', 'Line up the joining and annual fees, the spend needed to waive the fee, what each card gives back where you spend most, and the forex markup if you travel. Then work out the yearly value on your own spending.'],
+      ['Which matters more, the annual fee or the rewards?', 'Both. A card with a fee can be the better deal if its rewards on your spending are worth more than the fee plus GST, or if you will spend enough to get the fee waived.'],
+    ];
+    const ordered = byFee(cards);
+    add(`${CARD_COMPARE.slice(1)}index.html`, () => layout({
+      title: titledGuide('Compare Credit Cards Side by Side: Fees, Rewards, Forex'),
+      desc: `Put up to 3 credit cards side by side: joining and annual fees, fee waivers, rewards, forex markup, lounges and interest, all checked on issuers' own sites.`,
+      url: CARD_COMPARE,
+      crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: 'Compare', url: CARD_COMPARE }],
+      jsonld: [faqLd(cmpQa)],
+      updated: latest,
+      body: `<h1>Compare credit cards side by side</h1>
+<p class="lead">Choose up to three cards. The table shows every fee and benefit as stated on each issuer's own site.</p>
+<div class="cmp-pick" data-cmp-pick>${[0, 1, 2].map((i) => `<label><span class="small">Card ${i + 1}</span><select data-slot="${i}"><option value="">${i === 2 ? 'Add a third card (optional)' : 'Choose a card'}</option>${ordered.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}</select></label>`).join('')}</div>
+<div class="scroll cmp-wrap"><table class="cmp" data-cmp><thead><tr><th scope="col">Card</th>${ordered.map((c) => `<th scope="col" data-c="${c.slug}">${avatar(c.issuerInfo.short, c.issuer)}<a href="${href(cardUrl(c))}">${esc(c.name)}</a></th>`).join('')}</tr></thead>
+<tbody>${cmpRows.map(([k, f]) => `<tr><th scope="row">${k}</th>${ordered.map((c) => `<td data-c="${c.slug}">${f(c)}</td>`).join('')}</tr>`).join('\n')}</tbody></table></div>
+<p class="note-line">Not sure where to start? Use the <a href="${href(CARD_FINDER)}">card finder</a> to rank cards by your own priorities.</p>
+<h2>Frequently asked questions</h2>
+${faqHtml(cmpQa)}
+${trust(cards)}`,
     }));
   }
 
   // Home page block: card categories (or the hub while no card is verified yet) and the calculators.
   const homeTiles = () =>
     liveCats.length
-      ? `<div class="grid">${liveCats.map((k) => `<a class="rcard" href="${href(catUrl(k))}"><span class="k"><span class="ltile sm" style="--c:#112551;--t:#fdf3d0">${svg(CARD_ICON)}</span>${esc(CATEGORY_INFO[k].short)}</span><span class="v">${inCat(k).length}</span><span class="s">${esc(CATEGORY_INFO[k].blurb)}</span><span class="go">Compare ${esc(CATEGORY_INFO[k].name.toLowerCase())}</span></a>`).join('\n')}</div>`
+      ? `<div class="grid">${liveCats.map((k) => `<a class="rcard" href="${href(catUrl(k))}"><span class="k"><span class="ltile sm" style="--c:#C4520A;--t:#FFF0E5">${svg(CARD_ICON)}</span>${esc(CATEGORY_INFO[k].short)}</span><span class="v">${inCat(k).length}</span><span class="s">${esc(CATEGORY_INFO[k].blurb)}</span><span class="go">Compare ${esc(CATEGORY_INFO[k].name.toLowerCase())}</span></a>`).join('\n')}</div>`
       : '';
 
   return {
-    navMenu, footerLinks, toolCards, homeTiles, rights, interestWidget, minWidget, cards, liveCats, cardList,
+    navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList,
     writeAll: () => { for (const [rel, render] of pagesList) write(rel, render()); },
   };
 }
