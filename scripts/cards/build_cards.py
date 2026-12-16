@@ -144,6 +144,7 @@ def enrich(c, extra=None):
         if m and c.get('forexMarkupPct') is None: c['forexMarkupPct'] = float(m.group(1))
     elig = list(ELIG.get(c['issuer'], []))
     inc = INCOME.get(name)
+    if inc and inc.startswith('Age'): elig = [x for x in elig if not x.startswith('Age')]
     if inc: elig.append(inc if re.match(r'(HSBC|Age|By invitation)', inc) and inc != 'By invitation' else f'Minimum income: {inc}' if inc != 'By invitation' else 'By invitation only')
     if f.get('easy', 0) >= 0.9: elig.append('A fixed deposit with the bank, which secures the card')
     if extra.get('note'): elig.append(extra['note'])
