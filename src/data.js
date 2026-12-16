@@ -41,3 +41,53 @@ export function loadData(cfg, now = Date.now()) {
   }
   return { loans, banks, products };
 }
+
+// Credit card categories. "lifetime-free" is also given automatically to any card with no joining or annual fee.
+export const CARD_CATEGORIES = ['lifetime-free', 'cashback', 'rewards', 'travel', 'fuel', 'shopping', 'premium'];
+
+// A credit card is published under the same rule as a loan rate: an official https source, a fresh
+// check date, real numbers for the fees, and not held back for review.
+export function publishableCard(c, maxAgeDays, now = Date.now()) {
+  const reasons = [];
+  if (!/^[a-z0-9-]+$/.test(c.slug ?? '')) reasons.push('bad slug');
+  if (!c.name) reasons.push('no name');
+  if (!/^https:\/\//.test(c.sourceUrl ?? '')) reasons.push('no https source');
+  const t = Date.parse(c.retrievedOn ?? '');
+  if (Number.isNaN(t)) reasons.push('no check date');
+  else if (now - t > maxAgeDays * DAY) reasons.push(`older than ${maxAgeDays} days`);
+  for (const k of ['joiningFee', 'annualFee']) if (!Number.isFinite(c[k]) || c[k] < 0 || c[k] > 200000) reasons.push(`bad ${k}`);
+  for (const k of ['interestMonthlyPct', 'forexMarkupPct', 'rewardRatePct']) if (c[k] != null && (!Number.isFinite(c[k]) || c[k] < 0 || c[k] > 10)) reasons.push(`bad ${k}`);
+  if (c.waiverSpend != null && (!Number.isFinite(c.waiverSpend) || c.waiverSpend < 0)) reasons.push('bad waiverSpend');
+  if (c.applyUrl != null && !/^https:\/\//.test(c.applyUrl)) reasons.push('applyUrl must be https');
+  if ((c.categories ?? []).some((x) => !CARD_CATEGORIES.includes(x))) reasons.push('unknown category');
+  if (c.review) reasons.push('held for review');
+  return { ok: reasons.length === 0, reasons };
+}
+
+export function loadCards(cfg, now = Date.now()) {
+  let raw;
+  try {
+    raw = readJson('data/cards.json');
+  } catch {
+    return { issuers: [], cards: [] };
+  }
+  const issuers = raw.issuers ?? [];
+  const bySlug = new Map(issuers.map((i) => [i.slug, i]));
+  const cards = [];
+  for (const c of raw.cards ?? []) {
+    const issuer = bySlug.get(c.issuer);
+    if (!issuer) {
+      console.warn(`[data] skipping card with unknown issuer: ${c.issuer} / ${c.slug}`);
+      continue;
+    }
+    const v = publishableCard(c, cfg.maxAgeDays, now);
+    if (!v.ok) {
+      console.warn(`[data] hidden card ${c.issuer} ${c.slug}: ${v.reasons.join(', ')}`);
+      continue;
+    }
+    const cats = new Set(c.categories ?? []);
+    if (c.joiningFee === 0 && c.annualFee === 0) cats.add('lifetime-free');
+    cards.push({ ...c, categories: CARD_CATEGORIES.filter((x) => cats.has(x)), issuerInfo: issuer });
+  }
+  return { issuers, cards };
+}

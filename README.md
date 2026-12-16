@@ -39,6 +39,20 @@ A rate is published only if it has an official `https` source URL, a `retrievedO
 - **Admin sign-in**: a GitHub fine-grained token for this repository with *Contents: read and write* and *Actions: read and write* (GitHub → Settings → Developer settings → Fine-grained tokens). The token stays in your browser.
 - **Email**: repository secrets `SMTP_USER`, `SMTP_PASS`, `MAIL_TO` (and optionally `SMTP_HOST`, default smtp.gmail.com, and `SMTP_PORT`, default 465). With Gmail, `SMTP_PASS` is an app password (Google Account → Security → 2-Step Verification → App passwords). For local runs put the same keys in a `.env` file (git-ignored).
 
+## Credit cards (`data/cards.json`)
+The site leads with credit cards. Card pages follow the same accuracy rule as loan rates: a card is shown only with an official `https` `sourceUrl` (the issuer's own fee or card page), a `retrievedOn` date within `maxAgeDays`, numeric fees, and no `review` flag.
+
+`issuers` lists card issuers (`slug`, `name`, `short`; a slug that matches a bank in `banks.json` reuses its logo). Each entry in `cards`:
+
+```json
+{"slug": "card-name", "issuer": "hdfc-bank", "name": "Card Name", "categories": ["cashback"],
+ "joiningFee": 500, "annualFee": 500, "feeWaiver": "text from the issuer", "waiverSpend": 100000,
+ "rewards": "one line from the issuer", "rewardRatePct": 1, "interestMonthlyPct": 3.6, "forexMarkupPct": 3.5,
+ "lounge": "text", "highlights": ["..."], "applyUrl": "https://...", "sourceUrl": "https://...", "retrievedOn": "2026-12-16"}
+```
+
+Categories: `lifetime-free` (added automatically when both fees are 0), `cashback`, `rewards`, `travel`, `fuel`, `shopping`, `premium`. Pages: `/credit-cards/` hub, `/credit-cards/{category}/` (only when it has a card), `/credit-cards/{issuer}/{card}/`, four card calculators and a guide on how card interest works. Loan pages keep their addresses and sit under the "Loans" menu.
+
 ## Adding data by hand
 Add an entry to `data/products.json` copied from the bank's official page, with `sourceUrl` and `retrievedOn`, or use the admin Rates tab.
 

@@ -1,0 +1,20 @@
+{
+  "issuers": [
+    {"slug": "sbi-card", "name": "SBI Card", "short": "SBI Card"},
+    {"slug": "hdfc-bank", "name": "HDFC Bank", "short": "HDFC"},
+    {"slug": "icici-bank", "name": "ICICI Bank", "short": "ICICI"},
+    {"slug": "axis-bank", "name": "Axis Bank", "short": "Axis"},
+    {"slug": "kotak-mahindra-bank", "name": "Kotak Mahindra Bank", "short": "Kotak"},
+    {"slug": "idfc-first-bank", "name": "IDFC First Bank", "short": "IDFC First"},
+    {"slug": "indusind-bank", "name": "IndusInd Bank", "short": "IndusInd"},
+    {"slug": "rbl-bank", "name": "RBL Bank", "short": "RBL"},
+    {"slug": "yes-bank", "name": "Yes Bank", "short": "Yes Bank"},
+    {"slug": "bank-of-baroda", "name": "BOBCARD (Bank of Baroda)", "short": "BOBCARD"},
+    {"slug": "american-express", "name": "American Express", "short": "Amex"},
+    {"slug": "au-small-finance-bank", "name": "AU Small Finance Bank", "short": "AU Bank"},
+    {"slug": "federal-bank", "name": "Federal Bank", "short": "Federal"},
+    {"slug": "hsbc", "name": "HSBC India", "short": "HSBC"},
+    {"slug": "standard-chartered", "name": "Standard Chartered", "short": "StanChart"}
+  ],
+  "cards": []
+}

@@ -145,3 +145,54 @@ test('loan against FD lists margins from official pages', () => {
     assert.ok(Number.isFinite(b.margin) && b.margin > 0 && b.margin < 5, `${b.bank} margin`);
   }
 });
+
+import { publishableCard, CARD_CATEGORIES } from '../src/data.js';
+import { cardPayoff, minimumDue, cardValue } from '../src/math.js';
+
+test('only sourced, fresh cards with real fees are published', () => {
+  const card = { slug: 'x-card', name: 'X Card', issuer: 'hdfc-bank', joiningFee: 500, annualFee: 500, sourceUrl: 'https://bank.example/x', retrievedOn: '2026-11-01' };
+  assert.ok(publishableCard(card, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, sourceUrl: 'http://bank.example' }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, retrievedOn: '2026-05-01' }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, annualFee: undefined }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, review: true }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, categories: ['made-up'] }, 90, NOW).ok);
+  assert.ok(publishableCard({ ...card, categories: CARD_CATEGORIES }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, applyUrl: 'http://bank.example' }, 90, NOW).ok);
+});
+
+test('every card in cards.json has a known issuer and passes the shape checks', () => {
+  const raw = JSON.parse(fs.readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8'));
+  const issuers = new Set(raw.issuers.map((i) => i.slug));
+  const seen = new Set();
+  for (const c of raw.cards) {
+    assert.ok(issuers.has(c.issuer), `unknown issuer ${c.issuer}`);
+    assert.ok(!seen.has(`${c.issuer}/${c.slug}`), `duplicate card ${c.slug}`);
+    seen.add(`${c.issuer}/${c.slug}`);
+    const bad = publishableCard(c, 100000, NOW).reasons.filter((r) => !/older than|held for review/.test(r));
+    assert.deepEqual(bad, [], `${c.slug}: ${bad.join(', ')}`);
+  }
+});
+
+test('card payoff: minimum due takes far longer and costs more than a fixed payment', () => {
+  const min = cardPayoff(50_000, 3.5, 18, (due) => minimumDue(due, 5, 200));
+  const fixed = cardPayoff(50_000, 3.5, 18, () => 5000);
+  assert.ok(min && fixed);
+  assert.ok(min.months > fixed.months);
+  assert.ok(min.interest > fixed.interest);
+  assert.ok(Math.abs(min.paid - (50_000 + min.interest + min.gst)) < 1);
+  assert.ok(Math.abs(fixed.gst - fixed.interest * 0.18) < 1e-6);
+  // A payment below the monthly interest never clears the balance.
+  assert.equal(cardPayoff(50_000, 3.5, 18, () => 1000), null);
+  assert.equal(minimumDue(1000, 5, 200), 200);
+  assert.equal(minimumDue(100, 5, 200), 100);
+});
+
+test('card value nets the fee with GST unless the spend waives it', () => {
+  const v = cardValue(30_000, 1, 500, 0, 18);
+  assert.equal(v.earned, 3600);
+  assert.ok(Math.abs(v.fee - 590) < 1e-9);
+  assert.ok(Math.abs(v.net - 3010) < 1e-9);
+  assert.equal(cardValue(30_000, 1, 500, 300_000, 18).fee, 0);
+  assert.ok(Math.abs(cardValue(30_000, 1, 500, 0, 18).breakEvenMonthly - 590 / 0.12) < 1e-9);
+});

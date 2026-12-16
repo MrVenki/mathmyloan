@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { emi, summary, schedule, yearly, loanForEmi, maxEmiFor, balanceTransfer, flatEmi, flatToReducing, ltvFor, maxLoanForValue, stampDuty, calendarYearly, monthLabel, inr, lakhLabel } from './math.js';
-import { ROOT, readJson, loadData } from './data.js';
+import { ROOT, readJson, loadData, loadCards } from './data.js';
+import { cardSite, CARD_HUB, CARD_TOOLS } from './cards.js';
 
 const OUT = path.join(ROOT, 'dist');
 const cfg = readJson('config.json');
 const { loans, banks, products } = loadData(cfg);
+const { cards } = loadCards(cfg);
 const today = new Date().toISOString().slice(0, 10);
 const pages = [];
 
@@ -91,24 +93,25 @@ function withToc(body) {
 const metaLine = (updated) =>
   `<p class="meta-line"><span>Updated ${esc(fmtDate(updated))}</span><span>Rates from official bank websites</span><a href="${href('/about/')}">How we check rates</a></p>`;
 
-// Main menu: the five core loan types, then every other loan page under "More loans" (all links are in the HTML).
+// Main menu: credit cards first; every loan page sits under "Loans" (all links are in the HTML).
 function navLinks() {
-  const core = loans.filter((l) => l.core && l.slug !== 'loan-against-property');
-  const more = loans.filter((l) => !core.includes(l));
-  return `${core.map((l) => `<a href="${href(`/${l.slug}/`)}">${loanIcon(l.slug)}${esc(l.name)}</a>`).join('')}<details class="nav-more"><summary>More loans</summary><div class="nav-menu">${more.map((l) => `<a href="${href(`/${l.slug}/`)}">${loanIcon(l.slug)}${esc(l.name)}</a>`).join('')}<a href="${href(FD_URL)}">${loanIcon('loan-against-fd')}Loan Against FD</a></div></details>`;
+  return `${cardsSite.navMenu()}<details class="nav-more"><summary>Loans</summary><div class="nav-menu">${loans.map((l) => `<a href="${href(`/${l.slug}/`)}">${loanIcon(l.slug)}${esc(l.name)}</a>`).join('')}<a href="${href(FD_URL)}">${loanIcon('loan-against-fd')}Loan Against FD</a><a href="${href('/loan-interest-rates/')}">All loan rates</a></div></details><a href="${href('/calculators/')}">Loan calculators</a>`;
 }
+// Pages in the credit card section (and the home page) get card calls to action instead of the loan call back.
+const isCardPage = (url) => url === '/' || url.startsWith('/credit-card');
 
 function footer() {
   const col = (title, links) => `<div><p class="fh">${esc(title)}</p><ul>${links.map(([u, t, ic]) => `<li><a href="${href(u)}">${ic ? loanIcon(ic) : ''}${esc(t)}</a></li>`).join('')}</ul></div>`;
   return `<footer class="site"><div class="wrap">
 <div class="fgrid">
 <div class="fbrand">${brandLink()}
-<p>Compare loan interest rates from Indian banks, each checked on the bank's own website and dated.</p></div>
+<p>Compare credit cards and loans in India, with every fee and rate checked on the bank's own website and dated.</p></div>
+${col('Credit cards', cardsSite.footerLinks())}
 ${col('Loan rates', [...loans.map((l) => [`/${l.slug}/`, `${l.name} rates`, l.slug]), [FD_URL, 'Loan Against FD rates', 'loan-against-fd'], ['/loan-interest-rates/', 'All bank loan rates']])}
-${col('Calculators', [...TOOLS.map((t) => [t.url, t.name.replace(/^Home loan /, '').replace(/^./, (c) => c.toUpperCase())]), ['/calculators/', 'All calculators']])}
+${col('Loan calculators', [...TOOLS.map((t) => [t.url, t.name.replace(/^Home loan /, '').replace(/^./, (c) => c.toUpperCase())]), ['/calculators/', 'All calculators']])}
 ${col('Company', [['/about/', 'About and how we check rates'], ['/embed/', 'Free calculator for your website'], ['/privacy/', 'Privacy policy']])}
 </div>
-<p class="fine">© ${new Date().getUTCFullYear()} ${esc(cfg.siteName)}. Rates are the starting rates published on each bank's own website on the date shown, and can change without notice. Your rate depends on your credit score, income and the bank's approval. This is not financial advice or a loan offer, and we are not a bank or lender.</p>
+<p class="fine">© ${new Date().getUTCFullYear()} ${esc(cfg.siteName)}. Card fees and loan rates are as published on each issuer's own website on the date shown, and can change without notice. Your rate, limit and approval depend on your credit score, income and the issuer. This is not financial advice or a credit offer, and we are not a bank, card issuer or lender.</p>
 </div></footer>`;
 }
 
@@ -118,6 +121,7 @@ function layout({ title, desc, url, body, crumbs = [], jsonld = [], extraScript 
   const trail = [{ name: 'Home', url: '/' }, ...crumbs];
   // The call-back buttons jump to this page's form, or to the home loan page's form.
   const callbackHref = body.includes('data-lead') ? '#callback' : href('/home-loan/#callback');
+  const cardPage = isCardPage(url);
   const ld = [
     ...jsonld,
     {
@@ -157,18 +161,20 @@ ${ICON_LINKS}
 </head>
 <body>
 <header class="top"><div class="wrap">${brandLink()}
-<nav id="main-nav" aria-label="Main">${navLinks()}<a href="${href('/calculators/')}">Calculators</a><a href="${href('/loan-interest-rates/')}">All rates</a></nav>
-<a class="cta-top" href="${callbackHref}">Free call back</a>
+<nav id="main-nav" aria-label="Main">${navLinks()}</nav>
+${cardPage ? `<a class="cta-top" href="${href(CARD_HUB)}">Compare cards</a>` : `<a class="cta-top" href="${callbackHref}">Free call back</a>`}
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div></header>
 <noscript><style>#main-nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
-${ticker()}
+${cardPage ? '' : ticker()}
 <main>
 ${url === '/' ? '' : `<p class="crumbs">${trail.map((c, i) => (i === trail.length - 1 ? esc(c.name) : `<a href="${href(c.url)}">${esc(c.name)}</a>`)).join(' › ')}</p>`}
 ${body}
 </main>
 ${footer()}
-<div class="mbar"><a href="${href('/home-loan-eligibility-calculator/')}">Eligibility</a><a class="go" href="${callbackHref}">Free call back</a></div>
-${body.includes('data-lead') ? '' : `<template id="callback-tpl">${leadForm({ heading: 'Get a free call back' })}</template>`}
+${cardPage
+  ? `<div class="mbar"><a href="${href(CARD_TOOLS[0].url)}">Card calculators</a><a class="go" href="${href(CARD_HUB)}">Compare cards</a></div>`
+  : `<div class="mbar"><a href="${href('/home-loan-eligibility-calculator/')}">Eligibility</a><a class="go" href="${callbackHref}">Free call back</a></div>`}
+${body.includes('data-lead') || cardPage ? '' : `<template id="callback-tpl">${leadForm({ heading: 'Get a free call back' })}</template>`}
 <script>window.CALC={worker:${JSON.stringify(cfg.workerUrl)}};window.LOGOS=${JSON.stringify(logoMap)};${extraScript}</script>
 <script src="${href('/app.js')}" defer></script>
 </body>
@@ -842,27 +848,61 @@ function homePage() {
     [`How often are the rates updated?`, `An automated check re-reads every bank's official page each day, a person approves any change, and each rate shows the date it was checked.`],
   ].filter(Boolean);
 
+  const cardQa = [
+    ['Which credit card is best for me?', 'The one that gives the most back on your own spending after its annual fee and GST. Our rewards calculator works this out from your monthly spend.'],
+    ['What happens if I pay only the minimum due on my credit card?', 'You avoid a late fee, but the rest of the bill keeps collecting interest at the card\'s monthly rate plus GST. The minimum due calculator shows how long it takes to clear and what it costs.'],
+    ['Where do your card fees and loan rates come from?', 'Only from each bank\'s or issuer\'s own website. Every figure shows the date we checked it and links to its source.'],
+  ];
+  const allQa = [...cardQa, ...qa];
   return layout({
-    title: `Compare Loan Interest Rates and EMI in India | ${cfg.siteName}`,
-    desc: `${cfg.tagline.replace(/\.$/, '')}: compare starting rates from ${new Set(products.map((p) => p.bank)).size} Indian banks, each checked on the bank's own site, and see your real EMI, eligibility and full repayment schedule.`,
+    title: `Credit Cards in India: Compare Fees, Rewards and Interest | ${cfg.siteName}`,
+    desc: `${cfg.tagline.replace(/\.$/, '')}: compare credit cards by fees and rewards, see what interest, minimum due and EMI conversion really cost, and compare loan rates from ${bankCount} Indian banks.`,
     url: '/',
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.siteName, url: `${cfg.siteUrl}/`, logo: `${cfg.siteUrl}/icon-512.png` },
       { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, url: `${cfg.siteUrl}/` },
-      faqLd(qa),
+      faqLd(allQa),
     ],
     extraScript: `window.QUICK=${JSON.stringify(quick).replace(/</g, '\\u003c')};`,
     body: `<section class="hero"><div class="hero-grid">
 <div class="copy">
-<h1>Compare home loan interest rates and see your <em>real EMI</em></h1>
-<p class="lead">${esc(leadBanks(firstList))} side by side. Every number links to the bank's own page, so you always know it is current.</p>
-<div class="ctas"><a class="btn-lg primary" href="${href('/home-loan/')}">Compare all banks</a><a class="btn-lg ghost" href="${href('/home-loan-eligibility-calculator/')}">Check my eligibility</a></div>
+<h1>Credit cards, with <em>the real math</em></h1>
+<p class="lead">Compare cards by what they cost and what they give back, with every fee taken from the issuer's own website. Then see what a balance, the minimum due or an EMI really costs you.</p>
+<div class="ctas"><a class="btn-lg primary" href="${href(CARD_HUB)}">Compare credit cards</a><a class="btn-lg ghost" href="${href(CARD_TOOLS[3].url)}">Is my card's fee worth it?</a></div>
 <div class="hstats">
-${best ? `<div><b>${best.rateFrom.toFixed(2)}%</b><span>Lowest home loan rate (${esc(best.bankInfo.short)})</span></div>` : ''}
-${spread ? `<div><b>${esc(lakhShort(spread))}</b><span>Cheapest vs costliest bank on ${lakhLabel(first.defaultAmountLakh)}</span></div>` : ''}
-<div><b>${bankCount} banks</b><span>Verified ${latest ? esc(monthOf(latest)) : 'this month'}</span></div>
+<div><b>${CARD_TOOLS.length} card calculators</b><span>Interest, minimum due, EMI and rewards</span></div>
+${cardsSite.cards.length ? `<div><b>${cardsSite.cards.length} cards</b><span>Checked on issuers' own sites</span></div>` : ''}
+<div><b>${bankCount} banks</b><span>Loan rates verified ${latest ? esc(monthOf(latest)) : 'this month'}</span></div>
 </div>
 </div>
+<div class="hero-calc"><p class="hc-k">What if I only pay the minimum due?</p>
+${cardsSite.minWidget()}
+</div>
+</div></section>
+
+${cardsSite.cards.length ? `<section class="block">
+<h2>Find a credit card</h2>
+<p class="sub">Every card's fees come from the issuer's own website, with the date we checked.</p>
+${cardsSite.homeTiles() || cardsSite.cardList(cardsSite.cards.slice(0, 6))}
+<p><a class="more" href="${href(CARD_HUB)}">See all ${cardsSite.cards.length} credit cards</a></p>
+</section>` : ''}
+
+<section class="block">
+<h2>Credit card calculators</h2>
+<p class="sub">Use the numbers on your own statement. Free, instant, no sign-up.</p>
+${cardsSite.toolCards()}
+<p><a class="more" href="${href('/credit-cards/how-credit-card-interest-works/')}">How credit card interest works in India</a></p>
+</section>
+
+<section class="block">
+<h2>Know your rights as a cardholder</h2>
+${cardsSite.rights}
+</section>
+
+<section class="block loans-home">
+<h2>Loans: compare starting rates from ${bankCount} banks</h2>
+<p class="sub">From each bank's official website${latest ? `, checked ${esc(new Date(latest).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}` : ''}.</p>
+<div class="loan-quick">
 <div class="card" data-quick>
 <div class="tabs" role="tablist" aria-label="Loan type">${coreVerified
       .map((l, i) => `<button type="button" role="tab" data-loan="${l.slug}" aria-selected="${i === 0}">${loanIcon(l.slug)}${esc(l.name.replace(/ Loan$/, ''))}</button>`)
@@ -877,11 +917,11 @@ ${spread ? `<div><b>${esc(lakhShort(spread))}</b><span>Cheapest vs costliest ban
 <div class="out" aria-live="polite">${rankRowsHtml(firstList, P, Y, 5)}</div>
 <a class="more" href="${href('/home-loan/')}">See all ${firstList.length} banks, fees and prepayment rules</a>
 </div>
-</div></section>
+</div>
+</section>
 
 <section class="block">
-<h2>Lowest starting rates this month</h2>
-<p class="sub">From each bank's official website${latest ? `, checked ${esc(new Date(latest).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}` : ''}.</p>
+<h2>Lowest loan rates this month</h2>
 <div class="grid">
 ${verified
   .map((l) => {
@@ -894,8 +934,7 @@ ${upcoming.map((l) => `<a class="rcard" href="${href(`/${l.slug}-emi-calculator/
 </section>
 
 <section class="block">
-<h2>Calculators that answer real questions</h2>
-<p class="sub">Free, instant, no sign-up.</p>
+<h2>Loan calculators</h2>
 <div class="grid">
 <a class="tcard" href="${href('/home-loan-eligibility-calculator/')}"><span class="ico">${icon('personal-loan')}</span><b>How much loan can I get?</b><span class="d">A ₹1 lakh net salary supports about <strong>${lakhShort(eligibleOn1L)}</strong> at ${rate(r)} over 20 years.</span><span class="go">Eligibility calculator</span></a>
 <a class="tcard" href="${href('/home-loan-prepayment-calculator/')}"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>What if I pay extra?</b><span class="d">₹5,000 more a month on ₹50 lakh saves <strong>${lakhShort(saved5k)}</strong> in interest.</span><span class="go">Prepayment calculator</span></a>
@@ -921,9 +960,9 @@ ${homeList[0] ? `<a class="tcard" href="${href('/home-loan-balance-transfer-calc
 </section>
 
 <section class="block">
-<h2>How we check every rate</h2>
+<h2>How we check every fee and rate</h2>
 <div class="steps">
-<div class="step"><em>1</em><b>Straight from the bank</b><span>We read each bank's official loan page. No third-party figures.</span></div>
+<div class="step"><em>1</em><b>Straight from the bank</b><span>We read each bank's or card issuer's official page. No third-party figures.</span></div>
 <div class="step"><em>2</em><b>Source and date on every number</b><span>Each rate links to the page it came from and shows when we checked it.</span></div>
 <div class="step"><em>3</em><b>Re-checked every day</b><span>Every change is approved by a person before it is shown.</span></div>
 </div>
@@ -933,7 +972,7 @@ ${coreVerified.flatMap((l) => (forLoan(l).length > 1 ? [`<section class="block">
 
 <section class="block faq">
 <h2>Common questions</h2>
-${qa.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+${allQa.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>`,
   });
 }
@@ -1671,8 +1710,11 @@ ${leadForm({ loan: 'loan-against-fd', heading: 'Get a call back about a loan aga
 
 // ---------- build ----------
 
+const cardsSite = cardSite({ layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today });
+
 fs.rmSync(OUT, { recursive: true, force: true });
 write('index.html', homePage());
+cardsSite.writeAll();
 write('about/index.html', aboutPage());
 write('privacy/index.html', privacyPage());
 write('calculators/index.html', calculatorsPage());
@@ -1706,7 +1748,7 @@ for (const loan of loans) {
   }
   for (const [a, b] of pairs(list)) write(`${vsUrl(loan, a, b).slice(1)}index.html`, vsPage(loan, a, b));
 }
-write('404.html', `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page not found | ${esc(cfg.siteName)}</title><p>Page not found. <a href="${href('/')}">Compare loan rates</a> or try the <a href="${href('/calculators/')}">calculators</a>.</p>`);
+write('404.html', `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page not found | ${esc(cfg.siteName)}</title><p>Page not found. <a href="${href(CARD_HUB)}">Compare credit cards</a>, <a href="${href('/loan-interest-rates/')}">compare loan rates</a> or try the <a href="${href('/calculators/')}">calculators</a>.</p>`);
 for (const v of Object.values(logoManifest)) {
   fs.mkdirSync(path.join(OUT, 'logos'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'assets', 'logos', v.file), path.join(OUT, 'logos', v.file));

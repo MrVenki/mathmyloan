@@ -548,6 +548,91 @@
     run();
   });
 
+  // ---- Credit card calculators: same rules as cardPayoff(), minimumDue() and cardValue() in src/math.js ----
+  function cardPayoff(balance, mrate, gstPct, payFor) {
+    var r = mrate / 100, g = gstPct / 100, bal = balance, interest = 0, gst = 0, paid = 0, months = 0;
+    while (bal > 0.5 && months < 600) {
+      var i = bal * r, t = i * g, due = bal + i + t, pay = Math.min(due, payFor(due));
+      if (pay <= i + t && pay < due) return null;
+      interest += i; gst += t; paid += pay; bal = due - pay; months++;
+    }
+    return months >= 600 && bal > 0.5 ? null : { months: months, interest: interest, gst: gst, paid: paid };
+  }
+  var minimumDue = function (due, pct, floor) { return Math.min(due, Math.max(floor, due * pct / 100)); };
+  var pctTxt = function (n) { return (Math.round(n * 100) / 100) + '%'; };
+
+  document.querySelectorAll('[data-ccint]').forEach(function (box) {
+    var out = $('.out', box);
+    function run() {
+      var B = num($('[name=amount]', box)), m = num($('[name=mrate]', box)), g = num($('[name=gst]', box));
+      if (!B) { out.innerHTML = ''; return; }
+      var i = B * m / 100, t = i * g / 100, yearly = (Math.pow(1 + m / 100, 12) - 1) * 100;
+      var year = B * (Math.pow(1 + m / 100 * (1 + g / 100), 12) - 1);
+      out.innerHTML = '<div class="big">' + inr(i + t) + '<span> for one month</span></div>' +
+        '<p>Interest <b>' + inr(i) + '</b> + GST <b>' + inr(t) + '</b> on ' + inr(B) + ' at ' + pctTxt(m) + ' a month.</p>' +
+        '<p class="verdict">' + pctTxt(m) + ' a month compounds to about <b>' + yearly.toFixed(1) + '% a year</b> before GST. Left unpaid for 12 months with no payments, ' + inr(B) + ' would grow by about <b>' + inr(year) + '</b>.</p>';
+    }
+    box.addEventListener('input', run);
+    run();
+  });
+
+  document.querySelectorAll('[data-ccmin]').forEach(function (box) {
+    var out = $('.out', box);
+    function run() {
+      var B = num($('[name=amount]', box)), m = num($('[name=mrate]', box)), g = num($('[name=gst]', box));
+      var pct = num($('[name=minpct]', box)), floor = num($('[name=fees]', box)), fixed = num($('[name=extraM]', box));
+      if (!B) { out.innerHTML = ''; return; }
+      var min = cardPayoff(B, m, g, function (due) { return minimumDue(due, pct, floor); });
+      var fx = fixed ? cardPayoff(B, m, g, function () { return fixed; }) : null;
+      var line = function (label, p) {
+        return p ? '<div class="rank"><span class="nm"><b>' + label + '</b><span class="small">Paid off in ' + span(p.months) + '</span></span><span class="px"><b>' + inr(p.interest + p.gst) + '</b><br><span class="extra">interest + GST</span></span></div>'
+          : '<div class="rank"><span class="nm"><b>' + label + '</b><span class="small">Never clears: the payment does not cover the monthly interest</span></span></div>';
+      };
+      out.innerHTML = (min ? '<div class="big">' + span(min.months) + '<span> to clear by paying only the minimum</span></div>' +
+        '<p>You would pay <b>' + inr(min.interest + min.gst) + '</b> in interest and GST on a ' + inr(B) + ' bill.</p>' : '') +
+        line('Minimum due only', min) + (fixed ? line(inr(fixed) + ' every month', fx) : '') +
+        (min && fx ? '<p class="saving">Paying ' + inr(fixed) + ' a month clears it <b>' + span(min.months - fx.months) + ' sooner</b> and saves <b>' + inr(min.interest + min.gst - fx.interest - fx.gst) + '</b>.</p>' : '') +
+        '<p class="small">Assumes no new spending, fees or late payments.</p>';
+    }
+    box.addEventListener('input', run);
+    run();
+  });
+
+  document.querySelectorAll('[data-ccemi]').forEach(function (box) {
+    var out = $('.out', box);
+    function run() {
+      var P = num($('[name=amount]', box)), rate = num($('[name=rate]', box)), n = Math.round(num($('[name=months]', box)));
+      var fee = num($('[name=fees]', box)), g = num($('[name=gst]', box)), m = num($('[name=mrate]', box));
+      if (!P || !n) { out.innerHTML = ''; return; }
+      var e = emi(P, rate, n / 12), interest = e * n - P, gstI = interest * g / 100, feeG = fee * (1 + g / 100);
+      var cost = interest + gstI + feeG;
+      var rev = cardPayoff(P, m, g, function () { return e; });
+      out.innerHTML = '<div class="calcout"><div><div class="big">' + inr(e) + '<span> EMI for ' + n + ' months</span></div>' +
+        '<p>Interest <b>' + inr(interest) + '</b> · GST on interest <b>' + inr(gstI) + '</b> · Processing fee with GST <b>' + inr(feeG) + '</b></p>' +
+        '<p>Total cost of the EMI plan: <b>' + inr(cost) + '</b></p></div></div>' +
+        (rev ? '<p class="verdict">Paying the same ' + inr(e) + ' a month without converting would take ' + span(rev.months) + ' and cost <b>' + inr(rev.interest + rev.gst) + '</b> in interest and GST at ' + pctTxt(m) + ' a month' +
+          (rev.interest + rev.gst > cost ? ', so the EMI plan saves about <b>' + inr(rev.interest + rev.gst - cost) + '</b>.' : ', so here the EMI plan is not cheaper.') + '</p>'
+          : '<p class="verdict">Paying ' + inr(e) + ' a month would never clear the balance at ' + pctTxt(m) + ' a month, so the EMI plan is far cheaper.</p>');
+    }
+    box.addEventListener('input', run);
+    run();
+  });
+
+  document.querySelectorAll('[data-ccvalue]').forEach(function (box) {
+    var out = $('.out', box);
+    function run() {
+      var S = num($('[name=income]', box)), pct = num($('[name=rpct]', box)), fee = num($('[name=existing]', box));
+      var waiver = num($('[name=outstanding]', box)), g = num($('[name=gst]', box));
+      var yearly = S * 12, earned = yearly * pct / 100, waived = waiver > 0 && yearly >= waiver, cost = waived ? 0 : fee * (1 + g / 100), net = earned - cost;
+      var be = pct > 0 ? fee * (1 + g / 100) / (12 * pct / 100) : 0;
+      out.innerHTML = '<div class="big">' + (net < 0 ? '-' : '') + inr(Math.abs(net)) + '<span> net value a year</span></div>' +
+        '<p>You earn about <b>' + inr(earned) + '</b> a year on ' + inr(yearly) + ' of spending, and pay <b>' + inr(cost) + '</b> in fees' + (waived ? ' (fee waived on your spend)' : fee ? ' including GST' : '') + '.</p>' +
+        (fee && pct > 0 ? '<p class="verdict">The fee pays for itself from about <b>' + inr(be) + ' a month</b> of spending' + (waiver ? ', or is waived from ' + inr(waiver) + ' a year' : '') + '.</p>' : '');
+    }
+    box.addEventListener('input', run);
+    run();
+  });
+
   // ---- "Download PDF report" under every calculator ----
   // Each calculator keeps box._report up to date; pdf.js (loaded on first click) turns it into a PDF file.
   var PDF_BOXES = '[data-calc],[data-elig],[data-bt],[data-flat],[data-stamp]';

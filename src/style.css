@@ -56,7 +56,7 @@ main{max-width:1200px;margin:0 auto;padding:8px 24px 40px}
 @media (max-width:640px){main{padding:8px 16px 8px}}
 footer.site{background:var(--navy);color:#c8d0e0;margin-top:48px}
 footer.site .wrap{padding-top:44px;padding-bottom:28px;font-size:.9rem}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 32px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr;gap:28px 32px}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.fgrid{grid-template-columns:1fr}}
 .fbrand .brand{color:#fff;margin-bottom:10px}
@@ -525,3 +525,20 @@ footer.site svg.li{width:15px;height:15px;margin-right:6px}
 /* Planner loan-type dropdown: the current loan's icon on the left, chevron on the right. */
 select.has-icon{background-image:var(--icon),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23112551' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:11px center,right 12px center;background-size:19px 19px,12px 8px;background-repeat:no-repeat;padding-left:40px!important}
 .lcard span.ltile{display:grid;color:var(--c);font-size:inherit}
+/* Credit cards */
+.hero-calc{flex:1 1 440px;min-width:0}
+.hero-calc .card{margin:0;border-radius:20px;box-shadow:var(--lift);padding:20px}
+.hero-calc .hc-k{margin:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:16px 0}
+.ccard{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fff;transition:box-shadow .15s,transform .15s}
+.ccard:hover{box-shadow:var(--shadow);transform:translateY(-2px);color:var(--ink)}
+.ccard .cc-top{display:flex;gap:12px;align-items:center}
+.ccard .cc-top b{display:block;font-size:1.05rem}
+.ccard .cc-fees{display:flex;gap:18px;flex-wrap:wrap}
+.ccard .cc-fees i{display:block;font-style:normal;font-size:.75rem;color:var(--muted)}
+.ccard .cc-perk{font-size:.9rem;color:var(--muted);line-height:1.5}
+.ccard .cc-tags{display:flex;gap:6px;flex-wrap:wrap}
+.ccard .cc-tags span{font-size:.75rem;font-weight:600;background:var(--accent50);color:var(--accent);border-radius:99px;padding:3px 9px}
+table.kv th{text-align:left;width:40%;font-weight:600}
+table.kv td{text-align:left}
+.loan-quick{max-width:620px}
