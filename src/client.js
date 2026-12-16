@@ -874,7 +874,8 @@
   }
   var feeSum = function (c) { return c.joiningFee == null || c.annualFee == null ? 1e9 : c.joiningFee + c.annualFee; };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
-  var feeTxt = function (n) { return n == null ? 'Not stated' : n === 0 ? 'Free' : inr(n); };
+  var starsHtml = function (r) { return r ? '<span class="rating"><span class="stars" style="--r:' + (r / 5 * 100) + '%" role="img" aria-label="Rated ' + r + ' out of 5"></span><b>' + r.toFixed(1) + '</b><span class="small">/5</span></span>' : ''; };
+  var feeTxt = function (n) { return n == null ? '—' : n === 0 ? 'Free' : inr(n); };
   document.querySelectorAll('[data-finder]').forEach(function (box) {
     var CARDS = [];
     var chips = [].slice.call(box.querySelectorAll('.fd-chip'));
@@ -900,20 +901,20 @@
         (picks.length < 5 ? ' <span class="small">· pick ' + (5 - picks.length) + ' more, or see your matches below</span>' : '');
       if (!CARDS.length) { out.innerHTML = '<li class="small">Loading cards…</li>'; return; }
       var ranked = CARDS.map(function (c) { return { c: c, s: score(c, picks) }; })
-        .sort(function (a, b) { return b.s - a.s || (a.c.src === 'Issuer site' ? 0 : 1) - (b.c.src === 'Issuer site' ? 0 : 1) || feeSum(a.c) - feeSum(b.c); })
+        .sort(function (a, b) { return b.s - a.s || feeSum(a.c) - feeSum(b.c); })
         .slice(0, 5);
       out.innerHTML = ranked.map(function (x, i) {
         var c = x.c;
         var hits = picks.filter(function (k) { return strength(c, k) >= 0.5; });
         return '<li class="fd-card">' +
           '<div class="fd-rank">' + (i + 1) + '</div>' +
-          '<div class="fd-main"><div class="fd-top">' + avatar(c.short, c.issuer) + '<div><a class="fd-name" href="' + c.url + '">' + esc(c.name) + '</a><span class="small">' + esc(c.issuerName) + '</span></div>' +
+          '<div class="fd-main"><div class="fd-top">' + avatar(c.short, c.issuer) + '<div><a class="fd-name" href="' + c.url + '">' + esc(c.name) + '</a><span class="small">' + esc(c.issuerName) + '</span>' + starsHtml(c.rating) + '</div>' +
           '<div class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></div></div>' +
-          '<div class="fd-fees"><span>Joining <b>' + feeTxt(c.joiningFee) + '</b></span><span>Annual <b>' + feeTxt(c.annualFee) + '</b></span>' + (c.forexMarkupPct != null ? '<span>Forex <b>' + c.forexMarkupPct + '%</b></span>' : '') + '</div>' +
+          '<div class="fd-fees">' + (c.joiningFee != null ? '<span>Joining <b>' + feeTxt(c.joiningFee) + '</b></span>' : '') + (c.annualFee != null ? '<span>Annual <b>' + feeTxt(c.annualFee) + '</b></span>' : '') + (c.forexMarkupPct != null ? '<span>Forex <b>' + c.forexMarkupPct + '%</b></span>' : '') + '</div>' +
           (hits.length ? '<p class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok">✓ ' + esc(label[k]) + '</span>'; }).join(' ') + '</p>' : '') +
           (c.rewards[0] ? '<p class="fd-perk">' + esc(c.rewards[0]) + '</p>' : '') +
           (c.status ? '<p class="fd-perk warn">' + esc(c.status) + '</p>' : '') +
-          '<p class="fd-links"><a href="' + c.url + '">Review and fees</a>' + (cmpUrl ? '<a href="' + cmpUrl + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',') + '">Compare top 3</a>' : '') + '<span class="small">' + esc(c.src === 'Issuer site' ? 'From the issuer\'s site' : 'From ' + c.src) + '</span></p>' +
+          '<p class="fd-links"><a href="' + c.url + '">Review and fees</a>' + (cmpUrl ? '<a href="' + cmpUrl + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',') + '">Compare top 3</a>' : '') + '</p>' +
           '</div></li>';
       }).join('');
     }
@@ -938,16 +939,17 @@
     function fromHash() { var m = /c=([^&]+)/.exec(location.hash); return m ? decodeURIComponent(m[1]).split(',').filter(function (s) { return BY[s]; }).slice(0, 3) : []; }
     function goodFor(c) { return PRI.filter(function (p) { return strength(c, p.key) >= 0.6; }).map(function (p) { return '<span class="pill">' + esc(p.short) + '</span>'; }).join(' ') || '—'; }
     var ROWS = [
+      ['Our rating', function (c) { return starsHtml(c.rating); }],
       ['Bank', function (c) { return esc(c.issuerName); }],
       ['Joining fee', function (c) { return feeTxt(c.joiningFee); }],
       ['Annual fee', function (c) { return feeTxt(c.annualFee); }],
       ['Fee waiver', function (c) { return c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—'; }],
       ['Rewards', function (c) { return c.rewards.map(esc).join('<br>') || '—'; }],
+      ['Base reward rate', function (c) { return c.baseReward ? esc(c.baseReward) : '—'; }],
       ['Forex markup', function (c) { return c.forexMarkupPct != null ? c.forexMarkupPct + '%' : '—'; }],
       ['Lounge access', function (c) { return c.lounge ? esc(c.lounge) : '—'; }],
       ['Interest on unpaid balance', function (c) { return c.interestMonthlyPct != null ? c.interestMonthlyPct + '% a month' : '—'; }],
       ['Good for', goodFor],
-      ['Source', function (c) { return esc(c.src === 'Issuer site' ? 'From the issuer\'s site' : 'From ' + c.src); }],
     ];
     function show() {
       var chosen = sels.map(function (s) { return s.value; }).filter(function (v, i, a) { return v && a.indexOf(v) === i; });

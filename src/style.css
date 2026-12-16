@@ -735,3 +735,19 @@ ul.ticks li,ul.crosses li{position:relative;padding-left:26px;line-height:1.5}
 .cmp-slot{display:grid;gap:6px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .cmp-slot select{width:100%}
 .cmp-pick select[data-bank-of]{height:40px;font-size:.88rem;color:var(--muted)}
+
+/* ratings and card details */
+.rating{display:inline-flex;align-items:center;gap:6px;font-size:.9rem}
+.rating b{color:var(--ink)}
+.stars{--r:0%;display:inline-block;position:relative;width:90px;height:18px;background:linear-gradient(90deg,#D4AF37 var(--r),#e5e7eb var(--r));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg%3E%3Cpath id='s' d='M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z'/%3E%3Cuse href='%23s' x='24'/%3E%3Cuse href='%23s' x='48'/%3E%3Cuse href='%23s' x='72'/%3E%3Cuse href='%23s' x='96'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px 18px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 24'%3E%3Cg%3E%3Cpath id='s' d='M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z'/%3E%3Cuse href='%23s' x='24'/%3E%3Cuse href='%23s' x='48'/%3E%3Cuse href='%23s' x='72'/%3E%3Cuse href='%23s' x='96'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px 18px no-repeat}
+.rating.big .stars{width:150px;height:30px;-webkit-mask-size:150px 30px;mask-size:150px 30px}
+.rating.big b{font-size:1.8rem;font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.meta-line a .rating{text-decoration:none}
+.rate-box{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff}
+.rate-parts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rate-parts li{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
+.rate-parts i{display:block;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--teal) var(--w),#eef1f4 var(--w))}
+.rate-how{margin:8px 0 0}
+@media (max-width:640px){.rate-box{grid-template-columns:1fr}}
+.chips.static span{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--navy50);color:var(--navy);font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+.fd-top .rating{display:flex;margin-top:2px}

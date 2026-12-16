@@ -78,19 +78,46 @@ export function bestFor(cards, key, n = 3) {
 export function cardsForClient(cards, cardUrl, href) {
   return cards.map((c) => {
     const o = {
-      slug: c.slug, issuer: c.issuer, name: c.name, issuerName: c.issuerInfo.name, short: c.issuerInfo.short,
+      rating: ratingOf(c), slug: c.slug, issuer: c.issuer, name: c.name, issuerName: c.issuerInfo.name, short: c.issuerInfo.short,
       url: href(cardUrl(c)), joiningFee: c.joiningFee ?? null, annualFee: c.annualFee ?? null, features: c.features ?? {},
       rewards: (c.rewardBullets ?? (c.rewards ? [c.rewards] : [])).slice(0, 4),
-      src: c.sourceType === 'official' ? 'Issuer site' : c.sourceName,
     };
     if (c.waiverSpend != null) o.waiverSpend = c.waiverSpend;
     if (c.feeWaiver) o.feeWaiver = c.feeWaiver;
     if (c.forexMarkupPct != null) o.forexMarkupPct = c.forexMarkupPct;
     if (c.lounge) o.lounge = c.lounge;
+    if (c.baseReward) o.baseReward = c.baseReward;
     if (c.interestMonthlyPct != null) o.interestMonthlyPct = c.interestMonthlyPct;
     if (c.rewardRatePct != null) o.rewardRatePct = c.rewardRatePct;
     if (c.status) o.status = c.status;
     if (c.note) o.note = c.note;
     return o;
   });
+}
+
+// Our rating out of 5, worked out the same way for every card from its facts:
+// value back (35%), yearly cost (25%), travel benefits (20%) and other benefits (20%).
+// Shown on card pages with the method; kept between 2.5 and 4.9 so no card looks perfect.
+export function ratingParts(c) {
+  const f = c.features ?? {};
+  const best = Math.max(0, ...['cashback', 'rewards', 'online', 'dining', 'bills', 'fuel', 'movies', 'rail', 'upi'].map((k) => f[k] ?? 0));
+  const breadth = ['cashback', 'rewards', 'online', 'dining', 'bills', 'fuel', 'movies', 'travel', 'rail', 'upi', 'welcome', 'insurance', 'education'].filter((k) => (f[k] ?? 0) >= 0.6).length;
+  const value = Math.min(1, best * 0.85 + Math.min(breadth, 4) * 0.05 + (c.rewardRatePct >= 2 ? 0.1 : 0));
+  let cost;
+  if (c.joiningFee === 0 && c.annualFee === 0) cost = 1;
+  else if (c.annualFee == null) cost = 0.55;
+  else if (c.waiverSpend != null && c.waiverSpend <= 150000) cost = 0.85;
+  else if (c.annualFee <= 1000) cost = 0.7;
+  else if (c.annualFee <= 5000) cost = c.waiverSpend != null ? 0.6 : 0.5;
+  else cost = c.lounge || (f.premium ?? 0) >= 0.8 ? 0.45 : 0.3;
+  const travel = Math.min(1, (c.lounge ? 0.45 : 0) + (c.forexMarkupPct != null && c.forexMarkupPct <= 2 ? 0.3 : 0) + (f.travel ?? 0) * 0.3 + (c.transfer?.partners ? 0.25 : 0) + ((f.premium ?? 0) >= 0.8 ? 0.15 : 0));
+  const perks = Math.min(1, (c.perks?.length ?? c.highlights?.length ?? 0) * 0.15 + (f.welcome ?? 0) * 0.2 + (f.insurance ?? 0) * 0.2 + (f.easy ?? 0) * 0.3 + (f.upi ?? 0) * 0.2);
+  return { value, cost, travel, perks };
+}
+export function ratingOf(c) {
+  const p = ratingParts(c);
+  let s = p.value * 0.35 + p.cost * 0.25 + p.travel * 0.2 + p.perks * 0.2;
+  let r = 2.5 + s * 2.6;
+  if (c.status) r = Math.min(r, 3);
+  return Math.round(Math.min(4.9, Math.max(2.5, r)) * 10) / 10;
 }
