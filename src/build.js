@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { emi, summary, schedule, yearly, loanForEmi, maxEmiFor, balanceTransfer, flatEmi, flatToReducing, ltvFor, maxLoanForValue, stampDuty, calendarYearly, monthLabel, inr, lakhLabel } from './math.js';
 import { ROOT, readJson, loadData, loadCards } from './data.js';
-import { cardSite, CARD_HUB, CARD_TOOLS } from './cards.js';
+import { cardSite, CARD_HUB, CARD_TOOLS, CARD_FINDER, CARD_COMPARE } from './cards.js';
 
 const OUT = path.join(ROOT, 'dist');
 const cfg = readJson('config.json');
@@ -52,10 +52,8 @@ function write(rel, content) {
 }
 
 const CSS = fs.readFileSync(path.join(ROOT, 'src', 'style.css'), 'utf8');
-// Logo: a drawn ₹ on a navy tile from assets/brand/logo.svg, inlined so it needs no extra request.
-const MARK = fs.readFileSync(path.join(ROOT, 'assets', 'brand', 'logo.svg'), 'utf8').trim().replace('<svg ', '<svg class="logo" width="36" height="36" aria-hidden="true" focusable="false" ')
-  // The header and footer are navy, so the mark there is a white tile with a navy rupee.
-  .replace('fill="#112551"', 'fill="#ffffff"').replace('stroke="#ffffff"', 'stroke="#112551"');
+// Logo: a drawn ₹ on a saffron tile from assets/brand/logo.svg, inlined so it needs no extra request.
+const MARK = fs.readFileSync(path.join(ROOT, 'assets', 'brand', 'logo.svg'), 'utf8').trim().replace('<svg ', '<svg class="logo" width="36" height="36" aria-hidden="true" focusable="false" ');
 const brandLink = () => `<a class="brand" href="${href('/')}">${MARK}<span class="wm"><span class="nm">${esc(cfg.siteName).replace('My', '<em>My</em>')}</span><span class="tag">${esc(cfg.tagline)}</span></span></a>`;
 // Browser tab, bookmark, home-screen and search-result icons (Google wants 48px or larger).
 const ICON_LINKS = `<link rel="icon" href="${href('/favicon.ico')}" sizes="32x32 48x48">
@@ -63,9 +61,9 @@ const ICON_LINKS = `<link rel="icon" href="${href('/favicon.ico')}" sizes="32x32
 <link rel="icon" href="${href('/icon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${href('/apple-touch-icon.png')}">
 <link rel="manifest" href="${href('/site.webmanifest')}">
-<meta name="theme-color" content="#112551">`;
+<meta name="theme-color" content="#E8650A">`;
 
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap';
+const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap';
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
@@ -98,7 +96,7 @@ function navLinks() {
   return `${cardsSite.navMenu()}<details class="nav-more"><summary>Loans</summary><div class="nav-menu">${loans.map((l) => `<a href="${href(`/${l.slug}/`)}">${loanIcon(l.slug)}${esc(l.name)}</a>`).join('')}<a href="${href(FD_URL)}">${loanIcon('loan-against-fd')}Loan Against FD</a><a href="${href('/loan-interest-rates/')}">All loan rates</a></div></details><a href="${href('/calculators/')}">Loan calculators</a>`;
 }
 // Pages in the credit card section (and the home page) get card calls to action instead of the loan call back.
-const isCardPage = (url) => url === '/' || url.startsWith('/credit-card');
+const isCardPage = (url) => url === '/' || url === '/search/' || url.startsWith('/credit-card');
 
 function footer() {
   const col = (title, links) => `<div><p class="fh">${esc(title)}</p><ul>${links.map(([u, t, ic]) => `<li><a href="${href(u)}">${ic ? loanIcon(ic) : ''}${esc(t)}</a></li>`).join('')}</ul></div>`;
@@ -116,7 +114,7 @@ ${col('Company', [['/about/', 'About and how we check rates'], ['/embed/', 'Free
 }
 
 function layout({ title, desc, url, body, crumbs = [], jsonld = [], extraScript = '', noindex = false, updated = null, toc = false }) {
-  if (!noindex) pages.push({ url, lastmod: updated ?? today });
+  if (!noindex) pages.push({ url, lastmod: updated ?? today, title: title.replace(/ \| [^|]+$/, ''), desc });
   if (toc) body = withToc(body);
   const trail = [{ name: 'Home', url: '/' }, ...crumbs];
   // The call-back buttons jump to this page's form, or to the home loan page's form.
@@ -162,7 +160,9 @@ ${ICON_LINKS}
 <body>
 <header class="top"><div class="wrap">${brandLink()}
 <nav id="main-nav" aria-label="Main">${navLinks()}</nav>
-${cardPage ? `<a class="cta-top" href="${href(CARD_HUB)}">Compare cards</a>` : `<a class="cta-top" href="${callbackHref}">Free call back</a>`}
+<form class="hsearch" role="search" action="${href('/search/')}" data-search><label class="sr" for="hs-q">Search the site</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hs-q" type="search" name="q" placeholder="Search cards, loans, calculators" autocomplete="off"><div class="hs-list" role="listbox" hidden></div></form>
+<a class="search-btn" href="${href('/search/')}" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+${cardPage ? `<a class="cta-top" href="${href(CARD_FINDER)}">Find my card</a>` : `<a class="cta-top" href="${callbackHref}">Free call back</a>`}
 <button type="button" class="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button></div></header>
 <noscript><style>#main-nav{display:flex!important}.menu-btn{display:none!important}</style></noscript>
 ${cardPage ? '' : ticker()}
@@ -172,7 +172,7 @@ ${body}
 </main>
 ${footer()}
 ${cardPage
-  ? `<div class="mbar"><a href="${href(CARD_TOOLS[0].url)}">Card calculators</a><a class="go" href="${href(CARD_HUB)}">Compare cards</a></div>`
+  ? `<div class="mbar"><a href="${href(CARD_COMPARE)}">Compare cards</a><a class="go" href="${href(CARD_FINDER)}">Find my card</a></div>`
   : `<div class="mbar"><a href="${href('/home-loan-eligibility-calculator/')}">Eligibility</a><a class="go" href="${callbackHref}">Free call back</a></div>`}
 ${body.includes('data-lead') || cardPage ? '' : `<template id="callback-tpl">${leadForm({ heading: 'Get a free call back' })}</template>`}
 <script>window.CALC={worker:${JSON.stringify(cfg.workerUrl)}};window.LOGOS=${JSON.stringify(logoMap)};${extraScript}</script>
@@ -277,7 +277,7 @@ const LOAN_COLORS = {
   'plot-loan': ['#92400e', '#f8eadb', '#f4b67a'],
   'top-up-home-loan': ['#0284c7', '#dff0fb', '#7dd3fc'],
 };
-const loanColors = (slug) => LOAN_COLORS[slug] ?? ['#112551', '#eef1f7', '#c8d0e0'];
+const loanColors = (slug) => LOAN_COLORS[slug] ?? ['#1A3A5C', '#EBF0F7', '#AFC3DF'];
 // A loan's own icon in its colour (on navy bars it switches to the lighter shade through CSS).
 const loanIcon = (slug) => { const [c, , d] = loanColors(slug); return `<svg class="li" viewBox="0 0 24 24" aria-hidden="true" style="--c:${c};--cd:${d}">${ICONS[slug] ?? ''}</svg>`; };
 // The same icon on a tinted tile, for headings and cards.
@@ -860,32 +860,46 @@ function homePage() {
     url: '/',
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.siteName, url: `${cfg.siteUrl}/`, logo: `${cfg.siteUrl}/icon-512.png` },
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, url: `${cfg.siteUrl}/` },
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, url: `${cfg.siteUrl}/`, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${cfg.siteUrl}/search/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } },
       faqLd(allQa),
     ],
     extraScript: `window.QUICK=${JSON.stringify(quick).replace(/</g, '\\u003c')};`,
     body: `<section class="hero"><div class="hero-grid">
 <div class="copy">
-<h1>Credit cards, with <em>the real math</em></h1>
-<p class="lead">Compare cards by what they cost and what they give back, with every fee taken from the issuer's own website. Then see what a balance, the minimum due or an EMI really costs you.</p>
-<div class="ctas"><a class="btn-lg primary" href="${href(CARD_HUB)}">Compare credit cards</a><a class="btn-lg ghost" href="${href(CARD_TOOLS[3].url)}">Is my card's fee worth it?</a></div>
+<span class="eyebrow">Credit cards · India · ${esc(monthOf(today))}</span>
+<h1>Find the credit card that <em>fits how you spend</em></h1>
+<p class="lead">Tell us your top five priorities. We match them against ${cardsSite.cards.length || 'every'} cards, using fees and benefits taken from each issuer's own website and dated.</p>
+<form class="bigsearch hero-search" role="search" action="${href('/search/')}" data-search><label class="sr" for="hero-q">Search cards, loans and calculators</label><input id="hero-q" type="search" name="q" placeholder="Search: lifetime free, lounge, SBI home loan…" autocomplete="off"><button class="btn-lg primary" type="submit">Search</button><div class="hs-list" role="listbox" hidden></div></form>
 <div class="hstats">
-<div><b>${CARD_TOOLS.length} card calculators</b><span>Interest, minimum due, EMI and rewards</span></div>
 ${cardsSite.cards.length ? `<div><b>${cardsSite.cards.length} cards</b><span>Checked on issuers' own sites</span></div>` : ''}
+<div><b>${CARD_TOOLS.length} calculators</b><span>Card interest, minimum due, EMI, rewards</span></div>
 <div><b>${bankCount} banks</b><span>Loan rates verified ${latest ? esc(monthOf(latest)) : 'this month'}</span></div>
 </div>
+<p class="hero-links"><a href="${href(CARD_COMPARE)}">Compare cards side by side</a><a href="${href('/credit-cards/lifetime-free/')}">Lifetime free cards</a><a href="${href(CARD_TOOLS[1].url)}">Minimum due trap</a></p>
 </div>
-<div class="hero-calc"><p class="hc-k">What if I only pay the minimum due?</p>
-${cardsSite.minWidget()}
-</div>
+<div class="hero-finder">${cardsSite.finderWidget() || `<div class="card"><p class="hc-k">What if I only pay the minimum due?</p>${cardsSite.minWidget()}</div>`}</div>
 </div></section>
 
 ${cardsSite.cards.length ? `<section class="block">
-<h2>Find a credit card</h2>
-<p class="sub">Every card's fees come from the issuer's own website, with the date we checked.</p>
-${cardsSite.homeTiles() || cardsSite.cardList(cardsSite.cards.slice(0, 6))}
-<p><a class="more" href="${href(CARD_HUB)}">See all ${cardsSite.cards.length} credit cards</a></p>
+<h2>Credit cards we have checked</h2>
+<p class="sub">Sorted by yearly fees. Every card links to the issuer page it came from.</p>
+${cardsSite.cardList(cardsSite.cards)}
+<p class="ctas"><a class="btn-lg primary" href="${href(CARD_COMPARE)}">Compare cards side by side</a><a class="btn-lg ghost" href="${href(CARD_HUB)}">Browse by category</a></p>
+</section>
+<section class="block">
+<h2>Best cards for what you care about</h2>
+<div class="bf-grid">${cardsSite.bestForBlocks()}</div>
 </section>` : ''}
+
+<section class="insight">
+<div class="copy">
+<span class="k">THE MINIMUM DUE TRAP</span>
+<h2>Paying only the minimum can take years</h2>
+<p>Interest and GST keep running on everything you leave unpaid. See how long your balance really takes to clear.</p>
+<a class="btn-lg" href="${href(CARD_TOOLS[1].url)}">Try the minimum due calculator</a>
+</div>
+<div class="viz">${cardsSite.minWidget()}</div>
+</section>
 
 <section class="block">
 <h2>Credit card calculators</h2>
@@ -1771,7 +1785,7 @@ write(
       short_name: cfg.siteName,
       start_url: href('/'),
       display: 'browser',
-      theme_color: '#112551',
+      theme_color: '#1A3A5C',
       background_color: '#ffffff',
       icons: [
         { src: href('/icon-192.png'), sizes: '192x192', type: 'image/png' },
@@ -1782,6 +1796,20 @@ write(
     2,
   ),
 );
+write('search/index.html', layout({
+  title: `Search | ${cfg.siteName}`,
+  desc: 'Search MathMyLoan for credit cards, loan rates, calculators and guides.',
+  url: '/search/',
+  noindex: true,
+  crumbs: [{ name: 'Search', url: '/search/' }],
+  body: `<h1>Search MathMyLoan</h1>
+<form class="bigsearch" role="search" action="${href('/search/')}" data-search data-search-page><label class="sr" for="sp-q">Search the site</label><input id="sp-q" type="search" name="q" placeholder="Try: lifetime free card, home loan SBI, EMI calculator" autocomplete="off"><button class="btn-lg primary" type="submit">Search</button></form>
+<ol class="search-results" aria-live="polite"></ol>
+<h2>Popular</h2>
+<p class="chips"><a href="${href(CARD_FINDER)}">Credit card finder</a><a href="${href(CARD_COMPARE)}">Compare credit cards</a><a href="${href('/credit-cards/lifetime-free/')}">Lifetime free credit cards</a><a href="${href('/home-loan/')}">Home loan rates</a><a href="${href('/personal-loan/')}">Personal loan rates</a><a href="${href('/calculators/')}">All calculators</a></p>`,
+}));
+// Search index for the header box and /search/: every indexed page except the many EMI-amount and bank-vs-bank pages.
+write('search-index.json', JSON.stringify(pages.filter((p) => !/\/emi-[^/]+\/$|-vs-/.test(p.url)).map((p) => ({ u: href(p.url), t: p.title, d: (p.desc ?? '').slice(0, 140) }))));
 if (cfg.domain) write('CNAME', cfg.domain);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
 write(

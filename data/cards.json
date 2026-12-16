@@ -1,20 +1,346 @@
 {
-  "issuers": [
-    {"slug": "sbi-card", "name": "SBI Card", "short": "SBI Card"},
-    {"slug": "hdfc-bank", "name": "HDFC Bank", "short": "HDFC"},
-    {"slug": "icici-bank", "name": "ICICI Bank", "short": "ICICI"},
-    {"slug": "axis-bank", "name": "Axis Bank", "short": "Axis"},
-    {"slug": "kotak-mahindra-bank", "name": "Kotak Mahindra Bank", "short": "Kotak"},
-    {"slug": "idfc-first-bank", "name": "IDFC First Bank", "short": "IDFC First"},
-    {"slug": "indusind-bank", "name": "IndusInd Bank", "short": "IndusInd"},
-    {"slug": "rbl-bank", "name": "RBL Bank", "short": "RBL"},
-    {"slug": "yes-bank", "name": "Yes Bank", "short": "Yes Bank"},
-    {"slug": "bank-of-baroda", "name": "BOBCARD (Bank of Baroda)", "short": "BOBCARD"},
-    {"slug": "american-express", "name": "American Express", "short": "Amex"},
-    {"slug": "au-small-finance-bank", "name": "AU Small Finance Bank", "short": "AU Bank"},
-    {"slug": "federal-bank", "name": "Federal Bank", "short": "Federal"},
-    {"slug": "hsbc", "name": "HSBC India", "short": "HSBC"},
-    {"slug": "standard-chartered", "name": "Standard Chartered", "short": "StanChart"}
-  ],
-  "cards": []
+ "issuers": [
+  {
+   "slug": "sbi-card",
+   "name": "SBI Card",
+   "short": "SBI Card"
+  },
+  {
+   "slug": "hdfc-bank",
+   "name": "HDFC Bank",
+   "short": "HDFC"
+  },
+  {
+   "slug": "icici-bank",
+   "name": "ICICI Bank",
+   "short": "ICICI"
+  },
+  {
+   "slug": "axis-bank",
+   "name": "Axis Bank",
+   "short": "Axis"
+  },
+  {
+   "slug": "kotak-mahindra-bank",
+   "name": "Kotak Mahindra Bank",
+   "short": "Kotak"
+  },
+  {
+   "slug": "idfc-first-bank",
+   "name": "IDFC First Bank",
+   "short": "IDFC First"
+  },
+  {
+   "slug": "indusind-bank",
+   "name": "IndusInd Bank",
+   "short": "IndusInd"
+  },
+  {
+   "slug": "rbl-bank",
+   "name": "RBL Bank",
+   "short": "RBL"
+  },
+  {
+   "slug": "yes-bank",
+   "name": "Yes Bank",
+   "short": "Yes Bank"
+  },
+  {
+   "slug": "bank-of-baroda",
+   "name": "BOBCARD (Bank of Baroda)",
+   "short": "BOBCARD"
+  },
+  {
+   "slug": "american-express",
+   "name": "American Express",
+   "short": "Amex"
+  },
+  {
+   "slug": "au-small-finance-bank",
+   "name": "AU Small Finance Bank",
+   "short": "AU Bank"
+  },
+  {
+   "slug": "federal-bank",
+   "name": "Federal Bank",
+   "short": "Federal"
+  },
+  {
+   "slug": "hsbc",
+   "name": "HSBC India",
+   "short": "HSBC"
+  },
+  {
+   "slug": "standard-chartered",
+   "name": "Standard Chartered",
+   "short": "StanChart"
+  }
+ ],
+ "cards": [
+  {
+   "slug": "amazon-pay-icici-credit-card",
+   "issuer": "icici-bank",
+   "name": "Amazon Pay ICICI Bank Credit Card",
+   "categories": [
+    "cashback",
+    "shopping"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Up to 5% back on Amazon for Prime members (3% for others), 2% at 100+ Amazon Pay partner merchants, 1% on other spends",
+   "rewardRatePct": 1,
+   "interestMonthlyPct": 3.75,
+   "forexMarkupPct": 1.99,
+   "highlights": [
+    "No joining fee and no annual fee",
+    "1% fuel surcharge waiver",
+    "Forex markup of 1.99% on international spends"
+   ],
+   "features": {
+    "cashback": 1,
+    "online": 1,
+    "fuel": 0.3
+   },
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "coral-credit-card",
+   "issuer": "icici-bank",
+   "name": "ICICI Bank Coral Credit Card",
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 500,
+   "annualFee": 500,
+   "feeWaiver": "Annual fee waived for the next year if you spend over ₹1.5 lakh.",
+   "waiverSpend": 150000,
+   "rewards": "2 reward points per ₹100 on retail spends, 1 point per ₹100 on utilities and insurance",
+   "interestMonthlyPct": 3.75,
+   "forexMarkupPct": 3.5,
+   "lounge": "1 domestic airport lounge visit on eligible spends of ₹75,000 or more",
+   "highlights": [
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
+   ],
+   "features": {
+    "rewards": 0.7,
+    "movies": 1,
+    "fuel": 0.4,
+    "travel": 0.3
+   },
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "platinum-chip-credit-card",
+   "issuer": "icici-bank",
+   "name": "ICICI Bank Platinum Chip Credit Card",
+   "categories": [
+    "rewards",
+    "fuel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "2 reward points per ₹100 on retail spends, 1 point per ₹100 on utilities and insurance",
+   "interestMonthlyPct": 3.75,
+   "forexMarkupPct": 3.5,
+   "highlights": [
+    "No joining fee and no annual fee",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
+   ],
+   "features": {
+    "rewards": 0.5,
+    "fuel": 0.5,
+    "easy": 0.4
+   },
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+   "retrievedOn": "2026-12-15"
+  },
+  {
+   "slug": "flipkart-axis-bank-credit-card",
+   "issuer": "axis-bank",
+   "name": "Flipkart Axis Bank Credit Card",
+   "categories": [
+    "cashback",
+    "shopping"
+   ],
+   "joiningFee": 0,
+   "annualFee": 500,
+   "feeWaiver": "Joining fee is nil as a limited period offer. Annual fee from the second year is waived on yearly spends above ₹3.5 lakh.",
+   "waiverSpend": 350000,
+   "rewards": "Cashback on Myntra, Flipkart, Cleartrip and preferred merchants. Axis's own example: ₹7,500 back on ₹1 lakh of Myntra spends and ₹800 on ₹80,000 of other spends",
+   "rewardRatePct": 1,
+   "interestMonthlyPct": 3.75,
+   "forexMarkupPct": 3.5,
+   "highlights": [
+    "Highest cashback on Myntra, then Flipkart and Cleartrip",
+    "Dining discounts listed on Axis's page"
+   ],
+   "features": {
+    "cashback": 1,
+    "online": 1,
+    "travel": 0.2,
+    "dining": 0.3
+   },
+   "sourceUrl": "https://axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "first-millennia-credit-card",
+   "issuer": "idfc-first-bank",
+   "name": "IDFC FIRST Millennia Credit Card",
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "10X reward points on dining, travel, international spends and on your birthday; 3X on other eligible spends (1X is 1 point per ₹200, and 1 point is worth ₹0.25)",
+   "forexMarkupPct": 0,
+   "lounge": "4 complimentary railway lounge visits a quarter (spend ₹20,000 in the calendar month)",
+   "highlights": [
+    "Zero forex markup on international spends",
+    "₹500 welcome voucher when you spend ₹5,000 within 30 days",
+    "1% fuel surcharge waiver, up to ₹200 a month",
+    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+   ],
+   "features": {
+    "rewards": 1,
+    "dining": 0.8,
+    "travel": 0.6,
+    "fuel": 0.4,
+    "welcome": 0.6
+   },
+   "sourceUrl": "https://www.idfcfirst.bank.in/credit-card/millennia",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "first-select-credit-card",
+   "issuer": "idfc-first-bank",
+   "name": "IDFC FIRST Select Credit Card",
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "10X reward points on dining, travel, international spends and on your birthday; 3X on other eligible spends (1 point is worth ₹0.25)",
+   "forexMarkupPct": 0,
+   "lounge": "1 domestic airport lounge visit a quarter when you spend ₹20,000 in the calendar month",
+   "highlights": [
+    "Zero forex markup on international spends",
+    "₹500 gift voucher when you spend ₹5,000 within 30 days",
+    "1% fuel surcharge waiver, up to ₹300 a statement cycle",
+    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+   ],
+   "features": {
+    "rewards": 1,
+    "dining": 0.8,
+    "travel": 0.8,
+    "fuel": 0.5,
+    "welcome": 0.6
+   },
+   "sourceUrl": "https://idfcfirst.bank.in/credit-card/select",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "first-wow-credit-card",
+   "issuer": "idfc-first-bank",
+   "name": "IDFC FIRST WOW! Credit Card",
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "4X reward points on online, offline and international spends; 1X on insurance, utilities, FASTag and railways",
+   "forexMarkupPct": 0,
+   "highlights": [
+    "Issued against a fixed deposit of at least ₹20,000, so it suits first-time card users",
+    "Zero forex markup",
+    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+   ],
+   "features": {
+    "easy": 1,
+    "rewards": 0.6,
+    "travel": 0.3
+   },
+   "sourceUrl": "https://www.idfcfirst.bank.in/credit-card/wow",
+   "retrievedOn": "2026-12-15"
+  },
+  {
+   "slug": "live-plus-credit-card",
+   "issuer": "hsbc",
+   "name": "HSBC Live+ Credit Card",
+   "categories": [
+    "cashback"
+   ],
+   "joiningFee": 999,
+   "annualFee": 999,
+   "feeWaiver": "Annual fee waived if you spend more than ₹2 lakh a year.",
+   "waiverSpend": 200000,
+   "rewards": "10% cashback, up to ₹1,200 a month, on dining, food delivery, grocery, shopping and utility spends; 1.5% unlimited cashback on most other spends",
+   "rewardRatePct": 1.5,
+   "forexMarkupPct": 1.99,
+   "lounge": "2 domestic and 1 international airport lounge visits a year",
+   "highlights": [
+    "₹1,000 welcome cashback: log in to the HSBC India app and spend ₹25,000 within 30 days"
+   ],
+   "features": {
+    "cashback": 1,
+    "dining": 1,
+    "bills": 1,
+    "online": 0.6,
+    "welcome": 0.8,
+    "travel": 0.4
+   },
+   "sourceUrl": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "lit-credit-card",
+   "issuer": "au-small-finance-bank",
+   "name": "AU Bank LIT Credit Card",
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Pick paid features from ₹49 a quarter, such as up to 10X reward points or extra cashback; pay only for what you switch on",
+   "highlights": [
+    "Lifetime free card; features are bought separately, starting at ₹49",
+    "1% fuel surcharge waiver (₹400 to ₹5,000) as a ₹49 add-on"
+   ],
+   "features": {
+    "rewards": 0.5,
+    "fuel": 0.4,
+    "cashback": 0.3
+   },
+   "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards/lit-credit-card",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "millennia-credit-card",
+   "issuer": "hdfc-bank",
+   "name": "HDFC Bank Millennia Credit Card",
+   "categories": [
+    "cashback",
+    "shopping"
+   ],
+   "joiningFee": 1000,
+   "annualFee": 1000,
+   "feeWaiver": "Renewal fee waived for the next year if you spend ₹1 lakh in 12 months.",
+   "waiverSpend": 100000,
+   "rewards": "Cashback on Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber and Zomato (rates and caps on HDFC's card page)",
+   "features": {
+    "cashback": 0.8,
+    "online": 0.9,
+    "dining": 0.5,
+    "movies": 0.5
+   },
+   "sourceUrl": "https://v.hdfc.bank.in/htdocs/amp/credit_card/millenia_fees_and_charges.html",
+   "retrievedOn": "2026-12-16"
+  }
+ ]
 }

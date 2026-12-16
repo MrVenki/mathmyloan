@@ -51,6 +51,12 @@ The site leads with credit cards. Card pages follow the same accuracy rule as lo
  "lounge": "text", "highlights": ["..."], "applyUrl": "https://...", "sourceUrl": "https://...", "retrievedOn": "2026-12-16"}
 ```
 
+`features` (optional) feeds the card finder: a strength from 0 to 1 for `cashback`, `rewards`, `online`, `dining`, `travel`, `fuel`, `movies`, `bills`, `easy` (first card, e.g. FD-backed) and `welcome`. "No annual fee", "low forex markup" and lounge access are worked out from the card's own numbers. Scoring lives in `src/finder.js` and is mirrored in `src/client.js`.
+
+Card pages: `/credit-cards/card-finder/` (pick up to 5 priorities, cards ranked by match, plus static "best for" lists), `/credit-cards/compare/` (up to 3 cards side by side; `#c=slug1,slug2` preselects). Site search: the header box and `/search/` read `search-index.json` (every indexed page except EMI-amount and bank-vs-bank pages).
+
+Look and feel: the indiapropertytalk palette (saffron `#E8650A`, navy `#1A3A5C`, teal `#00897B`), Plus Jakarta Sans headings and Inter body text.
+
 Categories: `lifetime-free` (added automatically when both fees are 0), `cashback`, `rewards`, `travel`, `fuel`, `shopping`, `premium`. Pages: `/credit-cards/` hub, `/credit-cards/{category}/` (only when it has a card), `/credit-cards/{issuer}/{card}/`, four card calculators and a guide on how card interest works. Loan pages keep their addresses and sit under the "Loans" menu.
 
 ## Adding data by hand
