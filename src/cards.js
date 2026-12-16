@@ -1,9 +1,9 @@
 // Credit card section: hub, category pages, card pages, card calculators and a guide.
-// Card facts come only from data/cards.json. Each card is published with a fresh check date and a
-// named source: the issuer's own page, or a comparison site where that can't be read (see
-// publishableCard in src/data.js). Every card page says which.
+// Card facts come only from data/cards.json (see publishableCard in src/data.js). Sources are kept in
+// the data for maintenance but, at the owner's request, are not shown on the site. Unknown fees are
+// left out rather than shown as unknown.
 import { CARD_CATEGORIES } from './data.js';
-import { PRIORITIES, PRIORITY_GROUPS, strength, bestFor, cardsForClient, feeSum } from './finder.js';
+import { PRIORITIES, PRIORITY_GROUPS, strength, bestFor, cardsForClient, feeSum, ratingOf, ratingParts } from './finder.js';
 
 export const CARD_HUB = '/credit-cards/';
 export const CARD_GUIDE = '/credit-cards/how-credit-card-interest-works/';
@@ -20,7 +20,7 @@ export const CARD_TOOLS = [
 ];
 
 export const CATEGORY_INFO = {
-  'lifetime-free': { name: 'Lifetime free credit cards', short: 'Lifetime free', blurb: 'Cards with no joining fee and no annual fee, as stated on the issuer\'s own page.' },
+  'lifetime-free': { name: 'Lifetime free credit cards', short: 'Lifetime free', blurb: 'Cards with no joining fee and no annual fee.' },
   cashback: { name: 'Cashback credit cards', short: 'Cashback', blurb: 'Cards that pay back a share of what you spend as a statement credit.' },
   rewards: { name: 'Rewards credit cards', short: 'Rewards', blurb: 'Cards that earn reward points you can redeem for vouchers, miles or products.' },
   travel: { name: 'Travel credit cards', short: 'Travel', blurb: 'Cards with air miles, lounge access or lower foreign currency markup.' },
@@ -40,7 +40,7 @@ const TOOL_ICONS = [
 export function cardSite(h) {
   const { layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today } = h;
   const svg = (inner) => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
-  const fee = (n) => (n == null ? 'Not stated' : n === 0 ? 'Free' : `₹${Math.round(n).toLocaleString('en-IN')}`);
+  const fee = (n) => (n == null ? '—' : n === 0 ? 'Free' : `₹${Math.round(n).toLocaleString('en-IN')}`);
   const inrTxt = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
   const cardUrl = (c) => `/credit-cards/${c.issuer}/${c.slug}/`;
   const catUrl = (k) => `/credit-cards/${k}/`;
@@ -52,27 +52,43 @@ export function cardSite(h) {
   const issuers = [...new Map(cards.map((c) => [c.issuer, c.issuerInfo])).values()]
     .map((i) => ({ ...i, list: cards.filter((c) => c.issuer === i.slug) }))
     .sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name));
-  const nOfficial = cards.filter((c) => c.sourceType === 'official').length;
-  // Where a card's facts came from, in words.
-  const srcName = (c) => (c.sourceType === 'official' ? `${c.issuerInfo.name}'s website` : `${c.sourceName} (a comparison site)`);
-  const srcShort = (c) => (c.sourceType === 'official' ? 'From the issuer\'s site' : `From ${c.sourceName}`);
+  const stars = (r, big = false) => `<span class="rating${big ? ' big' : ''}"><span class="stars" style="--r:${(r / 5) * 100}%" role="img" aria-label="Rated ${r} out of 5"></span><b>${r.toFixed(1)}</b><span class="small">/5</span></span>`;
+  const TERMS_NOTE = 'Card features, fees and offers change from time to time. Confirm the current terms with the card issuer before you apply.';
 
   const toolCards = (tools = CARD_TOOLS) =>
     `<div class="grid">${tools.map((t) => `<a class="tcard" href="${href(t.url)}"><span class="ico">${svg(TOOL_ICONS[CARD_TOOLS.indexOf(t)])}</span><b>${esc(t.q)}</b><span class="d">${esc(t.desc)}</span><span class="go">${esc(t.name)}</span></a>`).join('\n')}</div>`;
   const toolChips = (except) => `<p class="chips">${CARD_TOOLS.filter((t) => t.url !== except).map((t) => `<a href="${href(t.url)}">${esc(t.name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">How card interest works</a></p>`;
 
   // Menu entries for the header.
+  const P = Object.fromEntries(PRIORITIES.map((p) => [p.key, p.icon]));
+  const MENU_ICONS = {
+    finder: ['<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>', '#00897B', '#4DB6AC'],
+    compare: ['<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M6.5 9h0M17.5 9h0"/>', '#1A3A5C', '#90A4C0'],
+    all: [CARD_ICON, '#C4520A', '#E8650A'],
+    banks: ['<path d="M3 21h18M4 10h16M12 3l9 5H3zM6 10v9M10 10v9M14 10v9M18 10v9"/>', '#1A3A5C', '#90A4C0'],
+    'lifetime-free': [P.nofee, '#00897B', '#4DB6AC'],
+    cashback: [P.cashback, '#C4520A', '#E8650A'],
+    rewards: [P.rewards, '#B8941F', '#D4AF37'],
+    travel: [P.travel, '#1A3A5C', '#90A4C0'],
+    fuel: [P.fuel, '#C4520A', '#E8650A'],
+    shopping: [P.online, '#00897B', '#4DB6AC'],
+    premium: [P.premium, '#B8941F', '#D4AF37'],
+    guide: ['<path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20z"/>', '#1A3A5C', '#90A4C0'],
+  };
+  const mi = (k) => { const [ic, c, d] = MENU_ICONS[k]; return `<svg class="li" viewBox="0 0 24 24" aria-hidden="true" style="--c:${c};--cd:${d}">${ic}</svg>`; };
+  const toolIcon = (i) => `<svg class="li" viewBox="0 0 24 24" aria-hidden="true" style="--c:#C4520A;--cd:#E8650A">${TOOL_ICONS[i]}</svg>`;
+  // Menu entries for the header.
   const navMenu = () =>
-    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">Compare cards side by side</a><a href="${href(CARD_HUB)}">All credit cards</a><a href="${href(CARD_BANKS)}">Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t) => `<a href="${href(t.url)}">${esc(t.name)}</a>`).join('')}</div></details>`;
+    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
   const footerLinks = () => [[CARD_FINDER, 'Credit card finder'], [CARD_COMPARE, 'Compare cards side by side'], [CARD_HUB, 'All credit cards'], [CARD_BANKS, 'Credit cards by bank'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
 
   // One card in a list.
   const cardRow = (c) => `<a class="ccard" href="${href(cardUrl(c))}" data-bank="${c.issuer}" data-fee="${c.joiningFee === 0 && c.annualFee === 0 ? 0 : c.annualFee ?? -1}" data-cats="${c.categories.join(' ')}" data-name="${esc(`${c.name} ${c.issuerInfo.short}`.toLowerCase())}">
 <span class="cc-top">${avatar(c.issuerInfo.short, c.issuer)}<span><b>${esc(c.name)}</b><span class="small">${esc(c.issuerInfo.name)}</span></span></span>
-<span class="cc-fees"><span><i>Joining fee</i><b>${fee(c.joiningFee)}</b></span><span><i>Annual fee</i><b>${fee(c.annualFee)}</b></span>${c.forexMarkupPct != null ? `<span><i>Forex</i><b>${c.forexMarkupPct}%</b></span>` : ''}</span>
+${stars(ratingOf(c))}
+<span class="cc-fees">${c.joiningFee != null ? `<span><i>Joining fee</i><b>${fee(c.joiningFee)}</b></span>` : ''}${c.annualFee != null ? `<span><i>Annual fee</i><b>${fee(c.annualFee)}</b></span>` : ''}${c.forexMarkupPct != null ? `<span><i>Forex</i><b>${c.forexMarkupPct}%</b></span>` : ''}</span>
 ${c.rewards ? `<span class="cc-perk">${esc(c.rewards)}</span>` : ''}
-${c.status ? `<span class="cc-warn">${esc(c.status)}</span>` : ''}
-<span class="cc-src">${esc(srcShort(c))}</span></a>`;
+${c.status ? `<span class="cc-warn">${esc(c.status)}</span>` : ''}</a>`;
   const cardList = (list) => `<div class="cgrid">${byFee(list).map(cardRow).join('\n')}</div>`;
   // A filterable list: search box, bank, fee and type filters (the script shows 24 at a time).
   const cardBrowser = (list, { bank = true } = {}) => {
@@ -89,14 +105,7 @@ ${cardList(list)}
 <p class="cb-more-wrap"><button type="button" class="btn-lg ghost" data-cb-more hidden>Show more cards</button></p>
 </div>`;
   };
-  const CARDTRAIL_EXCL = 'https://cardtrail.in/rewards/credit-card-category-exclusions-india/';
-  const trust = (list) => {
-    const off = list.filter((c) => c.sourceType === 'official').length;
-    const head = list.length > 1 ? `these ${list.length} cards` : 'this card';
-    return `<details class="trust-box"><summary>Where the details of ${head} come from</summary>
-<p class="small">${list.length > 1 ? `${off} from the issuer's own website, ${list.length - off} from comparison sites (BankBazaar or CardTrail) where the issuer's page could not be read.` : `From ${esc(srcName(list[0]))}.`} We show the source and the date we checked on every card. Fees and offers change, so confirm with the bank before you apply.</p>
-${list.length > 40 ? `<p class="small">Each card's page links to its source.</p>` : `<ul>${list.map((c) => `<li>${esc(c.name)}: <a rel="nofollow noopener" href="${esc(c.sourceUrl)}">${esc(srcName(c))}</a>, checked ${esc(fmtDate(c.retrievedOn))}${c.officialUrl && c.officialUrl !== c.sourceUrl ? `; <a rel="nofollow noopener" href="${esc(c.officialUrl)}">issuer's page</a>` : ''}.</li>`).join('')}</ul>`}</details>`;
-  };
+  const trust = () => `<p class="note-line">${TERMS_NOTE}</p>`;
 
   // ---------- review: pros, cons and exclusions worked out from the card's facts ----------
   const prosOf = (c) => {
@@ -115,17 +124,19 @@ ${list.length > 40 ? `<p class="small">Each card's page links to its source.</p>
     if (f.education >= 0.6) p.push('Earns rewards on school fees');
     const strong = PRIORITIES.filter((x) => !['nofee', 'forex', 'travel', 'upi', 'easy', 'rail', 'rewards', 'premium', 'insurance', 'education', 'govt'].includes(x.key) && (f[x.key] ?? 0) >= 0.8).slice(0, 2);
     if (strong.length) p.push(`Extra rewards on ${strong.map((x) => x.label.toLowerCase()).join(' and ')}`);
-    return p;
+    if (c.transfer?.partners) p.push(`Points transfer to ${c.transfer.partners.length} airline and hotel programmes`);
+    const seen = p.join(' ').toLowerCase();
+    for (const x of c.perks ?? []) if (!(/annual fee waived|lounge/i.test(x) && /annual fee waived|lounge/.test(seen) && (/lounge/i.test(x) ? /lounge/.test(seen) : /annual fee waived/.test(seen)))) p.push(x);
+    return [...new Set(p)];
   };
   const consOf = (c) => {
     const k = [];
     if (c.status) k.push(c.status);
-    if (c.joiningFee == null || c.annualFee == null) k.push(`Our source does not state ${c.joiningFee == null && c.annualFee == null ? 'the fees' : c.joiningFee == null ? 'the joining fee' : 'the annual fee'}; ask the bank before you apply`);
+    k.push(...(c.cons ?? []));
     if (c.annualFee >= 5000) k.push(`High annual fee of ${inrTxt(c.annualFee)} plus GST, worth it only if you use the benefits`);
-    else if (c.annualFee > 0 && c.waiverSpend == null) k.push(`Annual fee of ${inrTxt(c.annualFee)} plus GST, and our source mentions no spend-based waiver`);
+    else if (c.annualFee > 0 && c.waiverSpend == null) k.push(`Annual fee of ${inrTxt(c.annualFee)} plus GST every year`);
     if (c.forexMarkupPct != null && c.forexMarkupPct >= 3) k.push(`Foreign currency markup of ${c.forexMarkupPct}% makes it costly abroad`);
     if (c.note) k.push(`Eligibility: ${c.note}`);
-    if (c.sourceType !== 'official') k.push(`Details are from ${c.sourceName}, not the bank's own page, so check them with the bank`);
     if (c.interestMonthlyPct != null && c.interestMonthlyPct >= 3.5) k.push(`Interest of ${c.interestMonthlyPct}% a month if you carry a balance`);
     return k;
   };
@@ -134,13 +145,34 @@ ${list.length > 40 ? `<p class="small">Each card's page links to its source.</p>
     const pros = prosOf(c), cons = consOf(c);
     const bullets = c.rewardBullets ?? c.highlights ?? (c.rewards ? [c.rewards] : []);
     const excl = c.exclusions ?? [];
-    return `<h2 id="review">Review: pros and cons</h2>
+    const rp = ratingParts(c), r = ratingOf(c);
+    const pct = (x) => `${Math.round(x * 100)}%`;
+    const elig = [...(c.eligibility ?? ['Age 18 or older', 'Indian resident with a regular income from salary or business']), 'A good credit history; a score of 750 or more improves your chances'];
+    const tr = c.transfer;
+    const transferHtml = tr?.partners
+      ? `<p>${esc(c.name)} earns ${esc(tr.programme)}, which you can move to these airline and hotel programmes:</p><p class="chips static">${tr.partners.map((x) => `<span>${esc(x)}</span>`).join('')}</p>${tr.note ? `<p class="small">${esc(tr.note)} Transfer rates differ by partner and are shown in the bank's rewards portal.</p>` : `<p class="small">Transfer rates differ by partner and are shown in the bank's rewards portal.</p>`}`
+      : tr?.direct
+        ? `<p>This is a co-branded card: what you earn goes straight into your <b>${esc(tr.direct)}</b> account, so there is nothing to transfer. Use it for flights, stays or upgrades with that programme.</p>`
+        : (c.features?.cashback ?? 0) >= 0.8 && !/point|miles|neucoin/i.test((c.rewardBullets ?? []).join(' ') + (c.rewards ?? ''))
+          ? `<p>This card pays cashback rather than points, so there are no points to transfer. Cashback is credited to your card statement.</p>`
+          : `<p>Points are redeemed through ${esc(c.issuerInfo.name)}'s rewards catalogue for vouchers, products, travel bookings or statement credit. This card has no airline or hotel points transfer.</p>`;
+    return `<h2 id="rating">Our rating</h2>
+<div class="rate-box">${stars(r, true)}<ul class="rate-parts"><li><span>Value back</span><i style="--w:${pct(rp.value)}"></i></li><li><span>Fees</span><i style="--w:${pct(rp.cost)}"></i></li><li><span>Travel</span><i style="--w:${pct(rp.travel)}"></i></li><li><span>Other benefits</span><i style="--w:${pct(rp.perks)}"></i></li></ul></div>
+<details class="small rate-how"><summary>How we rate cards</summary><p>Every card is scored the same way: value back on spending (35%), what it costs each year after any fee waiver (25%), travel benefits such as lounges, forex markup and points transfer (20%), and other benefits such as welcome gifts, insurance and add-ons (20%). The total is turned into a rating out of 5. No bank pays for a rating.</p></details>
+<h2 id="review">Review: pros and cons</h2>
 <div class="pc">${pros.length ? `<div class="pc-col pc-pro"><h3>Pros</h3><ul>${pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}<div class="pc-col pc-con"><h3>Cons</h3><ul>${(cons.length ? cons : ['Rewards are usually limited on rent, fuel, wallet loads and similar spends']).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-${bullets.length ? `<h2>Rewards and benefits</h2><ul class="ticks">${bullets.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${c.extraSource ? `<p class="small">Insurance and fee rewards from <a rel="nofollow noopener" href="${esc(c.extraSource)}">CardMaven</a>. Caps change, so check the card's terms.</p>` : ''}` : ''}
-<h2>What usually earns no rewards</h2>
+${bullets.length ? `<h2>Rewards and benefits</h2><ul class="ticks">${bullets.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+<h2>${excl.length ? 'Spends that earn no rewards' : 'Spends that often earn no rewards'}</h2>
 ${excl.length
-  ? `<ul class="crosses">${excl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">For this card, from ${c.exclusionsSource ? `<a rel="nofollow noopener" href="${esc(c.exclusionsSource)}">CardTrail</a>` : esc(srcName(c))}. The full list is in the card's terms.</p>`
-  : `<ul class="crosses">${COMMON_EXCL.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">These are left out of rewards on most Indian cards (<a rel="nofollow noopener" href="${CARDTRAIL_EXCL}">CardTrail's summary</a>). We have not seen this card's own list, so check its reward terms on the bank's site.</p>`}`;
+  ? `<ul class="crosses">${excl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">The card's reward terms have the full list.</p>`
+  : `<ul class="crosses">${COMMON_EXCL.filter((x) => !(/insurance/i.test(x) && (c.features?.insurance ?? 0) >= 0.5) && !(/school/i.test(x) && (c.features?.education ?? 0) >= 0.5) && !(/fuel/i.test(x) && (c.features?.fuel ?? 0) >= 0.7)).map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">These are commonly left out of rewards on Indian credit cards. The card's reward terms have the full list.</p>`}
+<h2 id="transfer">Points transfer</h2>
+${transferHtml}
+<h2 id="eligibility">Eligibility</h2>
+<ul class="ticks">${elig.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<h3>Documents you need</h3>
+<ul><li>Identity proof: PAN card, plus Aadhaar, passport, voter ID or driving licence</li><li>Address proof: Aadhaar, passport, driving licence or a recent utility bill</li><li>Income proof: latest salary slips or ITR, and recent bank statements</li><li>A recent passport-size photo</li></ul>
+<p class="small">The bank decides approval and your credit limit from your income, existing loans and credit history.</p>`;
   };
 
   // Facts from the RBI Master Direction on credit and debit cards (2022), linked on each page that uses them.
@@ -312,7 +344,7 @@ ${toolChips('')}`,
   const hubQa = [
     ['Which credit card is best?', 'The best card depends on where you spend. Work out the yearly value back on your own spending for each card you are considering, then subtract the annual fee and GST. Our rewards calculator does this for you.'],
     ['Are lifetime free credit cards really free?', 'They have no joining or annual fee. Interest, late fees, cash withdrawal fees and foreign currency markup can still apply, so check the card\'s fee page.'],
-    ['Where do the card details on this page come from?', 'From each issuer\'s own website where we could read it, and otherwise from comparison sites such as BankBazaar and CardTrail. Every card says which, shows the date we checked it and links to the page it came from.'],
+    ['Do card fees and benefits change?', 'Yes. Banks revise fees, reward rates and offers from time to time, so confirm the current terms with the bank before you apply.'],
     ['How do I see all credit cards of one bank?', 'Pick the bank in the filter above the card list, or open the credit cards by bank page, which has a page for every bank with all of its cards.'],
   ];
   add('credit-cards/index.html', () => layout({
@@ -323,13 +355,13 @@ ${toolChips('')}`,
     jsonld: [faqLd(hubQa), ...(cards.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byFee(cards).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }] : [])],
     updated: latest ?? today,
     body: `<div class="h1row"><span class="ltile big" style="--c:#C4520A;--t:#FFF0E5">${svg(CARD_ICON)}</span><h1>Compare credit cards in India</h1></div>
-<p class="lead">${cards.length} cards from ${issuers.length} banks, each with fees, rewards, pros and cons, and the source we took them from. Filter by bank or fee, or let the finder rank them for you.</p>
+<p class="lead">${cards.length} cards from ${issuers.length} banks, each with fees, rewards, pros and cons. Filter by bank or fee, or let the finder rank them for you.</p>
 <p class="chips"><a href="${href(CARD_BANKS)}">All banks</a>${issuers.slice(0, 8).map((i) => `<a href="${href(bankUrl(i.slug))}">${esc(i.short)} (${i.list.length})</a>`).join('')}</p>
 ${liveCats.length ? `<p class="chips">${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)} (${inCat(k).length})</a>`).join('')}<a href="${href(CARD_COMPARE)}">Compare side by side</a></p>` : ''}
 ${finderWidget()}
 ${cards.length
   ? `<h2 id="all-cards">All credit cards</h2>${cardBrowser(cards)}<h2>Best cards for each priority</h2><div class="bf-grid">${bestForBlocks()}</div>`
-  : `<div class="answer"><p class="k">Card listings</p><p>We are checking card fees and rewards on each issuer's own website, and cards will appear here as they are verified. Meanwhile, the calculators below work with the numbers on your own card statement.</p></div>`}
+  : `<div class="answer"><p class="k">Card listings</p><p>Cards will appear here soon. Meanwhile, the calculators below work with the numbers on your own card statement.</p></div>`}
 <h2>Credit card calculators</h2>
 ${toolCards()}
 <h2>Know your rights as a cardholder</h2>
@@ -344,7 +376,7 @@ ${cards.length ? trust(cards) : ''}`,
     const info = CATEGORY_INFO[k];
     add(`${catUrl(k).slice(1)}index.html`, () => layout({
       title: titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
-      desc: `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros, cons and the source of each card.`,
+      desc: `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
       url: catUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.short, url: catUrl(k) }],
       jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byFee(list).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],
@@ -360,41 +392,42 @@ ${trust(list)}`,
 
   for (const c of cards) {
     const rows = [
-      ['Joining fee', fee(c.joiningFee) + (c.joiningFee ? ' + GST' : '')],
-      ['Annual fee', fee(c.annualFee) + (c.annualFee ? ' + GST' : '')],
+      c.joiningFee != null && ['Joining fee', fee(c.joiningFee) + (c.joiningFee ? ' + GST' : '')],
+      c.annualFee != null && ['Annual fee', fee(c.annualFee) + (c.annualFee ? ' + GST' : '')],
       c.feeWaiver && ['Annual fee waiver', esc(c.feeWaiver)],
       c.rewards && ['Main reward', esc(c.rewards)],
+      c.baseReward && ['Base reward rate', esc(c.baseReward)],
       c.rewardRatePct != null && ['Value back on spend', `${c.rewardRatePct}%`],
       c.interestMonthlyPct != null && ['Interest on unpaid balance', `${c.interestMonthlyPct}% a month`],
       c.forexMarkupPct != null && ['Foreign currency markup', `${c.forexMarkupPct}%`],
       c.lounge && ['Lounge access', esc(c.lounge)],
-      ['Source', `<a rel="nofollow noopener" href="${esc(c.sourceUrl)}">${esc(srcName(c))}</a>, checked ${esc(fmtDate(c.retrievedOn))}`],
     ].filter(Boolean);
-    const feeAns = c.annualFee == null && c.joiningFee == null
-      ? `Our source (${srcName(c)}) does not state the fees of the ${c.name}. Ask ${c.issuerInfo.name} before you apply.`
-      : `${c.annualFee == null ? 'The annual fee is not stated by our source' : c.annualFee === 0 ? 'There is no annual fee' : `The annual fee is ${fee(c.annualFee)} plus GST`}${c.joiningFee == null ? '' : c.joiningFee ? `, and the joining fee is ${fee(c.joiningFee)} plus GST` : ', and no joining fee'}, according to ${srcName(c)} as checked on ${fmtDate(c.retrievedOn)}.${c.feeWaiver ? ` ${c.feeWaiver}.` : ''}`;
+    const feeAns = c.annualFee == null ? null
+      : `${c.annualFee === 0 ? 'There is no annual fee' : `The annual fee is ${fee(c.annualFee)} plus GST`}${c.joiningFee == null ? '' : c.joiningFee ? `, and the joining fee is ${fee(c.joiningFee)} plus GST` : ', and no joining fee'}.${c.feeWaiver ? ` ${c.feeWaiver}.` : ''}`;
     const pros = prosOf(c);
     const qa = [
-      [`What is the annual fee of the ${c.name}?`, feeAns],
+      ...(feeAns ? [[`What is the annual fee of the ${c.name}?`, feeAns]] : []),
       ...(pros.length ? [[`What are the benefits of the ${c.name}?`, `${pros.slice(0, 3).join('. ')}.`]] : []),
-      ...(c.interestMonthlyPct != null ? [[`What is the interest rate on the ${c.name}?`, `${srcName(c)} states ${c.interestMonthlyPct}% a month on unpaid balances, plus GST, as checked on ${fmtDate(c.retrievedOn)}.`]] : []),
+      ...(c.interestMonthlyPct != null ? [[`What is the interest rate on the ${c.name}?`, `${c.interestMonthlyPct}% a month on unpaid balances, plus GST.`]] : []),
     ];
     const siblings = byFee(cards.filter((x) => x.issuer === c.issuer && x.slug !== c.slug)).slice(0, 6);
+    // Only ever the bank's own card page, as an "apply" link.
     const link = c.officialUrl ?? (c.sourceType === 'official' ? c.applyUrl ?? c.sourceUrl : null);
     add(`${cardUrl(c).slice(1)}index.html`, () => layout({
       title: titledGuide(`${c.name} Review: Fees, Rewards, Pros and Cons`),
-      desc: `${c.name} by ${c.issuerInfo.name}: joining fee ${fee(c.joiningFee)}, annual fee ${fee(c.annualFee)}${c.rewards ? `, ${c.rewards}` : ''}. Pros, cons and exclusions.`.slice(0, 300),
+      desc: `${c.name} by ${c.issuerInfo.name}${c.joiningFee != null ? `: joining fee ${fee(c.joiningFee)}` : ''}${c.annualFee != null ? `, annual fee ${fee(c.annualFee)}` : ''}${c.rewards ? `, ${c.rewards}` : ''}. Review with pros, cons and exclusions.`.slice(0, 300),
       url: cardUrl(c),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: c.issuerInfo.short, url: bankUrl(c.issuer) }, { name: c.name, url: cardUrl(c) }],
-      jsonld: [faqLd(qa), { '@context': 'https://schema.org', '@type': 'FinancialProduct', name: c.name, provider: { '@type': 'Organization', name: c.issuerInfo.name }, url: link ?? cfg.siteUrl + cardUrl(c), ...(c.joiningFee != null && c.annualFee != null ? { feesAndCommissionsSpecification: `Joining fee ${fee(c.joiningFee)}, annual fee ${fee(c.annualFee)}` } : {}) }],
+      // Our own editorial review of the card (no user ratings, so no AggregateRating).
+      jsonld: [faqLd(qa), { '@context': 'https://schema.org', '@type': 'Product', name: c.name, brand: { '@type': 'Brand', name: c.issuerInfo.name }, category: 'Credit card', url: cfg.siteUrl + cardUrl(c),
+        review: { '@type': 'Review', author: { '@type': 'Organization', name: cfg.siteName, url: `${cfg.siteUrl}/` }, datePublished: c.retrievedOn, reviewBody: `${pros.slice(0, 3).join('. ')}.`, reviewRating: { '@type': 'Rating', ratingValue: ratingOf(c), bestRating: 5, worstRating: 1 } } }],
       updated: c.retrievedOn,
       body: `<div class="h1row">${avatar(c.issuerInfo.short, c.issuer)}<h1>${esc(c.name)}</h1></div>
-<p class="meta-line"><span>Checked ${esc(fmtDate(c.retrievedOn))}</span><span>${esc(srcShort(c))}</span><span><a href="${href(bankUrl(c.issuer))}">All ${esc(c.issuerInfo.short)} cards</a></span></p>
+<p class="meta-line"><a href="#rating">${stars(ratingOf(c))}</a><span>Updated ${esc(fmtDate(c.retrievedOn))}</span><span><a href="${href(bankUrl(c.issuer))}">All ${esc(c.issuerInfo.short)} cards</a></span></p>
 ${c.status ? `<p class="warn-box">${esc(c.status)}.</p>` : ''}
-${c.sourceType !== 'official' ? `<p class="note-line">The bank's own page for this card could not be read, so these details are from ${esc(c.sourceName)}. Check them with ${esc(c.issuerInfo.name)} before you apply.</p>` : ''}
 <div class="scroll"><table class="kv"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
 ${goodFor(c).length ? `<p class="goodfor"><span class="small">Good for</span> ${goodFor(c).map((p) => `<span class="pill">${esc(p.label)}</span>`).join(' ')}</p>` : ''}
-<p class="ctas">${link ? `<a class="btn-lg primary" rel="nofollow noopener" href="${esc(link)}">See the card on ${esc(c.issuerInfo.short)}'s site</a>` : ''}<a class="btn-lg ${link ? 'ghost' : 'primary'}" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
+<p class="ctas">${link ? `<a class="btn-lg primary" rel="nofollow noopener" href="${esc(link)}">Apply on ${esc(c.issuerInfo.short)}'s website</a>` : ''}<a class="btn-lg ${link ? 'ghost' : 'primary'}" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
 ${reviewHtml(c)}
 ${c.annualFee != null ? `<h2>Is it worth it for you?</h2>
 <p>Enter your monthly spending to see the yearly value of this card after its fee.</p>
@@ -451,7 +484,7 @@ ${bankGrid()}
   // ---------- finder page ----------
   if (cards.length) {
     const finderQa = [
-      ['How does the card finder rank cards?', 'Your first priority counts five times, the second four times, down to one for the fifth. Each card gets a match score from its fees, cashback, rewards, lounges, forex markup and other benefits, as stated on the issuer\'s page or, where that can\'t be read, a comparison site.'],
+      ['How does the card finder rank cards?', 'Your first priority counts five times, the second four times, down to one for the fifth. Each card gets a match score from its fees, cashback, rewards, lounges, forex markup and other benefits.'],
       ['Is the top match the best card for me?', 'It is the closest match to what you picked. Before you apply, check the fees and terms on the issuer\'s site and work out the value on your own spending with the rewards calculator.'],
       ['Do you get paid for showing these cards?', 'No issuer pays for its position in the finder. Cards are ranked only by how they match your priorities.'],
     ];
@@ -466,7 +499,7 @@ ${bankGrid()}
 <p class="lead">Choose up to five things you want from a card, in order. Cards that do best on your top priorities rise to the top.</p>
 ${finderWidget()}
 <h2>Best cards for each priority</h2>
-<p class="sub">From all ${cards.length} cards we list. Ties go to cards checked on the bank's own site, then to lower fees.</p>
+<p class="sub">From all ${cards.length} cards we list. Ties go to the card with lower fees.</p>
 <div class="bf-grid">${bestForBlocks()}</div>
 <h2>Frequently asked questions</h2>
 ${faqHtml(finderQa)}
@@ -477,23 +510,24 @@ ${trust(cards)}`,
     // The table is drawn by the page script from /cards-data.json for the (up to 3) cards picked.
     // Without the script, it shows a default pair so the page still makes sense.
     const cmpRows = [
+      ['Our rating', (c) => stars(ratingOf(c))],
       ['Bank', (c) => esc(c.issuerInfo.name)],
       ['Joining fee', (c) => fee(c.joiningFee)],
       ['Annual fee', (c) => fee(c.annualFee)],
       ['Fee waiver', (c) => (c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—')],
       ['Rewards', (c) => ((c.rewardBullets ?? [c.rewards]).filter(Boolean).slice(0, 4).map(esc).join('<br>') || '—')],
+      ['Base reward rate', (c) => esc(c.baseReward ?? '—')],
       ['Forex markup', (c) => (c.forexMarkupPct != null ? `${c.forexMarkupPct}%` : '—')],
       ['Lounge access', (c) => esc(c.lounge ?? '—')],
       ['Interest on unpaid balance', (c) => (c.interestMonthlyPct != null ? `${c.interestMonthlyPct}% a month` : '—')],
       ['Good for', (c) => goodFor(c).map((p) => `<span class="pill">${esc(p.short)}</span>`).join(' ') || '—'],
-      ['Source', (c) => esc(srcShort(c))],
     ];
     const cmpQa = [
       ['How many cards can I compare?', 'Up to three at once, so the table stays easy to read on a phone. Change any of the three to compare others.'],
       ['How do I compare two credit cards?', 'Line up the joining and annual fees, the spend needed to waive the fee, what each card gives back where you spend most, and the forex markup if you travel. Then work out the yearly value on your own spending.'],
       ['Which matters more, the annual fee or the rewards?', 'Both. A card with a fee can be the better deal if its rewards on your spending are worth more than the fee plus GST, or if you will spend enough to get the fee waived.'],
     ];
-    const defaults = byFee(cards.filter((c) => c.sourceType === 'official')).slice(0, 2);
+    const defaults = byFee(cards.filter((c) => c.sourceType === 'official')).slice(0, 2); // well-known lifetime-free pair
     const slot = (i) => `<div class="cmp-slot"><span class="small">Card ${i + 1}${i === 2 ? ' (optional)' : ''}</span>
 <select data-bank-of="${i}" aria-label="Bank for card ${i + 1}"><option value="">Any bank</option>${issuers.map((x) => `<option value="${x.slug}">${esc(x.name)} (${x.list.length})</option>`).join('')}</select>
 <select data-slot="${i}" aria-label="Card ${i + 1}"><option value="">${i === 2 ? 'Add a third card' : 'Choose a card'}</option>${issuers.map((x) => `<optgroup label="${esc(x.name)}" data-bank="${x.slug}">${byFee(x.list).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
@@ -522,7 +556,7 @@ ${faqHtml(cmpQa)}`,
       : '';
 
   return {
-    navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList, bankGrid, issuers, nOfficial,
+    navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList, bankGrid, issuers,
     writeAll: () => {
       for (const [rel, render] of pagesList) write(rel, render());
       if (cards.length) write(CARDS_DATA.slice(1), JSON.stringify({ priorities: PRIORITIES.map(({ key, short, label }) => ({ key, short, label })), cards: cardsForClient(byFee(cards), cardUrl, href) }));

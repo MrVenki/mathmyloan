@@ -8,6 +8,10 @@ Run: python3 scripts/cards/build_cards.py
 """
 import glob, importlib.util, json, os, re
 
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rows'))
+from perks import PERKS, INCOME, ELIG, TRANSFER, DIRECT, PATCH  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CHECKED = '2026-12-16'
 
@@ -68,8 +72,11 @@ def kw(text, *words):
 def features(name, bullets, lounge, annual, extra):
     t = name + ' ' + bullets
     f = {}
-    if kw(t, r'cashback', r'% back', r'cash back'): f['cashback'] = 0.8
-    if kw(t, r'points?', r'reward', r'miles', r'neucoin', r'edge'): f['rewards'] = 0.8 if kw(t, r'\b(5|10)x\b', r'10 points', r'10x') else 0.6
+    if kw(t, r'cashback', r'cash back'): f['cashback'] = 0.8
+    vb = re.search(r'Value back of about ([0-9.]+)% to ([0-9.]+)%', t)
+    if vb:
+        lo = float(vb.group(1)); f['rewards'] = 0.9 if lo >= 3 else 0.75 if lo >= 1.5 else 0.6
+    if 'rewards' not in f and kw(t, r'points?', r'reward', r'miles', r'neucoin', r'edge'): f['rewards'] = 0.8 if kw(t, r'\b(5|10)x\b', r'10 points', r'10x') else 0.6
     if kw(t, r'online', r'amazon', r'flipkart', r'myntra', r'ajio', r'nykaa', r'shopping', r'e-?commerce'): f['online'] = 0.8
     if kw(t, r'dining', r'swiggy', r'zomato', r'restaurant', r'food'): f['dining'] = 0.8
     if kw(t, r'miles', r'flight', r'hotel', r'travel', r'airline', r'air india', r'indigo', r'makemytrip', r'yatra', r'cleartrip', r'marriott'): f['travel'] = 0.7
@@ -97,6 +104,42 @@ def categories(f, annual, lounge):
     if f.get('premium', 0) >= 0.8: c.add('premium')
     return sorted(c)
 
+def base_reward(bl):
+    for b in bl:
+        if re.search(r'\b(elsewhere|other spends|all spends|other retail|everything else|all other|offline|on spends|eligible spends|on retail spends|per ₹[\d,]+ spent)\b', b, re.I) and re.search(r'per ₹|%', b):
+            parts = [x.strip() for x in b.split(',')]
+            hit = next((x for x in parts if re.search(r'elsewhere|other|all spends|offline', x, re.I)), b)
+            return hit[0].upper() + hit[1:]
+    for b in bl:
+        if re.search(r'value back of about', b, re.I): return b
+    return None
+
+def enrich(c, extra=None):
+    extra = extra or {}
+    name, f = c['name'], c.get('features', {})
+    br = base_reward(c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else []))
+    if br: c['baseReward'] = br
+    else: c.pop('baseReward', None)
+    if PERKS.get(name):
+        c['perks'] = PERKS[name]
+        if not c.get('lounge'):
+            hit = next((x for x in PERKS[name] if 'lounge' in x.lower() and 'railway' not in x.lower()), None)
+            if hit: c['lounge'] = hit[0].lower() + hit[1:] if hit[:2] not in ('Pr', 'Un') else hit
+        m = next((re.search(r'Forex markup of just ([0-9.]+)%', x) for x in PERKS[name] if 'Forex markup of just' in x), None)
+        if m and c.get('forexMarkupPct') is None: c['forexMarkupPct'] = float(m.group(1))
+    elig = list(ELIG.get(c['issuer'], []))
+    if INCOME.get(name): elig.append(f'Minimum income: {INCOME[name]}')
+    if f.get('easy', 0) >= 0.9: elig.append('A fixed deposit with the bank, which secures the card')
+    if extra.get('note'): elig.append(extra['note'])
+    if elig: c['eligibility'] = elig
+    c.update(PATCH.get(name, {}))
+    if name in TRANSFER:
+        prog, partners, tnote = TRANSFER[name]
+        c['transfer'] = {'programme': prog, 'partners': partners, **({'note': tnote} if tnote else {})}
+    else:
+        hit = next((v for k, v in DIRECT if k in name.lower()), None)
+        if hit: c['transfer'] = {'direct': hit}
+
 def main():
     path = os.path.join(ROOT, 'data', 'cards.json')
     data = json.load(open(path, encoding='utf8'))
@@ -118,7 +161,7 @@ def main():
         seen_slugs.add(slug)
         sp = SPECIAL.get(name, {})
         blist = [b.strip() for b in bullets.split(';') if b.strip()]
-        if sp.get('bullet'): blist.append(sp['bullet'])
+        if sp.get('bullet'): blist.append(re.sub(r'\s*\((CardMaven|CardTrail|BankBazaar)\)', '', sp['bullet']))
         f = features(name, bullets, lounge, annual, extra)
         f.update(sp.get('f', {}))
         host = host_of(src)
@@ -138,6 +181,7 @@ def main():
         if sp.get('excl') and not extra.get('excl'): c['exclusionsSource'] = CARDTRAIL_EXCL
         if extra.get('note'): c['note'] = extra['note']
         if extra.get('status'): c['status'] = extra['status']
+        enrich(c, extra)
         c['sourceUrl'] = src
         c['sourceType'] = 'official' if official else 'comparison'
         if not official: c['sourceName'] = SOURCE_NAMES[host]
@@ -147,6 +191,8 @@ def main():
         out.append(c)
     for c in keep:
         c.setdefault('sourceType', 'official')
+        for k in ('perks', 'eligibility', 'transfer'): c.pop(k, None)
+        enrich(c)
     data['cards'] = keep + out
     with open(path, 'w', encoding='utf8') as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1); fh.write('\n')

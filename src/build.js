@@ -103,13 +103,13 @@ function footer() {
   return `<footer class="site"><div class="wrap">
 <div class="fgrid">
 <div class="fbrand">${brandLink()}
-<p>Compare credit cards and loans in India, with every fee and rate checked on the bank's own website and dated.</p></div>
+<p>Compare credit cards and loans in India, with honest reviews, ratings and free calculators.</p></div>
 ${col('Credit cards', cardsSite.footerLinks())}
 ${col('Loan rates', [...loans.map((l) => [`/${l.slug}/`, `${l.name} rates`, l.slug]), [FD_URL, 'Loan Against FD rates', 'loan-against-fd'], ['/loan-interest-rates/', 'All bank loan rates']])}
 ${col('Loan calculators', [...TOOLS.map((t) => [t.url, t.name.replace(/^Home loan /, '').replace(/^./, (c) => c.toUpperCase())]), ['/calculators/', 'All calculators']])}
 ${col('Company', [['/about/', 'About and how we check rates'], ['/embed/', 'Free calculator for your website'], ['/privacy/', 'Privacy policy']])}
 </div>
-<p class="fine">© ${new Date().getUTCFullYear()} ${esc(cfg.siteName)}. Card fees and loan rates are as published on each issuer's own website on the date shown, and can change without notice. Your rate, limit and approval depend on your credit score, income and the issuer. This is not financial advice or a credit offer, and we are not a bank, card issuer or lender.</p>
+<p class="fine">© ${new Date().getUTCFullYear()} ${esc(cfg.siteName)}. Card features, fees and offers change from time to time, so confirm the current terms with the issuer before you apply. Loan rates are as published on each bank's website on the date shown. Your rate, limit and approval depend on your credit score, income and the issuer. This is not financial advice or a credit offer, and we are not a bank, card issuer or lender.</p>
 </div></footer>`;
 }
 
@@ -851,7 +851,7 @@ function homePage() {
   const cardQa = [
     ['Which credit card is best for me?', 'The one that gives the most back on your own spending after its annual fee and GST. Our rewards calculator works this out from your monthly spend.'],
     ['What happens if I pay only the minimum due on my credit card?', 'You avoid a late fee, but the rest of the bill keeps collecting interest at the card\'s monthly rate plus GST. The minimum due calculator shows how long it takes to clear and what it costs.'],
-    ['Where do your card fees and loan rates come from?', 'Only from each bank\'s or issuer\'s own website. Every figure shows the date we checked it and links to its source.'],
+    ['Where do your loan rates come from?', 'From each bank\'s own website. Every rate shows the date we checked it.'],
   ];
   const allQa = [...cardQa, ...qa];
   return layout({
@@ -976,7 +976,7 @@ ${homeList[0] ? `<a class="tcard" href="${href('/home-loan-balance-transfer-calc
 <section class="block">
 <h2>How we check every fee and rate</h2>
 <div class="steps">
-<div class="step"><em>1</em><b>Straight from the bank</b><span>We read each bank's or card issuer's official page. No third-party figures.</span></div>
+<div class="step"><em>1</em><b>Straight from the bank</b><span>Loan rates come from each bank's official page.</span></div>
 <div class="step"><em>2</em><b>Source and date on every number</b><span>Each rate links to the page it came from and shows when we checked it.</span></div>
 <div class="step"><em>3</em><b>Re-checked every day</b><span>Every change is approved by a person before it is shown.</span></div>
 </div>
