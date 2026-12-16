@@ -46,8 +46,9 @@ export function loadData(cfg, now = Date.now()) {
 // Credit card categories. "lifetime-free" is also given automatically to any card with no joining or annual fee.
 export const CARD_CATEGORIES = ['lifetime-free', 'cashback', 'rewards', 'travel', 'fuel', 'shopping', 'premium'];
 
-// A credit card is published under the same rule as a loan rate: an official https source, a fresh
-// check date, real numbers for the fees, and not held back for review.
+// A credit card is published with an https source, a fresh check date, and not held back for review.
+// The source is the issuer's own page ("official") or, where that can't be read, a named comparison
+// site ("comparison"), and the card page says which. Fees may be null when no source states them.
 export function publishableCard(c, maxAgeDays, now = Date.now()) {
   const reasons = [];
   if (!/^[a-z0-9-]+$/.test(c.slug ?? '')) reasons.push('bad slug');
@@ -56,7 +57,12 @@ export function publishableCard(c, maxAgeDays, now = Date.now()) {
   const t = Date.parse(c.retrievedOn ?? '');
   if (Number.isNaN(t)) reasons.push('no check date');
   else if (now - t > maxAgeDays * DAY) reasons.push(`older than ${maxAgeDays} days`);
-  for (const k of ['joiningFee', 'annualFee']) if (!Number.isFinite(c[k]) || c[k] < 0 || c[k] > 200000) reasons.push(`bad ${k}`);
+  for (const k of ['joiningFee', 'annualFee']) if (c[k] != null && (!Number.isFinite(c[k]) || c[k] < 0 || c[k] > 500000)) reasons.push(`bad ${k}`);
+  for (const k of ['joiningFee', 'annualFee']) if (c[k] === undefined) reasons.push(`no ${k} (use null when not stated)`);
+  if (c.sourceType != null && !['official', 'comparison'].includes(c.sourceType)) reasons.push('bad sourceType');
+  if (c.sourceType === 'comparison' && !c.sourceName) reasons.push('comparison source needs a name');
+  for (const k of ['officialUrl', 'extraSource', 'exclusionsSource']) if (c[k] != null && !/^https:\/\//.test(c[k])) reasons.push(`${k} must be https`);
+  for (const k of ['rewardBullets', 'exclusions', 'highlights']) if (c[k] != null && (!Array.isArray(c[k]) || c[k].some((x) => typeof x !== 'string'))) reasons.push(`${k} must be a list of text`);
   for (const k of ['interestMonthlyPct', 'forexMarkupPct', 'rewardRatePct']) if (c[k] != null && (!Number.isFinite(c[k]) || c[k] < 0 || c[k] > 10)) reasons.push(`bad ${k}`);
   if (c.waiverSpend != null && (!Number.isFinite(c.waiverSpend) || c.waiverSpend < 0)) reasons.push('bad waiverSpend');
   if (c.applyUrl != null && !/^https:\/\//.test(c.applyUrl)) reasons.push('applyUrl must be https');
@@ -89,7 +95,7 @@ export function loadCards(cfg, now = Date.now()) {
     }
     const cats = new Set(c.categories ?? []);
     if (c.joiningFee === 0 && c.annualFee === 0) cats.add('lifetime-free');
-    cards.push({ ...c, categories: CARD_CATEGORIES.filter((x) => cats.has(x)), issuerInfo: issuer });
+    cards.push({ ...c, sourceType: c.sourceType ?? 'official', categories: CARD_CATEGORIES.filter((x) => cats.has(x)), issuerInfo: issuer });
   }
   return { issuers, cards };
 }

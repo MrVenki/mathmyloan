@@ -208,7 +208,12 @@ test('card finder weights the first priority most and scores out of 100', () => 
   assert.equal(strength(travel, 'travel'), 0.6);
   assert.deepEqual(bestFor([free, travel], 'cashback').map((c) => c.name), ['Travel']);
   assert.equal(scoreCard(free, []), 0);
-  assert.equal(PRIORITY_KEYS.length, 12);
+  assert.equal(PRIORITY_KEYS.length, 18);
+  for (const k of ['insurance', 'education', 'govt', 'upi', 'rail']) assert.ok(PRIORITY_KEYS.includes(k));
+  // Cards whose fees are not stated sort after cards with known fees.
+  const unknown = { name: 'Unknown', joiningFee: null, annualFee: null, features: { cashback: 1 } };
+  assert.deepEqual(bestFor([unknown, travel], 'cashback').map((c) => c.name), ['Travel', 'Unknown']);
+  assert.equal(strength(unknown, 'nofee'), 0.1);
 });
 
 test('cards with unknown or out-of-range finder features are not published', () => {
@@ -216,4 +221,14 @@ test('cards with unknown or out-of-range finder features are not published', () 
   assert.ok(publishableCard({ ...card, features: { cashback: 1 } }, 90, NOW).ok);
   assert.ok(!publishableCard({ ...card, features: { magic: 1 } }, 90, NOW).ok);
   assert.ok(!publishableCard({ ...card, features: { cashback: 2 } }, 90, NOW).ok);
+});
+
+test('cards from comparison sites need a named source, and fees may be not stated', () => {
+  const card = { slug: 'y-card', name: 'Y Card', issuer: 'sbi-card', joiningFee: null, annualFee: null, sourceUrl: 'https://www.bankbazaar.com/x.html', retrievedOn: '2026-11-01' };
+  assert.ok(!publishableCard({ ...card, sourceType: 'comparison' }, 90, NOW).ok);
+  assert.ok(publishableCard({ ...card, sourceType: 'comparison', sourceName: 'BankBazaar' }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, sourceType: 'rumour', sourceName: 'X' }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, sourceType: 'official', joiningFee: -1 }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, sourceType: 'official', officialUrl: 'http://bank.example' }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, sourceType: 'official', rewardBullets: 'not a list' }, 90, NOW).ok);
 });

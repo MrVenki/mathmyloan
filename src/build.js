@@ -868,10 +868,10 @@ function homePage() {
 <div class="copy">
 <span class="eyebrow">Credit cards · India · ${esc(monthOf(today))}</span>
 <h1>Find the credit card that <em>fits how you spend</em></h1>
-<p class="lead">Tell us your top five priorities. We match them against ${cardsSite.cards.length || 'every'} cards, using fees and benefits taken from each issuer's own website and dated.</p>
+<p class="lead">Tell us your top five priorities. We match them against ${cardsSite.cards.length || 'every'} cards from ${cardsSite.issuers.length || 'every'} banks, each with its fees, rewards, pros, cons and the source we took them from.</p>
 <form class="bigsearch hero-search" role="search" action="${href('/search/')}" data-search><label class="sr" for="hero-q">Search cards, loans and calculators</label><input id="hero-q" type="search" name="q" placeholder="Search: lifetime free, lounge, SBI home loan…" autocomplete="off"><button class="btn-lg primary" type="submit">Search</button><div class="hs-list" role="listbox" hidden></div></form>
 <div class="hstats">
-${cardsSite.cards.length ? `<div><b>${cardsSite.cards.length} cards</b><span>Checked on issuers' own sites</span></div>` : ''}
+${cardsSite.cards.length ? `<div><b>${cardsSite.cards.length} cards</b><span>From ${cardsSite.issuers.length} banks, with reviews</span></div>` : ''}
 <div><b>${CARD_TOOLS.length} calculators</b><span>Card interest, minimum due, EMI, rewards</span></div>
 <div><b>${bankCount} banks</b><span>Loan rates verified ${latest ? esc(monthOf(latest)) : 'this month'}</span></div>
 </div>
@@ -881,10 +881,10 @@ ${cardsSite.cards.length ? `<div><b>${cardsSite.cards.length} cards</b><span>Che
 </div></section>
 
 ${cardsSite.cards.length ? `<section class="block">
-<h2>Credit cards we have checked</h2>
-<p class="sub">Sorted by yearly fees. Every card links to the issuer page it came from.</p>
-${cardsSite.cardList(cardsSite.cards)}
-<p class="ctas"><a class="btn-lg primary" href="${href(CARD_COMPARE)}">Compare cards side by side</a><a class="btn-lg ghost" href="${href(CARD_HUB)}">Browse by category</a></p>
+<h2>Browse credit cards by bank</h2>
+<p class="sub">Every card of every bank we list, with fees, rewards, pros and cons.</p>
+${cardsSite.bankGrid()}
+<p class="ctas"><a class="btn-lg primary" href="${href(CARD_HUB)}#all-cards">See all ${cardsSite.cards.length} cards</a><a class="btn-lg ghost" href="${href(CARD_COMPARE)}">Compare up to 3 cards</a></p>
 </section>
 <section class="block">
 <h2>Best cards for what you care about</h2>
