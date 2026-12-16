@@ -11,6 +11,7 @@ import glob, importlib.util, json, os, re
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rows'))
 from perks import PERKS, INCOME, ELIG, TRANSFER, DIRECT, PATCH  # noqa: E402
+from second import SECOND  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CHECKED = '2026-12-16'
@@ -25,7 +26,7 @@ NEW_ISSUERS = [
     ('indian-bank', 'Indian Bank', 'Indian Bank'),
 ]
 
-SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor'}
+SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor', 'insideflyer.com': 'InsideFlyer'}
 
 # Notes from comparison sites about insurance, education and government payments.
 # CardMaven, "Best Credit Cards for Insurance Payments" (published 15 Mar 2026, updated 10 Dec 2026).
@@ -106,7 +107,8 @@ def categories(f, annual, lounge):
 
 def base_reward(bl):
     for b in bl:
-        if re.search(r'\b(elsewhere|other spends|all spends|other retail|everything else|all other|offline|on spends|eligible spends|on retail spends|per ₹[\d,]+ spent)\b', b, re.I) and re.search(r'per ₹|%', b):
+        if re.search(r'abroad|markup|international', b, re.I): continue
+        if re.search(r'\b(elsewhere|other spends|all spends|other retail|everything else|all other|offline|on spends|eligible spends|domestic spends|on retail spends|per ₹[\d,]+ spent)\b', b, re.I) and re.search(r'per ₹|%', b):
             parts = [x.strip() for x in b.split(',')]
             hit = next((x for x in parts if re.search(r'elsewhere|other|all spends|offline', x, re.I)), b)
             return hit[0].upper() + hit[1:]
@@ -121,7 +123,8 @@ def base_pct(bl):
         if m: return float(m.group(1))
     for b in bl:
         for part in re.split(r'[,;]', b):
-            if re.search(r'elsewhere|other spends|all spends|other retail|all other|offline|on spends|eligible spends|everything else', part, re.I):
+            if re.search(r'abroad|markup|international', part, re.I): continue
+            if re.search(r'elsewhere|other spends|all spends|other retail|all other|offline|on spends|eligible spends|domestic spends|everything else', part, re.I):
                 m = re.search(r'([0-9.]+)%', part)
                 if m: return float(m.group(1))
     return None
@@ -149,6 +152,9 @@ def enrich(c, extra=None):
     if f.get('easy', 0) >= 0.9: elig.append('A fixed deposit with the bank, which secures the card')
     if extra.get('note'): elig.append(extra['note'])
     if elig: c['eligibility'] = elig
+    for k, v in SECOND.get(name, {}).items():
+        if c.get(k) in (None, ''):
+            c[k] = v
     c.update(PATCH.get(name, {}))
     if name in TRANSFER:
         prog, partners, tnote = TRANSFER[name]

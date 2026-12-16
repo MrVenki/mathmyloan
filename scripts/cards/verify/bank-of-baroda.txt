@@ -1,0 +1,15 @@
+BOBCARD Etihad Guest Premium | 5000 | 5000 | 500000 | 2 | 0 | -
+BOBCARD Tiara | 2499 | 2499 | 250000 | - | 2 | -
+BOBCARD Eterna | 2499 | 2499 | 250000 | - | 2 | -
+BOBCARD Etihad Guest | 2500 | 2500 | 300000 | 1 | 1 | -
+CMA One BOBCARD | 1 | 0 | - | - | 2 | -
+ICAI Exclusive BOBCARD | 0 | 0 | - | - | 2 | -
+ICSI Diamond BOBCARD | 0 | 0 | - | - | 2 | -
+BOBCARD Cashback | 499 | 499 | - | - | 3.5 | -
+IRCTC BOBCARD | 500 | 350 | - | 0.5 | 3.5 | -
+BOBCARD Premier | 1000 | 1000 | 120000 | - | 3.5 | -
+BOBCARD Select | 750 | 750 | 70000 | - | 3.5 | -
+HPCL ENERGIE BOBCARD | 499 | 499 | 50000 | 0.33 | 3.5 | -
+BOBCARD Easy | 500 | 500 | 35000 | 0.2 | 3.5 | -
+BOBCARD Prime | 0 | 0 | - | 0.4 | 3.5 | -
+Snapdeal BOBCARD | 249 | 249 | - | - | 3.5 | -

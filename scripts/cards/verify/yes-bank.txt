@@ -1,0 +1,8 @@
+YES Private Credit Card | 50000 | 10000 | 2500000 | - | 0.5 | Unlimited lounge access, 12 guest visits a year
+YES Private Prime Credit Card | 20000 | 10000 | 2000000 | - | 0.5 | Unlimited lounge access
+YES Bank MARQUEE Credit Card | 9999 | 4999 | 1000000 | - | 1 | Unlimited lounge access abroad
+YES Bank RESERV Credit Card | 2499 | 2499 | 300000 | - | 2 | 6 international and 12 domestic visits a year
+YES Bank ELITE+ Credit Card | 999 | 999 | 200000 | - | 3 | -
+YES Bank Wellness Plus Credit Card | 1499 | 1499 | - | 0.6 | 3.5 | -
+YES Bank SELECT Credit Card | 599 | 599 | 100000 | - | 3.5 | -
+YES Bank ACE Credit Card | 499 | 499 | 50000 | - | 3.5 | -

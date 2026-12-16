@@ -128,6 +128,12 @@ ${cardList(list)}
     if (c.transfer?.partners) p.push(`Points transfer to ${c.transfer.partners.length} airline and hotel programmes`);
     const seen = p.join(' ').toLowerCase();
     for (const x of c.perks ?? []) if (!(/annual fee waived|lounge/i.test(x) && /annual fee waived|lounge/.test(seen) && (/lounge/i.test(x) ? /lounge/.test(seen) : /annual fee waived/.test(seen)))) p.push(x);
+    const base = basePct(c);
+    if (base != null && base >= 1) p.push(`Solid base reward of about ${base}% on everyday spends`);
+    // Fill from the card's own reward facts until pros outnumber cons.
+    const need = consOf(c).length + 1;
+    const facts = (c.rewardBullets ?? c.highlights ?? []).filter((b) => !(c.baseReward && b.startsWith(c.baseReward)) && !/markup|lifetime free|no annual fee|^no /i.test(b) && !p.some((x) => x.toLowerCase() === b.toLowerCase()));
+    for (const b of facts) { if (p.length >= Math.max(need, 3)) break; p.push(b); }
     return [...new Set(p)];
   };
   const consOf = (c) => {
@@ -446,7 +452,7 @@ ${trust([c])}`,
     const free = list.filter((c) => c.joiningFee === 0 && c.annualFee === 0);
     const bankQa = [
       [`How many credit cards does ${i.name} offer?`, `We list ${list.length} ${i.name} credit card${list.length > 1 ? 's' : ''}. Banks add and withdraw cards often, so check ${i.name}'s website for the current range.`],
-      ...(free.length ? [[`Which ${i.name} credit cards are lifetime free?`, `${free.slice(0, 6).map((c) => c.name).join(', ')}${free.length > 6 ? ` and ${free.length - 6} more` : ''} have no joining or annual fee, according to our sources.`]] : []),
+      ...(free.length ? [[`Which ${i.name} credit cards are lifetime free?`, `${free.slice(0, 6).map((c) => c.name).join(', ')}${free.length > 6 ? ` and ${free.length - 6} more` : ''} have no joining or annual fee.`]] : []),
       [`Which ${i.name} credit card is best?`, `It depends on where you spend. Use the card finder to rank ${i.name} cards and others by your top priorities, or compare up to three side by side.`],
     ];
     add(`${bankUrl(i.slug).slice(1)}index.html`, () => layout({
