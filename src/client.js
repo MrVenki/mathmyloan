@@ -633,6 +633,54 @@
     run();
   });
 
+  // ---- Card charges calculator (rent, utility, education, fuel, wallet, gaming) ----
+  // Mirrors feeFor() in src/cardfees.js; keep the two in step.
+  function feeFor(r, a, g) {
+    var f = 0;
+    if (r && a > 0) {
+      if (r.kind === 'flat') f = r.amount;
+      else if (r.kind === 'pct') f = a * r.pct / 100;
+      else if (r.kind === 'over') f = (r.atLeast ? a >= r.over : a > r.over) ? a * r.pct / 100 : 0;
+      if (f > 0 && r.minTxn) f = Math.max(f, r.minTxn);
+      var cap = r.capTxn || r.capPeriod;
+      if (cap) f = Math.min(f, cap);
+    }
+    return { fee: f, gst: f * g / 100, total: f * (1 + g / 100) };
+  }
+  document.querySelectorAll('[data-feecalc]').forEach(function (box) {
+    var D = JSON.parse($('script[type="application/json"]', box).textContent), out = $('.out', box);
+    var fixedBank = box.getAttribute('data-bank'), sel = $('[name=ftype]', box), label = $('[data-flabel]', box), amt = $('[name=amount]', box);
+    var r2 = function (n) { return '₹' + (Math.round(n * 100) / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+    var typeOf = function () { var k = sel ? sel.value : box.getAttribute('data-type'); return D.types.filter(function (t) { return t.key === k; })[0]; };
+    if (sel) sel.addEventListener('change', function () {
+      var t = typeOf();
+      if (label) label.textContent = t.label;
+      amt.value = t.d.toLocaleString('en-IN');
+      amt.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    function run() {
+      var t = typeOf(), a = num(amt);
+      if (!a) { out.innerHTML = ''; return; }
+      var rows = D.banks.filter(function (b) { return b.fees[t.key]; }).map(function (b) { return { b: b, x: feeFor(b.fees[t.key], a, D.gst) }; })
+        .sort(function (p, q) { return p.x.total - q.x.total || (p.b.name < q.b.name ? -1 : 1); });
+      var mine = fixedBank ? rows.filter(function (r) { return r.b.bank === fixedBank; })[0] : null, html = '';
+      if (mine) {
+        var x = mine.x;
+        html += '<div class="big">' + (x.total ? r2(x.total) : '₹0') + '<span> extra at ' + mine.b.name + '</span></div>' +
+          (x.total ? '<p>Fee <b>' + r2(x.fee) + '</b> + GST <b>' + r2(x.gst) + '</b> on ' + inr(a) + ', which is ' + (x.total / a * 100).toFixed(2) + '% on top.</p>' : '<p>No fee on ' + inr(a) + ' under ' + mine.b.name + '\'s rule.</p>');
+      } else if (rows.length) {
+        html += '<div class="big">' + (rows[0].x.total ? r2(rows[0].x.total) : '₹0') + '<span> lowest, at ' + rows[0].b.name + '</span></div>';
+      }
+      var others = rows.filter(function (r) { return r !== mine; });
+      if (others.length) html += (mine ? '<p class="small">The same at other banks:</p>' : '') + others.map(function (r) {
+        return '<div class="rank"><span class="nm"><b><a href="' + r.b.url + '">' + r.b.name + '</a></b></span><span class="px"><b>' + (r.x.total ? r2(r.x.total) : 'No fee') + '</b>' + (r.x.total ? '<br><span class="extra">incl. GST</span>' : '') + '</span></div>';
+      }).join('');
+      out.innerHTML = html;
+    }
+    box.addEventListener('input', run);
+    run();
+  });
+
   // ---- "Download PDF report" under every calculator ----
   // Each calculator keeps box._report up to date; pdf.js (loaded on first click) turns it into a PDF file.
   var PDF_BOXES = '[data-calc],[data-elig],[data-bt],[data-flat],[data-stamp]';
