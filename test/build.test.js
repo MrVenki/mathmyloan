@@ -25,6 +25,10 @@ test('build produces the keyword-target pages with no broken values', () => {
     'stamp-duty-calculator/index.html',
     'stamp-duty-in-maharashtra/index.html',
     'pdf.js',
+    'credit-card-charges/index.html',
+    'credit-card-charges/rent-payment/index.html',
+    'credit-card-charges/hdfc-bank/index.html',
+    'credit-card-charges/hdfc-bank/utility-bill-payment/index.html',
   ];
   for (const f of required) assert.ok(fs.existsSync(dist(f)), `missing ${f}`);
 
