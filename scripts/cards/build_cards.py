@@ -25,9 +25,21 @@ NEW_ISSUERS = [
     ('indian-overseas-bank', 'Indian Overseas Bank', 'IOB'),
     ('indian-bank', 'Indian Bank', 'Indian Bank'),
     ('equitas-small-finance-bank', 'Equitas Small Finance Bank', 'Equitas'),
+    ('csb-bank', 'CSB Bank', 'CSB'),
+    ('slice-small-finance-bank', 'slice Small Finance Bank', 'slice'),
+    ('unity-small-finance-bank', 'Unity Small Finance Bank', 'Unity'),
+    ('utkarsh-small-finance-bank', 'Utkarsh Small Finance Bank', 'Utkarsh'),
+    ('sbm-bank-india', 'SBM Bank India', 'SBM'),
+    ('city-union-bank', 'City Union Bank', 'CUB'),
+    ('dbs-bank', 'DBS Bank India', 'DBS'),
+    ('south-indian-bank', 'South Indian Bank', 'SIB'),
+    ('bandhan-bank', 'Bandhan Bank', 'Bandhan'),
+    ('suryoday-small-finance-bank', 'Suryoday Small Finance Bank', 'Suryoday'),
+    ('dhanlaxmi-bank', 'Dhanlaxmi Bank', 'Dhanlaxmi'),
+    ('karur-vysya-bank', 'Karur Vysya Bank', 'KVB'),
 ]
 
-SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor', 'insideflyer.com': 'InsideFlyer', 'cardmaven.in': 'CardMaven'}
+SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor', 'insideflyer.com': 'InsideFlyer', 'cardmaven.in': 'CardMaven', 'paisabazaar.com': 'Paisabazaar', 'businesstoday.in': 'Business Today'}
 
 # Notes from comparison sites about insurance, education and government payments.
 # CardMaven, "Best Credit Cards for Insurance Payments" (published 15 Mar 2026, updated 10 Dec 2026).

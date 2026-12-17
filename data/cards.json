@@ -114,6 +114,66 @@
    "slug": "equitas-small-finance-bank",
    "name": "Equitas Small Finance Bank",
    "short": "Equitas"
+  },
+  {
+   "slug": "csb-bank",
+   "name": "CSB Bank",
+   "short": "CSB"
+  },
+  {
+   "slug": "slice-small-finance-bank",
+   "name": "slice Small Finance Bank",
+   "short": "slice"
+  },
+  {
+   "slug": "unity-small-finance-bank",
+   "name": "Unity Small Finance Bank",
+   "short": "Unity"
+  },
+  {
+   "slug": "utkarsh-small-finance-bank",
+   "name": "Utkarsh Small Finance Bank",
+   "short": "Utkarsh"
+  },
+  {
+   "slug": "sbm-bank-india",
+   "name": "SBM Bank India",
+   "short": "SBM"
+  },
+  {
+   "slug": "city-union-bank",
+   "name": "City Union Bank",
+   "short": "CUB"
+  },
+  {
+   "slug": "dbs-bank",
+   "name": "DBS Bank India",
+   "short": "DBS"
+  },
+  {
+   "slug": "south-indian-bank",
+   "name": "South Indian Bank",
+   "short": "SIB"
+  },
+  {
+   "slug": "bandhan-bank",
+   "name": "Bandhan Bank",
+   "short": "Bandhan"
+  },
+  {
+   "slug": "suryoday-small-finance-bank",
+   "name": "Suryoday Small Finance Bank",
+   "short": "Suryoday"
+  },
+  {
+   "slug": "dhanlaxmi-bank",
+   "name": "Dhanlaxmi Bank",
+   "short": "Dhanlaxmi"
+  },
+  {
+   "slug": "karur-vysya-bank",
+   "name": "Karur Vysya Bank",
+   "short": "KVB"
   }
  ],
  "cards": [
@@ -12657,6 +12717,802 @@
    "baseRewardPct": 0.15,
    "sourceUrl": "https://equitas.bank.in/personal-banking/pay/credit-cards/tiga-credit-card",
    "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "kiwi-yes-bank-rupay-credit-card",
+   "issuer": "yes-bank",
+   "name": "Kiwi YES Bank RuPay Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "1% back on all spends",
+    "RuPay card built for UPI payments in the Kiwi app"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "upi": 1
+   },
+   "baseReward": "1% back on all spends",
+   "baseRewardPct": 1.0,
+   "eligibility": [
+    "Age 21 to 60",
+    "Salaried or self-employed with a stable income"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/kiwi",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "yes-bank-zagg-rupay-credit-card",
+   "issuer": "yes-bank",
+   "name": "YES Bank Zagg RuPay Credit Card",
+   "generated": true,
+   "categories": [
+    "travel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "3 Zagg Coins per ₹100 on UPI spends in the app, about 0.75% back",
+    "RuPay card that works with UPI"
+   ],
+   "lounge": "2 domestic lounge visits a quarter after ₹50,000 spend in the previous quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "upi": 1
+   },
+   "eligibility": [
+    "Age 21 to 60",
+    "Salaried or self-employed with a stable income"
+   ],
+   "baseRewardPct": 0.75,
+   "sourceUrl": "https://cardadvisor.in/cards/zagg",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "cred-indusind-bank-rupay-credit-card",
+   "issuer": "indusind-bank",
+   "name": "CRED IndusInd Bank RuPay Credit Card",
+   "generated": true,
+   "categories": [
+    "shopping"
+   ],
+   "joiningFee": 0,
+   "annualFee": 499,
+   "rewards": "5% back on online shopping",
+   "rewardBullets": [
+    "5% back on online shopping",
+    "RuPay card that works with UPI in the CRED app"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "online": 0.8,
+    "upi": 0.9
+   },
+   "status": "Not open to direct applications; the bank offers it by invitation",
+   "sourceUrl": "https://cardadvisor.in/cards/indusind-cred",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "super-money-axis-bank-rupay-credit-card",
+   "issuer": "axis-bank",
+   "name": "super.money Axis Bank RuPay Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "1% back on all spends",
+    "3% back on QR code payments in the super.money app"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "upi": 1
+   },
+   "baseReward": "1% back on all spends",
+   "baseRewardPct": 1.0,
+   "eligibility": [
+    "Age 18 to 70",
+    "Resident Indian or NRI",
+    "Most cards need about ₹15,000 a month"
+   ],
+   "sourceUrl": "https://cardadvisor.in/cards/axis-supermoney",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "cheq-au-credit-card",
+   "issuer": "au-small-finance-bank",
+   "name": "CheQ AU Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "Up to 2.5% back on spends through the CheQ app"
+   ],
+   "forexMarkupPct": 3.49,
+   "features": {
+    "upi": 0.7
+   },
+   "baseReward": "Up to 2.5% back on spends through the CheQ app",
+   "baseRewardPct": 2.5,
+   "sourceUrl": "https://cardadvisor.in/cards/cheq-au",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "rbl-bank-salaryse-up-credit-card",
+   "issuer": "rbl-bank",
+   "name": "RBL Bank SalarySe UP Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 499,
+   "annualFee": 499,
+   "waiverSpend": 200000,
+   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "rewards": "0.2% back on all spends",
+   "rewardBullets": [
+    "0.2% back on all spends",
+    "Extra rewards on UPI payments in the SalarySe app"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "rewards": 0.6,
+    "upi": 0.8
+   },
+   "baseReward": "0.2% back on all spends",
+   "baseRewardPct": 0.2,
+   "sourceUrl": "https://cardadvisor.in/cards/rbl-salaryse-up",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "jupiter-edge-plus-csb-bank-rupay-credit-card",
+   "issuer": "csb-bank",
+   "name": "Jupiter Edge+ CSB Bank RuPay Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "No joining or annual fee",
+   "rewardBullets": [
+    "No joining or annual fee",
+    "1% back on all spends",
+    "RuPay card that works with UPI in the Jupiter app"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "rewards": 0.6,
+    "upi": 1
+   },
+   "baseReward": "1% back on all spends",
+   "baseRewardPct": 1.0,
+   "sourceUrl": "https://cardadvisor.in/cards/jupiter-edge",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "slice-upi-credit-card",
+   "issuer": "slice-small-finance-bank",
+   "name": "slice UPI Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "1% back on all spends",
+    "Zero markup on spends abroad",
+    "Built for UPI payments in the slice app"
+   ],
+   "forexMarkupPct": 0,
+   "features": {
+    "upi": 1
+   },
+   "baseReward": "1% back on all spends",
+   "baseRewardPct": 1.0,
+   "sourceUrl": "https://cardadvisor.in/cards/slice",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "unity-bharatpe-credit-card",
+   "issuer": "unity-small-finance-bank",
+   "name": "Unity BharatPe Credit Card",
+   "generated": true,
+   "categories": [
+    "travel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "2% back on purchases converted to EMI"
+   ],
+   "lounge": "8 domestic and 2 international lounge visits a year",
+   "forexMarkupPct": 3.5,
+   "features": {},
+   "sourceUrl": "https://cardadvisor.in/cards/bharatpe",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "roarbank-unity-rupay-credit-card",
+   "issuer": "unity-small-finance-bank",
+   "name": "Roarbank Unity RuPay Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "Up to 20% back on two categories you pick each month, within caps",
+    "RuPay card that works with UPI"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "cashback": 0.7,
+    "upi": 0.9
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/roarbank",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "super-money-supercard-utkarsh-credit-card",
+   "issuer": "utkarsh-small-finance-bank",
+   "name": "super.money superCard Utkarsh Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "1% back on all spends",
+    "RuPay card that works with UPI in the super.money app"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "upi": 1
+   },
+   "baseReward": "1% back on all spends",
+   "baseRewardPct": 1.0,
+   "sourceUrl": "https://cardadvisor.in/cards/utkarsh-supercard",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "sbm-zet-credit-card",
+   "issuer": "sbm-bank-india",
+   "name": "SBM ZET Credit Card",
+   "generated": true,
+   "categories": [],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "2% back on UPI spends in the ZET app with ZET Plus",
+    "Low 2.49% markup on spends abroad"
+   ],
+   "forexMarkupPct": 2.49,
+   "features": {
+    "upi": 0.9
+   },
+   "sourceUrl": "https://cardadvisor.in/cards/sbm-zet",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "cub-salaryse-level-up-credit-card",
+   "issuer": "city-union-bank",
+   "name": "CUB SalarySe Level Up Credit Card",
+   "generated": true,
+   "categories": [
+    "shopping"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free",
+   "rewardBullets": [
+    "Lifetime free",
+    "0.2% back on all spends",
+    "1% back on online UPI spends in the SalarySe app",
+    "Low 2% markup on spends abroad"
+   ],
+   "forexMarkupPct": 2,
+   "features": {
+    "online": 0.8,
+    "upi": 0.9
+   },
+   "baseReward": "0.2% back on all spends",
+   "baseRewardPct": 0.2,
+   "sourceUrl": "https://cardadvisor.in/cards/cub-salaryse",
+   "sourceType": "comparison",
+   "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "dbs-vantage-credit-card",
+   "issuer": "dbs-bank",
+   "name": "DBS Vantage Credit Card",
+   "generated": true,
+   "categories": [
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": 10000,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "rewards": "4 Vantage Points per ₹200 on all spends in India, about 2% back, with points worth ₹1 each",
+   "rewardBullets": [
+    "4 Vantage Points per ₹200 on all spends in India, about 2% back, with points worth ₹1 each",
+    "8 points per ₹200 on spends abroad",
+    "10,000 bonus points on the first spend within 30 days",
+    "5,000 bonus points on ₹3 lakh spend in a quarter",
+    "Free Taj Epicure, ITC Culinaire or Club Marriott membership"
+   ],
+   "lounge": "Unlimited domestic and international lounge access for the main cardholder",
+   "forexMarkupPct": 1.75,
+   "features": {
+    "dining": 0.6,
+    "premium": 1,
+    "rewards": 0.6,
+    "travel": 0.9,
+    "welcome": 0.6
+   },
+   "note": "By invitation, for DBS Treasures and Elite clients. The annual fee is ₹10,000 for Elite, ₹20,000 for Treasures and ₹50,000 for others",
+   "baseReward": "4 Vantage Points per ₹200 on all spends in India",
+   "eligibility": [
+    "By invitation, for DBS Treasures and Elite clients. The annual fee is ₹10,000 for Elite, ₹20,000 for Treasures and ₹50,000 for others"
+   ],
+   "baseRewardPct": 2,
+   "sourceUrl": "https://www.paisabazaar.com/dbs-bank/dbs-vantage-credit-card/",
+   "sourceType": "comparison",
+   "sourceName": "Paisabazaar",
+   "officialUrl": "https://www.dbs.bank.in/digibank/in/credit-cards/vantage",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "sib-one-credit-card",
+   "issuer": "south-indian-bank",
+   "name": "SIB One Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Lifetime free metal card",
+   "rewardBullets": [
+    "Lifetime free metal card",
+    "5 times the points on your top two spend categories each month",
+    "Points show up instantly in the OneCard app"
+   ],
+   "forexMarkupPct": 1,
+   "features": {
+    "premium": 0.5,
+    "rewards": 0.6
+   },
+   "sourceUrl": "https://www.southindianbank.bank.in/personal/cards/credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "secured-sib-one-credit-card",
+   "issuer": "south-indian-bank",
+   "name": "Secured SIB One Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Secured by a fixed deposit, so no income proof or credit score is needed",
+   "rewardBullets": [
+    "Secured by a fixed deposit, so no income proof or credit score is needed",
+    "5 times the points on your top two spend categories each month"
+   ],
+   "forexMarkupPct": 1,
+   "features": {
+    "easy": 0.9,
+    "rewards": 0.6
+   },
+   "eligibility": [
+    "A fixed deposit with the bank, which secures the card"
+   ],
+   "sourceUrl": "https://www.southindianbank.bank.in/personal/cards/credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "south-indian-bank-sbi-platinum-card-south",
+   "issuer": "south-indian-bank",
+   "name": "South Indian Bank SBI Platinum Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "rewards"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "Reward points on every spend, used for vouchers, gifts or cashback",
+   "rewardBullets": [
+    "Reward points on every spend, used for vouchers, gifts or cashback",
+    "Issued with SBI Card for South Indian Bank customers"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "cashback": 0.8,
+    "rewards": 0.6
+   },
+   "sourceUrl": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/south-india-bank-sbi-platinum-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "south-indian-bank-simplysave-sbi-card-south",
+   "issuer": "south-indian-bank",
+   "name": "South Indian Bank SimplySAVE SBI Card",
+   "generated": true,
+   "categories": [
+    "rewards"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "Extra points on dining, movies, groceries and department stores",
+   "rewardBullets": [
+    "Extra points on dining, movies, groceries and department stores",
+    "Issued with SBI Card for South Indian Bank customers"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "dining": 0.8,
+    "movies": 0.7,
+    "rewards": 0.6
+   },
+   "sourceUrl": "https://www.southindianbank.bank.in/personal/cards/credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "bandhan-bank-sparks-credit-card",
+   "issuer": "bandhan-bank",
+   "name": "Bandhan Bank Sparks Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "fuel",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "Extra rewards on groceries and clothing",
+   "rewardBullets": [
+    "Extra rewards on groceries and clothing",
+    "Welcome bonus points",
+    "BookMyShow offers",
+    "Cashback on EMI purchases",
+    "Fuel surcharge waiver"
+   ],
+   "lounge": "Domestic airport lounge access",
+   "features": {
+    "bills": 0.7,
+    "cashback": 0.8,
+    "fuel": 0.7,
+    "movies": 0.7,
+    "rewards": 0.6,
+    "welcome": 0.6
+   },
+   "sourceUrl": "https://www.businesstoday.in/personal-finance/story/bandhan-bank-launches-4-credit-cards-check-rewards-lounge-access-and-benefits-across-variants-554063-2026-09-09",
+   "sourceType": "comparison",
+   "sourceName": "Business Today",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "bandhan-bank-ignite-credit-card",
+   "issuer": "bandhan-bank",
+   "name": "Bandhan Bank Ignite Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "Extra rewards on groceries and travel",
+   "rewardBullets": [
+    "Extra rewards on groceries and travel",
+    "Welcome and milestone rewards",
+    "EazyDiner dining benefits"
+   ],
+   "lounge": "Domestic and international airport lounge access",
+   "features": {
+    "bills": 0.7,
+    "dining": 0.8,
+    "rewards": 0.6,
+    "travel": 0.7,
+    "welcome": 0.6
+   },
+   "sourceUrl": "https://www.businesstoday.in/personal-finance/story/bandhan-bank-launches-4-credit-cards-check-rewards-lounge-access-and-benefits-across-variants-554063-2026-09-09",
+   "sourceType": "comparison",
+   "sourceName": "Business Today",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "bandhan-bank-flare-credit-card",
+   "issuer": "bandhan-bank",
+   "name": "Bandhan Bank Flare Credit Card",
+   "generated": true,
+   "categories": [
+    "shopping",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "Amazon Pay voucher as a welcome gift",
+   "rewardBullets": [
+    "Amazon Pay voucher as a welcome gift",
+    "BookMyShow and EazyDiner benefits",
+    "Golf privileges"
+   ],
+   "lounge": "Domestic and international airport lounge access",
+   "features": {
+    "movies": 0.7,
+    "online": 0.8,
+    "premium": 0.5,
+    "welcome": 0.6
+   },
+   "sourceUrl": "https://www.businesstoday.in/personal-finance/story/bandhan-bank-launches-4-credit-cards-check-rewards-lounge-access-and-benefits-across-variants-554063-2026-09-09",
+   "sourceType": "comparison",
+   "sourceName": "Business Today",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "bandhan-bank-lumina-credit-card",
+   "issuer": "bandhan-bank",
+   "name": "Bandhan Bank Lumina Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": null,
+   "rewards": "Extra rewards on spends abroad",
+   "rewardBullets": [
+    "Extra rewards on spends abroad",
+    "Oberoi gift voucher as a welcome gift",
+    "Concierge and airport meet-and-greet",
+    "BookMyShow, EazyDiner and golf benefits"
+   ],
+   "lounge": "Domestic and international airport lounge access",
+   "features": {
+    "movies": 0.7,
+    "premium": 0.5,
+    "rewards": 0.6,
+    "welcome": 0.6
+   },
+   "sourceUrl": "https://www.businesstoday.in/personal-finance/story/bandhan-bank-launches-4-credit-cards-check-rewards-lounge-access-and-benefits-across-variants-554063-2026-09-09",
+   "sourceType": "comparison",
+   "sourceName": "Business Today",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "suryoday-rupay-platinum-credit-card",
+   "issuer": "suryoday-small-finance-bank",
+   "name": "Suryoday RuPay Platinum Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Secured by a fixed deposit of ₹1,000 or more, so no income proof or credit score is needed",
+   "rewardBullets": [
+    "Secured by a fixed deposit of ₹1,000 or more, so no income proof or credit score is needed",
+    "0.5% cashback on all spends, up to ₹3,000 a cycle",
+    "RuPay card that works with UPI"
+   ],
+   "features": {
+    "cashback": 0.8,
+    "easy": 0.9,
+    "upi": 0.9
+   },
+   "baseReward": "0.5% cashback on all spends",
+   "baseRewardPct": 0.5,
+   "eligibility": [
+    "A fixed deposit with the bank, which secures the card"
+   ],
+   "sourceUrl": "https://suryoday.bank.in/press-release/ssfb-launches-secured-credit-card-backed-by-fixed-deposits/",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "suryoday-rupay-select-credit-card",
+   "issuer": "suryoday-small-finance-bank",
+   "name": "Suryoday RuPay Select Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback"
+   ],
+   "joiningFee": 0,
+   "annualFee": 0,
+   "rewards": "Secured by a fixed deposit of ₹1,11,500 or more",
+   "rewardBullets": [
+    "Secured by a fixed deposit of ₹1,11,500 or more",
+    "0.5% cashback on all spends, up to ₹3,000 a cycle",
+    "RuPay card that works with UPI"
+   ],
+   "features": {
+    "cashback": 0.8,
+    "easy": 0.9,
+    "upi": 0.9
+   },
+   "baseReward": "0.5% cashback on all spends",
+   "baseRewardPct": 0.5,
+   "eligibility": [
+    "A fixed deposit with the bank, which secures the card"
+   ],
+   "sourceUrl": "https://suryoday.bank.in/press-release/ssfb-launches-secured-credit-card-backed-by-fixed-deposits/",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "dhan-namaste-platinum-credit-card",
+   "issuer": "dhanlaxmi-bank",
+   "name": "Dhan Namaste Platinum Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback"
+   ],
+   "joiningFee": 0,
+   "annualFee": 400,
+   "waiverSpend": 50000,
+   "feeWaiver": "Annual fee waived if you spend ₹50,000 or more in a year",
+   "rewards": "5% cashback at supermarkets and department stores, up to ₹50 a month",
+   "rewardBullets": [
+    "5% cashback at supermarkets and department stores, up to ₹50 a month"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "cashback": 0.8
+   },
+   "sourceUrl": "https://www.bankbazaar.com/dhanalakshmi-bank-credit-card.html",
+   "sourceType": "comparison",
+   "sourceName": "BankBazaar",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "dhan-samriddhi-rupay-credit-card",
+   "issuer": "dhanlaxmi-bank",
+   "name": "Dhan Samriddhi RuPay Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 800,
+   "waiverSpend": 100000,
+   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "rewards": "2 points per ₹100 on all spends",
+   "rewardBullets": [
+    "2 points per ₹100 on all spends",
+    "5% cashback on groceries, up to ₹50 a cycle",
+    "RuPay card that works with UPI"
+   ],
+   "lounge": "1 domestic lounge visit a quarter and 1 international visit every six months",
+   "features": {
+    "bills": 0.7,
+    "cashback": 0.8,
+    "rewards": 0.6,
+    "upi": 0.8
+   },
+   "baseReward": "2 points per ₹100 on all spends",
+   "baseRewardPct": 0.1,
+   "sourceUrl": "https://www.bankbazaar.com/dhanalakshmi-bank-credit-card.html",
+   "sourceType": "comparison",
+   "sourceName": "BankBazaar",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "kvb-platinum-credit-card",
+   "issuer": "karur-vysya-bank",
+   "name": "KVB Platinum Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": 999,
+   "rewards": "2 points per ₹150 on all spends",
+   "rewardBullets": [
+    "2 points per ₹150 on all spends",
+    "Double points on travel",
+    "1.5 times the points on dining, movies, car rentals and insurance"
+   ],
+   "features": {
+    "dining": 0.8,
+    "insurance": 0.5,
+    "movies": 0.7,
+    "rewards": 0.6,
+    "travel": 0.7
+   },
+   "baseReward": "2 points per ₹150 on all spends",
+   "sourceUrl": "https://www.bankbazaar.com/karur-vysya-bank-credit-card.html",
+   "sourceType": "comparison",
+   "sourceName": "BankBazaar",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "kvb-honour-credit-card",
+   "issuer": "karur-vysya-bank",
+   "name": "KVB Honour Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": null,
+   "annualFee": 1299,
+   "rewards": "3 points per ₹150 on all spends",
+   "rewardBullets": [
+    "3 points per ₹150 on all spends",
+    "4 times the points on travel"
+   ],
+   "lounge": "Up to 4 domestic lounge visits a year",
+   "features": {
+    "rewards": 0.6,
+    "travel": 0.6
+   },
+   "baseReward": "3 points per ₹150 on all spends",
+   "sourceUrl": "https://www.bankbazaar.com/karur-vysya-bank-credit-card.html",
+   "sourceType": "comparison",
+   "sourceName": "BankBazaar",
    "retrievedOn": "2026-12-16"
   }
  ]
