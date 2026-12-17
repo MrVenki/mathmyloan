@@ -204,7 +204,29 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
 </div>` : '';
 
   // Static "best for" lists (crawlable, and the no-script version of the finder).
-  const bestForBlocks = () => PRIORITIES.map((p) => [p, bestFor(cards, p.key, 3)]).filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>Best for ${esc(p.label.toLowerCase())}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? ` · ${fee(c.annualFee)} a year` : ' · no annual fee'}${c.forexMarkupPct != null && p.key === 'forex' ? ` · ${c.forexMarkupPct}% forex markup` : ''}${p.key === 'travel' && c.lounge ? ` · ${esc(c.lounge)}` : ''}</span></li>`).join('')}</ol></section>`).join('\n');
+  // Headings worded the way people search ("best cashback credit cards"), linked to the matching list page.
+  const BEST_HEADINGS = {
+    lounge: ['Best credit cards with lounge access'],
+    nofee: ['Best lifetime free credit cards', 'lifetime-free'], cashback: ['Best cashback credit cards', 'cashback'], rewards: ['Best reward points credit cards', 'rewards'],
+    welcome: ['Best credit cards with a welcome bonus'], easy: ['Best credit cards for beginners'], online: ['Best credit cards for online shopping', 'shopping'],
+    dining: ['Best credit cards for dining and food delivery'], bills: ['Best credit cards for groceries and bills'], upi: ['Best RuPay credit cards for UPI'],
+    fuel: ['Best fuel credit cards', 'fuel'], movies: ['Best credit cards for movies'], travel: ['Best travel credit cards', 'travel'],
+    forex: ['Best credit cards for international use (low forex markup)'], rail: ['Best credit cards for IRCTC train tickets'], premium: ['Best premium credit cards', 'premium'],
+    insurance: ['Best credit cards for insurance premiums'], education: ['Best credit cards for school and college fees'], govt: ['Best credit cards for tax and government payments'],
+  };
+  const LOUNGE = { key: 'lounge', label: 'Lounge access', icon: '<path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 18h16M6 18v2M18 18v2M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>' };
+  // Cards with airport lounge visits, ranked like travel cards (railway-only or voucher-or-lounge perks left out).
+  const loungeBest = (n = 3) => {
+    const ok = new Set(cards.filter((c) => c.lounge && /airport|international|domestic|priority pass/i.test(c.lounge) && !/railway|voucher or/i.test(c.lounge)).map((c) => c.slug));
+    return bestFor(cards.filter((c) => ok.has(c.slug)), 'travel', n);
+  };
+  const bfHead = (p) => { const [t, cat] = BEST_HEADINGS[p.key] ?? [`Best credit cards with ${p.label.toLowerCase()}`]; return cat && liveCats.includes(cat) ? `<a href="${href(catUrl(cat))}">${esc(t)}</a>` : esc(t); };
+  const bestForBlocks = () => {
+    const blocks = PRIORITIES.map((p) => [p, bestFor(cards, p.key, 3)]);
+    const lounge = loungeBest();
+    if (lounge.length) blocks.splice(blocks.findIndex(([p]) => p.key === 'travel') + 1, 0, [LOUNGE, lounge]);
+    return blocks.filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>${bfHead(p)}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? ` · ${fee(c.annualFee)} a year` : ' · no annual fee'}${c.forexMarkupPct != null && p.key === 'forex' ? ` · ${c.forexMarkupPct}% forex markup` : ''}${(p.key === 'travel' || p.key === 'lounge') && c.lounge ? ` · ${esc(c.lounge)}` : ''}</span></li>`).join('')}</ol></section>`).join('\n');
+  };
   const goodFor = (c) => PRIORITIES.filter((p) => strength(c, p.key) >= 0.6);
   // Bank tiles (all banks page and home page).
   const bankGrid = (list = issuers) => `<div class="bgrid">${list.map((i) => `<a class="btile" href="${href(bankUrl(i.slug))}">${avatar(i.short, i.slug)}<span><b>${esc(i.name)}</b><span class="small">${i.list.length} credit card${i.list.length > 1 ? 's' : ''}</span></span></a>`).join('')}</div>`;
