@@ -119,6 +119,7 @@ PERKS = {
 }
 # Minimum income where a listing gives one for the card.
 INCOME = {
+ 'Equitas Tiga Credit Card': '₹4.2 lakh a year',
  'HSBC Taj Credit Card': 'Age 25 to 75, Indian citizens only',
  'HSBC Premier Credit Card': 'HSBC Premier customers only, with ₹50 lakh average quarterly balance, or ₹3 lakh net monthly salary credited to HSBC, or an HSBC home loan of ₹1.15 crore',
  'ICICI Bank Emeralde Private Metal Credit Card': 'By invitation', 'IDFC FIRST Private Credit Card': 'By invitation', 'Axis Bank Burgundy Private Credit Card': 'By invitation',
@@ -151,6 +152,7 @@ _AMEX = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airwa
 _SBIT = ['Air India Maharaja Club', 'Air Canada Aeroplan', 'Cathay Asia Miles', 'Qantas Frequent Flyer', 'Emirates Skywards', 'Turkish Airlines Miles&Smiles', 'United MileagePlus', 'Accor ALL', 'Club ITC']
 _KOTAK = ['Air India Maharaja Club', 'Accor ALL', 'Air Canada Aeroplan', 'Qatar Airways Privilege Club', 'United MileagePlus', 'Marriott Bonvoy']
 TRANSFER = {
+ 'Equitas PowerMiles Credit Card': ('Equitas reward points', ['Air India Maharaja Club'], 'Points move 1:1.'),
  'Axis Bank Burgundy Private Credit Card': ('EDGE Reward Points', _AXIS, 'Points move at 5 to 4, the best rate on any Axis card.'),
  'HDFC Bank INFINIA Credit Card': ('HDFC reward points', _HDFC, 'Up to 1.5 lakh points a month across transfers and SmartBuy redemptions.'),
  'HDFC Bank Diners Club Black Credit Card': ('HDFC reward points', _HDFC, ''),

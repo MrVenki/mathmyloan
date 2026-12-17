@@ -117,3 +117,22 @@ ROWS = [
  'Unlimited lounge access, plus 12 guest visits a year', 0.5, CA + 'yes-private',
  {'premium': 1, 'travel': 0.9, 'note': 'By invitation, for YES Private wealth clients'}),
 ]
+
+# Equitas Small Finance Bank (added 2026-12-17)
+EQ = 'https://equitas.bank.in/personal-banking/pay/credit-cards'
+ROWS += [
+('equitas-small-finance-bank', 'Equitas PowerMiles Credit Card', 5000, 5000, None,
+ '3 points per ₹100 on all spends, about 1.5% back;9 points per ₹100 on spends abroad;Points move 1:1 to Air India Maharaja Club;Joining fee comes back as cashback on ₹1.2 lakh spend in the first 90 days;Club Marriott and EazyDiner memberships',
+ '2 domestic and 1 international lounge visit a quarter, with no spend condition', 2,
+ 'https://cardmaven.in/equitas-powermiles-credit-card-review/',
+ {'premium': 0.8, 'travel': 0.8, 'dining': 0.6, 'official': EQ + '/powermiles-credit-card',
+  'excl': ['Fuel', 'Rent', 'Wallet loads', 'Government and tax payments', 'EMI conversions', 'Cash withdrawals']}),
+('equitas-small-finance-bank', 'Equitas Selfe Credit Card', 0, 1000, None,
+ '2 points per ₹100 on all spends;5 times the points on any 2 categories you pick from apparel, dining, utilities, groceries and taxis;Comes in regular, recycled-plastic and metal versions',
+ '1 domestic lounge visit a quarter', 3.5, EQ + '/selfe-credit-card',
+ {'src': 'official', 'dining': 0.7, 'bills': 0.7}),
+('equitas-small-finance-bank', 'Equitas Tiga Credit Card', 0, 500, None,
+ '1 point per ₹100 on all spends;3 times the points on UPI, contactless and Pay by 3 merchant spends;1% fuel surcharge waiver',
+ None, 3.5, EQ + '/tiga-credit-card',
+ {'src': 'official', 'upi': 0.7}),
+]

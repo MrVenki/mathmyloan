@@ -24,9 +24,10 @@ NEW_ISSUERS = [
     ('bank-of-india', 'Bank of India', 'BOI'),
     ('indian-overseas-bank', 'Indian Overseas Bank', 'IOB'),
     ('indian-bank', 'Indian Bank', 'Indian Bank'),
+    ('equitas-small-finance-bank', 'Equitas Small Finance Bank', 'Equitas'),
 ]
 
-SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor', 'insideflyer.com': 'InsideFlyer'}
+SOURCE_NAMES = {'bankbazaar.com': 'BankBazaar', 'cardtrail.in': 'CardTrail', 'cardadvisor.in': 'CardAdvisor', 'insideflyer.com': 'InsideFlyer', 'cardmaven.in': 'CardMaven'}
 
 # Notes from comparison sites about insurance, education and government payments.
 # CardMaven, "Best Credit Cards for Insurance Payments" (published 15 Mar 2026, updated 10 Dec 2026).
