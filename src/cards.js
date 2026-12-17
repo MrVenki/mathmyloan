@@ -38,7 +38,7 @@ const TOOL_ICONS = [
 ];
 
 export function cardSite(h) {
-  const { layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today } = h;
+  const { layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today, feeLink = () => '' } = h;
   const svg = (inner) => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
   const fee = (n) => (n == null ? '—' : n === 0 ? 'Free' : `₹${Math.round(n).toLocaleString('en-IN')}`);
   const inrTxt = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
@@ -466,6 +466,7 @@ ${trust([c])}`,
 <p class="lead">All ${list.length} ${esc(i.name)} credit cards we list, sorted by yearly fees, lowest first${free.length ? `. ${free.length} of them are lifetime free` : ''}. Open any card for its review, pros and cons.</p>
 ${list.length > 12 ? cardBrowser(list, { bank: false }) : cardList(list)}
 <p class="ctas"><a class="btn-lg primary" href="${href(CARD_COMPARE)}#c=${list.slice(0, 3).map((c) => c.slug).join(',')}">Compare ${esc(i.short)} cards</a><a class="btn-lg ghost" href="${href(CARD_BANKS)}">Cards from other banks</a></p>
+${feeLink(i.slug)}
 <h2>Frequently asked questions</h2>
 ${faqHtml(bankQa)}
 ${trust(list)}`,

@@ -1,0 +1,326 @@
+{
+  "_about": "Credit card transaction fees by bank. Each rule is from the bank's own MITC / schedule of charges unless sourceType is 'secondary'. 'over' rules charge pct on the WHOLE amount once the total passes the threshold; wholeAssumed marks rules whose wording doesn't say whole vs excess (we show the whole-amount figure, the higher one). Omit a fee type rather than guess. Sources are for maintenance only and are not shown on the site.",
+  "gstPct": 18,
+  "types": [
+    {
+      "key": "rent",
+      "slug": "rent-payment",
+      "name": "Rent payment",
+      "noun": "rent",
+      "amountLabel": "Rent you pay by card (₹)",
+      "examples": [
+        15000,
+        25000,
+        50000
+      ],
+      "default": 25000,
+      "title": "Rent Payment"
+    },
+    {
+      "key": "utility",
+      "slug": "utility-bill-payment",
+      "name": "Utility bill payment",
+      "noun": "utility bills",
+      "amountLabel": "Utility bills paid by card in the month or cycle (₹)",
+      "examples": [
+        20000,
+        40000,
+        75000
+      ],
+      "default": 40000,
+      "title": "Utility Bill"
+    },
+    {
+      "key": "education",
+      "slug": "education-fee-payment",
+      "name": "Education fee payment",
+      "noun": "school or college fees",
+      "amountLabel": "Fee paid through an app (₹)",
+      "examples": [
+        25000,
+        75000,
+        150000
+      ],
+      "default": 75000,
+      "title": "Education Fee"
+    },
+    {
+      "key": "fuel",
+      "slug": "fuel-transaction",
+      "name": "Fuel transaction",
+      "noun": "fuel",
+      "amountLabel": "Fuel spend (₹)",
+      "examples": [
+        8000,
+        20000,
+        60000
+      ],
+      "default": 20000,
+      "title": "Fuel"
+    },
+    {
+      "key": "wallet",
+      "slug": "wallet-load",
+      "name": "Wallet load",
+      "noun": "wallet loads",
+      "amountLabel": "Wallet loads in the month or cycle (₹)",
+      "examples": [
+        5000,
+        15000,
+        30000
+      ],
+      "default": 15000,
+      "title": "Wallet Load"
+    },
+    {
+      "key": "gaming",
+      "slug": "online-gaming",
+      "name": "Online gaming",
+      "noun": "online skill-based gaming",
+      "amountLabel": "Online gaming spend in the month or cycle (₹)",
+      "examples": [
+        5000,
+        15000,
+        30000
+      ],
+      "default": 15000,
+      "title": "Online Gaming"
+    }
+  ],
+  "banks": [
+    {
+      "bank": "hdfc-bank",
+      "name": "HDFC Bank",
+      "short": "HDFC",
+      "sourceType": "official",
+      "termsDate": "2026-12-16",
+      "retrievedOn": "2026-12-17",
+      "sourceUrl": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "fees": {
+        "rent": {
+          "kind": "pct",
+          "pct": 1,
+          "capTxn": 4999
+        },
+        "utility": {
+          "kind": "over",
+          "pct": 1,
+          "over": 50000,
+          "per": "month",
+          "capPeriod": 4999,
+          "note": "Business cards: the limit is ₹75,000 a month."
+        },
+        "education": {
+          "kind": "pct",
+          "pct": 1,
+          "capTxn": 4999,
+          "free": "Paying directly on the school or college website or at its card machine, and international education payments, carry no fee."
+        },
+        "fuel": {
+          "kind": "over",
+          "pct": 1,
+          "over": 15000,
+          "per": "transaction",
+          "capTxn": 4999,
+          "note": "Business cards: the limit is ₹30,000."
+        },
+        "wallet": {
+          "kind": "over",
+          "pct": 1,
+          "over": 10000,
+          "per": "month",
+          "capPeriod": 4999,
+          "note": "Loads to HDFC's own PayZapp wallet are not charged."
+        },
+        "gaming": {
+          "kind": "over",
+          "pct": 1,
+          "over": 10000,
+          "per": "month",
+          "capPeriod": 4999
+        }
+      }
+    },
+    {
+      "bank": "sbi-card",
+      "name": "SBI Card",
+      "short": "SBI Card",
+      "sourceType": "official",
+      "termsDate": "2026-12-04",
+      "retrievedOn": "2026-12-17",
+      "sourceUrl": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
+      "fees": {
+        "rent": {
+          "kind": "flat",
+          "amount": 199,
+          "note": "The ₹199 is not refunded if the rent payment is reversed or cancelled."
+        },
+        "utility": {
+          "kind": "over",
+          "pct": 1,
+          "over": 50000,
+          "per": "cycle"
+        },
+        "education": {
+          "kind": "pct",
+          "pct": 1,
+          "free": "Paying directly on the school or college website or at its card machine carries no fee."
+        },
+        "fuel": {
+          "kind": "over",
+          "pct": 1,
+          "over": 50000,
+          "per": "cycle",
+          "note": "In force from 1 December 2026."
+        },
+        "wallet": {
+          "kind": "over",
+          "pct": 1,
+          "over": 1000,
+          "per": "transaction"
+        }
+      }
+    },
+    {
+      "bank": "axis-bank",
+      "name": "Axis Bank",
+      "short": "Axis",
+      "sourceType": "official",
+      "termsDate": null,
+      "retrievedOn": "2026-12-17",
+      "sourceUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+      "fees": {
+        "rent": {
+          "kind": "pct",
+          "pct": 1,
+          "note": "Olympus and Primus cards are not charged."
+        },
+        "utility": {
+          "kind": "over",
+          "pct": 1,
+          "over": 25000,
+          "atLeast": true,
+          "per": "cycle"
+        },
+        "education": {
+          "kind": "pct",
+          "pct": 1,
+          "free": "Paying directly on the school or college website or at its card machine carries no fee."
+        },
+        "fuel": {
+          "kind": "over",
+          "pct": 1,
+          "over": 50000,
+          "atLeast": true,
+          "per": "cycle"
+        },
+        "wallet": {
+          "kind": "over",
+          "pct": 1,
+          "over": 10000,
+          "atLeast": true,
+          "per": "cycle"
+        },
+        "gaming": {
+          "kind": "over",
+          "pct": 1,
+          "over": 10000,
+          "atLeast": true,
+          "per": "cycle"
+        }
+      }
+    },
+    {
+      "bank": "icici-bank",
+      "name": "ICICI Bank",
+      "short": "ICICI",
+      "sourceType": "secondary",
+      "termsDate": "2026-11-19",
+      "retrievedOn": "2026-12-17",
+      "sourceUrl": "https://benchmarksutra.in/blog/icici-credit-card-charges-late-fee-cash-withdrawal-forex-interest",
+      "extraSource": "https://upstox.com/news/personal-finance/latest-updates/credit-card-utility-bill-payment-charges-in-2026-hdfc-sbi-icici-axis-and-rbl-fee-limits/article-204342/ ; https://www.businesstoday.in/personal-finance/banking/story/credit-card-changes-icici-bank-to-levy-2-fee-on-gaming-platforms-tweak-rewards-and-benefits-from-jan-2026-507624-2025-12-22 ; ICICI's own MITC blocks automated reading. Fuel and wallet left out: sources disagree.",
+      "fees": {
+        "rent": {
+          "kind": "pct",
+          "pct": 1
+        },
+        "utility": {
+          "kind": "over",
+          "pct": 1,
+          "over": 50000,
+          "per": "cycle",
+          "wholeAssumed": true,
+          "note": "Government payments count as utility payments on most ICICI cards."
+        },
+        "education": {
+          "kind": "pct",
+          "pct": 1,
+          "free": "Paying directly to the school or college carries no fee."
+        },
+        "gaming": {
+          "kind": "pct",
+          "pct": 2
+        }
+      }
+    },
+    {
+      "bank": "idfc-first-bank",
+      "name": "IDFC FIRST Bank",
+      "short": "IDFC FIRST",
+      "sourceType": "official",
+      "termsDate": null,
+      "retrievedOn": "2026-12-17",
+      "sourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/MITC-Document-Customer.pdf",
+      "fees": {
+        "rent": {
+          "kind": "pct",
+          "pct": 1,
+          "minTxn": 249
+        },
+        "utility": {
+          "kind": "over",
+          "pct": 1,
+          "over": 20000,
+          "per": "cycle",
+          "note": "Gaj card: the limit is ₹50,000."
+        },
+        "education": {
+          "kind": "pct",
+          "pct": 1,
+          "minTxn": 249,
+          "free": "The fee is on payments made through third-party apps."
+        },
+        "fuel": {
+          "kind": "over",
+          "pct": 1,
+          "over": 30000,
+          "per": "cycle"
+        }
+      }
+    },
+    {
+      "bank": "rbl-bank",
+      "name": "RBL Bank",
+      "short": "RBL",
+      "sourceType": "official",
+      "termsDate": "2026-11-28",
+      "retrievedOn": "2026-12-17",
+      "sourceUrl": "https://webassets.rbl.bank.in/document/Credit%20Cards/CardsScheduleCharges.pdf",
+      "fees": {
+        "education": {
+          "kind": "pct",
+          "pct": 1,
+          "free": "Paying directly on the school or college website or at its card machine carries no fee."
+        },
+        "fuel": {
+          "kind": "over",
+          "pct": 1,
+          "over": 10000,
+          "per": "transaction",
+          "capTxn": 3000,
+          "wholeAssumed": true
+        }
+      }
+    }
+  ]
+}
