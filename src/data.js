@@ -44,7 +44,9 @@ export function loadData(cfg, now = Date.now()) {
 }
 
 // Credit card categories. "lifetime-free" is also given automatically to any card with no joining or annual fee.
-export const CARD_CATEGORIES = ['lifetime-free', 'cashback', 'rewards', 'travel', 'fuel', 'shopping', 'premium'];
+// "lounge-access" is given automatically to any card whose lounge perk includes airport lounge visits.
+export const CARD_CATEGORIES = ['lifetime-free', 'cashback', 'rewards', 'travel', 'lounge-access', 'fuel', 'shopping', 'premium'];
+export const hasAirportLounge = (c) => !!c.lounge && /airport|international|domestic|priority pass/i.test(c.lounge) && !/railway|voucher or/i.test(c.lounge);
 
 // A credit card is published with an https source, a fresh check date, and not held back for review.
 // The source is the issuer's own page ("official") or, where that can't be read, a named comparison
@@ -97,6 +99,7 @@ export function loadCards(cfg, now = Date.now()) {
     }
     const cats = new Set(c.categories ?? []);
     if (c.joiningFee === 0 && c.annualFee === 0) cats.add('lifetime-free');
+    if (hasAirportLounge(c)) cats.add('lounge-access');
     cards.push({ ...c, sourceType: c.sourceType ?? 'official', categories: CARD_CATEGORIES.filter((x) => cats.has(x)), issuerInfo: issuer });
   }
   return { issuers, cards };

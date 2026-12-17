@@ -23,6 +23,7 @@ export const CATEGORY_INFO = {
   'lifetime-free': { name: 'Lifetime free credit cards', short: 'Lifetime free', blurb: 'Cards with no joining fee and no annual fee.' },
   cashback: { name: 'Cashback credit cards', short: 'Cashback', blurb: 'Cards that pay back a share of what you spend as a statement credit.' },
   rewards: { name: 'Rewards credit cards', short: 'Rewards', blurb: 'Cards that earn reward points you can redeem for vouchers, miles or products.' },
+  'lounge-access': { name: 'Credit cards with lounge access', short: 'Lounge access', blurb: 'Cards that include airport lounge visits, either free or after a spend target.' },
   travel: { name: 'Travel credit cards', short: 'Travel', blurb: 'Cards with air miles, lounge access or lower foreign currency markup.' },
   fuel: { name: 'Fuel credit cards', short: 'Fuel', blurb: 'Cards with a fuel surcharge waiver or extra rewards at fuel stations.' },
   shopping: { name: 'Shopping credit cards', short: 'Shopping', blurb: 'Cards with extra rewards on online shopping or partner brands.' },
@@ -71,6 +72,7 @@ export function cardSite(h) {
     cashback: [P.cashback, '#C4520A', '#E8650A'],
     rewards: [P.rewards, '#B8941F', '#D4AF37'],
     travel: [P.travel, '#1A3A5C', '#90A4C0'],
+    'lounge-access': ['<path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 18h16M6 18v2M18 18v2M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>', '#00897B', '#4DB6AC'],
     fuel: [P.fuel, '#C4520A', '#E8650A'],
     shopping: [P.online, '#00897B', '#4DB6AC'],
     premium: [P.premium, '#B8941F', '#D4AF37'],
@@ -206,7 +208,7 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
   // Static "best for" lists (crawlable, and the no-script version of the finder).
   // Headings worded the way people search ("best cashback credit cards"), linked to the matching list page.
   const BEST_HEADINGS = {
-    lounge: ['Best credit cards with lounge access'],
+    lounge: ['Best credit cards with lounge access', 'lounge-access'],
     nofee: ['Best lifetime free credit cards', 'lifetime-free'], cashback: ['Best cashback credit cards', 'cashback'], rewards: ['Best reward points credit cards', 'rewards'],
     welcome: ['Best credit cards with a welcome bonus'], easy: ['Best credit cards for beginners'], online: ['Best credit cards for online shopping', 'shopping'],
     dining: ['Best credit cards for dining and food delivery'], bills: ['Best credit cards for groceries and bills'], upi: ['Best RuPay credit cards for UPI'],
@@ -215,11 +217,8 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
     insurance: ['Best credit cards for insurance premiums'], education: ['Best credit cards for school and college fees'], govt: ['Best credit cards for tax and government payments'],
   };
   const LOUNGE = { key: 'lounge', label: 'Lounge access', icon: '<path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 18h16M6 18v2M18 18v2M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>' };
-  // Cards with airport lounge visits, ranked like travel cards (railway-only or voucher-or-lounge perks left out).
-  const loungeBest = (n = 3) => {
-    const ok = new Set(cards.filter((c) => c.lounge && /airport|international|domestic|priority pass/i.test(c.lounge) && !/railway|voucher or/i.test(c.lounge)).map((c) => c.slug));
-    return bestFor(cards.filter((c) => ok.has(c.slug)), 'travel', n);
-  };
+  // Cards with airport lounge visits (the lounge-access category), ranked like travel cards.
+  const loungeBest = (n = 3) => bestFor(inCat('lounge-access'), 'travel', n);
   const bfHead = (p) => { const [t, cat] = BEST_HEADINGS[p.key] ?? [`Best credit cards with ${p.label.toLowerCase()}`]; return cat && liveCats.includes(cat) ? `<a href="${href(catUrl(cat))}">${esc(t)}</a>` : esc(t); };
   const bestForBlocks = () => {
     const blocks = PRIORITIES.map((p) => [p, bestFor(cards, p.key, 3)]);
@@ -400,6 +399,12 @@ ${faqHtml(hubQa)}
 ${cards.length ? trust(cards) : ''}`,
   }));
 
+  // Lounge category: what each card gives, so the page answers "which card gives how many visits".
+  const loungeTable = (list) => {
+    return `<h2>Lounge visits on each card</h2>
+<p>${list.length} cards include airport lounge visits. Many banks now give the visits only after you spend a set amount, often in the previous quarter, so check the condition before you count on it.</p>
+<div class="scroll"><table><thead><tr><th>Card</th><th>Lounge access</th><th>Annual fee</th></tr></thead><tbody>${byFee(list).map((c) => `<tr><td><a href="${href(cardUrl(c))}">${esc(c.name)}</a></td><td>${esc(c.lounge)}</td><td>${c.annualFee == null ? '' : fee(c.annualFee)}</td></tr>`).join('')}</tbody></table></div>`;
+  };
   for (const k of liveCats) {
     const list = inCat(k);
     const info = CATEGORY_INFO[k];
@@ -413,6 +418,7 @@ ${cards.length ? trust(cards) : ''}`,
       body: `<h1>${esc(info.name)}</h1>
 <p class="lead">${esc(info.blurb)} Sorted by yearly fees, lowest first.</p>
 ${list.length > 12 ? cardBrowser(list) : cardList(list)}
+${k === 'lounge-access' ? loungeTable(list) : ''}
 <h2>Work out the value for your spending</h2>
 ${toolChips('')}
 ${trust(list)}`,
