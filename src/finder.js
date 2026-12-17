@@ -102,7 +102,11 @@ export function ratingParts(c) {
   const f = c.features ?? {};
   const best = Math.max(0, ...['cashback', 'rewards', 'online', 'dining', 'bills', 'fuel', 'movies', 'rail', 'upi'].map((k) => f[k] ?? 0));
   const breadth = ['cashback', 'rewards', 'online', 'dining', 'bills', 'fuel', 'movies', 'travel', 'rail', 'upi', 'welcome', 'insurance', 'education'].filter((k) => (f[k] ?? 0) >= 0.6).length;
-  const value = Math.min(1, best * 0.85 + Math.min(breadth, 4) * 0.05 + (c.rewardRatePct >= 2 ? 0.1 : 0));
+  let value = Math.min(1, best * 0.85 + Math.min(breadth, 4) * 0.05 + (c.rewardRatePct >= 2 ? 0.1 : 0));
+  // A low everyday reward rate limits the value score, whatever the bonus categories.
+  const base = c.baseRewardPct ?? c.rewardRatePct;
+  if (base != null && base < 0.5) value = Math.min(value, 0.45);
+  else if (base != null && base < 0.75) value = Math.min(value, 0.6);
   let cost;
   if (c.joiningFee === 0 && c.annualFee === 0) cost = 1;
   else if (c.annualFee == null) cost = 0.55;

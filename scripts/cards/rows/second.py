@@ -3,6 +3,18 @@ except where noted; PATCH in perks.py still wins."""
 
 # Fees, waivers, forex, lounges and base reward % from a second source.
 SECOND = {
+    'Dhan Samriddhi RuPay Credit Card': {'baseRewardPct': 0.1},
+    'Kiwi YES Bank RuPay Credit Card': {'baseRewardPct': 1},
+    'YES Bank Zagg RuPay Credit Card': {'baseRewardPct': 0.75},
+    'super.money Axis Bank RuPay Credit Card': {'baseRewardPct': 1},
+    'RBL Bank SalarySe UP Credit Card': {'baseRewardPct': 0.2},
+    'Jupiter Edge+ CSB Bank RuPay Credit Card': {'baseRewardPct': 1},
+    'slice UPI Credit Card': {'baseRewardPct': 1},
+    'super.money superCard Utkarsh Credit Card': {'baseRewardPct': 1},
+    'CUB SalarySe Level Up Credit Card': {'baseRewardPct': 0.2},
+    'DBS Vantage Credit Card': {'baseRewardPct': 2},
+    'Suryoday RuPay Platinum Credit Card': {'baseRewardPct': 0.5},
+    'Suryoday RuPay Select Credit Card': {'baseRewardPct': 0.5},
     'Equitas PowerMiles Credit Card': {'baseRewardPct': 1.5},
     'Equitas Selfe Credit Card': {'baseRewardPct': 0.7},
     'Equitas Tiga Credit Card': {'baseRewardPct': 0.15},
