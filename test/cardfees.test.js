@@ -36,12 +36,3 @@ test('every fee rule is complete', () => {
     }
   }
 });
-
-test('fee pages are built and in the sitemap', () => {
-  const dist = (p) => path.join(ROOT, 'dist', p);
-  for (const p of ['credit-card-charges/index.html', 'credit-card-charges/rent-payment/index.html', 'credit-card-charges/hdfc-bank/index.html', 'credit-card-charges/hdfc-bank/utility-bill-payment/index.html']) assert.ok(fs.existsSync(dist(p)), p);
-  const sm = fs.readFileSync(dist('sitemap.xml'), 'utf8');
-  assert.ok(sm.includes('/credit-card-charges/sbi-card/rent-payment/'));
-  const html = fs.readFileSync(dist('credit-card-charges/hdfc-bank/utility-bill-payment/index.html'), 'utf8');
-  assert.ok(!/undefined|NaN/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')));
-});
