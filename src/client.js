@@ -949,7 +949,7 @@
         (picks.length < 5 ? ' <span class="small">· pick ' + (5 - picks.length) + ' more, or see your matches below</span>' : '');
       if (!CARDS.length) { out.innerHTML = '<li class="small">Loading cards…</li>'; return; }
       var ranked = CARDS.map(function (c) { return { c: c, s: score(c, picks) }; })
-        .sort(function (a, b) { return b.s - a.s || feeSum(a.c) - feeSum(b.c); })
+        .sort(function (a, b) { return b.s - a.s || (b.c.rating || 0) - (a.c.rating || 0) || feeSum(a.c) - feeSum(b.c); })
         .slice(0, 5);
       out.innerHTML = ranked.map(function (x, i) {
         var c = x.c;
@@ -1049,7 +1049,7 @@
       });
       items.forEach(function (el) { el.hidden = true; });
       match.slice(0, limit).forEach(function (el) { el.hidden = false; });
-      count.textContent = match.length === items.length ? 'Showing ' + Math.min(limit, match.length) + ' of ' + items.length + ' cards, lowest fees first' : match.length + ' card' + (match.length === 1 ? '' : 's') + ' match' + (match.length === 1 ? 'es' : '');
+      count.textContent = match.length === items.length ? 'Showing ' + Math.min(limit, match.length) + ' of ' + items.length + ' cards, highest rated first' : match.length + ' card' + (match.length === 1 ? '' : 's') + ' match' + (match.length === 1 ? 'es' : '');
       more.hidden = match.length <= limit;
       more.textContent = 'Show ' + Math.min(STEP, match.length - limit) + ' more of ' + (match.length - limit) + ' cards';
     }

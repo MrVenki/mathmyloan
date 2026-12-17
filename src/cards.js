@@ -48,6 +48,8 @@ export function cardSite(h) {
   const liveCats = CARD_CATEGORIES.filter((k) => inCat(k).length);
   const latest = cards.map((c) => c.retrievedOn).sort().at(-1) ?? null;
   const byFee = (list) => [...list].sort((a, b) => feeSum(a) - feeSum(b) || a.name.localeCompare(b.name));
+  // Every card list on the site is shown highest rated first; equal ratings go to the lower yearly fee.
+  const byRating = (list) => [...list].sort((a, b) => ratingOf(b) - ratingOf(a) || feeSum(a) - feeSum(b) || a.name.localeCompare(b.name));
   const bankUrl = (slug) => `/credit-cards/${slug}/`;
   const issuers = [...new Map(cards.map((c) => [c.issuer, c.issuerInfo])).values()]
     .map((i) => ({ ...i, list: cards.filter((c) => c.issuer === i.slug) }))
@@ -90,7 +92,7 @@ ${stars(ratingOf(c))}
 <span class="cc-fees">${c.joiningFee != null ? `<span><i>Joining fee</i><b>${fee(c.joiningFee)}</b></span>` : ''}${c.annualFee != null ? `<span><i>Annual fee</i><b>${fee(c.annualFee)}</b></span>` : ''}${c.forexMarkupPct != null ? `<span><i>Forex</i><b>${c.forexMarkupPct}%</b></span>` : ''}</span>
 ${c.rewards ? `<span class="cc-perk">${esc(c.rewards)}</span>` : ''}
 ${c.status ? `<span class="cc-warn">${esc(c.status)}</span>` : ''}</a>`;
-  const cardList = (list) => `<div class="cgrid">${byFee(list).map(cardRow).join('\n')}</div>`;
+  const cardList = (list) => `<div class="cgrid">${byRating(list).map(cardRow).join('\n')}</div>`;
   // A filterable list: search box, bank, fee and type filters (the script shows 24 at a time).
   const cardBrowser = (list, { bank = true } = {}) => {
     const banks = [...new Set(list.map((c) => c.issuer))].map((k) => list.find((c) => c.issuer === k).issuerInfo).sort((a, b) => a.name.localeCompare(b.name));
@@ -222,8 +224,8 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
   };
   const bfHead = (p) => { const [t, cat] = BEST_HEADINGS[p.key] ?? [`Best credit cards with ${p.label.toLowerCase()}`]; return cat && liveCats.includes(cat) ? `<a href="${href(catUrl(cat))}">${esc(t)}</a>` : esc(t); };
   const bestForBlocks = () => {
-    const blocks = PRIORITIES.map((p) => [p, bestFor(cards, p.key, 3)]);
-    const lounge = loungeBest();
+    const blocks = PRIORITIES.map((p) => [p, byRating(bestFor(cards, p.key, 3))]);
+    const lounge = byRating(loungeBest());
     if (lounge.length) blocks.splice(blocks.findIndex(([p]) => p.key === 'travel') + 1, 0, [LOUNGE, lounge]);
     return blocks.filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>${bfHead(p)}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? ` · ${fee(c.annualFee)} a year` : ' · no annual fee'}${c.forexMarkupPct != null && p.key === 'forex' ? ` · ${c.forexMarkupPct}% forex markup` : ''}${(p.key === 'travel' || p.key === 'lounge') && c.lounge ? ` · ${esc(c.lounge)}` : ''}</span></li>`).join('')}</ol></section>`).join('\n');
   };
@@ -381,7 +383,7 @@ ${toolChips('')}`,
     desc: `Every credit card from ${issuers.length} banks in India, ${cards.length} cards with joining and annual fees, rewards, pros and cons. Filter by bank and fee, compare up to 3, or let the finder pick.`,
     url: CARD_HUB,
     crumbs: [{ name: 'Credit cards', url: CARD_HUB }],
-    jsonld: [faqLd(hubQa), ...(cards.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byFee(cards).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }] : [])],
+    jsonld: [faqLd(hubQa), ...(cards.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byRating(cards).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }] : [])],
     updated: latest ?? today,
     body: `<div class="h1row"><span class="ltile big" style="--c:#C4520A;--t:#FFF0E5">${svg(CARD_ICON)}</span><h1>Compare credit cards in India</h1></div>
 <p class="lead">${cards.length} cards from ${issuers.length} banks, each with fees, rewards, pros and cons. Filter by bank or fee, or let the finder rank them for you.</p>
@@ -408,10 +410,10 @@ ${cards.length ? trust(cards) : ''}`,
       desc: `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
       url: catUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.short, url: catUrl(k) }],
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byFee(list).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byRating(list).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],
       updated: list.map((c) => c.retrievedOn).sort().at(-1),
       body: `<h1>${esc(info.name)}</h1>
-<p class="lead">${esc(info.blurb)} Sorted by yearly fees, lowest first.</p>
+<p class="lead">${esc(info.blurb)} Sorted by our rating, highest first.</p>
 ${list.length > 12 ? cardBrowser(list) : cardList(list)}
 <h2>Work out the value for your spending</h2>
 ${toolChips('')}
@@ -437,7 +439,7 @@ ${trust(list)}`,
       ...(pros.length ? [[`What are the benefits of the ${c.name}?`, `${pros.slice(0, 3).join('. ')}.`]] : []),
       ...(c.interestMonthlyPct != null ? [[`What is the interest rate on the ${c.name}?`, `${c.interestMonthlyPct}% a month on unpaid balances, plus GST.`]] : []),
     ];
-    const siblings = byFee(cards.filter((x) => x.issuer === c.issuer && x.slug !== c.slug)).slice(0, 6);
+    const siblings = byRating(cards.filter((x) => x.issuer === c.issuer && x.slug !== c.slug)).slice(0, 6);
     // Only ever the bank's own card page, as an "apply" link.
     const link = c.officialUrl ?? (c.sourceType === 'official' ? c.applyUrl ?? c.sourceUrl : null);
     add(`${cardUrl(c).slice(1)}index.html`, () => layout({
@@ -470,7 +472,7 @@ ${trust([c])}`,
 
   // ---------- bank pages ----------
   for (const i of issuers) {
-    const list = byFee(i.list);
+    const list = byRating(i.list);
     const free = list.filter((c) => c.joiningFee === 0 && c.annualFee === 0);
     const bankQa = [
       [`How many credit cards does ${i.name} offer?`, `We list ${list.length} ${i.name} credit card${list.length > 1 ? 's' : ''}. Banks add and withdraw cards often, so check ${i.name}'s website for the current range.`],
@@ -485,7 +487,7 @@ ${trust([c])}`,
       jsonld: [faqLd(bankQa), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, n) => ({ '@type': 'ListItem', position: n + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],
       updated: list.map((c) => c.retrievedOn).sort().at(-1),
       body: `<div class="h1row">${avatar(i.short, i.slug)}<h1>${esc(i.name)} credit cards</h1></div>
-<p class="lead">All ${list.length} ${esc(i.name)} credit cards we list, sorted by yearly fees, lowest first${free.length ? `. ${free.length} of them are lifetime free` : ''}. Open any card for its review, pros and cons.</p>
+<p class="lead">All ${list.length} ${esc(i.name)} credit cards we list, sorted by our rating, highest first${free.length ? `. ${free.length} of them are lifetime free` : ''}. Open any card for its review, pros and cons.</p>
 ${list.length > 12 ? cardBrowser(list, { bank: false }) : cardList(list)}
 <p class="ctas"><a class="btn-lg primary" href="${href(CARD_COMPARE)}#c=${list.slice(0, 3).map((c) => c.slug).join(',')}">Compare ${esc(i.short)} cards</a><a class="btn-lg ghost" href="${href(CARD_BANKS)}">Cards from other banks</a></p>
 ${feeLink(i.slug)}
@@ -527,7 +529,7 @@ ${bankGrid()}
 <p class="lead">Choose up to five things you want from a card, in order. Cards that do best on your top priorities rise to the top.</p>
 ${finderWidget()}
 <h2>Best cards for each priority</h2>
-<p class="sub">From all ${cards.length} cards we list. Ties go to the card with lower fees.</p>
+<p class="sub">From all ${cards.length} cards we list, each list shown highest rated first.</p>
 <div class="bf-grid">${bestForBlocks()}</div>
 <h2>Frequently asked questions</h2>
 ${faqHtml(finderQa)}
@@ -558,7 +560,7 @@ ${trust(cards)}`,
     const defaults = byFee(cards.filter((c) => c.sourceType === 'official')).slice(0, 2); // well-known lifetime-free pair
     const slot = (i) => `<div class="cmp-slot"><span class="small">Card ${i + 1}${i === 2 ? ' (optional)' : ''}</span>
 <select data-bank-of="${i}" aria-label="Bank for card ${i + 1}"><option value="">Any bank</option>${issuers.map((x) => `<option value="${x.slug}">${esc(x.name)} (${x.list.length})</option>`).join('')}</select>
-<select data-slot="${i}" aria-label="Card ${i + 1}"><option value="">${i === 2 ? 'Add a third card' : 'Choose a card'}</option>${issuers.map((x) => `<optgroup label="${esc(x.name)}" data-bank="${x.slug}">${byFee(x.list).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
+<select data-slot="${i}" aria-label="Card ${i + 1}"><option value="">${i === 2 ? 'Add a third card' : 'Choose a card'}</option>${issuers.map((x) => `<optgroup label="${esc(x.name)}" data-bank="${x.slug}">${byRating(x.list).map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join('')}</optgroup>`).join('')}</select></div>`;
     add(`${CARD_COMPARE.slice(1)}index.html`, () => layout({
       title: titledGuide('Compare Credit Cards Side by Side: Up to 3 Cards'),
       desc: `Put up to 3 of ${cards.length} credit cards side by side: joining and annual fees, fee waivers, rewards, forex markup, lounges and more.`,
@@ -587,7 +589,7 @@ ${faqHtml(cmpQa)}`,
     navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList, bankGrid, issuers,
     writeAll: () => {
       for (const [rel, render] of pagesList) write(rel, render());
-      if (cards.length) write(CARDS_DATA.slice(1), JSON.stringify({ priorities: PRIORITIES.map(({ key, short, label }) => ({ key, short, label })), cards: cardsForClient(byFee(cards), cardUrl, href) }));
+      if (cards.length) write(CARDS_DATA.slice(1), JSON.stringify({ priorities: PRIORITIES.map(({ key, short, label }) => ({ key, short, label })), cards: cardsForClient(byRating(cards), cardUrl, href) }));
     },
   };
 }
