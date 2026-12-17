@@ -219,7 +219,29 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
   const LOUNGE = { key: 'lounge', label: 'Lounge access', icon: '<path d="M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 18h16M6 18v2M18 18v2M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>' };
   // Cards with airport lounge visits (the lounge-access category), ranked like travel cards.
   const loungeBest = (n = 3) => bestFor(inCat('lounge-access'), 'travel', n);
-  const bfHead = (p) => { const [t, cat] = BEST_HEADINGS[p.key] ?? [`Best credit cards with ${p.label.toLowerCase()}`]; return cat && liveCats.includes(cat) ? `<a href="${href(catUrl(cat))}">${esc(t)}</a>` : esc(t); };
+  // List pages for priorities with no card category of their own, so every "best for" heading has a page.
+  const USE_PAGES = {
+    welcome: { slug: 'welcome-bonus', name: 'Credit cards with a welcome bonus', blurb: 'Cards that give vouchers, points or cashback when you join or make your first spends.' },
+    easy: { slug: 'for-beginners', name: 'Credit cards for beginners', blurb: 'Easier-to-get cards for a first credit card, including cards against a fixed deposit.' },
+    dining: { slug: 'dining', name: 'Credit cards for dining and food delivery', blurb: 'Cards with extra rewards or discounts on restaurants and food delivery apps.' },
+    bills: { slug: 'groceries-and-bills', name: 'Credit cards for groceries and bills', blurb: 'Cards with extra rewards on groceries, utility bills and recharges.' },
+    upi: { slug: 'rupay-upi', name: 'RuPay credit cards for UPI', blurb: 'RuPay credit cards you can link to UPI apps and pay by scanning QR codes.' },
+    movies: { slug: 'movies', name: 'Credit cards for movies', blurb: 'Cards with free or discounted movie tickets and entertainment offers.' },
+    forex: { slug: 'low-forex-markup', name: 'Credit cards with low forex markup', blurb: 'Cards that charge less on spends in foreign currency, for travel and shopping abroad.' },
+    rail: { slug: 'irctc', name: 'Credit cards for IRCTC train tickets', blurb: 'Cards with rewards or lower fees on train tickets booked through IRCTC.' },
+    insurance: { slug: 'insurance-payments', name: 'Credit cards for insurance premiums', blurb: 'Cards known to give rewards on insurance premium payments.' },
+    education: { slug: 'education-fees', name: 'Credit cards for school and college fees', blurb: 'Cards known to give rewards on education fee payments.' },
+    govt: { slug: 'tax-payments', name: 'Credit cards for tax and government payments', blurb: 'Cards known to give rewards on income tax and government payments.' },
+  };
+  const useUrl = (k) => `/credit-cards/${USE_PAGES[k].slug}/`;
+  const useList = (k) => cards.map((c) => ({ c, s: strength(c, k) })).filter((x) => x.s >= 0.5)
+    .sort((a, b) => b.s - a.s || (a.c.sourceType === 'official' ? 0 : 1) - (b.c.sourceType === 'official' ? 0 : 1) || feeSum(a.c) - feeSum(b.c) || a.c.name.localeCompare(b.c.name)).map((x) => x.c);
+  const liveUses = Object.keys(USE_PAGES).filter((k) => useList(k).length);
+  const bfHead = (p) => {
+    const [t, cat] = BEST_HEADINGS[p.key] ?? [`Best credit cards with ${p.label.toLowerCase()}`];
+    const url = cat && liveCats.includes(cat) ? catUrl(cat) : liveUses.includes(p.key) ? useUrl(p.key) : null;
+    return url ? `<a href="${href(url)}">${esc(t)}</a>` : esc(t);
+  };
   const bestForBlocks = () => {
     const blocks = PRIORITIES.map((p) => [p, bestFor(cards, p.key, 3)]);
     const lounge = loungeBest();
@@ -386,6 +408,7 @@ ${toolChips('')}`,
 <p class="lead">${cards.length} cards from ${issuers.length} banks, each with fees, rewards, pros and cons. Filter by bank or fee, or let the finder rank them for you.</p>
 <p class="chips"><a href="${href(CARD_BANKS)}">All banks</a>${issuers.slice(0, 8).map((i) => `<a href="${href(bankUrl(i.slug))}">${esc(i.short)} (${i.list.length})</a>`).join('')}</p>
 ${liveCats.length ? `<p class="chips">${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)} (${inCat(k).length})</a>`).join('')}<a href="${href(CARD_COMPARE)}">Compare side by side</a></p>` : ''}
+${liveUses.length ? `<p class="chips">${liveUses.map((k) => `<a href="${href(useUrl(k))}">${esc(USE_PAGES[k].name)} (${useList(k).length})</a>`).join('')}</p>` : ''}
 ${finderWidget()}
 ${cards.length
   ? `<h2 id="all-cards">All credit cards</h2>${cardBrowser(cards)}<h2>Best cards for each priority</h2><div class="bf-grid">${bestForBlocks()}</div>`
@@ -419,6 +442,31 @@ ${cards.length ? trust(cards) : ''}`,
 <p class="lead">${esc(info.blurb)} Sorted by yearly fees, lowest first.</p>
 ${list.length > 12 ? cardBrowser(list) : cardList(list)}
 ${k === 'lounge-access' ? loungeTable(list) : ''}
+<h2>Work out the value for your spending</h2>
+${toolChips('')}
+${trust(list)}`,
+    }));
+  }
+
+  for (const k of liveUses) {
+    const list = useList(k);
+    const info = USE_PAGES[k];
+    const p = PRIORITIES.find((x) => x.key === k);
+    add(`${useUrl(k).slice(1)}index.html`, () => layout({
+      title: titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
+      desc: `${info.blurb} ${list.length} card${list.length > 1 ? 's' : ''} ranked by how well they fit, with fees, pros and cons.`,
+      url: useUrl(k),
+      crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.name.replace(/^Credit cards (for|with) /, '').replace(/^./, (x) => x.toUpperCase()), url: useUrl(k) }],
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],
+      updated: list.map((c) => c.retrievedOn).sort().at(-1),
+      body: `<h1>${esc(info.name)}</h1>
+<p class="lead">${esc(info.blurb)}</p>
+${p?.note ? `<p class="note-line">${esc(p.note)}</p>` : ''}
+<h2>Top picks</h2>
+<ol class="toplist">${list.slice(0, 3).map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? ` · ${fee(c.annualFee)} a year` : ' · no annual fee'}</span></li>`).join('')}</ol>
+<h2>All ${list.length} card${list.length > 1 ? 's' : ''}</h2>
+${list.length > 12 ? cardBrowser(list) : cardList(list)}
+<p class="note-line">Want a ranking for more than one need? The <a href="${href(CARD_FINDER)}">card finder</a> ranks every card by your own top priorities.</p>
 <h2>Work out the value for your spending</h2>
 ${toolChips('')}
 ${trust(list)}`,
