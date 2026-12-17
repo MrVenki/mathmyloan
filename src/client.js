@@ -979,10 +979,77 @@
   });
 
   // ---------- compare cards (at most 3) ----------
+  // ---------- searchable card picker ----------
+  // Turns a <select> of cards into a type-to-search box. The select stays the source of truth
+  // (it is only hidden), so the page works the same without the script. Call box.sync() after
+  // the select's value or options change in code.
+  function searchableSelect(sel, placeholder) {
+    var uid = 'cs' + Math.random().toString(36).slice(2, 8);
+    var wrap = document.createElement('div'); wrap.className = 'cs';
+    var input = document.createElement('input');
+    input.type = 'text'; input.className = 'cs-in'; input.autocomplete = 'off'; input.spellcheck = false;
+    input.placeholder = placeholder || 'Type a card or bank name';
+    input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-controls', uid); input.setAttribute('aria-label', sel.getAttribute('aria-label') || 'Choose a card');
+    var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'cs-x'; clear.setAttribute('aria-label', 'Clear'); clear.innerHTML = '&times;'; clear.hidden = true;
+    var list = document.createElement('ul'); list.id = uid; list.className = 'cs-list'; list.setAttribute('role', 'listbox'); list.hidden = true;
+    wrap.appendChild(input); wrap.appendChild(clear); wrap.appendChild(list);
+    sel.parentNode.insertBefore(wrap, sel.nextSibling);
+    sel.hidden = true; sel.tabIndex = -1;
+    var items = [], active = -1;
+    function opts() {
+      return [].slice.call(sel.options).filter(function (o) { return o.value; }).map(function (o) {
+        var g = o.parentNode && o.parentNode.tagName === 'OPTGROUP' ? o.parentNode.label : '';
+        return { v: o.value, t: o.textContent, g: g, k: (o.textContent + ' ' + g).toLowerCase() };
+      });
+    }
+    function current() { var o = sel.options[sel.selectedIndex]; return o && o.value ? o.textContent : ''; }
+    function sync() { input.value = current(); clear.hidden = !sel.value; }
+    function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; }
+    function mark(i) {
+      active = i;
+      [].slice.call(list.children).forEach(function (li, j) { li.setAttribute('aria-selected', String(j === i)); });
+      var li = list.children[i];
+      if (li) { input.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+    }
+    function open(all) {
+      var q = all ? [] : input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      items = opts().filter(function (x) { return q.every(function (w) { return x.k.indexOf(w) >= 0; }); });
+      list.innerHTML = items.length ? items.slice(0, 60).map(function (x, i) {
+        return '<li role="option" id="' + uid + '-' + i + '" data-i="' + i + '" aria-selected="false"><b>' + esc(x.t) + '</b>' + (x.g ? '<span class="small">' + esc(x.g) + '</span>' : '') + '</li>';
+      }).join('') + (items.length > 60 ? '<li class="cs-more small" aria-disabled="true">Keep typing to see ' + (items.length - 60) + ' more</li>' : '')
+        : '<li class="cs-none small" aria-disabled="true">No card matches “' + esc(input.value) + '”</li>';
+      list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      mark(items.length ? 0 : -1);
+    }
+    function pick(i) {
+      var x = items[i]; if (!x) return;
+      sel.value = x.v; sync(); close();
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    input.addEventListener('focus', function () { input.select(); open(true); });
+    input.addEventListener('input', function () { open(false); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); if (list.hidden) open(true);
+        var n = Math.min(items.length, 60); if (!n) return;
+        mark(e.key === 'ArrowDown' ? (active + 1) % n : (active - 1 + n) % n);
+      } else if (e.key === 'Enter') { if (!list.hidden && active >= 0) { e.preventDefault(); pick(active); } }
+      else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); sync(); } }
+    });
+    input.addEventListener('blur', function () { setTimeout(function () { close(); sync(); }, 150); });
+    list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    list.addEventListener('click', function (e) { var li = e.target.closest('li[data-i]'); if (li) pick(Number(li.getAttribute('data-i'))); });
+    clear.addEventListener('click', function () { sel.value = ''; sync(); sel.dispatchEvent(new Event('change', { bubbles: true })); input.focus(); });
+    sync();
+    return { sync: sync, focus: function () { input.focus(); } };
+  }
+
   document.querySelectorAll('[data-cmp-pick]').forEach(function (pick) {
     var table = $('[data-cmp]'), sels = [].slice.call(pick.querySelectorAll('select[data-slot]'));
     var banks = [].slice.call(pick.querySelectorAll('select[data-bank-of]'));
     var full = sels.map(function (s) { return s.innerHTML; });
+    var boxes = sels.map(function (s, i) { return searchableSelect(s, i === 2 ? 'Add a third card: type a name' : 'Type a card or bank name'); });
     var BY = {}, PRI = [];
     function fromHash() { var m = /c=([^&]+)/.exec(location.hash); return m ? decodeURIComponent(m[1]).split(',').filter(function (s) { return BY[s]; }).slice(0, 3) : []; }
     function goodFor(c) { return PRI.filter(function (p) { return strength(c, p.key) >= 0.6; }).map(function (p) { return '<span class="pill">' + esc(p.short) + '</span>'; }).join(' ') || '—'; }
@@ -1006,6 +1073,7 @@
       else table.innerHTML = '<thead><tr><th scope="col">Card</th>' + list.map(function (c) { return '<th scope="col">' + avatar(c.short, c.issuer) + '<a href="' + c.url + '">' + esc(c.name) + '</a>' + (c.status ? '<span class="small warn">' + esc(c.status) + '</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
         ROWS.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th>' + list.map(function (c) { return '<td>' + r[1](c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
       try { history.replaceState(null, '', chosen.length ? '#c=' + chosen.join(',') : location.pathname); } catch (e) {}
+      boxes.forEach(function (b) { b.sync(); });
     }
     function filterSlot(i) {
       var b = banks[i].value, keep = sels[i].value;
@@ -1024,7 +1092,7 @@
         s.value = start[i] || '';
         if (s.value) banks[i].value = BY[s.value].issuer;
         s.addEventListener('change', function () { if (s.value && !banks[i].value) banks[i].value = BY[s.value].issuer; show(); });
-        banks[i].addEventListener('change', function () { filterSlot(i); show(); if (banks[i].value) s.focus(); });
+        banks[i].addEventListener('change', function () { filterSlot(i); show(); if (banks[i].value) boxes[i].focus(); });
       });
       show();
     });
