@@ -3,3 +3,4 @@ dist/
 .env
 .scrape-cache/
 scrape-local.log
+__pycache__/
