@@ -3,6 +3,9 @@ except where noted; PATCH in perks.py still wins."""
 
 # Fees, waivers, forex, lounges and base reward % from a second source.
 SECOND = {
+    'Equitas PowerMiles Credit Card': {'baseRewardPct': 1.5},
+    'Equitas Selfe Credit Card': {'baseRewardPct': 0.7},
+    'Equitas Tiga Credit Card': {'baseRewardPct': 0.15},
     'Kotak Zen Credit Card': {'waiverSpend': 150000},
     'Miles & More Axis Bank World Select Credit Card': {'baseRewardPct': 3},
     'Axis Bank Cashback Credit Card': {'baseRewardPct': 0.75},

@@ -109,6 +109,11 @@
    "slug": "indian-bank",
    "name": "Indian Bank",
    "short": "Indian Bank"
+  },
+  {
+   "slug": "equitas-small-finance-bank",
+   "name": "Equitas Small Finance Bank",
+   "short": "Equitas"
   }
  ],
  "cards": [
@@ -12536,6 +12541,122 @@
    "sourceUrl": "https://cardadvisor.in/cards/yes-private",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "equitas-powermiles-credit-card",
+   "issuer": "equitas-small-finance-bank",
+   "name": "Equitas PowerMiles Credit Card",
+   "generated": true,
+   "categories": [
+    "cashback",
+    "premium",
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 5000,
+   "annualFee": 5000,
+   "rewards": "3 points per ₹100 on all spends, about 1.5% back",
+   "rewardBullets": [
+    "3 points per ₹100 on all spends, about 1.5% back",
+    "9 points per ₹100 on spends abroad",
+    "Points move 1:1 to Air India Maharaja Club",
+    "Joining fee comes back as cashback on ₹1.2 lakh spend in the first 90 days",
+    "Club Marriott and EazyDiner memberships"
+   ],
+   "lounge": "2 domestic and 1 international lounge visit a quarter, with no spend condition",
+   "forexMarkupPct": 2,
+   "features": {
+    "cashback": 0.8,
+    "dining": 0.6,
+    "premium": 0.8,
+    "rewards": 0.6,
+    "travel": 0.8
+   },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Government and tax payments",
+    "EMI conversions",
+    "Cash withdrawals"
+   ],
+   "baseReward": "3 points per ₹100 on all spends",
+   "baseRewardPct": 1.5,
+   "transfer": {
+    "programme": "Equitas reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "note": "Points move 1:1."
+   },
+   "sourceUrl": "https://cardmaven.in/equitas-powermiles-credit-card-review/",
+   "sourceType": "comparison",
+   "sourceName": "CardMaven",
+   "officialUrl": "https://equitas.bank.in/personal-banking/pay/credit-cards/powermiles-credit-card",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "equitas-selfe-credit-card",
+   "issuer": "equitas-small-finance-bank",
+   "name": "Equitas Selfe Credit Card",
+   "generated": true,
+   "categories": [
+    "rewards",
+    "travel"
+   ],
+   "joiningFee": 0,
+   "annualFee": 1000,
+   "rewards": "2 points per ₹100 on all spends",
+   "rewardBullets": [
+    "2 points per ₹100 on all spends",
+    "5 times the points on any 2 categories you pick from apparel, dining, utilities, groceries and taxis",
+    "Comes in regular, recycled-plastic and metal versions"
+   ],
+   "lounge": "1 domestic lounge visit a quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "dining": 0.7,
+    "premium": 0.5,
+    "rewards": 0.6
+   },
+   "baseReward": "2 points per ₹100 on all spends",
+   "baseRewardPct": 0.7,
+   "sourceUrl": "https://equitas.bank.in/personal-banking/pay/credit-cards/selfe-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-16"
+  },
+  {
+   "slug": "equitas-tiga-credit-card",
+   "issuer": "equitas-small-finance-bank",
+   "name": "Equitas Tiga Credit Card",
+   "generated": true,
+   "categories": [
+    "fuel",
+    "rewards"
+   ],
+   "joiningFee": 0,
+   "annualFee": 500,
+   "rewards": "1 point per ₹100 on all spends",
+   "rewardBullets": [
+    "1 point per ₹100 on all spends",
+    "3 times the points on UPI, contactless and Pay by 3 merchant spends",
+    "1% fuel surcharge waiver"
+   ],
+   "forexMarkupPct": 3.5,
+   "features": {
+    "fuel": 0.7,
+    "rewards": 0.6,
+    "upi": 0.7
+   },
+   "baseReward": "1 point per ₹100 on all spends",
+   "eligibility": [
+    "Minimum income: ₹4.2 lakh a year"
+   ],
+   "baseRewardPct": 0.15,
+   "sourceUrl": "https://equitas.bank.in/personal-banking/pay/credit-cards/tiga-credit-card",
+   "sourceType": "official",
    "retrievedOn": "2026-12-16"
   }
  ]
