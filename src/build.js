@@ -666,6 +666,9 @@ function emiPage(loan, p, lakh, years) {
     title: `${name} ${lakhLabel(lakh)} ${loan.name} EMI for ${Yrs(years)}: ${inr(s.emi)}/month | ${cfg.siteName}`,
     desc: `EMI on a ${lakhLabel(lakh)} ${name} ${loan.name.toLowerCase()} over ${yrs(years)} is about ${inr(s.emi)} a month at the ${rate(p.rateFrom)} starting rate, with EMI at higher rates too.`,
     url: emiUrl(loan, p, lakh, years),
+    // Kept for visitors but out of Google's index: near-identical template pages were
+    // dragging down how Google rates the site (Search Console, Dec 2026).
+    noindex: true,
     crumbs: [{ name: loan.name, url: `/${loan.slug}/` }, { name, url: bankUrl(loan, p) }, { name: `${lakhLabel(lakh)} for ${yrs(years)}`, url: emiUrl(loan, p, lakh, years) }],
     jsonld: [faqLd(qa)],
     updated: p.retrievedOn,
@@ -686,6 +689,9 @@ ${leadForm({ loan: loan.slug, bank: p.bank, amount: P })}
   });
 }
 
+// Only head-to-heads people actually search for stay indexable: big banks on the core loans.
+const VS_BANKS = new Set(['sbi', 'hdfc-bank', 'icici-bank', 'axis-bank', 'kotak-mahindra-bank', 'bank-of-baroda']);
+const indexedVs = (loan, a, b) => loan.core && VS_BANKS.has(a.bank) && VS_BANKS.has(b.bank);
 function vsPage(loan, a, b) {
   const P = loan.defaultAmountLakh * 100000;
   const y = loan.defaultTenure;
@@ -712,6 +718,7 @@ function vsPage(loan, a, b) {
     title,
     desc: `${a.bankInfo.name} vs ${b.bankInfo.name} ${loan.name.toLowerCase()}: starting rates ${rate(a.rateFrom)} and ${rate(b.rateFrom)}, EMI, fees and prepayment side by side.`,
     url: vsUrl(loan, a, b),
+    noindex: !indexedVs(loan, a, b),
     crumbs: [{ name: loan.name, url: `/${loan.slug}/` }, { name: `${a.bankInfo.short} vs ${b.bankInfo.short}`, url: vsUrl(loan, a, b) }],
     jsonld: [faqLd(qa)],
     updated: [a.retrievedOn, b.retrievedOn].sort().at(-1),
