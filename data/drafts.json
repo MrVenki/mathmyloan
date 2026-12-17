@@ -1,15 +1,44 @@
 {
-  "updatedAt": "2026-12-17T06:20:31.564Z",
+  "updatedAt": "2026-12-17T11:48:31.251Z",
   "lastEmailDigest": null,
   "summary": {
-    "suspect": 4,
+    "suspect": 5,
     "changed": 11,
     "new": 3,
-    "failed": 21,
+    "failed": 22,
     "manual": 0,
-    "same": 88
+    "same": 86
   },
   "items": [
+    {
+      "id": "icici-bank|car-loan",
+      "bank": "icici-bank",
+      "loan": "car-loan",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "live": 8.4,
+      "liveHeld": false,
+      "checkedOn": "2026-12-17",
+      "found": 8.95,
+      "method": "keywords",
+      "via": "http",
+      "evidence": "ICICI Bank Car Loan Interest Rates\nNew Car Loans Tenure up to 84 Months\n8.95% onwards, based on CIBIL score and car model",
+      "alternatives": [
+        {
+          "value": 7,
+          "evidence": "\" value=\"1000000\"/>\nInterest rate\n7%"
+        }
+      ],
+      "status": "suspect",
+      "proposed": {
+        "rateFrom": 8.95,
+        "conditions": "New cars with tenure over 36 months; new cars under 36 months from 10.25%, used cars from 9.75%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": 7
+      },
+      "review": "pending"
+    },
     {
       "id": "central-bank-of-india|education-loan",
       "bank": "central-bank-of-india",
@@ -685,30 +714,6 @@
       "review": "pending"
     },
     {
-      "id": "bank-of-baroda|home-loan",
-      "bank": "bank-of-baroda",
-      "loan": "home-loan",
-      "url": "https://www.bankofbaroda.bank.in/personal-banking/loans/home-loan",
-      "live": 7.4,
-      "liveHeld": true,
-      "checkedOn": "2026-12-17",
-      "found": null,
-      "method": null,
-      "via": null,
-      "evidence": null,
-      "status": "failed",
-      "error": "could not load the page (fetch failed)",
-      "proposed": {
-        "rateFrom": 7.4,
-        "conditions": "",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": "The bank states there are no prepayment charges on home loans",
-        "maxTenureYears": 30
-      },
-      "review": "pending"
-    },
-    {
       "id": "federal-bank|home-loan",
       "bank": "federal-bank",
       "loan": "home-loan",
@@ -925,6 +930,30 @@
       "review": "pending"
     },
     {
+      "id": "sbi|personal-loan",
+      "bank": "sbi",
+      "loan": "personal-loan",
+      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/personal-loans-schemes",
+      "live": 10,
+      "liveHeld": false,
+      "checkedOn": "2026-12-17",
+      "found": null,
+      "method": null,
+      "via": null,
+      "evidence": null,
+      "status": "failed",
+      "error": "could not load the page (fetch failed)",
+      "proposed": {
+        "rateFrom": 10,
+        "conditions": "SBI Personal Loan scheme: 2-year MCLR (8.75%) plus 1.25% to 6.25%, so 10.00% to 15.00%",
+        "effectiveFrom": "2025-12-15",
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
       "id": "bank-of-baroda|two-wheeler-loan",
       "bank": "bank-of-baroda",
       "loan": "two-wheeler-loan",
@@ -989,6 +1018,30 @@
       "proposed": {
         "rateFrom": 11.4,
         "conditions": "Pre-owned car, 11.40% to 14.15%",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": null,
+        "maxTenureYears": null
+      },
+      "review": "pending"
+    },
+    {
+      "id": "icici-bank|used-car-loan",
+      "bank": "icici-bank",
+      "loan": "used-car-loan",
+      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
+      "live": 9.75,
+      "liveHeld": false,
+      "checkedOn": "2026-12-17",
+      "found": null,
+      "method": null,
+      "via": "http",
+      "evidence": null,
+      "status": "failed",
+      "error": "No rate for this loan found on the page",
+      "proposed": {
+        "rateFrom": 9.75,
+        "conditions": "Used car loans, advertised starting rate",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
@@ -1159,30 +1212,6 @@
         "fee": "Up to 0.5% of the loan amount (min ₹3,500, max ₹8,000)",
         "prepayment": null,
         "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "icici-bank|car-loan",
-      "bank": "icici-bank",
-      "loan": "car-loan",
-      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
-      "live": 8.4,
-      "liveHeld": false,
-      "checkedOn": "2026-12-17",
-      "found": 8.4,
-      "method": "rule",
-      "via": "http",
-      "evidence": "ICICI Bank Car Loan Interest Rates\nNew Car Loans of Tenure More Than 36 Months\n8.40%* onwards, based on CIBIL score and car model",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 8.4,
-        "conditions": "New cars with tenure over 36 months; new cars under 36 months from 10.25%, used cars from 9.75%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": 7
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
@@ -1735,6 +1764,35 @@
       },
       "review": "approved",
       "reviewedOn": "2026-12-09"
+    },
+    {
+      "id": "bank-of-baroda|home-loan",
+      "bank": "bank-of-baroda",
+      "loan": "home-loan",
+      "url": "https://www.bankofbaroda.bank.in/personal-banking/loans/home-loan",
+      "live": 7.4,
+      "liveHeld": true,
+      "checkedOn": "2026-12-17",
+      "found": 7.4,
+      "method": "keywords",
+      "via": "http",
+      "evidence": "to top\nLowest interest rates & EMI\nGive happiness a whole new meaning with home loan starting @7.40%",
+      "alternatives": [
+        {
+          "value": 7.5,
+          "evidence": "Home Loan - Apply Housing Loan up to ₹20 Cr at 7.5% Interest | Bank of Baroda"
+        }
+      ],
+      "status": "same",
+      "proposed": {
+        "rateFrom": 7.4,
+        "conditions": "",
+        "effectiveFrom": null,
+        "fee": null,
+        "prepayment": "The bank states there are no prepayment charges on home loans",
+        "maxTenureYears": 30
+      },
+      "review": "pending"
     },
     {
       "id": "bank-of-maharashtra|home-loan",
@@ -2664,29 +2722,6 @@
       "reviewedOn": "2026-12-09"
     },
     {
-      "id": "sbi|personal-loan",
-      "bank": "sbi",
-      "loan": "personal-loan",
-      "url": "https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/personal-loans-schemes",
-      "live": 10,
-      "liveHeld": false,
-      "checkedOn": "2026-12-17",
-      "found": 10,
-      "method": "rule",
-      "via": "http",
-      "evidence": "Mean ROI (Q1 FY 2026-27): 11.54%\nSpread over 2-year MCLR | Effective Interest Rate\n1.25% - 6.25% | 10.00% - 15.00%",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 10,
-        "conditions": "SBI Personal Loan scheme: 2-year MCLR (8.75%) plus 1.25% to 6.25%, so 10.00% to 15.00%",
-        "effectiveFrom": "2025-12-15",
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "pending"
-    },
-    {
       "id": "tamilnad-mercantile-bank|personal-loan",
       "bank": "tamilnad-mercantile-bank",
       "loan": "personal-loan",
@@ -3035,30 +3070,6 @@
       "proposed": {
         "rateFrom": 10.25,
         "conditions": "Fixed rate, 10.25% to 14.00%",
-        "effectiveFrom": null,
-        "fee": null,
-        "prepayment": null,
-        "maxTenureYears": null
-      },
-      "review": "approved",
-      "reviewedOn": "2026-12-09"
-    },
-    {
-      "id": "icici-bank|used-car-loan",
-      "bank": "icici-bank",
-      "loan": "used-car-loan",
-      "url": "https://www.icici.bank.in/personal-banking/loans/car-loan",
-      "live": 9.75,
-      "liveHeld": false,
-      "checkedOn": "2026-12-17",
-      "found": 9.75,
-      "method": "rule",
-      "via": "http",
-      "evidence": "10.25%* onwards, based on CIBIL score and car segment\nPre-owned Car Loans\n9.75%* onwards, based on CIBIL score and car segment",
-      "status": "same",
-      "proposed": {
-        "rateFrom": 9.75,
-        "conditions": "Used car loans, advertised starting rate",
         "effectiveFrom": null,
         "fee": null,
         "prepayment": null,
