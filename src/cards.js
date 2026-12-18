@@ -463,7 +463,7 @@ ${cards.length ? trust(cards) : ''}`,
   // Search-style guide pages: quick comparison, top picks with reasons, best by type, how to choose and FAQs.
   // Every list is highest rated first. Wording is general; card facts come only from the card data.
   const yearFee = (c) => (c.annualFee == null ? '' : c.annualFee === 0 ? (c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee') : `${fee(c.annualFee)} + GST${c.waiverSpend != null ? `<span class="small">, waived on ${inrTxt(c.waiverSpend)} spend</span>` : ''}`);
-  const bullet = (c, re) => (c.rewardBullets ?? c.highlights ?? []).find((b) => re.test(b));
+  const bullet = (c, re) => (c.rewardBullets ?? c.highlights ?? []).find((b) => (typeof re === 'function' ? re(b) : re.test(b)));
   const GENERIC = /^(lifetime free|no joining|no annual|secured|issued against|rupay card)/i;
   const mainBenefit = (c) => (c.rewardBullets ?? []).find((b) => !GENERIC.test(b)) ?? (c.rewards && !GENERIC.test(c.rewards) ? c.rewards : null) ?? (c.highlights ?? []).find((b) => !GENERIC.test(b)) ?? '';
   const FUEL_RE = /fuel|hpcl|bpcl|indianoil|jio-bp|petrol|litres/i;
@@ -683,6 +683,114 @@ ${cards.length ? trust(cards) : ''}`,
       related: ['lifetime-free', 'cashback', 'for-students'],
     },
   };
+  // ---------- the other "best ..." pages, on the same deep template ----------
+  const isLtf = (c) => c.joiningFee === 0 && c.annualFee === 0;
+  const lowFee = (c) => c.annualFee != null && c.annualFee > 0 && c.annualFee <= 1000;
+  const colBy = (re, fallback) => (c) => bullet(c, (b) => re.test(b) && /%|\d+x\b|\d+ points/i.test(b) && !/welcome/i.test(b)) ?? (re.test(c.rewards ?? '') ? c.rewards : null) ?? bullet(c, re) ?? (typeof fallback === 'function' ? fallback(c) : fallback) ?? mainBenefit(c);
+  const STD_PICKED = (what) => [`We include ${what}.`, 'Each card is rated on value back, yearly cost, travel benefits and other benefits, the same way as every card on the site.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'];
+  const ol = (items) => `<ol class="steps-list">${items.map(([b, t]) => `<li><b>${b}</b> ${t}</li>`).join('')}</ol>`;
+  const names = (l, n = 3) => byRating(l).slice(0, n).map((c) => c.name).join(', ');
+  // Shared parts: best overall, lifetime free, low fee and lounge rows, and a lifetime free list.
+  const mkDeep = ({ title, h1, colName, re, col, fallback, noun, what, intro, extraTypes = () => [], choose, qa, related }) => {
+    const colOf = col ?? colBy(re, fallback);
+    return {
+      title, h1, col: [colName, colOf],
+      intro: (l) => `${intro(l)} ${l.filter(isLtf).length ? `${l.filter(isLtf).length} of them ${l.filter(isLtf).length > 1 ? 'are' : 'is'} lifetime free. ` : ''}Every list is ranked by our rating, highest first.`,
+      types: (l) => [
+        [`Best ${noun} overall`, firstBy(l, () => true)],
+        ...extraTypes(l),
+        [`Best lifetime free ${noun}`, firstBy(l, isLtf)],
+        [`Best low-fee ${noun}`, firstBy(l, lowFee)],
+        [`Best ${noun} with lounge access`, firstBy(l, (c) => c.categories.includes('lounge-access'))],
+      ],
+      lists: (l) => [[`Lifetime free ${noun}s`, l.filter(isLtf)]],
+      picked: STD_PICKED(what),
+      choose: ol(choose),
+      qa: (l) => [[`Which is the best ${noun} in India?`, `By our rating, the ${byRating(l)[0].name} is the best ${noun} right now, followed by ${byRating(l).slice(1, 3).map((c) => `the ${c.name}`).join(' and ')}. The best one for you depends on where you spend most.`],
+        ...(l.filter(isLtf).length ? [[`Is there a lifetime free ${noun}?`, `Yes. ${names(l.filter(isLtf))} ${l.filter(isLtf).length > 1 ? 'are' : 'is'} lifetime free. In all, ${l.filter(isLtf).length} of the ${l.length} cards in this list have no joining or annual fee.`]] : []),
+        ...qa],
+      related,
+    };
+  };
+  Object.assign(DEEP, {
+    cashback: mkDeep({ title: 'Best Cashback Credit Cards in India', h1: 'Best cashback credit cards in India', colName: 'Cashback', re: /cashback|% back|back on/i, noun: 'cashback credit card', what: 'cards that pay back a share of your spending as cashback',
+      intro: (l) => `${l.length} cards pay cashback, which is credited straight to your card statement: no points to track or redeem.`,
+      extraTypes: (l) => [['Best cashback card for online shopping', firstBy(l, (c) => (c.features?.online ?? 0) >= 0.8)], ['Best cashback card for bills', firstBy(l, (c) => (c.features?.bills ?? 0) >= 0.8)]],
+      choose: [['Look at where the high rate applies.', 'A 5% card usually pays 5% only on certain merchants or categories, and 1% or less elsewhere.'], ['Check the monthly cap.', 'Most cards cap cashback each month or statement cycle. Past the cap you earn the lower rate or nothing.'], ['Know the exclusions.', 'Fuel, rent, wallet loads, EMIs and government payments usually earn no cashback.'], ['Set it against the fee.', 'A ₹500 fee is covered by ₹10,000 a month of spends at 5%, within the cap. If you spend less, a lifetime free card may give more.']],
+      qa: [['How is cashback paid on a credit card?', 'As a credit on your card statement, usually in the next statement cycle. You do not need to redeem it.'], ['Is credit card cashback taxable?', 'Cashback on your own spending is generally treated as a discount on what you bought, not as income. Ask a tax adviser about your own case.'], ['Do cashback cards have a limit?', 'Almost always. Each card caps the cashback it pays in a month or a statement cycle, often by category.']],
+      related: ['shopping', 'lifetime-free', 'groceries-and-bills'] }),
+    rewards: mkDeep({ title: 'Best Reward Points Credit Cards in India', h1: 'Best reward points credit cards in India', colName: 'Rewards', re: /point|miles|neucoin|\d+x\b/i, noun: 'rewards credit card', what: 'cards that earn reward points, miles or coins on spending',
+      intro: (l) => `${l.length} cards earn reward points, miles or coins that you redeem for vouchers, flights, products or statement credit.`,
+      extraTypes: (l) => [['Best rewards card with points transfer', firstBy(l, (c) => !!c.transfer?.partners)]],
+      choose: [['Work out what a point is worth.', 'A point can be worth anything from about ₹0.20 to ₹1 or more, depending on the card and how you redeem it. Compare the value back in rupees, not the number of points.'], ['Check how you can redeem.', 'Air miles and hotel points usually give the most value. Statement credit and catalogue products usually give less.'], ['Watch for caps, expiry and fees.', 'Some cards cap points by category, let points expire, or charge a fee to redeem.'], ['Match the bonus categories to your spending.', 'Accelerated points on dining, travel or online shopping only help if that is where you spend.']],
+      qa: [['What is the value of one credit card reward point?', 'It differs by card and by how you redeem: from about ₹0.20 to ₹1 or more a point. Each card review on this site shows the value back where it is known.'], ['Do credit card reward points expire?', 'On many cards they do, often after two or three years. Some cards have points that never expire.'], ['Are cashback cards better than reward cards?', 'Cashback is simpler and needs no redemption. Reward points can be worth more if you redeem them for flights or hotels.']],
+      related: ['cashback', 'travel', 'premium'] }),
+    travel: mkDeep({ title: 'Best Travel Credit Cards in India', h1: 'Best travel credit cards in India', fallback: (c) => (c.lounge ? `Lounge access: ${c.lounge}` : null), colName: 'Travel benefit', re: /miles|flight|hotel|travel|airline|lounge|abroad|forex|markup/i, noun: 'travel credit card', what: 'cards with air miles, hotel points, lounge access or low forex markup',
+      intro: (l) => `${l.length} cards give travel benefits: air miles, hotel points, lounge visits or lower charges abroad.`,
+      extraTypes: (l) => [['Best travel card with points transfer', firstBy(l, (c) => !!c.transfer?.partners)], ['Best travel card for spends abroad', firstBy(l, (c) => c.forexMarkupPct != null && c.forexMarkupPct <= 2)]],
+      choose: [['Airline or bank points.', 'A co-branded airline or hotel card earns that programme\'s points directly. A bank\'s own points can move to several airlines and hotels, which is more flexible.'], ['Count the lounge visits you will use.', 'Check the number of visits and any spend condition before you count on them.'], ['Check the forex markup.', 'Most cards add a markup, often around 3.5%, plus GST, on spends in foreign currency. Cards with 2% or less save a lot abroad.'], ['Set the fee against what you get.', 'A higher-fee travel card pays off only if you fly often enough to use its miles, lounges and vouchers.']],
+      qa: [['Which credit card is best for international travel?', 'A card with a low or zero forex markup and lounge access abroad. The forex column on each card shows its markup.'], ['What is forex markup on a credit card?', 'A charge, a percentage of the amount, on spends in a foreign currency. GST of 18% is charged on the markup too.'], ['Can I transfer credit card points to airlines?', 'On some cards, yes. Their reviews list the airline and hotel partners you can move points to.']],
+      related: ['lounge-access', 'low-forex-markup', 'premium'] }),
+    shopping: mkDeep({ title: 'Best Credit Cards for Online Shopping in India', h1: 'Best credit cards for online shopping in India', colName: 'Shopping benefit', re: /amazon|flipkart|myntra|ajio|nykaa|online|shopping|tata neu/i, noun: 'shopping credit card', what: 'cards with extra rewards on online shopping or partner brands',
+      intro: (l) => `${l.length} cards give extra rewards on online shopping or on partner sites such as Amazon, Flipkart, Myntra or Tata Neu.`,
+      extraTypes: (l) => [['Best for Amazon', firstBy(l, (c) => /amazon/i.test(c.name))], ['Best for Flipkart', firstBy(l, (c) => /flipkart/i.test(c.name))]],
+      choose: [['Pick the site you use most.', 'Co-branded cards pay their best rate only on their partner\'s site or app.'], ['Check the cap and exclusions.', 'Online rewards are usually capped each month, and gift card or wallet purchases are often left out.'], ['Compare with bank offers.', 'Instant discounts during sales often need a particular bank\'s card. A good everyday card plus sale offers works best.'], ['Keep the fee low.', 'If most of your shopping is on one site, a lifetime free or low-fee co-branded card usually beats a premium card.']],
+      qa: [['Which credit card is best for Amazon?', 'A card co-branded with Amazon pays the most on Amazon. The "best by type" table shows our highest rated one.'], ['Which credit card is best for Flipkart?', 'A card co-branded with Flipkart pays the most there. Check the monthly cap on the card\'s review.'], ['Do shopping cards give rewards on all online spends?', 'Most give their top rate on partner sites and a lower rate elsewhere online. Wallet loads and gift cards are often excluded.']],
+      related: ['cashback', 'rewards', 'lifetime-free'] }),
+    premium: mkDeep({ title: 'Best Premium Credit Cards in India', h1: 'Best premium credit cards in India', colName: 'Lounge access', col: (c) => c.lounge ?? mainBenefit(c), noun: 'premium credit card', what: 'higher-fee cards with rich rewards, lounge access and other premium benefits',
+      intro: (l) => `${l.length} premium cards offer high reward rates, wide lounge access, golf, concierge and travel benefits, for a higher annual fee.`,
+      extraTypes: (l) => [['Best premium card with unlimited lounge visits', firstBy(l, (c) => /unlimited/i.test(c.lounge ?? ''))]],
+      choose: [['Check the eligibility first.', 'Premium cards usually need a high income or a relationship with the bank. Apply where you meet the bar.'], ['Count the value you will use.', 'Add up the rewards on your own spending, the lounge visits and vouchers you will really use, and set them against the fee and GST.'], ['Look for a fee waiver.', 'Many premium cards waive the annual fee if you spend a set amount in a year.'], ['Points transfer matters.', 'Most of the value of premium cards comes from moving points to airlines and hotels.']],
+      qa: [['Is a premium credit card worth the fee?', 'Only if you spend enough to earn back the fee in rewards and use the travel benefits. Use the rewards calculator to check with your own spending.'], ['What income do I need for a premium credit card?', 'It depends on the bank and card. Many premium cards are offered on high incomes or by invitation.']],
+      related: ['lounge-access', 'travel', 'rewards'] }),
+    welcome: mkDeep({ title: 'Best Credit Cards with a Welcome Bonus in India', h1: 'Best credit cards with a welcome bonus in India', colName: 'Welcome benefit', re: /welcome|joining|voucher|bonus|first/i, noun: 'credit card with a welcome bonus', what: 'cards that give vouchers, points or cashback when you join or start spending',
+      intro: (l) => `${l.length} cards give a welcome benefit: vouchers, points or cashback when you join or make your first spends.`,
+      choose: [['Read the condition.', 'Most welcome benefits need the joining fee paid, or a set spend within 30 to 90 days.'], ['Value it once, not every year.', 'A welcome bonus comes once. Choose the card on its everyday value, and treat the bonus as extra.'], ['Check the voucher brand.', 'A voucher is only worth its face value if you would spend at that brand anyway.']],
+      qa: [['How do I get a credit card welcome bonus?', 'Usually by paying the joining fee or spending a set amount within the first 30 to 90 days. The card\'s review shows the condition.']],
+      related: ['rewards', 'cashback', 'lifetime-free'] }),
+    dining: mkDeep({ title: 'Best Credit Cards for Dining and Food Delivery in India', h1: 'Best credit cards for dining and food delivery in India', colName: 'Dining benefit', re: /dining|swiggy|zomato|restaurant|food/i, noun: 'dining credit card', what: 'cards with extra rewards or discounts on restaurants and food delivery apps',
+      intro: (l) => `${l.length} cards give extra rewards or discounts on restaurants and food delivery apps such as Swiggy and Zomato.`,
+      extraTypes: (l) => [['Best for Swiggy', firstBy(l, (c) => /swiggy/i.test(c.name))]],
+      choose: [['Delivery or dining out.', 'Some cards pay most on delivery apps, others on restaurant bills. Pick the one that matches how you eat.'], ['Check the cap.', 'Dining rewards are usually capped each month.'], ['Look for restaurant offers.', 'Many cards add discounts at partner restaurants on top of points or cashback.']],
+      qa: [['Which credit card is best for Swiggy and Zomato?', 'A card that pays extra on food delivery apps. The table shows each card\'s dining benefit.']],
+      related: ['cashback', 'movies', 'groceries-and-bills'] }),
+    bills: mkDeep({ title: 'Best Credit Cards for Groceries and Bills in India', h1: 'Best credit cards for groceries and bills in India', colName: 'Groceries and bills', re: /grocer|utilit|bill|recharge|department/i, noun: 'credit card for groceries and bills', what: 'cards with extra rewards on groceries, utility bills and recharges',
+      intro: (l) => `${l.length} cards give extra rewards on groceries, utility bills or recharges.`,
+      choose: [['Bills are regular spends.', 'Electricity, phone and broadband bills come every month, so even a few percent back adds up over a year.'], ['Check the fee on utility payments.', 'Some banks now charge a fee on utility payments above a monthly amount. Check your card\'s charges.'], ['Watch the cap.', 'Rewards on groceries and bills are usually capped each month.']],
+      qa: [['Is there a fee for paying utility bills by credit card?', 'Some banks charge a fee on utility payments above a set monthly amount. Our card charges pages list these by bank.']],
+      related: ['cashback', 'dining', 'fuel'] }),
+    movies: mkDeep({ title: 'Best Credit Cards for Movies in India', h1: 'Best credit cards for movies in India', colName: 'Movie benefit', re: /movie|bookmyshow|pvr|inox|ott|entertainment/i, noun: 'credit card for movies', what: 'cards with free or discounted movie tickets and entertainment offers',
+      intro: (l) => `${l.length} cards give movie ticket offers or extra rewards on entertainment.`,
+      choose: [['Check the booking platform.', 'Movie offers usually work on one ticketing app or one cinema chain.'], ['Count the free tickets.', 'Offers are capped, often to a few tickets a month.'], ['Look beyond movies.', 'A card that also pays well on dining or shopping may be worth more overall.']],
+      qa: [['Which credit card gives free movie tickets?', 'Several cards give buy-one-get-one or discounted tickets each month. The table shows each card\'s movie benefit.']],
+      related: ['dining', 'shopping', 'rewards'] }),
+    forex: mkDeep({ title: 'Best Credit Cards with Low Forex Markup in India', h1: 'Best credit cards with low forex markup in India', colName: 'Forex markup', col: (c) => (c.forexMarkupPct != null ? `${c.forexMarkupPct}%${c.forexMarkupPct === 0 ? ' (zero markup)' : ''}` : ''), noun: 'low forex markup credit card', what: 'cards with a forex markup of 2% or less on foreign currency spends',
+      intro: (l) => `${l.length} cards charge a forex markup of 2% or less on spends in a foreign currency, against the 3.5% many cards charge.`,
+      extraTypes: (l) => [['Best zero-markup card', firstBy(l, (c) => c.forexMarkupPct === 0)]],
+      choose: [['Every percent counts.', 'On ₹1 lakh of spends abroad, a 3.5% markup costs ₹3,500 plus GST, and a zero-markup card saves all of it.'], ['Pay in the local currency.', 'If a shop abroad offers to charge you in rupees, say no: its conversion rate is usually worse than your card\'s.'], ['Check lounges and insurance too.', 'For frequent travel, lounge access abroad and travel insurance add value.']],
+      qa: [['Which credit card has zero forex markup?', 'Cards marked 0% in the table have no forex markup. GST does not apply when there is no markup.'], ['Is GST charged on forex markup?', 'Yes, 18% GST is charged on the markup amount.']],
+      related: ['travel', 'lounge-access', 'premium'] }),
+    rail: mkDeep({ title: 'Best Credit Cards for IRCTC Train Tickets', h1: 'Best credit cards for IRCTC train tickets', colName: 'Rail benefit', re: /irctc|rail|train/i, noun: 'credit card for IRCTC', what: 'cards with rewards or savings on train tickets booked through IRCTC',
+      intro: (l) => `${l.length} cards give rewards or savings on train tickets booked through IRCTC, and some add railway lounge visits.`,
+      choose: [['Book on IRCTC to get the benefit.', 'Rail rewards on co-branded cards usually apply only to tickets booked on the IRCTC website or app.'], ['Check the cap.', 'Rewards on rail bookings are usually capped each month.'], ['Count your trips.', 'A rail card pays off if you book train tickets every month.']],
+      qa: [['Do IRCTC credit cards work on other travel sites?', 'Yes, they work like any card, but the extra rail rewards apply only to tickets booked on IRCTC.']],
+      related: ['travel', 'fuel', 'lifetime-free'] }),
+    insurance: mkDeep({ title: 'Best Credit Cards for Insurance Premium Payments', h1: 'Best credit cards for insurance premium payments', fallback: 'Earns rewards on insurance premiums (see the review for the cap)', colName: 'Insurance rewards', re: /insurance|lic|premium/i, noun: 'credit card for insurance premiums', what: 'cards known to give rewards on insurance premium payments',
+      intro: (l) => `Many cards give no rewards, or fewer, on insurance premiums. ${l.length} cards are known to reward them, usually within a monthly cap.`,
+      choose: [['Check the cap.', 'Insurance rewards are usually capped each month, so a large yearly premium may earn only part of the full rate.'], ['Pay the insurer directly.', 'Paying on the insurer\'s own site is usually the surest way to get the card\'s insurance rewards.'], ['Big premium, fee waiver.', 'A large premium can also help you reach a card\'s yearly spend target for a fee waiver.']],
+      qa: [['Do credit cards give reward points on insurance premiums?', 'Some do, usually within a monthly cap. Many cards give fewer points on insurance or none at all.']],
+      related: ['education-fees', 'tax-payments', 'rewards'] }),
+    education: mkDeep({ title: 'Best Credit Cards for School and College Fees', h1: 'Best credit cards for school and college fees', fallback: 'Earns rewards on education fees (see the review for the cap)', colName: 'Education rewards', re: /education|school|college/i, noun: 'credit card for education fees', what: 'cards known to give rewards on education fee payments',
+      intro: (l) => `Very few cards reward school and college fees, and many leave them out. ${l.length} cards are known to reward them.`,
+      choose: [['Pay the school directly where you can.', 'Paying through a third-party app can add a fee, and some banks charge a fee on education payments made that way.'], ['Check the cap.', 'Education rewards are usually capped each month.'], ['Use the interest-free period, not EMIs.', 'Pay the full card bill on time. Card interest is far higher than an education loan.']],
+      qa: [['Can I pay school fees with a credit card?', 'Yes, where the school accepts cards or through payment apps. Some banks charge a fee on education payments made through third-party apps.']],
+      related: ['insurance-payments', 'tax-payments', 'rewards'] }),
+    govt: mkDeep({ title: 'Best Credit Cards for Income Tax and Government Payments', h1: 'Best credit cards for income tax and government payments', fallback: 'Earns rewards on tax and government payments (see the review)', colName: 'Rewards on tax', re: /tax|govern/i, noun: 'credit card for tax payments', what: 'cards known to give rewards on income tax and government payments',
+      intro: (l) => `Almost every card leaves income tax and government payments out of rewards. ${l.length} cards are known to reward them.`,
+      choose: [['Count the convenience fee.', 'Paying tax by card often attracts a convenience fee. Compare it with the rewards you will earn.'], ['Use it for a spend target.', 'A tax payment can help you reach a yearly spend target for a fee waiver or bonus.'], ['Pay the card bill in full.', 'Card interest on a large tax payment would wipe out any reward.']],
+      qa: [['Can I pay income tax with a credit card?', 'Yes, through the tax payment options that accept cards. A convenience fee is usually charged.']],
+      related: ['insurance-payments', 'education-fees', 'premium'] }),
+  });
   const relLink = (slug) => { const k = Object.keys(CATEGORY_INFO).find((x) => x === slug); if (k && liveCats.includes(k)) return [catUrl(k), CATEGORY_INFO[k].name]; const u = Object.keys(USE_PAGES).find((x) => USE_PAGES[x].slug === slug); return u && liveUses.includes(u) ? [useUrl(u), USE_PAGES[u].name] : null; };
   const deepDesc = (list) => `${byRating(list).slice(0, 3).map((c) => c.name).join(', ')}${list.length > 3 ? ` and ${list.length - 3} more` : ''}, ranked by our rating. Compare fees and benefits, see the best card by type, and learn how to choose.`.slice(0, 300);
   const deepBody = (k, list, d) => {
