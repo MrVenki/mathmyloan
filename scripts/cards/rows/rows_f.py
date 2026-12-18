@@ -3,10 +3,10 @@ BB_IOB='https://www.bankbazaar.com/iob-credit-card.html'
 BB_INB='https://www.bankbazaar.com/indian-bank-credit-card.html'
 S_SAVE='10 points per ₹150 on groceries, department stores, dining and movies;1 point per ₹150 elsewhere'
 S_PRIME='20 points per ₹100 on utility standing instructions;10 points per ₹100 on dining, department stores and groceries;2 points elsewhere'
-S_ELITE='5X points on dining, department stores and groceries;2 points elsewhere'
+S_ELITE='5X points on dining, department stores and groceries;2 points per ₹100 elsewhere'
 S_PLAT='5X points on dining, department stores and spends abroad;2 points elsewhere'
 ROWS=[
-('federal-bank','Scapia Federal Bank Credit Card',0,0,None,'10% back as Scapia Coins on eligible spends;20% on travel booked in the Scapia app;5 Scapia Coins = ₹1, used for travel','Unlimited domestic lounges with ₹10,000 (Visa) or ₹15,000 (RuPay) spend in the billing month',0,'https://bankbazaar.com/credit-card/federal-bank-scapia-credit-card.html',{'official':'https://www.federal.bank.in/scapia','travel':1}),
+('federal-bank','Scapia Federal Bank Credit Card',0,0,None,'10 Scapia Coins per ₹100 on eligible spends, about 2% back (5 coins per ₹100, about 1%, on the RuPay version);20 coins per ₹100 on travel booked in the Scapia app, about 4% back;5 Scapia Coins = ₹1, used for travel','Unlimited domestic lounges with ₹10,000 (Visa) or ₹15,000 (RuPay) spend in the billing month',0,'https://bankbazaar.com/credit-card/federal-bank-scapia-credit-card.html',{'official':'https://www.federal.bank.in/scapia','travel':1}),
 ('federal-bank','OneCard (Federal Bank)',0,0,None,'5X points on your top two spend categories each month;Points credited instantly in the app, no redemption fee',None,1.0,'https://www.federal.bank.in/onecard',{'src':'official','note':'OneCard is also issued with BOBCARD, CSB Bank, SBM Bank, South Indian Bank, Indian Bank and IDFC FIRST Bank'}),
 ('indian-overseas-bank','IOB Classic Credit Card',None,None,None,'0.20 back per ₹100',None,None,BB_IOB,{}),
 ('indian-overseas-bank','IOB Gold Credit Card',None,None,None,'0.20 back per ₹100',None,None,BB_IOB,{}),

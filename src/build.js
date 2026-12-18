@@ -807,7 +807,7 @@ function homePage() {
   const nCards = cardsSite.cards.length;
   const qa = [
     ['Which credit card is best for me?', 'The one that gives the most back on your own spending after its annual fee and GST. Pick your top priorities in the card finder to see the cards that fit you best, then check the yearly value in the rewards calculator.'],
-    ['How do you rate credit cards?', 'Every card is scored the same way: value back on spending, what it costs each year after any fee waiver, travel benefits, and other benefits such as welcome gifts and insurance. The total becomes a rating out of 5. No bank pays for a rating.'],
+    ['How do you rate credit cards?', 'Every card is scored the same way: value back on spending in rupees (points counted at what they are worth), what it costs each year after any fee waiver, travel benefits, and other benefits such as welcome gifts and insurance. The total becomes a rating out of 5. No bank pays for a rating.'],
     ['What happens if I pay only the minimum due on my credit card?', 'You avoid a late fee, but the rest of the bill keeps collecting interest at the card\'s monthly rate plus GST. The minimum due calculator shows how long it takes to clear and what it costs.'],
     ['Are lifetime free credit cards really free?', 'They have no joining or annual fee. Interest, late payment fees, cash withdrawal fees and charges on some payment types still apply, so pay the full bill on time.'],
   ];
