@@ -977,13 +977,14 @@
       out.innerHTML = ranked.map(function (x, i) {
         var c = x.c;
         var hits = picks.filter(function (k) { return strength(c, k) >= 0.5; });
-        var meta = [esc(c.issuerName)];
+        var logo = LOGOS[c.issuer] ? '<span class="fd-lg"><img src="' + LOGOS[c.issuer] + '" alt="' + esc(c.issuerName) + '" title="' + esc(c.issuerName) + '" loading="lazy" decoding="async"></span>' : '';
+        var meta = logo ? [] : [esc(c.issuerName)];
         if (c.annualFee != null) meta.push('Annual <b>' + feeTxt(c.annualFee) + '</b>');
         if (c.forexMarkupPct != null) meta.push('Forex <b>' + c.forexMarkupPct + '%</b>');
         return '<li class="fd-card">' +
           '<div class="fd-rank">' + (i + 1) + '</div>' +
           '<div class="fd-main"><a class="fd-name" href="' + c.url + '">' + esc(c.name) + '</a>' +
-          '<p class="fd-meta">' + (c.rating ? '<span class="fd-rt" role="img" aria-label="Rated ' + c.rating.toFixed(1) + ' out of 5">★ ' + c.rating.toFixed(1) + '</span>' : '') + '<span>' + meta.join(' · ') + '</span></p>' +
+          '<p class="fd-meta">' + logo + (c.rating ? '<span class="fd-rt" role="img" aria-label="Rated ' + c.rating.toFixed(1) + ' out of 5">★ ' + c.rating.toFixed(1) + '</span>' : '') + '<span>' + meta.join(' · ') + '</span></p>' +
           (hits.length ? '<p class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok" title="' + esc(label[k]) + '">✓ ' + esc(short[k]) + '</span>'; }).join('') + '</p>' : '') +
           (c.status ? '<p class="fd-perk warn">' + esc(c.status) + '</p>' : '') +
           '</div>' +

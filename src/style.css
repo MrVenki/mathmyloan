@@ -918,3 +918,8 @@ ul.ticks li,ul.crosses li{position:relative;padding-left:26px;line-height:1.5}
 .fd-jump:hover{background:var(--saffron700)}
 .fd-reset{white-space:nowrap}
 @media (max-width:640px){.fd-bar{flex-wrap:wrap}.fd-order{flex:1 1 100%;font-size:.85rem}.fd-out{scroll-margin-top:72px}}
+/* bank logo in finder results, in place of the bank name */
+.fd-lg{display:inline-flex;align-items:center;height:22px;padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;vertical-align:middle}
+.fd-lg img{display:block;height:16px;width:auto;max-width:72px;object-fit:contain}
+.fd-lg{height:24px;padding:2px 6px}
+.fd-lg img{height:18px;max-width:80px}

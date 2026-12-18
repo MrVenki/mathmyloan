@@ -118,5 +118,149 @@
     "height": 77,
     "fetchedOn": "2026-11-01",
     "note": "Bank trademark, shown only to identify the bank."
+  },
+  "equitas-small-finance-bank": {
+    "file": "equitas-small-finance-bank.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Equitas-logo.png",
+    "width": 256,
+    "height": 87,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "american-express": {
+    "file": "american-express.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:American_Express_logo_(2018).svg",
+    "width": 1000,
+    "height": 998,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "bandhan-bank": {
+    "file": "bandhan-bank.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bandhan_Bank_Svg_Logo.svg",
+    "width": 147,
+    "height": 31,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "bank-of-india": {
+    "file": "bank-of-india.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Bank_of_India.png",
+    "width": 800,
+    "height": 380,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "city-union-bank": {
+    "file": "city-union-bank.svg",
+    "source": "https://en.wikipedia.org/wiki/File:City_Union_Bank.svg",
+    "width": 324,
+    "height": 309,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "csb-bank": {
+    "file": "csb-bank.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:CSB_Bank_New_Logo-02.svg",
+    "width": 512,
+    "height": 152,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "dbs-bank": {
+    "file": "dbs-bank.svg",
+    "source": "https://en.wikipedia.org/wiki/File:DBS_Bank_Logo_(alternative).svg",
+    "width": 579,
+    "height": 173,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "dhanlaxmi-bank": {
+    "file": "dhanlaxmi-bank.svg",
+    "source": "https://en.wikipedia.org/wiki/File:Dhanlaxmi_Bank.svg",
+    "width": 186,
+    "height": 44,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "hsbc": {
+    "file": "hsbc.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:HSBC_logo_(2018).svg",
+    "width": 512,
+    "height": 138,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "idbi-bank": {
+    "file": "idbi-bank.svg",
+    "source": "https://en.wikipedia.org/wiki/File:IDBI_Logo.svg",
+    "width": 695,
+    "height": 144,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "indian-overseas-bank": {
+    "file": "indian-overseas-bank.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_Overseas_Bank_Logo.svg",
+    "width": 293,
+    "height": 53,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "sbi-card": {
+    "file": "sbi-card.png",
+    "source": "https://commons.wikimedia.org/wiki/File:SBI_Card_logo.png",
+    "width": 707,
+    "height": 181,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "south-indian-bank": {
+    "file": "south-indian-bank.svg",
+    "source": "https://en.wikipedia.org/wiki/File:South_Indian_Bank_Logo.svg",
+    "width": 300,
+    "height": 110,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "standard-chartered": {
+    "file": "standard-chartered.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Standard_Chartered_(2021).svg",
+    "width": 560,
+    "height": 220,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "au-small-finance-bank": {
+    "file": "au-small-finance-bank.png",
+    "source": "https://commons.wikimedia.org/wiki/File:AU-Bank-new-logo-for-GBM_1024X1024_(cropped).png",
+    "width": 1002,
+    "height": 451,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "karur-vysya-bank": {
+    "file": "karur-vysya-bank.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Karur_Vysya_Bank.svg",
+    "width": 224,
+    "height": 69,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "rbl-bank": {
+    "file": "rbl-bank.png",
+    "source": "https://commons.wikimedia.org/wiki/File:RBL_Bank_Logo.png",
+    "width": 300,
+    "height": 76,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
+  },
+  "indusind-bank": {
+    "file": "indusind-bank.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:IndusInd_Bank_SVG_Logo.svg",
+    "width": 425,
+    "height": 46,
+    "fetchedOn": "2026-12-18",
+    "note": "Bank trademark, shown only to identify the bank."
   }
 }
