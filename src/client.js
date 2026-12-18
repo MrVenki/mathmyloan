@@ -561,16 +561,28 @@
   var minimumDue = function (due, pct, floor) { return Math.min(due, Math.max(floor, due * pct / 100)); };
   var pctTxt = function (n) { return (Math.round(n * 100) / 100) + '%'; };
 
+  // Indian method: if the bill is not paid in full, interest runs on each purchase from its date until it is
+  // paid (B x days to due date), then on the unpaid part until the next statement, and new spends lose the
+  // interest-free period. Daily rate = monthly rate x 12 / 365. Mirrors partialInterest in src/cards.js.
   document.querySelectorAll('[data-ccint]').forEach(function (box) {
     var out = $('.out', box);
     function run() {
-      var B = num($('[name=amount]', box)), m = num($('[name=mrate]', box)), g = num($('[name=gst]', box));
+      var B = num($('[name=amount]', box)), P = Math.min(num($('[name=lump]', box)), B), m = num($('[name=mrate]', box)), g = num($('[name=gst]', box));
+      var N = num($('[name=extraM]', box)), d1 = num($('[name=d1]', box)), d2 = num($('[name=d2]', box)), d3 = num($('[name=d3]', box));
       if (!B) { out.innerHTML = ''; return; }
-      var i = B * m / 100, t = i * g / 100, yearly = (Math.pow(1 + m / 100, 12) - 1) * 100;
-      var year = B * (Math.pow(1 + m / 100 * (1 + g / 100), 12) - 1);
-      out.innerHTML = '<div class="big">' + inr(i + t) + '<span> for one month</span></div>' +
-        '<p>Interest <b>' + inr(i) + '</b> + GST <b>' + inr(t) + '</b> on ' + inr(B) + ' at ' + pctTxt(m) + ' a month.</p>' +
-        '<p class="verdict">' + pctTxt(m) + ' a month compounds to about <b>' + yearly.toFixed(1) + '% a year</b> before GST. Left unpaid for 12 months with no payments, ' + inr(B) + ' would grow by about <b>' + inr(year) + '</b>.</p>';
+      var r = m * 12 / 100 / 365, left = B - P;
+      if (left <= 0) {
+        out.innerHTML = '<div class="big">' + inr(0) + '<span> interest on purchases</span></div><p class="verdict">You are paying the full bill, so your purchases stay interest free. Keep paying in full by the due date.</p>';
+        return;
+      }
+      var onPaid = P * r * d1, onLeft = left * r * (d1 + d2), onNew = N * r * d3, i = onPaid + onLeft + onNew, t = i * g / 100;
+      var yearly = (Math.pow(1 + m / 100, 12) - 1) * 100;
+      out.innerHTML = '<div class="big">' + inr(i + t) + '<span> interest and GST on your next statement</span></div>' +
+        '<div class="rank"><span class="nm"><b>On the ' + inr(P) + ' you paid</b><span class="small">From the purchase dates to the due date</span></span><span class="px"><b>' + inr(onPaid) + '</b></span></div>' +
+        '<div class="rank"><span class="nm"><b>On the ' + inr(left) + ' left unpaid</b><span class="small">From the purchase dates to the next statement</span></span><span class="px"><b>' + inr(onLeft) + '</b></span></div>' +
+        (N ? '<div class="rank"><span class="nm"><b>On ' + inr(N) + ' of new spends</b><span class="small">No interest-free period until the bill is cleared</span></span><span class="px"><b>' + inr(onNew) + '</b></span></div>' : '') +
+        '<div class="rank"><span class="nm"><b>GST at ' + pctTxt(g) + '</b></span><span class="px"><b>' + inr(t) + '</b></span></div>' +
+        '<p class="verdict">That is about <b>' + Math.round((i + t) / left * 100) + '%</b> of the ' + inr(left) + ' you left unpaid, in one month. Paying the full ' + inr(B) + ' would have cost nothing. At ' + pctTxt(m) + ' a month, a balance left unpaid costs about <b>' + yearly.toFixed(1) + '% a year</b>.</p>';
     }
     box.addEventListener('input', run);
     run();

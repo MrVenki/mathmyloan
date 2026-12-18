@@ -256,8 +256,12 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
   const bankGrid = (list = issuers) => `<div class="bgrid">${list.map((i) => `<a class="btile" href="${href(bankUrl(i.slug))}">${avatar(i.short, i.slug)}<span><b>${esc(i.name)}</b><span class="small">${i.list.length} credit card${i.list.length > 1 ? 's' : ''}</span></span></a>`).join('')}</div>`;
 
   // ---------- calculators ----------
+  // Interest the Indian way: once the bill is not paid in full, interest runs on every purchase from its
+  // transaction date until it is paid, at the monthly rate x 12 / 365 a day, with GST on the interest.
   const interestWidget = () => `<div class="card" data-ccint>
-<div class="row">${field('Unpaid balance carried forward (₹)', 'amount', 50000)}${field('Monthly interest rate (%)', 'mrate', 3.5, '0.05')}${field('GST on interest (%)', 'gst', 18, '1')}</div>
+<div class="row">${field('Statement balance (₹)', 'amount', 50000)}${field('Amount you pay by the due date (₹)', 'lump', 40000)}${field('Monthly interest rate (%)', 'mrate', 3.75, '0.05')}</div>
+<div class="row">${field('New spends before the next statement (₹)', 'extraM', 0)}${field('GST on interest (%)', 'gst', 18, '1')}</div>
+<details class="small"><summary>Dates used (change if you know yours)</summary><div class="row">${field('Average days from purchase to due date', 'd1', 35, '1')}${field('Days from due date to next statement', 'd2', 10, '1')}${field('Average days new spends are on the card', 'd3', 15, '1')}</div></details>
 <div class="out" aria-live="polite"></div></div>`;
   const minWidget = () => `<div class="card" data-ccmin>
 <div class="row">${field('Card balance (₹)', 'amount', 50000)}${field('Monthly interest rate (%)', 'mrate', 3.5, '0.05')}${field('GST on interest (%)', 'gst', 18, '1')}</div>
@@ -291,24 +295,48 @@ ${toolChips(tool.url)}`,
     });
   }
 
+  // Same maths as the page script, for the worked example on the page.
+  const partialInterest = ({ B, P, m, N = 0, d1 = 35, d2 = 10, d3 = 15 }) => { const r = (m * 12) / 100 / 365; return B * r * d1 + Math.max(B - P, 0) * r * d2 + N * r * d3; };
   const pagesList = [];
   const add = (rel, html) => pagesList.push([rel, html]);
 
-  add('credit-card-interest-calculator/index.html', () => calcPage({
-    tool: CARD_TOOLS[0],
-    title: 'Credit Card Interest Calculator India (with GST) | MathMyLoan',
-    desc: 'Work out the interest and GST on an unpaid credit card balance, the yearly rate behind a monthly rate, and how much a month of carrying a balance costs.',
-    h1: 'Credit card interest calculator',
-    lead: 'See what an unpaid credit card balance costs you each month, including GST, and the yearly rate it adds up to.',
-    widget: interestWidget(),
-    how: `<p>Card issuers quote interest as a monthly rate. A month's interest is roughly the balance times that rate, and GST is charged on the interest. Because unpaid interest joins the balance, a monthly rate compounds over a year to more than twelve times the monthly figure.</p>
-<p>This is a simple estimate on one balance. Many issuers also charge interest on new purchases from the date you make them once a balance is carried, and on cash withdrawals from day one, so your real bill can be higher. Your card's fee page and statement explain exactly how your issuer charges it.</p>`,
-    qa: [
-      ['How is credit card interest calculated?', 'Interest is charged at the monthly rate your issuer states, on the amount you leave unpaid, and GST is added on that interest. The exact method, including from which date interest runs, is in your card\'s most important terms and conditions.'],
-      ['Is there interest if I pay the full bill?', 'Usually not on purchases: paying the full statement balance by the due date keeps purchases interest free. Cash withdrawals are usually charged interest from the day you take them.'],
-      ['Why is the yearly rate higher than 12 times the monthly rate?', 'Unpaid interest is added to what you owe, so next month you pay interest on it too. Over twelve months that compounding makes the effective yearly rate higher than the monthly rate times twelve.'],
-    ],
-  }));
+  add('credit-card-interest-calculator/index.html', () => {
+    const ex = { B: 50000, P: 40000, m: 3.75 };
+    const exI = partialInterest(ex), exG = exI * 0.18;
+    const rows = [[45000, 'Pay ₹45,000 (₹5,000 left)'], [40000, 'Pay ₹40,000 (₹10,000 left)'], [25000, 'Pay ₹25,000 (₹25,000 left)'], [2500, 'Pay only the minimum due (₹2,500)']];
+    const yr = (m) => ((1 + m / 100) ** 12 - 1) * 100;
+    return calcPage({
+      tool: CARD_TOOLS[0],
+      title: 'Credit Card Interest Calculator India: Partial Payment and GST',
+      desc: 'Indian credit card interest calculator: see the interest and 18% GST when you pay only part of your bill, why interest runs from the purchase date, and what a monthly rate costs in a year.',
+      h1: 'Credit card interest calculator (India)',
+      lead: 'Paid only part of your credit card bill? Indian banks charge interest on the whole bill from the day of each purchase, not just on what you leave unpaid. See what it costs you, with GST.',
+      widget: interestWidget(),
+      how: `<p>Card interest in India works differently from a loan. As long as you pay the full statement balance by the due date, purchases are interest free. If you pay anything less, even ₹1 less, three things happen:</p>
+<ol class="steps-list"><li><b>Interest on the whole bill, from the purchase date.</b> Every purchase on the statement is charged interest from the day you made it until the day you pay, including the part you did pay.</li>
+<li><b>Interest on what is left, until it is paid.</b> The unpaid balance keeps collecting interest every day.</li>
+<li><b>No interest-free period on new spends.</b> New purchases are charged interest from their date too, until you clear the balance in full.</li></ol>
+<p>Banks quote a monthly rate and charge it by the day: the monthly rate times 12, divided by 365. GST of 18% is added on the interest. Cash withdrawals are charged interest from the day you take them, whether or not you pay in full.</p>
+<h2>Why paying part of the bill costs so much</h2>
+<p>A ${inrTxt(ex.B)} bill at ${ex.m}% a month, with ${inrTxt(ex.P)} paid on the due date, leaves ${inrTxt(ex.B - ex.P)} unpaid. The next statement carries about <b>${inrTxt(exI)}</b> of interest plus <b>${inrTxt(exG)}</b> of GST: around ${Math.round(((exI + exG) / (ex.B - ex.P)) * 100)}% of the amount left unpaid, in one month. Most of it is interest on the ${inrTxt(ex.P)} you did pay, for the days before you paid it.</p>
+<div class="scroll"><table><thead><tr><th>On a ₹50,000 bill at 3.75% a month</th><th>Interest + GST next month</th></tr></thead><tbody><tr><td>Pay the full ₹50,000</td><td>₹0</td></tr>${rows.map(([P, t]) => { const x = partialInterest({ B: 50000, P, m: 3.75 }); return `<tr><td>${t}</td><td>${inrTxt(x * 1.18)}</td></tr>`; }).join('')}</tbody></table></div>
+<p class="small">Assumes purchases were made on average 35 days before the due date, the next statement is 10 days after it, and no new spends. Your card's own dates change the figure a little.</p>
+<h2>Monthly rate and what it means in a year</h2>
+<div class="scroll"><table><thead><tr><th>Monthly rate</th><th>Yearly rate</th><th>Yearly, with interest on interest</th></tr></thead><tbody>${[2.5, 3, 3.5, 3.75, 3.99].map((m) => `<tr><td>${m}%</td><td>${(m * 12).toFixed(1)}%</td><td>${yr(m).toFixed(1)}%</td></tr>`).join('')}</tbody></table></div>
+<p>Your card's rate is on your monthly statement and in its key fact statement. Some banks set the rate for each customer, so two people with the same card can pay different rates.</p>
+<h2>How to stop paying card interest</h2>
+<ul class="ticks"><li>Pay the full statement balance, not the minimum due, by the due date.</li><li>If you can't, pay as much as you can as early as you can: interest runs by the day, so paying earlier cuts it.</li><li>For a large balance, a card EMI or a personal loan usually costs far less than a monthly card rate. Compare with the <a href="${href(CARD_TOOLS[2].url)}">credit card EMI calculator</a>.</li><li>Avoid cash withdrawals on a credit card: interest starts the same day, and there is a withdrawal fee too.</li></ul>`,
+      qa: [
+        ['How is credit card interest calculated in India?', 'If you do not pay the full bill by the due date, interest is charged on each purchase from its transaction date until you pay, then on the unpaid balance until it is cleared. The daily rate is the monthly rate times 12, divided by 365, and 18% GST is added on the interest.'],
+        ['Is interest charged on the full amount or only the unpaid amount?', 'On the full amount, for the days before you paid it. Paying part of the bill does not protect the part you paid: it is charged interest from the purchase date to the payment date.'],
+        ['Is there interest if I pay the full bill?', 'No interest on purchases if you pay the full statement balance by the due date. Cash withdrawals are charged interest from the day you take them even if you pay in full.'],
+        ['Does paying the minimum due stop interest?', 'No. Paying the minimum due avoids the late payment fee, but interest is still charged on the whole bill from the purchase dates and on everything left unpaid. See the minimum due calculator for how long a balance takes to clear.'],
+        ['Is GST charged on credit card interest?', 'Yes. GST of 18% is charged on interest, fees and other charges on a credit card.'],
+        ['Why is the yearly rate higher than 12 times the monthly rate?', 'Unpaid interest is added to what you owe, so the next month you pay interest on it too. Over twelve months, 3.75% a month adds up to about 55% a year.'],
+        ['When do I get the interest-free period back?', 'Once you pay the full outstanding balance. Until then, new purchases are charged interest from the date you make them.'],
+      ],
+    });
+  });
 
   add('credit-card-minimum-due-calculator/index.html', () => calcPage({
     tool: CARD_TOOLS[1],
