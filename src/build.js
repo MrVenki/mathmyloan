@@ -803,100 +803,48 @@ function rankRowsHtml(list, P, y, limit = Infinity) {
 }
 
 function homePage() {
-  const verified = loans.filter((l) => forLoan(l).length);
-  // The hero tabs and comparison lists stay on the five core loan types; every type still gets a rate card.
-  const coreVerified = verified.filter((l) => l.core);
-  const upcoming = loans.filter((l) => !forLoan(l).length);
-  const first = verified[0];
-  const P = first ? first.defaultAmountLakh * 100000 : 5000000;
-  const Y = first ? first.defaultTenure : 20;
-  const firstList = first ? forLoan(first) : [];
-  const best = firstList[0];
-  const worst = firstList.at(-1);
-  const spread = best && worst ? summary(P, worst.rateFrom, Y).interest - summary(P, best.rateFrom, Y).interest : 0;
-  const bankCount = new Set(products.map((p) => p.bank)).size;
-  const latest = products.map((p) => p.retrievedOn).sort().at(-1);
-
-  // Real worked examples for the calculator cards.
-  const r = homeLoan?.defaultRate ?? 8.5;
-  const eligibleOn1L = loanForEmi(maxEmiFor(100000, 0, 50), r, 20);
-  const base = schedule(5000000, r, 20);
-  const extra5k = schedule(5000000, r, 20, 5000);
-  const sumI = (rows) => rows.reduce((a, x) => a + x.interest, 0);
-  const saved5k = sumI(base) - sumI(extra5k);
-  const btBest = homeList[0] ? balanceTransfer(4000000, 9.5, homeList[0].rateFrom, 15, 0).monthly : 0;
-  const years = yearly(base);
-  const shares = years.map((x) => Math.round((x.interest / x.paid) * 100));
-  const bars = shares.filter((_, i) => i % 2 === 0);
-
-  const rangeOf = (l) => ({
-    min: Math.max(50000, Math.round((l.amountsLakh[0] * 100000) / 2 / 50000) * 50000),
-    max: Math.round((l.amountsLakh.at(-1) * 100000 * 1.5) / 100000) * 100000,
-  });
-  const quick = Object.fromEntries(
-    coreVerified.map((l) => [
-      l.slug,
-      {
-        name: l.name,
-        amount: l.defaultAmountLakh * 100000,
-        years: l.defaultTenure,
-        tenures: l.tenures,
-        hub: href(`/${l.slug}/`),
-        ...rangeOf(l),
-        banks: forLoan(l).map((p) => ({ slug: p.bank, name: p.bankInfo.short, rate: p.rateFrom, url: href(bankUrl(l, p)) })),
-      },
-    ]),
-  );
-  const fr = first ? rangeOf(first) : { min: 100000, max: 20000000 };
-
+  // Credit cards only: loan pages stay on the site and in the menu, but not on the home page.
+  const nCards = cardsSite.cards.length;
   const qa = [
-    best && [`Which bank has the lowest home loan interest rate?`, `Among the banks we checked on ${latest}, ${best.bankInfo.name} advertises the lowest starting rate at ${rate(best.rateFrom)} a year. Your own rate depends on your credit score and income.`],
-    best && worst && [`What is the EMI on a ${lakhLabel(first.defaultAmountLakh)} home loan for ${Y} years?`, `About ${inr(emi(P, best.rateFrom, Y))} a month at ${rate(best.rateFrom)} and ${inr(emi(P, worst.rateFrom, Y))} at ${rate(worst.rateFrom)}.`],
-    [`Are these rates guaranteed?`, `No. They are the starting rates each bank publishes for its best borrowers. Most people are offered a higher rate, so use them to shortlist banks, then ask for a quote.`],
-    [`How often are the rates updated?`, `An automated check re-reads every bank's official page each day, a person approves any change, and each rate shows the date it was checked.`],
-  ].filter(Boolean);
-
-  const cardQa = [
-    ['Which credit card is best for me?', 'The one that gives the most back on your own spending after its annual fee and GST. Our rewards calculator works this out from your monthly spend.'],
+    ['Which credit card is best for me?', 'The one that gives the most back on your own spending after its annual fee and GST. Pick your top priorities in the card finder to see the cards that fit you best, then check the yearly value in the rewards calculator.'],
+    ['How do you rate credit cards?', 'Every card is scored the same way: value back on spending, what it costs each year after any fee waiver, travel benefits, and other benefits such as welcome gifts and insurance. The total becomes a rating out of 5. No bank pays for a rating.'],
     ['What happens if I pay only the minimum due on my credit card?', 'You avoid a late fee, but the rest of the bill keeps collecting interest at the card\'s monthly rate plus GST. The minimum due calculator shows how long it takes to clear and what it costs.'],
-    ['Where do your loan rates come from?', 'From each bank\'s own website. Every rate shows the date we checked it.'],
+    ['Are lifetime free credit cards really free?', 'They have no joining or annual fee. Interest, late payment fees, cash withdrawal fees and charges on some payment types still apply, so pay the full bill on time.'],
   ];
-  const allQa = [...cardQa, ...qa];
   return layout({
     title: `Credit Cards in India: Compare Fees, Rewards and Interest | ${cfg.siteName}`,
-    desc: `${cfg.tagline.replace(/\.$/, '')}: compare credit cards by fees and rewards, see what interest, minimum due and EMI conversion really cost, and compare loan rates from ${bankCount} Indian banks.`,
+    desc: `Compare ${nCards || ''} credit cards from ${cardsSite.issuers.length || ''} Indian banks by fees, rewards and ratings, find the best card for your spending, and see what interest, minimum due and EMI conversion really cost.`.replace(/\s+/g, ' '),
     url: '/',
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'Organization', name: cfg.siteName, url: `${cfg.siteUrl}/`, logo: `${cfg.siteUrl}/icon-512.png` },
       { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, url: `${cfg.siteUrl}/`, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${cfg.siteUrl}/search/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } },
-      faqLd(allQa),
+      faqLd(qa),
     ],
-    extraScript: `window.QUICK=${JSON.stringify(quick).replace(/</g, '\\u003c')};`,
     body: `<section class="hero"><div class="hero-grid">
 <div class="copy">
 <span class="eyebrow">Credit cards · India · ${esc(monthOf(today))}</span>
 <h1>Find the credit card that <em>fits how you spend</em></h1>
-<p class="lead">Tell us your top five priorities. We match them against ${cardsSite.cards.length || 'every'} cards from ${cardsSite.issuers.length || 'every'} banks, each with its fees, rewards, pros, cons and the source we took them from.</p>
-<form class="bigsearch hero-search" role="search" action="${href('/search/')}" data-search><label class="sr" for="hero-q">Search cards, loans and calculators</label><input id="hero-q" type="search" name="q" placeholder="Search: lifetime free, lounge, SBI home loan…" autocomplete="off"><button class="btn-lg primary" type="submit">Search</button><div class="hs-list" role="listbox" hidden></div></form>
+<p class="lead">Tell us your top five priorities. We match them against ${nCards || 'every'} cards from ${cardsSite.issuers.length || 'every'} banks, each with its fees, rewards, pros, cons and our rating.</p>
+<form class="bigsearch hero-search" role="search" action="${href('/search/')}" data-search><label class="sr" for="hero-q">Search cards and calculators</label><input id="hero-q" type="search" name="q" placeholder="Search: lifetime free, lounge, fuel, HDFC…" autocomplete="off"><button class="btn-lg primary" type="submit">Search</button><div class="hs-list" role="listbox" hidden></div></form>
 <div class="hstats">
-${cardsSite.cards.length ? `<div><b>${cardsSite.cards.length} cards</b><span>From ${cardsSite.issuers.length} banks, with reviews</span></div>` : ''}
+${nCards ? `<div><b>${nCards} cards</b><span>From ${cardsSite.issuers.length} banks, with reviews</span></div>` : ''}
 <div><b>${CARD_TOOLS.length} calculators</b><span>Card interest, minimum due, EMI, rewards</span></div>
-<div><b>${bankCount} banks</b><span>Loan rates verified ${latest ? esc(monthOf(latest)) : 'this month'}</span></div>
+${nCards ? `<div><b>Rated out of 5</b><span>Every card scored the same way</span></div>` : ''}
 </div>
 <p class="hero-links"><a href="${href(CARD_COMPARE)}">Compare cards side by side</a><a href="${href('/credit-cards/lifetime-free/')}">Lifetime free cards</a><a href="${href(CARD_TOOLS[1].url)}">Minimum due trap</a></p>
 </div>
 <div class="hero-finder">${cardsSite.finderWidget() || `<div class="card"><p class="hc-k">What if I only pay the minimum due?</p>${cardsSite.minWidget()}</div>`}</div>
 </div></section>
 
-${cardsSite.cards.length ? `<section class="block">
+${nCards ? `<section class="block">
+<h2>Best cards for what you care about</h2>
+<div class="bf-grid">${cardsSite.bestForBlocks()}</div>
+</section>
+<section class="block">
 <h2>Browse credit cards by bank</h2>
 <p class="sub">Every card of every bank we list, with fees, rewards, pros and cons.</p>
 ${cardsSite.bankGrid()}
-<p class="ctas"><a class="btn-lg primary" href="${href(CARD_HUB)}#all-cards">See all ${cardsSite.cards.length} cards</a><a class="btn-lg ghost" href="${href(CARD_COMPARE)}">Compare up to 3 cards</a></p>
-</section>
-<section class="block">
-<h2>Best cards for what you care about</h2>
-<div class="bf-grid">${cardsSite.bestForBlocks()}</div>
+<p class="ctas"><a class="btn-lg primary" href="${href(CARD_HUB)}#all-cards">See all ${nCards} cards</a><a class="btn-lg ghost" href="${href(CARD_COMPARE)}">Compare up to 3 cards</a></p>
 </section>` : ''}
 
 <section class="insight">
@@ -917,84 +865,22 @@ ${cardsSite.toolCards()}
 </section>
 
 <section class="block">
+<h2>How we rate every card</h2>
+<div class="steps">
+<div class="step"><em>1</em><b>Value back</b><span>What the card returns on everyday spending, in points, miles or cashback.</span></div>
+<div class="step"><em>2</em><b>Real yearly cost</b><span>Joining and annual fees, and how easily the fee is waived.</span></div>
+<div class="step"><em>3</em><b>Travel and other benefits</b><span>Lounges, forex markup, points transfer, welcome gifts and insurance. No bank pays for a rating.</span></div>
+</div>
+</section>
+
+<section class="block">
 <h2>Know your rights as a cardholder</h2>
 ${cardsSite.rights}
 </section>
 
-<section class="block loans-home">
-<h2>Loans: compare starting rates from ${bankCount} banks</h2>
-<p class="sub">From each bank's official website${latest ? `, checked ${esc(new Date(latest).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}` : ''}.</p>
-<div class="loan-quick">
-<div class="card" data-quick>
-<div class="tabs" role="tablist" aria-label="Loan type">${coreVerified
-      .map((l, i) => `<button type="button" role="tab" data-loan="${l.slug}" aria-selected="${i === 0}">${loanIcon(l.slug)}${esc(l.name.replace(/ Loan$/, ''))}</button>`)
-      .join('')}</div>
-<div class="amt"><label for="q-amount">Loan amount</label><output for="q-amount">${inr(P)} <small>${lakhLabel(P / 100000).replace('₹', '')}</small></output></div>
-<input type="range" id="q-amount" name="amount" min="${fr.min}" max="${fr.max}" step="50000" value="${P}">
-<div class="small" style="font-weight:600;margin-bottom:6px">Tenure</div>
-<div class="tenure" role="group" aria-label="Tenure in years">${(first?.tenures ?? [10, 15, 20, 25, 30])
-      .map((t) => `<button type="button" data-years="${t}" aria-pressed="${t === Y}">${t} yrs</button>`)
-      .join('')}</div>
-<input type="hidden" name="years" value="${Y}">
-<div class="out" aria-live="polite">${rankRowsHtml(firstList, P, Y, 5)}</div>
-<a class="more" href="${href('/home-loan/')}">See all ${firstList.length} banks, fees and prepayment rules</a>
-</div>
-</div>
-</section>
-
-<section class="block">
-<h2>Lowest loan rates this month</h2>
-<div class="grid">
-${verified
-  .map((l) => {
-    const list = forLoan(l);
-    return `<a class="rcard" href="${href(`/${l.slug}/`)}"><span class="k">${loanTile(l.slug, 'sm')}${esc(l.name)}</span><span class="v">${list[0].rateFrom.toFixed(2)}%</span><span class="s">${esc(list[0].bankInfo.short)} · ${list.length} bank${list.length > 1 ? 's' : ''} compared</span><span class="go">Compare ${esc(l.name.toLowerCase())} rates</span></a>`;
-  })
-  .join('\n')}
-${upcoming.map((l) => `<a class="rcard" href="${href(`/${l.slug}-emi-calculator/`)}"><span class="k">${esc(l.name)}</span><span class="v" style="font-size:1.4rem;padding:8px 0">Rates coming soon</span><span class="s">Use the EMI calculator meanwhile</span><span class="go">${esc(l.name)} EMI calculator</span></a>`).join('\n')}
-</div>
-</section>
-
-<section class="block">
-<h2>Loan calculators</h2>
-<div class="grid">
-<a class="tcard" href="${href('/home-loan-eligibility-calculator/')}"><span class="ico">${icon('personal-loan')}</span><b>How much loan can I get?</b><span class="d">A ₹1 lakh net salary supports about <strong>${lakhShort(eligibleOn1L)}</strong> at ${rate(r)} over 20 years.</span><span class="go">Eligibility calculator</span></a>
-<a class="tcard" href="${href('/home-loan-prepayment-calculator/')}"><span class="ico g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>What if I pay extra?</b><span class="d">₹5,000 more a month on ₹50 lakh saves <strong>${lakhShort(saved5k)}</strong> in interest.</span><span class="go">Prepayment calculator</span></a>
-${homeList[0] ? `<a class="tcard" href="${href('/home-loan-balance-transfer-calculator/')}"><span class="ico a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-4-4"/><path d="M17 17H4l4 4"/></svg></span><b>Should I switch banks?</b><span class="d">Moving ₹40 lakh from 9.5% to ${rate(homeList[0].rateFrom)} saves about <strong>${inr(btBest)} a month</strong>.</span><span class="go">Balance transfer calculator</span></a>` : ''}
-<a class="tcard" href="${href('/home-loan-amortization-schedule/')}"><span class="ico p"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><b>Where does my EMI go?</b><span class="d">See every payment split into principal and interest, month by month.</span><span class="go">Amortization schedule</span></a>
-</div>
-</section>
-
-<section class="insight">
-<div class="copy">
-<span class="k">WHY PREPAYING EARLY MATTERS</span>
-<h2>${shares[0]}% of your first year's EMIs is interest</h2>
-<p>On ₹50 lakh at ${rate(r)} over 20 years. The interest share falls every year, so extra payments in the early years save the most.</p>
-<a class="btn-lg" href="${href('/home-loan-prepayment-calculator/')}">Try the prepayment calculator</a>
-</div>
-<div class="viz">
-<div class="ibars" role="img" aria-label="Share of each year's payments that is interest, falling from ${shares[0]}% in year 1 to ${shares.at(-1)}% in year ${shares.length}">${bars
-      .map((s) => `<div><i class="i" style="flex:${s}"></i><i class="p" style="flex:${100 - s}"></i></div>`)
-      .join('')}</div>
-<div class="ilbl"><span>Year 1</span><span>Year ${Math.round(shares.length / 2)}</span><span>Year ${shares.length - 1}</span></div>
-<div class="ilegend"><span><i style="background:var(--amber)"></i>Interest</span><span><i style="background:#8fa5d4"></i>Principal</span></div>
-</div>
-</section>
-
-<section class="block">
-<h2>How we check every fee and rate</h2>
-<div class="steps">
-<div class="step"><em>1</em><b>Straight from the bank</b><span>Loan rates come from each bank's official page.</span></div>
-<div class="step"><em>2</em><b>Source and date on every number</b><span>Each rate links to the page it came from and shows when we checked it.</span></div>
-<div class="step"><em>3</em><b>Re-checked every day</b><span>Every change is approved by a person before it is shown.</span></div>
-</div>
-</section>
-
-${coreVerified.flatMap((l) => (forLoan(l).length > 1 ? [`<section class="block"><h2>Popular ${esc(l.name.toLowerCase())} comparisons</h2><p class="chips">${popularPairs(forLoan(l), l.slug === 'home-loan' ? 8 : 4).map(([a, b]) => `<a href="${href(vsUrl(l, a, b))}">${esc(a.bankInfo.short)} vs ${esc(b.bankInfo.short)}</a>`).join('')}</p></section>`] : [])).join('\n')}
-
 <section class="block faq">
 <h2>Common questions</h2>
-${allQa.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+${qa.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </section>`,
   });
 }
