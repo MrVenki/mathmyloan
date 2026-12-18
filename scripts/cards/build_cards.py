@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rows'))
 from perks import PERKS, INCOME, ELIG, TRANSFER, DIRECT, PATCH  # noqa: E402
 from second import SECOND  # noqa: E402
+from pointvalue import ISSUER as PV_ISSUER, CARD as PV_CARD, SKIP as PV_SKIP  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CHECKED = '2026-12-16'
@@ -147,6 +148,48 @@ def base_pct(bl):
                 if m: return float(m.group(1))
     return None
 
+NOT_REWARD = re.compile(r'markup|surcharge|interest|forex|lounge|annual fee|joining fee|off movie|discount|% off|welcome', re.I)
+BASE_WORDS = re.compile(r'elsewhere|other spends|all spends|other retail|all other|offline|on spends|eligible spends|domestic spends|everything else|in india|other category|on retail', re.I)
+PTS = re.compile(r'(?:^|\s)(\d+(?:\.\d+)?)\s+(?:(?:reward|edge|bonus|zen|vantage)\s+)*(points?|miles?)\s+per\s+₹\s?([\d,]+)', re.I)
+
+def fmt_pct(x):
+    x = round(x, 2)
+    return ('%g' % x)
+
+def point_value(c):
+    if c['name'] in PV_SKIP: return None
+    if c['name'] in PV_CARD: return PV_CARD[c['name']]
+    v = PV_ISSUER.get(c['issuer'])
+    return (v[0], v[1], None) if v else None
+
+def reward_rates(c):
+    """Each reward bullet with the value back it gives, in %."""
+    pv = point_value(c)
+    out, base = [], None
+    for b in c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else []):
+        if re.search(r'welcome|joining', b, re.I): continue
+        if NOT_REWARD.search(b) and not re.search(r'cashback|back', b.split('waiver')[0], re.I): continue
+        label, pts = None, False
+        m = re.search(r'([0-9.]+)%\s*(?:to|-|–)\s*([0-9.]+)%', b)
+        if m and not NOT_REWARD.search(b[:m.start()]):
+            lo, label = float(m.group(1)), f'{fmt_pct(float(m.group(1)))}% to {fmt_pct(float(m.group(2)))}%'
+        else:
+            m = re.search(r'([0-9.]+)%', b)
+            if m and re.search(r'back|cashback|savings|reward|points|miles|coins|discount', b, re.I) and not NOT_REWARD.search(b[:m.start()]):
+                lo = float(m.group(1)); label = f'{fmt_pct(lo)}%'
+                if re.search(r'(up to|climbs to)\s*$', b[:m.start()], re.I) and not re.match(r'up to', b, re.I): label = 'Up to ' + label
+            elif pv:
+                m = PTS.search(b)
+                unit_ok = m and (re.fullmatch(pv[2], m.group(2), re.I) if pv[2] else m.group(2).lower().startswith('point'))
+                if m and unit_ok:
+                    lo = float(m.group(1)) * pv[0] / float(m.group(3).replace(',', '')) * 100
+                    label, pts = f'{fmt_pct(lo)}%', True
+        if label is None or lo <= 0 or lo > 40: continue
+        if re.match(r'up to', b, re.I): label = 'Up to ' + label
+        out.append({'text': b, 'pct': round(lo, 2), 'label': label, **({'fromPoints': True} if pts else {})})
+        if base is None and BASE_WORDS.search(b) and not re.search(r'abroad|international|online\b', b.split(',')[0], re.I): base = round(lo, 2)
+    return out, pv, base
+
 def enrich(c, extra=None):
     extra = extra or {}
     name, f = c['name'], c.get('features', {})
@@ -180,6 +223,14 @@ def enrich(c, extra=None):
     else:
         hit = next((v for k, v in DIRECT if k in name.lower()), None)
         if hit: c['transfer'] = {'direct': hit}
+    rates, pv, base = reward_rates(c)
+    for k in ('rewardRates', 'pointValue', 'pointValueNote'): c.pop(k, None)
+    if rates:
+        c['rewardRates'] = rates
+        if pv and any(r.get('fromPoints') for r in rates):
+            c['pointValue'] = pv[0]
+            if pv[1]: c['pointValueNote'] = pv[1]
+    if base is not None and c.get('baseRewardPct') is None and c.get('rewardRatePct') is None: c['baseRewardPct'] = base
 
 def main():
     path = os.path.join(ROOT, 'data', 'cards.json')

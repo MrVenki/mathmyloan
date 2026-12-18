@@ -105,7 +105,7 @@ PERKS = {
  'BOBCARD Indian Coast Guard Rakshamah Credit Card': ['1,000 reward points on activation', 'Amazon Prime for a year on ₹1 lakh spend', '8 lounge visits and 4 golf sessions a year'],
  'IRCTC BOBCARD': ['1,000 bonus points on a ₹1,000 spend in the first 45 days', 'Up to 4 railway lounge visits a year'],
  'Nainital Bank Renaissance BOBCARD': ['Annual fee waived on ₹25,000 yearly spend', 'Complimentary insurance'],
- 'HPCL ENERGIE BOBCARD': ['2,000 bonus points on ₹5,000 spend in 60 days', '4 lounge visits a year', 'Annual fee waived on ₹50,000 yearly spend'],
+ 'HPCL ENERGIE BOBCARD': ['500 bonus points on ₹5,000 spend in the first 60 days', '25% off movie tickets on the District app, up to ₹100, twice a month', '4 lounge visits a year', 'Annual fee waived on ₹50,000 yearly spend'],
  'Snapdeal BOBCARD': ['₹500 Snapdeal vouchers on joining'],
  'Assam Rifles The Sentinel BOBCARD': ['1,000 reward points on activation', 'Amazon Prime for a year on ₹1 lakh spend in 90 days', '8 lounge visits and 4 golf sessions a year', '3 free add-on cards'],
  'CMA One BOBCARD': ['4,000 reward points a quarter on ₹1 lakh spend', '12 lounge visits a year', 'Forex markup of just 2%'],

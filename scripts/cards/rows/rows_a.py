@@ -43,7 +43,7 @@ ROWS=[
 ('icici-bank','ICICI Bank Sapphiro Credit Card',6500,3500,None,'Reward points on retail spends;Movie and dining offers','2 international visits a year and domestic airport lounges each quarter',None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card'}),
 ('icici-bank','ICICI Bank HPCL Coral Credit Card',199,199,None,'2.5% cashback on fuel at HPCL pumps;2 points per ₹100 on other retail spends',None,None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-coral-credit-card'}),
 ('icici-bank','ICICI Bank Expressions Credit Card',499,499,None,'3 points per ₹100 (not on fuel);Movie discounts twice a month',None,None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/expressions-card'}),
-('icici-bank','ICICI Bank HPCL Super Saver Credit Card',500,500,None,'5% cashback on fuel at HPCL;5% back as points on department stores, groceries and utilities;2 points per ₹100 elsewhere',None,None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver'}),
+('icici-bank','ICICI Bank HPCL Super Saver Credit Card',500,500,None,'4% cashback on fuel at HPCL pumps and the HP Pay app, up to ₹200 a month, plus a 1% fuel surcharge waiver;Extra 1.5% back as HP Pay points on fuel bought through the HP Pay app;20 points per ₹100 on groceries, department stores and utilities, up to 400 points a month;2 points per ₹100 elsewhere',None,None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver'}),
 ('icici-bank','ICICI Bank Parakram Credit Card',0,0,None,'Card for defence personnel','2 domestic railway lounge visits',None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram','note':'For defence personnel'}),
 ('icici-bank','Adani One ICICI Bank Platinum Credit Card',750,750,None,'Reward points on Adani One, airports and travel',None,None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card'}),
 ('icici-bank','Adani One ICICI Bank Signature Credit Card',5000,5000,None,'Reward points on Adani One, airports and travel',None,None,BB_ICICI,{'official':'https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card'}),
@@ -97,7 +97,7 @@ ROWS=[
 ('idfc-first-bank','LIC Classic IDFC FIRST Credit Card',0,0,None,'Rewards on LIC premium payments and other spends',None,None,BB_IDFC,{'insurance':0.8}),
 ('idfc-first-bank','LIC Select IDFC FIRST Credit Card',0,0,None,'Rewards on LIC premium payments and other spends',None,None,BB_IDFC,{'insurance':0.8}),
 # ---- HDFC ----
-('hdfc-bank','HDFC Bank Diners Club Privilege Credit Card',1000,1000,300000,'5X points on Swiggy and Zomato;4 points per ₹200 elsewhere',None,None,BB_HDFC,{}),
+('hdfc-bank','HDFC Bank Diners Club Privilege Credit Card',1000,1000,300000,'5X points on Swiggy and Zomato;4 points per ₹150 elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','Shoppers Stop Black HDFC Bank Credit Card',4500,4500,None,'7% back as points at Shoppers Stop;2% elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','HDFC Bank PIXEL Play Credit Card',500,500,100000,'5% cashback on brand packs you choose and SmartBuy;3% on one e-commerce platform you pick;1% elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','HDFC Bank PIXEL Go Credit Card',250,250,50000,'5% cashback on SmartBuy;1% elsewhere',None,None,BB_HDFC,{}),
@@ -108,6 +108,6 @@ ROWS=[
 ('hdfc-bank','HDFC Bank MoneyBack+ Credit Card',500,500,50000,'20 points per ₹200 at listed brands (up to 2.5% value back);2 points per ₹200 elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','HDFC Bank Freedom Credit Card',500,500,50000,'10 points per ₹200 at Swiggy, BookMyShow, BigBasket, OYO and Uber;1 point per ₹200 elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','Marriott Bonvoy HDFC Bank Credit Card',3000,3000,None,'8 Marriott Bonvoy points per ₹150 at Marriott hotels;4 on travel, dining and entertainment;2 elsewhere',None,None,BB_HDFC,{}),
-('hdfc-bank','HDFC Bank Regalia Gold Credit Card',2500,2500,400000,'5X points at M&S, Myntra, Nykaa and Reliance Digital;5 points per ₹200 elsewhere',None,None,BB_HDFC,{}),
+('hdfc-bank','HDFC Bank Regalia Gold Credit Card',2500,2500,400000,'20 points per ₹150 at M&S, Myntra, Nykaa and Reliance Digital (5X);4 points per ₹150 elsewhere',None,None,BB_HDFC,{}),
 ('hdfc-bank','HDFC Bank Diners Club Black Metal Edition',10000,10000,800000,'2X points on weekend dining;5 points per ₹150 elsewhere',None,None,BB_HDFC,{'premium':1}),
 ]

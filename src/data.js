@@ -67,6 +67,8 @@ export function publishableCard(c, maxAgeDays, now = Date.now()) {
   for (const k of ['officialUrl', 'extraSource', 'exclusionsSource']) if (c[k] != null && !/^https:\/\//.test(c[k])) reasons.push(`${k} must be https`);
   for (const k of ['rewardBullets', 'exclusions', 'highlights', 'perks', 'eligibility', 'cons']) if (c[k] != null && (!Array.isArray(c[k]) || c[k].some((x) => typeof x !== 'string'))) reasons.push(`${k} must be a list of text`);
   for (const k of ['interestMonthlyPct', 'forexMarkupPct', 'rewardRatePct', 'baseRewardPct']) if (c[k] != null && (!Number.isFinite(c[k]) || c[k] < 0 || c[k] > 10)) reasons.push(`bad ${k}`);
+  if (c.rewardRates != null && (!Array.isArray(c.rewardRates) || c.rewardRates.some((r) => typeof r?.text !== 'string' || typeof r.label !== 'string' || !Number.isFinite(r.pct) || r.pct <= 0 || r.pct > 40))) reasons.push('bad rewardRates');
+  if (c.pointValue != null && (!Number.isFinite(c.pointValue) || c.pointValue <= 0 || c.pointValue > 5)) reasons.push('bad pointValue');
   if (c.waiverSpend != null && (!Number.isFinite(c.waiverSpend) || c.waiverSpend < 0)) reasons.push('bad waiverSpend');
   if (c.applyUrl != null && !/^https:\/\//.test(c.applyUrl)) reasons.push('applyUrl must be https');
   if ((c.categories ?? []).some((x) => !CARD_CATEGORIES.includes(x))) reasons.push('unknown category');

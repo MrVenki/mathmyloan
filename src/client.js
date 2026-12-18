@@ -1089,7 +1089,7 @@
       ['Joining fee', function (c) { return feeTxt(c.joiningFee); }],
       ['Annual fee', function (c) { return feeTxt(c.annualFee); }],
       ['Fee waiver', function (c) { return c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—'; }],
-      ['Rewards', function (c) { return c.rewards.map(esc).join('<br>') || '—'; }],
+      ['Rewards', function (c) { return c.rewards.map(function (b, i) { var p = c.rewardPct && c.rewardPct[i]; return (p ? '<b class="ret">' + esc(p) + '</b> ' : '') + esc(b); }).join('<br>') || '—'; }],
       ['Base reward', function (c) { return c.basePct != null ? c.basePct + '%' : '—'; }],
       ['Forex markup', function (c) { return c.forexMarkupPct != null ? c.forexMarkupPct + '%' : '—'; }],
       ['Lounge access', function (c) { return c.lounge ? esc(c.lounge) : '—'; }],

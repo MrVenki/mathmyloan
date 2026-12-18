@@ -82,6 +82,9 @@ export function cardsForClient(cards, cardUrl, href) {
       url: href(cardUrl(c)), joiningFee: c.joiningFee ?? null, annualFee: c.annualFee ?? null, features: c.features ?? {},
       rewards: (c.rewardBullets ?? (c.rewards ? [c.rewards] : [])).slice(0, 4),
     };
+    // Value back in % for each reward line shown (null where the card gives none).
+    const pcts = o.rewards.map((b) => (c.rewardRates ?? []).find((r) => r.text === b)?.label ?? null);
+    if (pcts.some(Boolean)) o.rewardPct = pcts;
     if (c.waiverSpend != null) o.waiverSpend = c.waiverSpend;
     if (c.feeWaiver) o.feeWaiver = c.feeWaiver;
     if (c.forexMarkupPct != null) o.forexMarkupPct = c.forexMarkupPct;

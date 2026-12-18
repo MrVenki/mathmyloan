@@ -923,3 +923,4 @@ ul.ticks li,ul.crosses li{position:relative;padding-left:26px;line-height:1.5}
 .fd-lg img{display:block;height:16px;width:auto;max-width:72px;object-fit:contain}
 .fd-lg{height:24px;padding:2px 6px}
 .fd-lg img{height:18px;max-width:80px}
+b.ret{display:inline-block;background:var(--teal50);color:var(--teal);font-weight:800;border-radius:6px;padding:1px 8px;margin-right:4px;font-size:.92em;white-space:nowrap}
