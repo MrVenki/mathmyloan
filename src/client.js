@@ -939,11 +939,12 @@
   document.querySelectorAll('[data-finder]').forEach(function (box) {
     var CARDS = [];
     var chips = [].slice.call(box.querySelectorAll('.fd-chip'));
-    var label = {}, notes = {};
-    chips.forEach(function (b) { var k = b.getAttribute('data-p'); label[k] = $('.fd-l', b).textContent; if (b.getAttribute('data-note')) notes[k] = b.getAttribute('data-note'); });
+    var label = {}, short = {}, notes = {};
+    chips.forEach(function (b) { var k = b.getAttribute('data-p'); label[k] = $('.fd-l', b).textContent; short[k] = b.getAttribute('data-s') || label[k]; if (b.getAttribute('data-note')) notes[k] = b.getAttribute('data-note'); });
     var picks = [];
     try { var saved = JSON.parse(sessionStorage.getItem('fd-picks') || '[]'); if (Array.isArray(saved)) picks = saved.filter(function (k) { return label[k]; }).slice(0, 5); } catch (e) {}
     var out = $('.fd-results', box), order = $('.fd-order', box), reset = $('[data-reset]', box), noteEl = $('.fd-note', box);
+    var head = $('.fd-oh', box), cta = $('.fd-cta', box), cmpLink = $('[data-cmp]', box);
     var cmpUrl = box.getAttribute('data-compare');
     function render() {
       chips.forEach(function (b) {
@@ -953,32 +954,44 @@
         b.disabled = i < 0 && picks.length >= 5;
       });
       reset.hidden = !picks.length;
+      var jb = $('[data-jump]', box); if (jb) jb.hidden = !picks.length;
       try { sessionStorage.setItem('fd-picks', JSON.stringify(picks)); } catch (e) {}
       var ns = picks.filter(function (k) { return notes[k]; }).map(function (k) { return notes[k]; });
       noteEl.hidden = !ns.length; noteEl.textContent = ns.join(' ');
-      if (!picks.length) { order.textContent = 'Pick your first priority.'; out.innerHTML = ''; return; }
-      order.innerHTML = picks.map(function (k, i) { return '<b>' + (i + 1) + '.</b> ' + esc(label[k]); }).join(' &nbsp; ') +
-        (picks.length < 5 ? ' <span class="small">· pick ' + (5 - picks.length) + ' more, or see your matches below</span>' : '');
-      if (!CARDS.length) { out.innerHTML = '<li class="small">Loading cards…</li>'; return; }
-      var ranked = CARDS.map(function (c) { return { c: c, s: score(c, picks) }; })
-        .sort(function (a, b) { return b.s - a.s || (b.c.rating || 0) - (a.c.rating || 0) || feeSum(a.c) - feeSum(b.c); })
-        .slice(0, 5)
-        // The five best matches, shown highest rated first.
-        .sort(function (a, b) { return (b.c.rating || 0) - (a.c.rating || 0) || b.s - a.s || feeSum(a.c) - feeSum(b.c); });
+      order.innerHTML = picks.length
+        ? '<b>' + picks.length + ' of 5</b> picked' + (picks.length < 5 ? '. Add more, or tap one again to remove it.' : '. Tap one again to remove it.')
+        : 'Pick your first priority.';
+      order.setAttribute('aria-label', picks.length ? 'Your priorities in order: ' + picks.map(function (k) { return label[k]; }).join(', ') : '');
+      head.textContent = picks.length ? 'Your top 5 matches' : 'Highest rated cards';
+      if (!CARDS.length) { out.innerHTML = '<li class="small">Loading cards…</li>'; cta.hidden = true; return; }
+      var ranked = picks.length
+        ? CARDS.map(function (c) { return { c: c, s: score(c, picks) }; })
+          .sort(function (a, b) { return b.s - a.s || (b.c.rating || 0) - (a.c.rating || 0) || feeSum(a.c) - feeSum(b.c); })
+          .slice(0, 5)
+          // The five best matches, shown highest rated first.
+          .sort(function (a, b) { return (b.c.rating || 0) - (a.c.rating || 0) || b.s - a.s || feeSum(a.c) - feeSum(b.c); })
+        // No priorities yet: the five highest rated cards open to applications (ties: lower fees).
+        : CARDS.filter(function (c) { return !c.status; }).map(function (c) { return { c: c, s: null }; })
+          .sort(function (a, b) { return (b.c.rating || 0) - (a.c.rating || 0) || feeSum(a.c) - feeSum(b.c); })
+          .slice(0, 5);
       out.innerHTML = ranked.map(function (x, i) {
         var c = x.c;
         var hits = picks.filter(function (k) { return strength(c, k) >= 0.5; });
+        var meta = [esc(c.issuerName)];
+        if (c.annualFee != null) meta.push('Annual <b>' + feeTxt(c.annualFee) + '</b>');
+        if (c.forexMarkupPct != null) meta.push('Forex <b>' + c.forexMarkupPct + '%</b>');
         return '<li class="fd-card">' +
           '<div class="fd-rank">' + (i + 1) + '</div>' +
-          '<div class="fd-main"><div class="fd-top">' + avatar(c.short, c.issuer) + '<div><a class="fd-name" href="' + c.url + '">' + esc(c.name) + '</a><span class="small">' + esc(c.issuerName) + '</span>' + starsHtml(c.rating) + '</div>' +
-          '<div class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></div></div>' +
-          '<div class="fd-fees">' + (c.joiningFee != null ? '<span>Joining <b>' + feeTxt(c.joiningFee) + '</b></span>' : '') + (c.annualFee != null ? '<span>Annual <b>' + feeTxt(c.annualFee) + '</b></span>' : '') + (c.forexMarkupPct != null ? '<span>Forex <b>' + c.forexMarkupPct + '%</b></span>' : '') + '</div>' +
-          (hits.length ? '<p class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok">✓ ' + esc(label[k]) + '</span>'; }).join(' ') + '</p>' : '') +
-          (c.rewards[0] ? '<p class="fd-perk">' + esc(c.rewards[0]) + '</p>' : '') +
+          '<div class="fd-main"><a class="fd-name" href="' + c.url + '">' + esc(c.name) + '</a>' +
+          '<p class="fd-meta">' + (c.rating ? '<span class="fd-rt" role="img" aria-label="Rated ' + c.rating.toFixed(1) + ' out of 5">★ ' + c.rating.toFixed(1) + '</span>' : '') + '<span>' + meta.join(' · ') + '</span></p>' +
+          (hits.length ? '<p class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok" title="' + esc(label[k]) + '">✓ ' + esc(short[k]) + '</span>'; }).join('') + '</p>' : '') +
           (c.status ? '<p class="fd-perk warn">' + esc(c.status) + '</p>' : '') +
-          '<p class="fd-links"><a href="' + c.url + '">Review and fees</a>' + (cmpUrl ? '<a href="' + cmpUrl + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',') + '">Compare top 3</a>' : '') + '</p>' +
-          '</div></li>';
+          '</div>' +
+          (x.s != null ? '<div class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></div>' : '') +
+          '</li>';
       }).join('');
+      cta.hidden = false;
+      cmpLink.href = (cmpUrl || cmpLink.getAttribute('href')) + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',');
     }
     chips.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -988,6 +1001,8 @@
       });
     });
     reset.addEventListener('click', function () { picks = []; render(); chips[0].focus(); });
+    var jump = $('[data-jump]', box);
+    jump.addEventListener('click', function () { $('.fd-out', box).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     render();
     loadCards(box.getAttribute('data-src')).then(function (d) { CARDS = d.cards || []; render(); });
   });
