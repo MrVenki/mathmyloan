@@ -783,3 +783,6 @@ ul.ticks li,ul.crosses li{position:relative;padding-left:26px;line-height:1.5}
   .deep-t.dstack td:first-child,.deep-t.dstack th:first-child{font-weight:600;margin-bottom:4px}
   .deep-t.dstack .dl{display:inline;color:var(--muted);font-size:.8rem}
 }
+.chips.ranked{align-items:center;gap:6px}
+.chips.ranked a{font-size:.8rem;padding:4px 10px}
+.chips.ranked .small{margin-right:4px}

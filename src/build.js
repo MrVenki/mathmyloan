@@ -831,7 +831,7 @@ ${nCards ? `<div><b>${nCards} cards</b><span>From ${cardsSite.issuers.length} ba
 <div><b>${CARD_TOOLS.length} calculators</b><span>Card interest, minimum due, EMI, rewards</span></div>
 ${nCards ? `<div><b>Rated out of 5</b><span>Every card scored the same way</span></div>` : ''}
 </div>
-<p class="hero-links"><a href="${href(CARD_COMPARE)}">Compare cards side by side</a><a href="${href('/credit-cards/lifetime-free/')}">Lifetime free cards</a><a href="${href(CARD_TOOLS[1].url)}">Minimum due trap</a></p>
+<p class="hero-links"><a href="${href(CARD_COMPARE)}">Compare cards side by side</a><a href="${href('/credit-cards/lifetime-free/')}">Lifetime free cards</a><a href="${href('/credit-cards/for-students/')}">Cards for students</a><a href="${href(CARD_TOOLS[0].url)}">Interest calculator</a></p>
 </div>
 <div class="hero-finder">${cardsSite.finderWidget() || `<div class="card"><p class="hc-k">What if I only pay the minimum due?</p>${cardsSite.minWidget()}</div>`}</div>
 </div></section>
