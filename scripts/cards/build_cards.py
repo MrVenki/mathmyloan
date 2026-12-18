@@ -166,27 +166,32 @@ def reward_rates(c):
     """Each reward bullet with the value back it gives, in %."""
     pv = point_value(c)
     out, base = [], None
-    for b in c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else []):
+    bullets = c.get('rewardBullets') or c.get('highlights') or ([c['rewards']] if c.get('rewards') else [])
+    # "2 points elsewhere" with no "per ₹": use the card's one spend unit from its other lines, if it has exactly one.
+    units = {m.group(3) for x in bullets for m in [PTS.search(x)] if m}
+    for b in bullets:
         if re.search(r'welcome|joining', b, re.I): continue
+        calc = b
+        if len(units) == 1 and re.match(r'\d+(?:\.\d+)? points? elsewhere$', b): calc = b.replace(' elsewhere', f' per ₹{next(iter(units))} elsewhere')
         if NOT_REWARD.search(b) and not re.search(r'cashback|back', b.split('waiver')[0], re.I): continue
-        label, pts = None, False
+        label, pts, hi = None, False, None
         m = re.search(r'([0-9.]+)%\s*(?:to|-|–)\s*([0-9.]+)%', b)
         if m and not NOT_REWARD.search(b[:m.start()]):
-            lo, label = float(m.group(1)), f'{fmt_pct(float(m.group(1)))}% to {fmt_pct(float(m.group(2)))}%'
+            lo, hi, label = float(m.group(1)), float(m.group(2)), f'{fmt_pct(float(m.group(1)))}% to {fmt_pct(float(m.group(2)))}%'
         else:
             m = re.search(r'([0-9.]+)%', b)
             if m and re.search(r'back|cashback|savings|reward|points|miles|coins|discount', b, re.I) and not NOT_REWARD.search(b[:m.start()]):
                 lo = float(m.group(1)); label = f'{fmt_pct(lo)}%'
                 if re.search(r'(up to|climbs to)\s*$', b[:m.start()], re.I) and not re.match(r'up to', b, re.I): label = 'Up to ' + label
             elif pv:
-                m = PTS.search(b)
+                m = PTS.search(calc)
                 unit_ok = m and (re.fullmatch(pv[2], m.group(2), re.I) if pv[2] else m.group(2).lower().startswith('point'))
                 if m and unit_ok:
                     lo = float(m.group(1)) * pv[0] / float(m.group(3).replace(',', '')) * 100
                     label, pts = f'{fmt_pct(lo)}%', True
         if label is None or lo <= 0 or lo > 40: continue
         if re.match(r'up to', b, re.I): label = 'Up to ' + label
-        out.append({'text': b, 'pct': round(lo, 2), 'label': label, **({'fromPoints': True} if pts else {})})
+        out.append({'text': b, 'pct': round(lo, 2), 'label': label, **({'pctMax': round(hi, 2)} if hi else {}), **({'fromPoints': True} if pts else {})})
         if base is None and BASE_WORDS.search(b) and not re.search(r'abroad|international|online\b', b.split(',')[0], re.I): base = round(lo, 2)
     return out, pv, base
 

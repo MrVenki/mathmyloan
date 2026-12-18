@@ -204,9 +204,36 @@
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
    "retrievedOn": "2026-12-16",
    "sourceType": "official",
+   "rewardBullets": [
+    "5% back on Amazon for Prime members (3% for others)",
+    "2% back at 100+ Amazon Pay partner merchants",
+    "1% back on other spends",
+    "No joining fee and no annual fee",
+    "1% fuel surcharge waiver",
+    "Forex markup of 1.99% on international spends"
+   ],
+   "baseReward": "1% back on other spends",
+   "baseRewardPct": 1.0,
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+   ],
+   "rewardRates": [
+    {
+     "text": "5% back on Amazon for Prime members (3% for others)",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "2% back at 100+ Amazon Pay partner merchants",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "1% back on other spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
    ]
   },
   {
@@ -237,6 +264,13 @@
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
    "retrievedOn": "2026-12-16",
    "sourceType": "official",
+   "rewardBullets": [
+    "2 points per ₹100 on retail spends",
+    "1 point per ₹100 on utilities and insurance",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
+   ],
+   "baseReward": "2 points per ₹100 on retail spends",
    "perks": [
     "A free railway lounge visit every quarter",
     "A free airport lounge visit every quarter on ₹75,000 quarterly spend",
@@ -245,7 +279,23 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
-   ]
+   ],
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100 on retail spends",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 on utilities and insurance",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5
   },
   {
    "slug": "platinum-chip-credit-card",
@@ -272,10 +322,33 @@
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
    "retrievedOn": "2026-12-15",
    "sourceType": "official",
+   "rewardBullets": [
+    "2 points per ₹100 on retail spends",
+    "1 point per ₹100 on utilities and insurance",
+    "No joining fee and no annual fee",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
+   ],
+   "baseReward": "2 points per ₹100 on retail spends",
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
-   ]
+   ],
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100 on retail spends",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 on utilities and insurance",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5
   },
   {
    "slug": "flipkart-axis-bank-credit-card",
@@ -346,6 +419,16 @@
    "sourceUrl": "https://www.idfcfirst.bank.in/credit-card/millennia",
    "retrievedOn": "2026-12-16",
    "sourceType": "official",
+   "rewardBullets": [
+    "10 points per ₹200 (10X) on dining, travel, spends abroad and on your birthday",
+    "3 points per ₹200 (3X) on other spends",
+    "1 point per ₹200 on utilities, insurance, railways and FASTag",
+    "Zero forex markup on international spends",
+    "₹500 welcome voucher when you spend ₹5,000 within 30 days",
+    "1% fuel surcharge waiver, up to ₹200 a month",
+    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+   ],
+   "baseReward": "3 points per ₹200 (3X) on other spends",
    "perks": [
     "₹500 voucher on ₹50,000 spend in the first 30 days",
     "4 railway lounge visits a quarter",
@@ -355,7 +438,29 @@
    "eligibility": [
     "Age 18 or older",
     "Salaried or self-employed"
-   ]
+   ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹200 (10X) on dining, travel, spends abroad and on your birthday",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "3 points per ₹200 (3X) on other spends",
+     "pct": 0.38,
+     "label": "0.38%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹200 on utilities, insurance, railways and FASTag",
+     "pct": 0.12,
+     "label": "0.12%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.38
   },
   {
    "slug": "first-select-credit-card",
@@ -386,6 +491,16 @@
    "sourceUrl": "https://idfcfirst.bank.in/credit-card/select",
    "retrievedOn": "2026-12-16",
    "sourceType": "official",
+   "rewardBullets": [
+    "10 points per ₹200 (10X) on dining, travel, spends abroad and on your birthday",
+    "3 points per ₹200 (3X) on other spends",
+    "1 point per ₹200 on utilities, insurance, railways and FASTag",
+    "Zero forex markup on international spends",
+    "₹500 gift voucher when you spend ₹5,000 within 30 days",
+    "1% fuel surcharge waiver, up to ₹300 a statement cycle",
+    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+   ],
+   "baseReward": "3 points per ₹200 (3X) on other spends",
    "perks": [
     "₹500 voucher on ₹5,000 spend in the first 30 days",
     "Airport and railway lounge visits every quarter",
@@ -395,7 +510,29 @@
    "eligibility": [
     "Age 18 or older",
     "Salaried or self-employed"
-   ]
+   ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹200 (10X) on dining, travel, spends abroad and on your birthday",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "3 points per ₹200 (3X) on other spends",
+     "pct": 0.38,
+     "label": "0.38%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹200 on utilities, insurance, railways and FASTag",
+     "pct": 0.12,
+     "label": "0.12%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.38
   },
   {
    "slug": "first-wow-credit-card",
@@ -422,6 +559,13 @@
    "sourceUrl": "https://www.idfcfirst.bank.in/credit-card/wow",
    "retrievedOn": "2026-12-15",
    "sourceType": "official",
+   "rewardBullets": [
+    "4 points per ₹200 (4X) on all spends in India and abroad",
+    "1 point per ₹200 on utilities, insurance, railways and FASTag",
+    "Issued against a fixed deposit of at least ₹20,000, so it suits first-time card users",
+    "Zero forex markup",
+    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+   ],
    "perks": [
     "No forex markup on spends abroad",
     "Cashback on your first four UPI payments"
@@ -430,7 +574,23 @@
     "Age 18 or older",
     "Salaried or self-employed",
     "A fixed deposit with the bank, which secures the card"
-   ]
+   ],
+   "baseRewardPct": 0.5,
+   "rewardRates": [
+    {
+     "text": "4 points per ₹200 (4X) on all spends in India and abroad",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹200 on utilities, insurance, railways and FASTag",
+     "pct": 0.12,
+     "label": "0.12%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25
   },
   {
    "slug": "live-plus-credit-card",
@@ -461,6 +621,13 @@
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
    "retrievedOn": "2026-12-16",
    "sourceType": "official",
+   "rewardBullets": [
+    "10% cashback on dining, food delivery, grocery, shopping and utility spends, up to ₹1,200 a month",
+    "1.5% cashback with no cap on most other spends",
+    "₹1,000 welcome cashback: log in to the HSBC India app and spend ₹25,000 within 30 days"
+   ],
+   "baseReward": "1.5% cashback with no cap on most other spends",
+   "baseRewardPct": 1.5,
    "perks": [
     "₹1,000 cashback on ₹20,000 spend in the first 30 days",
     "4 domestic lounge visits a year",
@@ -470,6 +637,18 @@
     "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "Minimum income: ₹4 lakh a year"
+   ],
+   "rewardRates": [
+    {
+     "text": "10% cashback on dining, food delivery, grocery, shopping and utility spends, up to ₹1,200 a month",
+     "pct": 10.0,
+     "label": "10%"
+    },
+    {
+     "text": "1.5% cashback with no cap on most other spends",
+     "pct": 1.5,
+     "label": "1.5%"
+    }
    ]
   },
   {
@@ -925,9 +1104,16 @@
      "pct": 1.25,
      "label": "1.25%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -990,9 +1176,16 @@
      "pct": 5.0,
      "label": "5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1268,9 +1461,16 @@
      "pct": 5.0,
      "label": "5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4312,7 +4512,7 @@
     "bills": 0.6,
     "travel": 0.6
    },
-   "baseReward": "5 points per ₹200, including insurance, utilities and education (insurance capped at 2,000 points a month)",
+   "baseReward": "4 points per ₹150, including insurance, utilities and education (insurance capped at 2,000 points a month)",
    "perks": [
     "Swiggy One and MMT Black memberships",
     "₹1,500 Myntra or Nykaa voucher on ₹1.5 lakh spend in a quarter",
@@ -4548,9 +4748,16 @@
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4582,9 +4789,16 @@
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -5426,10 +5640,17 @@
      "pct": 3.75,
      "label": "3.75%",
      "fromPoints": true
+    },
+    {
+     "text": "6 points elsewhere",
+     "pct": 0.75,
+     "label": "0.75%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
    "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 0.75,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -5469,10 +5690,17 @@
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
+    },
+    {
+     "text": "4 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
    "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -7632,9 +7860,9 @@
    ],
    "joiningFee": null,
    "annualFee": null,
-   "rewards": "20% back as Scapia coins on travel booked in the Scapia app",
+   "rewards": "20 Scapia coins per ₹100 on travel booked in the Scapia app, about 4% back (5 coins = ₹1)",
    "rewardBullets": [
-    "20% back as Scapia coins on travel booked in the Scapia app"
+    "20 Scapia coins per ₹100 on travel booked in the Scapia app, about 4% back (5 coins = ₹1)"
    ],
    "lounge": "Airport lounges",
    "features": {
@@ -7645,9 +7873,9 @@
    ],
    "rewardRates": [
     {
-     "text": "20% back as Scapia coins on travel booked in the Scapia app",
-     "pct": 20.0,
-     "label": "20%"
+     "text": "20 Scapia coins per ₹100 on travel booked in the Scapia app, about 4% back (5 coins = ₹1)",
+     "pct": 4.0,
+     "label": "4%"
     }
    ],
    "sourceUrl": "https://bobcard.co.in/view-cards",
@@ -9380,7 +9608,8 @@
     {
      "text": "Value back of about 3.3% to 33% depending on where you spend",
      "pct": 3.3,
-     "label": "3.3% to 33%"
+     "label": "3.3% to 33%",
+     "pctMax": 33.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9450,7 +9679,8 @@
     {
      "text": "Value back of about 3.3% to 33% depending on where you spend",
      "pct": 3.3,
-     "label": "3.3% to 33%"
+     "label": "3.3% to 33%",
+     "pctMax": 33.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9542,7 +9772,8 @@
     {
      "text": "Value back of about 1% to 10% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 10%"
+     "label": "1% to 10%",
+     "pctMax": 10.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9580,7 +9811,8 @@
     {
      "text": "Value back of about 1% to 2% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 2%"
+     "label": "1% to 2%",
+     "pctMax": 2.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9621,7 +9853,8 @@
     {
      "text": "Value back of about 1% to 6% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 6%"
+     "label": "1% to 6%",
+     "pctMax": 6.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9658,7 +9891,8 @@
     {
      "text": "Value back of about 1.3% to 13% depending on where you spend",
      "pct": 1.3,
-     "label": "1.3% to 13%"
+     "label": "1.3% to 13%",
+     "pctMax": 13.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9695,7 +9929,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9730,7 +9965,8 @@
     {
      "text": "Value back of about 1% to 3% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 3%"
+     "label": "1% to 3%",
+     "pctMax": 3.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9770,7 +10006,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9808,7 +10045,8 @@
     {
      "text": "Value back of about 1% to 3% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 3%"
+     "label": "1% to 3%",
+     "pctMax": 3.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9843,7 +10081,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9878,7 +10117,8 @@
     {
      "text": "Value back of about 0.6% to 5% depending on where you spend",
      "pct": 0.6,
-     "label": "0.6% to 5%"
+     "label": "0.6% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9916,7 +10156,8 @@
     {
      "text": "Value back of about 1% to 10% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 10%"
+     "label": "1% to 10%",
+     "pctMax": 10.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9954,7 +10195,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -9991,7 +10233,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -10031,7 +10274,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -10066,7 +10310,8 @@
     {
      "text": "Value back of about 0.25% to 2% depending on where you spend",
      "pct": 0.25,
-     "label": "0.25% to 2%"
+     "label": "0.25% to 2%",
+     "pctMax": 2.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
@@ -10105,7 +10350,8 @@
     {
      "text": "Value back of about 2% to 5% depending on where you spend",
      "pct": 2.0,
-     "label": "2% to 5%"
+     "label": "2% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10158,7 +10404,8 @@
     {
      "text": "Value back of about 2% to 5% depending on where you spend",
      "pct": 2.0,
-     "label": "2% to 5%"
+     "label": "2% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10200,7 +10447,8 @@
     {
      "text": "Value back of about 1.5% to 14% depending on where you spend",
      "pct": 1.5,
-     "label": "1.5% to 14%"
+     "label": "1.5% to 14%",
+     "pctMax": 14.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10242,7 +10490,8 @@
     {
      "text": "Value back of about 1% to 25% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 25%"
+     "label": "1% to 25%",
+     "pctMax": 25.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10283,7 +10532,8 @@
     {
      "text": "Value back of about 2% to 16% depending on where you spend",
      "pct": 2.0,
-     "label": "2% to 16%"
+     "label": "2% to 16%",
+     "pctMax": 16.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10340,7 +10590,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10379,7 +10630,8 @@
     {
      "text": "Value back of about 0.5% to 1% depending on where you spend",
      "pct": 0.5,
-     "label": "0.5% to 1%"
+     "label": "0.5% to 1%",
+     "pctMax": 1.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10417,7 +10669,8 @@
     {
      "text": "Value back of about 1% to 3% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 3%"
+     "label": "1% to 3%",
+     "pctMax": 3.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10458,7 +10711,8 @@
     {
      "text": "Value back of about 1% to 4% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 4%"
+     "label": "1% to 4%",
+     "pctMax": 4.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10496,7 +10750,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10532,7 +10787,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10568,7 +10824,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10606,7 +10863,8 @@
     {
      "text": "Value back of about 0.5% to 4% depending on where you spend",
      "pct": 0.5,
-     "label": "0.5% to 4%"
+     "label": "0.5% to 4%",
+     "pctMax": 4.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10644,7 +10902,8 @@
     {
      "text": "Value back of about 0.2% to 4% depending on where you spend",
      "pct": 0.2,
-     "label": "0.2% to 4%"
+     "label": "0.2% to 4%",
+     "pctMax": 4.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10681,7 +10940,8 @@
     {
      "text": "Value back of about 0.5% to 2% depending on where you spend",
      "pct": 0.5,
-     "label": "0.5% to 2%"
+     "label": "0.5% to 2%",
+     "pctMax": 2.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10733,7 +10993,8 @@
     {
      "text": "Value back of about 0.32% to 3.3% depending on where you spend",
      "pct": 0.32,
-     "label": "0.32% to 3.3%"
+     "label": "0.32% to 3.3%",
+     "pctMax": 3.3
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10772,7 +11033,8 @@
     {
      "text": "Value back of about 1.5% to 3% depending on where you spend",
      "pct": 1.5,
-     "label": "1.5% to 3%"
+     "label": "1.5% to 3%",
+     "pctMax": 3.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
@@ -10928,7 +11190,8 @@
     {
      "text": "Value back of about 1.5% to 4% depending on where you spend",
      "pct": 1.5,
-     "label": "1.5% to 4%"
+     "label": "1.5% to 4%",
+     "pctMax": 4.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
@@ -10966,7 +11229,8 @@
     {
      "text": "Value back of about 2% to 10% depending on where you spend",
      "pct": 2.0,
-     "label": "2% to 10%"
+     "label": "2% to 10%",
+     "pctMax": 10.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
@@ -11004,7 +11268,8 @@
     {
      "text": "Value back of about 0.5% to 3% depending on where you spend",
      "pct": 0.5,
-     "label": "0.5% to 3%"
+     "label": "0.5% to 3%",
+     "pctMax": 3.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
@@ -11041,7 +11306,8 @@
     {
      "text": "Value back of about 0.5% to 2% depending on where you spend",
      "pct": 0.5,
-     "label": "0.5% to 2%"
+     "label": "0.5% to 2%",
+     "pctMax": 2.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
@@ -11076,7 +11342,8 @@
     {
      "text": "Value back of about 0.2% to 1% depending on where you spend",
      "pct": 0.2,
-     "label": "0.2% to 1%"
+     "label": "0.2% to 1%",
+     "pctMax": 1.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
@@ -11291,7 +11558,8 @@
     {
      "text": "Value back of about 1.5% to 7.5% depending on where you spend",
      "pct": 1.5,
-     "label": "1.5% to 7.5%"
+     "label": "1.5% to 7.5%",
+     "pctMax": 7.5
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11332,7 +11600,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11402,7 +11671,8 @@
     {
      "text": "Value back of about 1% to 6% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 6%"
+     "label": "1% to 6%",
+     "pctMax": 6.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11442,7 +11712,8 @@
     {
      "text": "Value back of about 1% to 10% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 10%"
+     "label": "1% to 10%",
+     "pctMax": 10.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11496,7 +11767,8 @@
     {
      "text": "Value back of about 0.75% to 3% depending on where you spend",
      "pct": 0.75,
-     "label": "0.75% to 3%"
+     "label": "0.75% to 3%",
+     "pctMax": 3.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11581,7 +11853,8 @@
     {
      "text": "Value back of about 1.5% to 4% depending on where you spend",
      "pct": 1.5,
-     "label": "1.5% to 4%"
+     "label": "1.5% to 4%",
+     "pctMax": 4.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11616,7 +11889,8 @@
     {
      "text": "Value back of about 1% to 5% depending on where you spend",
      "pct": 1.0,
-     "label": "1% to 5%"
+     "label": "1% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11654,7 +11928,8 @@
     {
      "text": "Value back of about 0.25% to 5% depending on where you spend",
      "pct": 0.25,
-     "label": "0.25% to 5%"
+     "label": "0.25% to 5%",
+     "pctMax": 5.0
     }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
@@ -11730,26 +12005,32 @@
    ],
    "joiningFee": 0,
    "annualFee": 0,
-   "rewards": "10% back as Scapia Coins on eligible spends",
+   "rewards": "10 Scapia Coins per ₹100 on eligible spends, about 2% back (5 coins per ₹100, about 1%, on the RuPay version)",
    "rewardBullets": [
-    "10% back as Scapia Coins on eligible spends",
-    "20% on travel booked in the Scapia app",
+    "10 Scapia Coins per ₹100 on eligible spends, about 2% back (5 coins per ₹100, about 1%, on the RuPay version)",
+    "20 coins per ₹100 on travel booked in the Scapia app, about 4% back",
     "5 Scapia Coins = ₹1, used for travel"
    ],
    "lounge": "Unlimited domestic lounges with ₹10,000 (Visa) or ₹15,000 (RuPay) spend in the billing month",
    "forexMarkupPct": 0,
    "features": {
-    "travel": 1
+    "travel": 1,
+    "upi": 0.8
    },
-   "baseReward": "10% back as Scapia Coins on eligible spends",
-   "baseRewardPct": 10.0,
+   "baseReward": "10 Scapia Coins per ₹100 on eligible spends, about 2% back (5 coins per ₹100, about 1%, on the RuPay version)",
    "rewardRates": [
     {
-     "text": "10% back as Scapia Coins on eligible spends",
-     "pct": 10.0,
-     "label": "10%"
+     "text": "10 Scapia Coins per ₹100 on eligible spends, about 2% back (5 coins per ₹100, about 1%, on the RuPay version)",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "20 coins per ₹100 on travel booked in the Scapia app, about 4% back",
+     "pct": 4.0,
+     "label": "4%"
     }
    ],
+   "baseRewardPct": 2.0,
    "sourceUrl": "https://bankbazaar.com/credit-card/federal-bank-scapia-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -12240,7 +12521,7 @@
    "rewards": "5X points on dining, department stores and groceries",
    "rewardBullets": [
     "5X points on dining, department stores and groceries",
-    "2 points elsewhere"
+    "2 points per ₹100 elsewhere"
    ],
    "lounge": "6 international visits a year and 2 domestic a quarter",
    "forexMarkupPct": 1.99,
@@ -12249,10 +12530,21 @@
     "dining": 0.8,
     "rewards": 0.8
    },
+   "baseReward": "2 points per ₹100 elsewhere",
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100 elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -12299,9 +12591,16 @@
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -12372,7 +12671,7 @@
    "rewards": "5X points on dining, department stores and groceries",
    "rewardBullets": [
     "5X points on dining, department stores and groceries",
-    "2 points elsewhere"
+    "2 points per ₹100 elsewhere"
    ],
    "lounge": "6 international visits a year and 2 domestic a quarter",
    "forexMarkupPct": 1.99,
@@ -12381,10 +12680,21 @@
     "dining": 0.8,
     "rewards": 0.8
    },
+   "baseReward": "2 points per ₹100 elsewhere",
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100 elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -12431,9 +12741,16 @@
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -12529,9 +12846,16 @@
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -12638,9 +12962,16 @@
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
+    },
+    {
+     "text": "2 points elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",

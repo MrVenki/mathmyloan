@@ -99,17 +99,23 @@ export function cardsForClient(cards, cardUrl, href) {
 }
 
 // Our rating out of 5, worked out the same way for every card from its facts:
-// value back (35%), yearly cost (25%), travel benefits (20%) and other benefits (20%).
+// value back in rupees (45%), yearly cost (20%), travel benefits (20%) and other benefits (15%).
 // Shown on card pages with the method; kept between 2.5 and 4.9 so no card looks perfect.
 export function ratingParts(c) {
   const f = c.features ?? {};
-  const best = Math.max(0, ...['cashback', 'rewards', 'online', 'dining', 'bills', 'fuel', 'movies', 'rail', 'upi'].map((k) => f[k] ?? 0));
-  const breadth = ['cashback', 'rewards', 'online', 'dining', 'bills', 'fuel', 'movies', 'travel', 'rail', 'upi', 'welcome', 'insurance', 'education'].filter((k) => (f[k] ?? 0) >= 0.6).length;
-  let value = Math.min(1, best * 0.85 + Math.min(breadth, 4) * 0.05 + (c.rewardRatePct >= 2 ? 0.1 : 0));
-  // A low everyday reward rate limits the value score, whatever the bonus categories.
-  const base = c.baseRewardPct ?? c.rewardRatePct;
-  if (base != null && base < 0.5) value = Math.min(value, 0.45);
-  else if (base != null && base < 0.75) value = Math.min(value, 0.6);
+  // Value back is scored on rupee returns: earn rates in points are first turned into % at what a point is worth
+  // (rewardRates, from scripts/cards/build_cards.py), so "10X points" counts only for what it pays.
+  const base = c.baseRewardPct ?? c.rewardRatePct ?? null;
+  const rates = (c.rewardRates ?? []).map((r) => r.pctMax ?? r.pct);
+  const top = Math.max(base ?? 0, ...rates);
+  let value;
+  if (base != null) value = 0.6 * Math.min(1, base / 2) + 0.4 * Math.min(1, top / 8);
+  else if (rates.length) value = 0.75 * Math.min(1, top / 8);
+  else {
+    // No rupee return known: a modest score from the card's reward types, never above a card that returns about 1%.
+    const best = Math.max(0, ...['cashback', 'rewards', 'online', 'dining', 'bills', 'fuel', 'movies', 'rail', 'upi'].map((k) => f[k] ?? 0));
+    value = Math.min(0.45, best * 0.5);
+  }
   let cost;
   if (c.joiningFee === 0 && c.annualFee === 0) cost = 1;
   else if (c.annualFee == null) cost = 0.55;
@@ -117,13 +123,13 @@ export function ratingParts(c) {
   else if (c.annualFee <= 1000) cost = 0.7;
   else if (c.annualFee <= 5000) cost = c.waiverSpend != null ? 0.6 : 0.5;
   else cost = c.lounge || (f.premium ?? 0) >= 0.8 ? 0.45 : 0.3;
-  const travel = Math.min(1, (c.lounge ? 0.45 : 0) + (c.forexMarkupPct != null && c.forexMarkupPct <= 2 ? 0.3 : 0) + (f.travel ?? 0) * 0.3 + (c.transfer?.partners ? 0.25 : 0) + ((f.premium ?? 0) >= 0.8 ? 0.15 : 0));
+  const travel = Math.min(1, (c.lounge ? (/railway/i.test(c.lounge) ? 0.2 : 0.45) : 0) + (c.forexMarkupPct != null && c.forexMarkupPct <= 2 ? 0.3 : 0) + (f.travel ?? 0) * 0.3 + (c.transfer?.partners ? 0.25 : 0) + ((f.premium ?? 0) >= 0.8 ? 0.15 : 0));
   const perks = Math.min(1, (c.perks?.length ?? c.highlights?.length ?? 0) * 0.15 + (f.welcome ?? 0) * 0.2 + (f.insurance ?? 0) * 0.2 + (f.easy ?? 0) * 0.3 + (f.upi ?? 0) * 0.2);
   return { value, cost, travel, perks };
 }
 export function ratingOf(c) {
   const p = ratingParts(c);
-  let s = p.value * 0.35 + p.cost * 0.25 + p.travel * 0.2 + p.perks * 0.2;
+  let s = p.value * 0.45 + p.cost * 0.2 + p.travel * 0.2 + p.perks * 0.15;
   let r = 2.5 + s * 2.6;
   if (c.status) r = Math.min(r, 3);
   return Math.round(Math.min(4.9, Math.max(2.5, r)) * 10) / 10;

@@ -50,6 +50,10 @@ CARD = {
     'DBS Vantage Credit Card': (1, None, None),
     'IOB RuPay Classic Credit Card': (0.25, None, None),
     'IDFC FIRST Private Credit Card': (0.25, None, None),
+    # IDFC FIRST pages: 1X = 1 point per ₹200, 1 point = ₹0.25.
+    'IDFC FIRST Millennia Credit Card': (0.25, None, None),
+    'IDFC FIRST Select Credit Card': (0.25, None, None),
+    'IDFC FIRST WOW! Credit Card': (0.25, None, None),
     'Equitas PowerMiles Credit Card': (0.5, None, None),
     'South Indian Bank SimplySAVE SBI Card': (0.25, None, None),  # SBI Card co-brand
     # BOBCARD leaflet: 1 RP = ₹0.25 as cashback.
