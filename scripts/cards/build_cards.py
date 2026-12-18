@@ -94,7 +94,12 @@ def features(name, bullets, lounge, annual, extra):
     if kw(t, r'online', r'amazon', r'flipkart', r'myntra', r'ajio', r'nykaa', r'shopping', r'e-?commerce'): f['online'] = 0.8
     if kw(t, r'dining', r'swiggy', r'zomato', r'restaurant', r'food'): f['dining'] = 0.8
     if kw(t, r'miles', r'flight', r'hotel', r'travel', r'airline', r'air india', r'indigo', r'makemytrip', r'yatra', r'cleartrip', r'marriott'): f['travel'] = 0.7
-    if kw(t, r'fuel', r'hpcl', r'bpcl', r'indianoil', r'iocl', r'petrol'): f['fuel'] = 0.7
+    if kw(t, r'fuel', r'hpcl', r'bpcl', r'indianoil', r'iocl', r'petrol') and not re.search(r'not on[^);]*fuel', t, re.I): f['fuel'] = 0.7
+    if kw(name, r'hpcl', r'bpcl', r'indianoil', r'iocl', r'jio-bp', r'fuel'):
+        # Fuel co-brand cards: score by the value back on the partner's fuel, so a 5% card beats a 4% one.
+        pct = [float(x) for seg in bullets.split(';') if kw(seg, r'fuel', r'hpcl', r'bpcl', r'indianoil', r'iocl') for x in re.findall(r'([0-9.]+)%', seg)]
+        if pct:
+            m = max(pct); f['fuel'] = 1 if m >= 7 else 0.95 if m >= 6 else 0.9 if m >= 5 else 0.85 if m >= 4 else 0.8 if m >= 3 else 0.75
     if kw(t, r'movie', r'bookmyshow', r'pvr', r'inox', r'entertainment'): f['movies'] = 0.7
     if kw(t, r'grocer', r'utilit', r'bills?\b', r'department store', r'supermarket', r'bigbasket', r'blinkit'): f['bills'] = 0.7
     if kw(t, r'welcome', r'bonus', r'on paying the joining fee', r'gift voucher'): f['welcome'] = 0.6

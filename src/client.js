@@ -950,7 +950,9 @@
       if (!CARDS.length) { out.innerHTML = '<li class="small">Loading cards…</li>'; return; }
       var ranked = CARDS.map(function (c) { return { c: c, s: score(c, picks) }; })
         .sort(function (a, b) { return b.s - a.s || (b.c.rating || 0) - (a.c.rating || 0) || feeSum(a.c) - feeSum(b.c); })
-        .slice(0, 5);
+        .slice(0, 5)
+        // The five best matches, shown highest rated first.
+        .sort(function (a, b) { return (b.c.rating || 0) - (a.c.rating || 0) || b.s - a.s || feeSum(a.c) - feeSum(b.c); });
       out.innerHTML = ranked.map(function (x, i) {
         var c = x.c;
         var hits = picks.filter(function (k) { return strength(c, k) >= 0.5; });

@@ -32,7 +32,7 @@ ROWS=[
 ('sbi-card','SBI Unnati Credit Card',0,499,None,'Free for the first 4 years;1 point per ₹100;₹500 cashback on ₹50,000 yearly spend',None,None,BB_SBI,{'easy':1}),
 ('sbi-card','Shaurya SBI Card',250,250,50000,'5X points at CSD, dining, entertainment, department stores and groceries;1X elsewhere',None,None,BB_SBI,{'note':'For defence personnel'}),
 ('sbi-card','Shaurya SELECT SBI Card',0,1499,150000,'5X points at CSD, dining, entertainment, department stores and groceries;2X elsewhere','4 domestic visits a year',None,BB_SBI,{'note':'For defence personnel'}),
-('sbi-card','BPCL SBI Card Octane',1499,1499,200000,'25 points per ₹100 on BPCL fuel and Bharat Gas;10 points on dining, groceries, department stores and movies','4 domestic visits a year',None,BB_SBI,{}),
+('sbi-card','BPCL SBI Card Octane',1499,1499,200000,'25 points per ₹100 on BPCL fuel and Bharat Gas;10 points on dining, groceries, department stores and movies','4 domestic visits a year',None,BB_SBI,{'fuel':0.95}),
 ('sbi-card','BPCL SBI Card',499,499,100000,'13X points (4.25% value back) on BPCL fuel;5X on groceries, department stores, dining and movies',None,None,BB_SBI,{}),
 ('sbi-card','IRCTC SBI Card Premier',1499,1499,200000,'Value back on IRCTC train bookings;3 points per ₹125 on dining;1 point per ₹125 elsewhere','8 railway lounge visits a year',None,BB_SBI,{}),
 ('sbi-card','IRCTC SBI Platinum Card',500,500,None,'Up to 10% value back on IRCTC rail bookings;1 point per ₹125 on other non-fuel spends','4 railway lounge visits a year',None,BB_SBI,{}),

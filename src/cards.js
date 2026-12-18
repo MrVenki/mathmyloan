@@ -199,7 +199,7 @@ ${transferHtml}
   // ---------- card finder ----------
   const picon = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg>`;
   const finderWidget = ({ heading = 'h2' } = {}) => cards.length ? `<div class="finder" data-finder data-src="${href(CARDS_DATA)}" data-compare="${href(CARD_COMPARE)}">
-<div class="fd-head"><span class="fd-k">Card finder</span><${heading} class="fd-h">What matters most to you?</${heading}><p class="fd-sub">Tap up to <b>5 priorities</b>, most important first. We rank all ${cards.length} cards on how well they match.</p></div>
+<div class="fd-head"><span class="fd-k">Card finder</span><${heading} class="fd-h">What matters most to you?</${heading}><p class="fd-sub">Tap up to <b>5 priorities</b>, most important first. We find the 5 of all ${cards.length} cards that match best and show them highest rated first.</p></div>
 ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.label)}</p><div class="fd-chips" role="group" aria-label="${esc(g.label)}">${PRIORITIES.filter((p) => p.group === g.key).map((p) => `<button type="button" class="fd-chip" data-p="${p.key}" aria-pressed="false"${p.note ? ` data-note="${esc(p.note)}"` : ''}><span class="fd-n" aria-hidden="true"></span>${picon(p)}<span class="fd-l">${esc(p.label)}</span></button>`).join('')}</div></div>`).join('')}
 <div class="fd-bar"><p class="fd-order" aria-live="polite">Pick your first priority.</p><button type="button" class="fd-reset" data-reset hidden>Start again</button></div>
 <p class="fd-note" hidden></p>
@@ -568,7 +568,7 @@ ${bankGrid()}
   // ---------- finder page ----------
   if (cards.length) {
     const finderQa = [
-      ['How does the card finder rank cards?', 'Your first priority counts five times, the second four times, down to one for the fifth. Each card gets a match score from its fees, cashback, rewards, lounges, forex markup and other benefits.'],
+      ['How does the card finder rank cards?', 'Your first priority counts five times, the second four times, down to one for the fifth. Each card gets a match score from its fees, cashback, rewards, lounges, forex markup and other benefits. The five best matches are then shown highest rated first.'],
       ['Is the top match the best card for me?', 'It is the closest match to what you picked. Before you apply, check the fees and terms on the issuer\'s site and work out the value on your own spending with the rewards calculator.'],
       ['Do you get paid for showing these cards?', 'No issuer pays for its position in the finder. Cards are ranked only by how they match your priorities.'],
     ];

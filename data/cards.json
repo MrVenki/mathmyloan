@@ -1447,7 +1447,7 @@
    "features": {
     "bills": 0.7,
     "dining": 0.8,
-    "fuel": 0.7,
+    "fuel": 0.95,
     "movies": 0.7,
     "rewards": 0.8
    },
@@ -1481,7 +1481,7 @@
    "features": {
     "bills": 0.7,
     "dining": 0.8,
-    "fuel": 0.7,
+    "fuel": 0.85,
     "movies": 0.7,
     "rewards": 0.8
    },
@@ -1738,7 +1738,7 @@
    ],
    "features": {
     "cashback": 0.8,
-    "fuel": 0.7,
+    "fuel": 0.75,
     "rewards": 0.6
    },
    "baseReward": "2 points per ₹100 on other retail spends",
@@ -1761,7 +1761,6 @@
    "name": "ICICI Bank Expressions Credit Card",
    "generated": true,
    "categories": [
-    "fuel",
     "rewards"
    ],
    "joiningFee": 499,
@@ -1772,7 +1771,6 @@
     "Movie discounts twice a month"
    ],
    "features": {
-    "fuel": 0.7,
     "movies": 0.7,
     "rewards": 0.6
    },
@@ -1812,7 +1810,7 @@
    "features": {
     "bills": 0.7,
     "cashback": 0.8,
-    "fuel": 0.7,
+    "fuel": 0.9,
     "rewards": 0.6
    },
    "baseReward": "2 points per ₹100 elsewhere",
@@ -2504,7 +2502,7 @@
    "features": {
     "bills": 0.7,
     "dining": 0.8,
-    "fuel": 0.7
+    "fuel": 0.85
    },
    "baseReward": "0.5% elsewhere",
    "baseRewardPct": 0.5,
@@ -3719,7 +3717,7 @@
    ],
    "features": {
     "bills": 0.7,
-    "fuel": 0.7,
+    "fuel": 0.9,
     "rewards": 0.6
    },
    "perks": [
@@ -5911,7 +5909,6 @@
    "name": "American Express Membership Rewards Credit Card",
    "generated": true,
    "categories": [
-    "fuel",
     "rewards"
    ],
    "joiningFee": 1000,
@@ -5925,7 +5922,6 @@
    ],
    "features": {
     "bills": 0.7,
-    "fuel": 0.7,
     "insurance": 0.5,
     "rewards": 0.6,
     "welcome": 0.6
@@ -9474,7 +9470,7 @@
     "Value back of about 0.5% to 4% depending on where you spend"
    ],
    "features": {
-    "fuel": 1,
+    "fuel": 0.85,
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.5% to 4% depending on where you spend",
@@ -9505,7 +9501,7 @@
     "Value back of about 0.2% to 4% depending on where you spend"
    ],
    "features": {
-    "fuel": 1,
+    "fuel": 0.85,
     "rewards": 0.6
    },
    "baseReward": "Value back of about 0.2% to 4% depending on where you spend",
@@ -12028,7 +12024,7 @@
    "features": {
     "bills": 0.7,
     "dining": 0.8,
-    "fuel": 0.9,
+    "fuel": 0.8,
     "upi": 0.6
    },
    "sourceUrl": "https://cardadvisor.in/cards/indusind-jio-bp",
