@@ -56,7 +56,7 @@ ROWS = [
  None, 1.8, CA + 'indusind-indulge', {'premium': 1, 'note': 'By invitation'}),
 ('indusind-bank', 'IndusInd Bank Jio-bp Mobility+ Credit Card', 499, 0, None,
  '3% back on fuel at Jio-bp;1.25% back on dining and groceries;No annual fee after the first year',
- None, 3.5, CA + 'indusind-jio-bp', {'fuel': 0.9, 'upi': 0.6}),
+ None, 3.5, CA + 'indusind-jio-bp', {'fuel': 0.8, 'upi': 0.6}),
 # RBL Bank
 ('rbl-bank', 'RBL Bank Lumière Credit Card', 50000, 50000, None,
  '2% back on all spends, with points worth ₹1 each;Points move 1:1 to airline partners such as Air India and IndiGo;Zero markup on spends abroad',
