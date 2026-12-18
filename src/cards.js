@@ -57,6 +57,9 @@ export function cardSite(h) {
     .sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name));
   const stars = (r, big = false) => `<span class="rating${big ? ' big' : ''}"><span class="stars" style="--r:${(r / 5) * 100}%" role="img" aria-label="Rated ${r} out of 5"></span><b>${r.toFixed(1)}</b><span class="small">/5</span></span>`;
   const basePct = (c) => c.baseRewardPct ?? c.rewardRatePct ?? null;
+  // Value back in % for one reward bullet, worked out in scripts/cards/build_cards.py.
+  const rateOf = (c, text) => (c.rewardRates ?? []).find((r) => r.text === text) ?? null;
+  const pointWorth = (c) => `₹${c.pointValue} a ${/miles?/i.test((c.rewardRates ?? []).find((r) => r.fromPoints)?.text ?? '') ? 'mile' : 'point'}${c.pointValueNote ? ` ${c.pointValueNote}` : ''}`;
   const TERMS_NOTE = 'Card features, fees and offers change from time to time. Confirm the current terms with the card issuer before you apply.';
 
   const toolCards = (tools = CARD_TOOLS) =>
@@ -172,7 +175,7 @@ ${cardList(list)}
 <details class="small rate-how"><summary>How we rate cards</summary><p>Every card is scored the same way: value back on spending (35%), what it costs each year after any fee waiver (25%), travel benefits such as lounges, forex markup and points transfer (20%), and other benefits such as welcome gifts, insurance and add-ons (20%). The total is turned into a rating out of 5. No bank pays for a rating.</p></details>
 <h2 id="review">Review: pros and cons</h2>
 <div class="pc">${pros.length ? `<div class="pc-col pc-pro"><h3>Pros</h3><ul>${pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}<div class="pc-col pc-con"><h3>Cons</h3><ul>${(cons.length ? cons : ['Rewards are usually limited on rent, fuel, wallet loads and similar spends']).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-${bullets.length ? `<h2>Rewards and benefits</h2><ul class="ticks">${bullets.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+${bullets.length ? `<h2 id="rewards">Rewards and benefits</h2><ul class="ticks">${bullets.map((x) => { const r = rateOf(c, x); return `<li>${r ? `<b class="ret">${esc(r.label)} back</b> ` : ''}${esc(x)}</li>`; }).join('')}</ul>${c.pointValue != null ? `<p class="small">% back is worked out at ${esc(pointWorth(c))}. Caps and excluded spends can lower it.</p>` : (c.rewardRates ?? []).length ? '<p class="small">% back is before monthly caps and excluded spends.</p>' : ''}` : ''}
 <h2>${excl.length ? 'Spends that earn no rewards' : 'Spends that often earn no rewards'}</h2>
 ${excl.length
   ? `<ul class="crosses">${excl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">The card's reward terms have the full list.</p>`
@@ -1012,7 +1015,7 @@ ${trust(cards)}`,
       ['Joining fee', (c) => fee(c.joiningFee)],
       ['Annual fee', (c) => fee(c.annualFee)],
       ['Fee waiver', (c) => (c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—')],
-      ['Rewards', (c) => ((c.rewardBullets ?? [c.rewards]).filter(Boolean).slice(0, 4).map(esc).join('<br>') || '—')],
+      ['Rewards', (c) => ((c.rewardBullets ?? [c.rewards]).filter(Boolean).slice(0, 4).map((x) => { const r = rateOf(c, x); return (r ? `<b class="ret">${esc(r.label)}</b> ` : '') + esc(x); }).join('<br>') || '—')],
       ['Base reward', (c) => (basePct(c) != null ? `${basePct(c)}%` : '—')],
       ['Forex markup', (c) => (c.forexMarkupPct != null ? `${c.forexMarkupPct}%` : '—')],
       ['Lounge access', (c) => esc(c.lounge ?? '—')],

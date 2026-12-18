@@ -564,6 +564,16 @@
     "Salaried, self-employed or a pensioner with a regular income",
     "Minimum income: ₹20,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "1 point per ₹100 elsewhere",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -602,6 +612,15 @@
     "Salaried, self-employed or a pensioner with a regular income",
     "Minimum income: ₹20,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, dining, movies and department stores",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -668,6 +687,15 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, department stores, dining and entertainment",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -759,6 +787,22 @@
     "Salaried, self-employed or a pensioner with a regular income",
     "Minimum income: ₹60,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹100 on dining, department stores and groceries",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹100 elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -825,6 +869,22 @@
     "Salaried, self-employed or a pensioner with a regular income",
     "Minimum income: ₹2 lakh a year"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹100 at chemists, pharmacies, sports stores, dining and movies",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹100 elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -859,6 +919,15 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "5 points per ₹100 on dining, department stores and groceries",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -909,6 +978,21 @@
     "Salaried, self-employed or a pensioner with a regular income",
     "Minimum income: ₹32,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹100 on movies, groceries, dining and department stores",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "20 points per ₹100 on your birthday",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -946,6 +1030,18 @@
    "transfer": {
     "direct": "Tata NeuCoins"
    },
+   "rewardRates": [
+    {
+     "text": "5% NeuCoins on Tata Neu and partner brands",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "1.5% NeuCoins elsewhere",
+     "pct": 1.5,
+     "label": "1.5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1020,6 +1116,18 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "5% cashback on online spends (up to ₹2,000 a statement)",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "1% cashback offline",
+     "pct": 1.0,
+     "label": "1%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
@@ -1112,6 +1220,13 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "7% of Ola rides back as points",
+     "pct": 7.0,
+     "label": "7%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1147,6 +1262,15 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "20 points per ₹100 on birthday and utility standing instructions",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1179,6 +1303,13 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "waiverSpend": 200000,
+   "rewardRates": [
+    {
+     "text": "5% back on Paytm Travel",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1208,6 +1339,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "3% back on Paytm Travel",
+     "pct": 3.0,
+     "label": "3%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
@@ -1250,6 +1388,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "7.5% cashback on Myntra",
+     "pct": 7.5,
+     "label": "7.5%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
@@ -1349,6 +1494,15 @@
     "Salaried, self-employed or a pensioner with a regular income",
     "A fixed deposit with the bank, which secures the card"
    ],
+   "rewardRates": [
+    {
+     "text": "1 point per ₹100",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1455,6 +1609,15 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "25 points per ₹100 on BPCL fuel and Bharat Gas",
+     "pct": 6.25,
+     "label": "6.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1494,6 +1657,13 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
     "Minimum income: ₹20,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "13X points (4.25% value back) on BPCL fuel",
+     "pct": 4.25,
+     "label": "4.25%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
@@ -1564,6 +1734,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Up to 10% value back on IRCTC rail bookings",
+     "pct": 10.0,
+     "label": "Up to 10%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
@@ -1747,6 +1924,21 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "rewardRates": [
+    {
+     "text": "2.5% cashback on fuel at HPCL pumps",
+     "pct": 2.5,
+     "label": "2.5%"
+    },
+    {
+     "text": "2 points per ₹100 on other retail spends",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1781,6 +1973,15 @@
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
    "lounge": "Lounge access, ₹75k/quarter spend",
+   "rewardRates": [
+    {
+     "text": "3 points per ₹100 (not on fuel)",
+     "pct": 0.75,
+     "label": "0.75%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -1799,16 +2000,17 @@
    ],
    "joiningFee": 500,
    "annualFee": 500,
-   "rewards": "5% cashback on fuel at HPCL",
+   "rewards": "4% cashback on fuel at HPCL pumps and the HP Pay app, up to ₹200 a month, plus a 1% fuel surcharge waiver",
    "rewardBullets": [
-    "5% cashback on fuel at HPCL",
-    "5% back as points on department stores, groceries and utilities",
+    "4% cashback on fuel at HPCL pumps and the HP Pay app, up to ₹200 a month, plus a 1% fuel surcharge waiver",
+    "Extra 1.5% back as HP Pay points on fuel bought through the HP Pay app",
+    "20 points per ₹100 on groceries, department stores and utilities, up to 400 points a month",
     "2 points per ₹100 elsewhere"
    ],
    "features": {
     "bills": 0.7,
     "cashback": 0.8,
-    "fuel": 0.9,
+    "fuel": 0.85,
     "rewards": 0.6
    },
    "baseReward": "2 points per ₹100 elsewhere",
@@ -1820,6 +2022,32 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "rewardRates": [
+    {
+     "text": "4% cashback on fuel at HPCL pumps and the HP Pay app, up to ₹200 a month, plus a 1% fuel surcharge waiver",
+     "pct": 4.0,
+     "label": "4%"
+    },
+    {
+     "text": "Extra 1.5% back as HP Pay points on fuel bought through the HP Pay app",
+     "pct": 1.5,
+     "label": "1.5%"
+    },
+    {
+     "text": "20 points per ₹100 on groceries, department stores and utilities, up to 400 points a month",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹100 elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -2096,6 +2324,13 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "5% cashback on bill payments and recharges through Google Pay",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -2183,6 +2418,15 @@
     ],
     "note": "Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit."
    },
+   "rewardRates": [
+    {
+     "text": "10 EDGE points per ₹200",
+     "pct": 1.0,
+     "label": "1%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.2,
    "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -2219,6 +2463,15 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "4 EDGE points per ₹200",
+     "pct": 0.4,
+     "label": "0.4%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.2,
    "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -2275,6 +2528,21 @@
     ],
     "note": "Yearly transfer limits apply."
    },
+   "rewardRates": [
+    {
+     "text": "12 EDGE points per ₹200 up to ₹1.5 lakh a month",
+     "pct": 1.2,
+     "label": "1.2%",
+     "fromPoints": true
+    },
+    {
+     "text": "35 points per ₹200 above that",
+     "pct": 3.5,
+     "label": "3.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.2,
    "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -2383,6 +2651,23 @@
     ],
     "note": "Yearly transfer limits apply."
    },
+   "rewardRates": [
+    {
+     "text": "5 EDGE Miles per ₹100 on Travel EDGE and direct airline and hotel spends",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 EDGE Miles per ₹100 elsewhere",
+     "pct": 2.0,
+     "label": "2%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 1,
+   "pointValueNote": "on travel booked through Axis Travel EDGE",
+   "baseRewardPct": 2.0,
    "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -2411,6 +2696,15 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
+   "rewardRates": [
+    {
+     "text": "3 points per ₹100 on UPI or card spends",
+     "pct": 0.3,
+     "label": "0.3%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.1,
    "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -2512,6 +2806,13 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
+   "rewardRates": [
+    {
+     "text": "4% back on IndianOil fuel",
+     "pct": 4.0,
+     "label": "4%"
+    }
+   ],
    "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -2587,6 +2888,22 @@
     "Resident Indian, salaried or self-employed"
    ],
    "waiverSpend": 150000,
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on shopping",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "5 points per ₹150 elsewhere",
+     "pct": 0.83,
+     "label": "0.83%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.83,
    "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -3050,6 +3367,13 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
+   "rewardRates": [
+    {
+     "text": "Up to 1% cashback at METRO wholesale stores",
+     "pct": 1.0,
+     "label": "Up to 1%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/kotak-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3270,6 +3594,13 @@
     "Age 18 or older",
     "Salaried or self-employed"
    ],
+   "rewardRates": [
+    {
+     "text": "1% cashback",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://www.idfcfirst.bank.in/credit-card",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -3472,13 +3803,13 @@
    "rewards": "5X points on Swiggy and Zomato",
    "rewardBullets": [
     "5X points on Swiggy and Zomato",
-    "4 points per ₹200 elsewhere"
+    "4 points per ₹150 elsewhere"
    ],
    "features": {
     "dining": 0.8,
     "rewards": 0.8
    },
-   "baseReward": "4 points per ₹200 elsewhere",
+   "baseReward": "4 points per ₹150 elsewhere",
    "perks": [
     "Swiggy One and Times Prime memberships",
     "Buy one, get one movie tickets on BookMyShow at weekends",
@@ -3492,6 +3823,16 @@
    ],
    "forexMarkupPct": 3.5,
    "baseRewardPct": 1.33,
+   "rewardRates": [
+    {
+     "text": "4 points per ₹150 elsewhere",
+     "pct": 1.33,
+     "label": "1.33%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.5,
+   "pointValueNote": "on flights and hotels booked through SmartBuy",
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3529,6 +3870,13 @@
     "Salaried or self-employed with a regular income"
    ],
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "7% back as points at Shoppers Stop",
+     "pct": 7.0,
+     "label": "7%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3567,6 +3915,13 @@
     "Salaried or self-employed with a regular income"
    ],
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "5% cashback on brand packs you choose and SmartBuy",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3602,6 +3957,13 @@
     "Salaried or self-employed with a regular income"
    ],
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "5% cashback on SmartBuy",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3646,6 +4008,18 @@
    "transfer": {
     "direct": "Tata NeuCoins"
    },
+   "rewardRates": [
+    {
+     "text": "5% NeuCoins on Tata Neu and partner brands",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "1.5% NeuCoins elsewhere",
+     "pct": 1.5,
+     "label": "1.5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3689,6 +4063,13 @@
    "transfer": {
     "direct": "Tata NeuCoins"
    },
+   "rewardRates": [
+    {
+     "text": "2% NeuCoins on Tata Neu and partner brands",
+     "pct": 2.0,
+     "label": "2%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3727,6 +4108,13 @@
     "Salaried or self-employed with a regular income"
    ],
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "5% back as fuel points on IndianOil fuel",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3761,6 +4149,13 @@
     "Salaried or self-employed with a regular income"
    ],
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "3% back as points at Shoppers Stop",
+     "pct": 3.0,
+     "label": "3%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3797,6 +4192,13 @@
     "Salaried or self-employed with a regular income"
    ],
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "20 points per ₹200 at listed brands (up to 2.5% value back)",
+     "pct": 2.5,
+     "label": "Up to 2.5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -3896,10 +4298,10 @@
    "annualFee": 2500,
    "waiverSpend": 400000,
    "feeWaiver": "Annual fee waived if you spend ₹400,000 or more in a year",
-   "rewards": "5X points at M&S, Myntra, Nykaa and Reliance Digital",
+   "rewards": "20 points per ₹150 at M&S, Myntra, Nykaa and Reliance Digital (5X)",
    "rewardBullets": [
-    "5X points at M&S, Myntra, Nykaa and Reliance Digital",
-    "5 points per ₹200 elsewhere",
+    "20 points per ₹150 at M&S, Myntra, Nykaa and Reliance Digital (5X)",
+    "4 points per ₹150 elsewhere",
     "Earns points on insurance premiums, capped at 2,000 points a month"
    ],
    "features": {
@@ -3941,6 +4343,22 @@
     ],
     "note": "Transfer rates are lower than on Infinia and Diners Black."
    },
+   "rewardRates": [
+    {
+     "text": "20 points per ₹150 at M&S, Myntra, Nykaa and Reliance Digital (5X)",
+     "pct": 6.67,
+     "label": "6.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "4 points per ₹150 elsewhere",
+     "pct": 1.33,
+     "label": "1.33%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.5,
+   "pointValueNote": "on flights and hotels booked through SmartBuy; ₹0.20 as statement credit",
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4004,6 +4422,16 @@
      "Accor ALL"
     ]
    },
+   "rewardRates": [
+    {
+     "text": "5 points per ₹150 elsewhere",
+     "pct": 3.33,
+     "label": "3.33%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 1,
+   "pointValueNote": "on flights and hotels booked through SmartBuy",
    "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4029,6 +4457,22 @@
     "rewards": 0.6
    },
    "baseReward": "1 point per ₹100 elsewhere",
+   "rewardRates": [
+    {
+     "text": "5 points per ₹100 on groceries (capped)",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 elsewhere",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4054,6 +4498,22 @@
     "rewards": 0.6
    },
    "baseReward": "1 point per ₹100 elsewhere",
+   "rewardRates": [
+    {
+     "text": "20 points per ₹100 on groceries (capped)",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 elsewhere",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4082,6 +4542,15 @@
     "movies": 0.7,
     "rewards": 0.8
    },
+   "rewardRates": [
+    {
+     "text": "10 points per ₹100 on groceries, dining, entertainment and international",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4107,6 +4576,15 @@
    "features": {
     "rewards": 0.8
    },
+   "rewardRates": [
+    {
+     "text": "10 points per ₹100 on selected categories",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4140,6 +4618,22 @@
    "eligibility": [
     "For RBL preferred banking customers"
    ],
+   "rewardRates": [
+    {
+     "text": "5 points per ₹100 in India",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "10 points per ₹100 abroad",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 1.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4168,6 +4662,21 @@
     "premium": 0.8,
     "rewards": 0.6
    },
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "20 points per ₹100 on international and weekend dining",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4197,6 +4706,22 @@
     "rewards": 0.6,
     "travel": 0.7
    },
+   "rewardRates": [
+    {
+     "text": "5 points per ₹100 on travel",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹100 in India",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4250,6 +4775,13 @@
     "fuel": 0.7,
     "travel": 0.7
    },
+   "rewardRates": [
+    {
+     "text": "10% cashback on fuel and Ola/Uber, up to ₹400 a month",
+     "pct": 10.0,
+     "label": "10%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4275,6 +4807,21 @@
    "features": {
     "rewards": 0.6
    },
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "4 points per ₹100 on weekends",
+     "pct": 1.0,
+     "label": "1%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4302,6 +4849,13 @@
     "bills": 0.7,
     "cashback": 0.8
    },
+   "rewardRates": [
+    {
+     "text": "5% cashback on groceries",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4328,6 +4882,13 @@
     "cashback": 0.8,
     "fuel": 0.7
    },
+   "rewardRates": [
+    {
+     "text": "10% cashback on fuel, up to ₹250 a month",
+     "pct": 10.0,
+     "label": "10%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4353,6 +4914,13 @@
     "bills": 0.7,
     "cashback": 0.8
    },
+   "rewardRates": [
+    {
+     "text": "5% cashback on groceries, up to ₹250 a month",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4380,6 +4948,22 @@
     "rewards": 0.6
    },
    "baseReward": "1 point per ₹100 offline",
+   "rewardRates": [
+    {
+     "text": "5 points per ₹100 online",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 offline",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/rbl-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4489,6 +5073,13 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "1% cashback or 8 points per ₹200",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4539,6 +5130,23 @@
     ],
     "note": "Minimum 2,000 points a transfer."
    },
+   "rewardRates": [
+    {
+     "text": "36 points per ₹200 online",
+     "pct": 4.5,
+     "label": "4.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "18 points per ₹200 offline",
+     "pct": 2.25,
+     "label": "2.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 2.25,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4586,6 +5194,23 @@
     ],
     "note": "Minimum 2,000 points a transfer."
    },
+   "rewardRates": [
+    {
+     "text": "24 points per ₹200 online",
+     "pct": 3.0,
+     "label": "3%",
+     "fromPoints": true
+    },
+    {
+     "text": "12 points per ₹200 offline",
+     "pct": 1.5,
+     "label": "1.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 1.5,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4634,6 +5259,23 @@
     ],
     "note": "Minimum 2,000 points a transfer."
    },
+   "rewardRates": [
+    {
+     "text": "12 points per ₹200 online",
+     "pct": 1.5,
+     "label": "1.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "6 points per ₹200 offline",
+     "pct": 0.75,
+     "label": "0.75%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 0.75,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4674,6 +5316,23 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "8 points per ₹200 online",
+     "pct": 1.0,
+     "label": "1%",
+     "fromPoints": true
+    },
+    {
+     "text": "4 points per ₹200 offline",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4711,6 +5370,23 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "8 points per ₹200 online",
+     "pct": 1.0,
+     "label": "1%",
+     "fromPoints": true
+    },
+    {
+     "text": "4 points per ₹200 offline",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4744,6 +5420,16 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "30 points per ₹200 at chemists and pharmacies",
+     "pct": 3.75,
+     "label": "3.75%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4777,6 +5463,16 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "20 points per ₹200 at chemists and pharmacies",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4805,6 +5501,13 @@
    "eligibility": [
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
+   ],
+   "rewardRates": [
+    {
+     "text": "1% cashback on non-EMI spends, up to ₹500 a month",
+     "pct": 1.0,
+     "label": "1%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
@@ -4837,6 +5540,22 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "4 points per ₹200 on UPI above ₹2,000",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹200 online",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4871,6 +5590,16 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "24 points per ₹200 in key categories",
+     "pct": 3.0,
+     "label": "3%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4965,6 +5694,13 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "1% back as Uni Coins on all spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -4993,6 +5729,16 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "2 points per ₹200 on non-UPI spends",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -5032,6 +5778,17 @@
     "By invitation only"
    ],
    "lounge": "Unlimited lounge access",
+   "rewardRates": [
+    {
+     "text": "20 points per ₹200 in India, 40 abroad",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "on flights and hotels; vouchers give less",
+   "baseRewardPct": 2.5,
    "sourceUrl": "https://www.bankbazaar.com/yes-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -5586,6 +6343,18 @@
     "Living in a city where the bank issues cards",
     "A regular monthly income"
    ],
+   "rewardRates": [
+    {
+     "text": "2% cashback online, up to ₹1,000 a month",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "1% cashback offline, up to ₹500 a month",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/standard-chartered-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -5668,6 +6437,22 @@
     "Living in a city where the bank issues cards",
     "A regular monthly income"
    ],
+   "rewardRates": [
+    {
+     "text": "4 points per ₹150 on retail spends",
+     "pct": 0.67,
+     "label": "0.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "Bonus 4 points per ₹150 when monthly spend passes ₹20,000",
+     "pct": 0.67,
+     "label": "0.67%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.67,
    "sourceUrl": "https://www.bankbazaar.com/standard-chartered-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -5710,6 +6495,20 @@
     "Living in a city where the bank issues cards",
     "A regular monthly income"
    ],
+   "rewardRates": [
+    {
+     "text": "5 points per ₹150 (1 point = ₹1)",
+     "pct": 3.33,
+     "label": "3.33%",
+     "fromPoints": true
+    },
+    {
+     "text": "5% cashback at duty-free",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
+   "pointValue": 1,
    "sourceUrl": "https://www.bankbazaar.com/standard-chartered-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -5782,6 +6581,13 @@
     "Age 18 to 65",
     "Living in a city where the bank issues cards",
     "A regular monthly income"
+   ],
+   "rewardRates": [
+    {
+     "text": "5% cashback on fuel, phone and utility bills (capped)",
+     "pct": 5.0,
+     "label": "5%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/standard-chartered-credit-card.html",
    "sourceType": "comparison",
@@ -6247,26 +7053,58 @@
    "annualFee": 499,
    "waiverSpend": 50000,
    "feeWaiver": "Annual fee waived if you spend ₹50,000 or more in a year",
-   "rewards": "10 points on utilities, groceries and department stores",
+   "rewards": "24 points per ₹150 on fuel at HPCL outlets, up to 1,000 points a month",
    "rewardBullets": [
-    "10 points on utilities, groceries and department stores",
-    "2 points elsewhere",
-    "Up to 60 litres of free fuel a year"
+    "24 points per ₹150 on fuel at HPCL outlets, up to 1,000 points a month",
+    "Extra 1.5% back as HP Pay points on fuel bought through the HP Pay app",
+    "1% fuel surcharge waiver on ₹400 to ₹5,000, up to ₹100 a month",
+    "10 points per ₹150 on utilities and department stores",
+    "2 points per ₹150 elsewhere"
    ],
-   "lounge": "4 domestic visits a year",
+   "lounge": "4 lounge visits a year, after ₹20,000 spend in the previous quarter",
    "features": {
     "bills": 0.7,
-    "fuel": 0.7,
+    "fuel": 0.75,
     "rewards": 0.8
    },
+   "baseReward": "2 points per ₹150 elsewhere",
    "perks": [
-    "2,000 bonus points on ₹5,000 spend in 60 days",
+    "500 bonus points on ₹5,000 spend in the first 60 days",
+    "25% off movie tickets on the District app, up to ₹100, twice a month",
     "4 lounge visits a year",
     "Annual fee waived on ₹50,000 yearly spend"
    ],
    "eligibility": [
     "Age 18 to 65"
    ],
+   "rewardRates": [
+    {
+     "text": "24 points per ₹150 on fuel at HPCL outlets, up to 1,000 points a month",
+     "pct": 4.0,
+     "label": "4%",
+     "fromPoints": true
+    },
+    {
+     "text": "Extra 1.5% back as HP Pay points on fuel bought through the HP Pay app",
+     "pct": 1.5,
+     "label": "1.5%"
+    },
+    {
+     "text": "10 points per ₹150 on utilities and department stores",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹150 elsewhere",
+     "pct": 0.33,
+     "label": "0.33%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "pointValueNote": "as cashback",
+   "baseRewardPct": 0.33,
    "sourceUrl": "https://www.bankbazaar.com/bank-of-baroda-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -6300,6 +7138,13 @@
    ],
    "eligibility": [
     "Age 18 to 65"
+   ],
+   "rewardRates": [
+    {
+     "text": "5% back on Snapdeal",
+     "pct": 5.0,
+     "label": "5%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/bank-of-baroda-credit-card.html",
    "sourceType": "comparison",
@@ -6666,6 +7511,13 @@
    "eligibility": [
     "Age 18 to 65"
    ],
+   "rewardRates": [
+    {
+     "text": "5% cashback on online spends",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://bobcard.co.in/view-cards",
    "sourceType": "official",
    "officialUrl": "https://www.bobcard.co.in/credit-card-types/bobcard-cashback",
@@ -6791,6 +7643,13 @@
    "eligibility": [
     "Age 18 to 65"
    ],
+   "rewardRates": [
+    {
+     "text": "20% back as Scapia coins on travel booked in the Scapia app",
+     "pct": 20.0,
+     "label": "20%"
+    }
+   ],
    "sourceUrl": "https://bobcard.co.in/view-cards",
    "sourceType": "official",
    "officialUrl": "https://www.bobcard.co.in/credit-card-types/bobcard-scapia-credit-card",
@@ -6812,6 +7671,13 @@
    "features": {},
    "eligibility": [
     "Age 18 to 65"
+   ],
+   "rewardRates": [
+    {
+     "text": "1% back in Uni coins",
+     "pct": 1.0,
+     "label": "1%"
+    }
    ],
    "sourceUrl": "https://bobcard.co.in/view-cards",
    "sourceType": "official",
@@ -7065,6 +7931,15 @@
    "features": {
     "rewards": 0.6
    },
+   "rewardRates": [
+    {
+     "text": "1 point per ₹150",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.75,
    "sourceUrl": "https://www.bankbazaar.com/indusind-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -7094,6 +7969,14 @@
    "eligibility": [
     "For government employees"
    ],
+   "rewardRates": [
+    {
+     "text": "1% cashback on retail spends up to ₹20,000 a cycle",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
+   "baseRewardPct": 1.0,
    "sourceUrl": "https://www.bankbazaar.com/indusind-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -7117,6 +8000,16 @@
    "features": {
     "rewards": 0.6
    },
+   "rewardRates": [
+    {
+     "text": "1.5 points per ₹150 on retail",
+     "pct": 0.4,
+     "label": "0.4%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.4,
+   "baseRewardPct": 0.4,
    "sourceUrl": "https://www.bankbazaar.com/indusind-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -7194,6 +8087,15 @@
    "features": {
     "rewards": 0.6
    },
+   "rewardRates": [
+    {
+     "text": "2.5 points per ₹100",
+     "pct": 1.88,
+     "label": "1.88%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.75,
    "sourceUrl": "https://www.bankbazaar.com/indusind-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -7472,6 +8374,13 @@
    },
    "eligibility": [
     "A fixed deposit with the bank, which secures the card"
+   ],
+   "rewardRates": [
+    {
+     "text": "5% cashback on utility bills and restaurants, up to ₹50 a month",
+     "pct": 5.0,
+     "label": "5%"
+    }
    ],
    "sourceUrl": "https://www.bankbazaar.com/canara-bank-credit-card.html",
    "sourceType": "comparison",
@@ -8467,6 +9376,13 @@
      "Accor ALL"
     ]
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 3.3% to 33% depending on where you spend",
+     "pct": 3.3,
+     "label": "3.3% to 33%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8530,6 +9446,13 @@
     ],
     "note": "Up to 1.5 lakh points a month across transfers and SmartBuy redemptions."
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 3.3% to 33% depending on where you spend",
+     "pct": 3.3,
+     "label": "3.3% to 33%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8569,6 +9492,18 @@
     "Salaried or self-employed with a regular income"
    ],
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "10% cashback on the Swiggy app (food, Instamart, Dineout)",
+     "pct": 10.0,
+     "label": "10%"
+    },
+    {
+     "text": "5% cashback on online spends",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8603,6 +9538,13 @@
    ],
    "waiverSpend": 200000,
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 10% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 10%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8634,6 +9576,13 @@
    ],
    "waiverSpend": 100000,
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 2% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 2%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8668,6 +9617,13 @@
    "transfer": {
     "direct": "InterMiles"
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 6% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 6%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8697,6 +9653,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1.3% to 13% depending on where you spend",
+     "pct": 1.3,
+     "label": "1.3% to 13%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
@@ -8728,6 +9691,13 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8755,6 +9725,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 3% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 3%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
@@ -8789,6 +9766,13 @@
    ],
    "waiverSpend": 150000,
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8820,6 +9804,13 @@
    ],
    "waiverSpend": 25000,
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 3% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 3%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8848,6 +9839,13 @@
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8875,6 +9873,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.6% to 5% depending on where you spend",
+     "pct": 0.6,
+     "label": "0.6% to 5%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
@@ -8907,6 +9912,13 @@
    ],
    "waiverSpend": 200000,
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 10% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 10%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8938,6 +9950,13 @@
    ],
    "waiverSpend": 150000,
    "forexMarkupPct": 3.5,
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -8967,6 +9986,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
@@ -9001,6 +10027,13 @@
    "transfer": {
     "direct": "IndiGo BluChips"
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9028,6 +10061,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried or self-employed with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.25% to 2% depending on where you spend",
+     "pct": 0.25,
+     "label": "0.25% to 2%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/hdfc-credit-cards/",
    "sourceType": "comparison",
@@ -9060,6 +10100,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 2% to 5% depending on where you spend",
+     "pct": 2.0,
+     "label": "2% to 5%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
@@ -9107,6 +10154,13 @@
     ],
     "note": "Yearly transfer limits apply."
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 2% to 5% depending on where you spend",
+     "pct": 2.0,
+     "label": "2% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9142,6 +10196,13 @@
    "transfer": {
     "direct": "SpiceJet SpiceClub"
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1.5% to 14% depending on where you spend",
+     "pct": 1.5,
+     "label": "1.5% to 14%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9177,6 +10238,13 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 25% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 25%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9210,6 +10278,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 2% to 16% depending on where you spend",
+     "pct": 2.0,
+     "label": "2% to 16%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
@@ -9261,6 +10336,13 @@
     ],
     "note": "Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit."
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9293,6 +10375,13 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.5% to 1% depending on where you spend",
+     "pct": 0.5,
+     "label": "0.5% to 1%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9323,6 +10412,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 3% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 3%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
@@ -9358,6 +10454,13 @@
    "transfer": {
     "direct": "Lufthansa Miles & More"
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 4% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 4%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9389,6 +10492,13 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9418,6 +10528,13 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9446,6 +10563,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
@@ -9478,6 +10602,13 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.5% to 4% depending on where you spend",
+     "pct": 0.5,
+     "label": "0.5% to 4%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9509,6 +10640,13 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.2% to 4% depending on where you spend",
+     "pct": 0.2,
+     "label": "0.2% to 4%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9538,6 +10676,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.5% to 2% depending on where you spend",
+     "pct": 0.5,
+     "label": "0.5% to 2%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
@@ -9584,6 +10729,13 @@
     ],
     "note": "Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit."
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.32% to 3.3% depending on where you spend",
+     "pct": 0.32,
+     "label": "0.32% to 3.3%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9615,6 +10767,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1.5% to 3% depending on where you spend",
+     "pct": 1.5,
+     "label": "1.5% to 3%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/axis-credit-cards/",
    "sourceType": "comparison",
@@ -9765,6 +10924,13 @@
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
    "lounge": "Unlimited domestic lounges, Priority Pass",
+   "rewardRates": [
+    {
+     "text": "Value back of about 1.5% to 4% depending on where you spend",
+     "pct": 1.5,
+     "label": "1.5% to 4%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9795,6 +10961,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 2% to 10% depending on where you spend",
+     "pct": 2.0,
+     "label": "2% to 10%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
    "sourceType": "comparison",
@@ -9827,6 +11000,13 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.5% to 3% depending on where you spend",
+     "pct": 0.5,
+     "label": "0.5% to 3%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9857,6 +11037,13 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.5% to 2% depending on where you spend",
+     "pct": 0.5,
+     "label": "0.5% to 2%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -9884,6 +11071,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.2% to 1% depending on where you spend",
+     "pct": 0.2,
+     "label": "0.2% to 1%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/icici-credit-cards/",
    "sourceType": "comparison",
@@ -10093,6 +11287,13 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "waiverSpend": 300000,
+   "rewardRates": [
+    {
+     "text": "Value back of about 1.5% to 7.5% depending on where you spend",
+     "pct": 1.5,
+     "label": "1.5% to 7.5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -10127,6 +11328,13 @@
    "transfer": {
     "direct": "IndiGo BluChips"
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -10190,6 +11398,13 @@
    "transfer": {
     "direct": "Etihad Guest"
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 6% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 6%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -10222,6 +11437,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 10% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 10%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
@@ -10270,6 +11492,13 @@
     ],
     "note": "Most airline partners at 1:1, hotels at 2:1."
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.75% to 3% depending on where you spend",
+     "pct": 0.75,
+     "label": "0.75% to 3%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -10348,6 +11577,13 @@
    "transfer": {
     "direct": "Air India Maharaja Club"
    },
+   "rewardRates": [
+    {
+     "text": "Value back of about 1.5% to 4% depending on where you spend",
+     "pct": 1.5,
+     "label": "1.5% to 4%"
+    }
+   ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
    "sourceName": "CardTrail",
@@ -10375,6 +11611,13 @@
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 1% to 5% depending on where you spend",
+     "pct": 1.0,
+     "label": "1% to 5%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
@@ -10406,6 +11649,13 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
     "Minimum income: ₹20,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Value back of about 0.25% to 5% depending on where you spend",
+     "pct": 0.25,
+     "label": "0.25% to 5%"
+    }
    ],
    "sourceUrl": "https://cardtrail.in/banks/sbi-credit-cards/",
    "sourceType": "comparison",
@@ -10493,6 +11743,13 @@
    },
    "baseReward": "10% back as Scapia Coins on eligible spends",
    "baseRewardPct": 10.0,
+   "rewardRates": [
+    {
+     "text": "10% back as Scapia Coins on eligible spends",
+     "pct": 10.0,
+     "label": "10%"
+    }
+   ],
    "sourceUrl": "https://bankbazaar.com/credit-card/federal-bank-scapia-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -10630,6 +11887,15 @@
     "rewards": 0.6,
     "upi": 0.8
    },
+   "rewardRates": [
+    {
+     "text": "1 point per ₹150 (a point is worth ₹0.25)",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/iob-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -10795,6 +12061,22 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, department stores, dining and movies",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.17,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -10859,6 +12141,22 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, department stores, dining and movies",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.17,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -10989,6 +12287,21 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "20 points per ₹100 on utility standing instructions",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "10 points per ₹100 on dining, department stores and groceries",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11022,6 +12335,22 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, department stores, dining and movies",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.17,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11090,6 +12419,21 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "20 points per ₹100 on utility standing instructions",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "10 points per ₹100 on dining, department stores and groceries",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11123,6 +12467,22 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, department stores, dining and movies",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.17,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11157,6 +12517,21 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "20 points per ₹100 on utility standing instructions",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "10 points per ₹100 on dining, department stores and groceries",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11195,6 +12570,22 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, department stores, dining and movies",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.17,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11235,6 +12626,21 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "20 points per ₹100 on utility standing instructions",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "10 points per ₹100 on dining, department stores and groceries",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11273,6 +12679,22 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on groceries, department stores, dining and movies",
+     "pct": 1.67,
+     "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.17,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -11413,6 +12835,26 @@
     "By invitation, for IDFC FIRST wealth and private banking clients"
    ],
    "baseRewardPct": 1.67,
+   "rewardRates": [
+    {
+     "text": "10 points per ₹150 on domestic spends, about 1.67% back",
+     "pct": 1.67,
+     "label": "1.67%"
+    },
+    {
+     "text": "5 points per ₹150 on spends abroad",
+     "pct": 0.83,
+     "label": "0.83%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 on rent, education, utilities, insurance and government payments",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
    "sourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/first-private/FIRST-Private-Credit-Card-Consolidated-TnC-17072026.pdf",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -11469,6 +12911,15 @@
     ],
     "note": "Points move at 5 to 4, the best rate on any Axis card."
    },
+   "rewardRates": [
+    {
+     "text": "7.5 EDGE Reward Points per ₹100 spent",
+     "pct": 1.5,
+     "label": "1.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.2,
    "sourceUrl": "https://cardadvisor.in/cards/axis-burgundy-private",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11504,6 +12955,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "10% back on Samsung products, up to ₹5,000 a month and ₹20,000 a year",
+     "pct": 10.0,
+     "label": "10%"
+    }
    ],
    "sourceUrl": "https://cardadvisor.in/cards/axis-samsung-infinite",
    "sourceType": "comparison",
@@ -11545,6 +13003,13 @@
    "transfer": {
     "direct": "Lufthansa Miles & More"
    },
+   "rewardRates": [
+    {
+     "text": "6 Miles & More award miles per ₹200 on all spends, about 3% back",
+     "pct": 3.0,
+     "label": "3%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/axis-miles-more-select",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11581,6 +13046,23 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "Online cashback that climbs to 7% as monthly spend grows, up to ₹4,000 a month",
+     "pct": 7.0,
+     "label": "Up to 7%"
+    },
+    {
+     "text": "0.75% back on offline spends",
+     "pct": 0.75,
+     "label": "0.75%"
+    },
+    {
+     "text": "0.5% back on utility bills",
+     "pct": 0.5,
+     "label": "0.5%"
+    }
    ],
    "sourceUrl": "https://cardadvisor.in/cards/axis-cashback",
    "sourceType": "comparison",
@@ -11643,6 +13125,13 @@
     "Most cards need about ₹15,000 a month"
    ],
    "baseRewardPct": 0.4,
+   "rewardRates": [
+    {
+     "text": "About 0.4% back as stars worth ₹1 each, up to 1,500 stars a cycle",
+     "pct": 0.4,
+     "label": "0.4%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/axis-google-pay-flex",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11678,6 +13167,23 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "5% cashback on recharges and bill payments in the Freecharge app",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "2% cashback on taxis, buses and car rentals",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "1% cashback on other spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/axis-freecharge-plus",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11709,6 +13215,13 @@
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
+   ],
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100 on LIC premiums, about 2% back",
+     "pct": 2.0,
+     "label": "2%"
+    }
    ],
    "sourceUrl": "https://cardadvisor.in/cards/axis-lic",
    "sourceType": "comparison",
@@ -11745,6 +13258,23 @@
     "Age 18 or older",
     "Salaried or self-employed"
    ],
+   "rewardRates": [
+    {
+     "text": "5% back on HPCL fuel",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "5% back on utility bills",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "5% back on groceries",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/idfc-hpcl-power",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11776,6 +13306,13 @@
     "Age 18 or older",
     "Salaried or self-employed",
     "A fixed deposit with the bank, which secures the card"
+   ],
+   "rewardRates": [
+    {
+     "text": "About 0.67% back on all spends",
+     "pct": 0.67,
+     "label": "0.67%"
+    }
    ],
    "sourceUrl": "https://cardadvisor.in/cards/idfc-wow-black",
    "sourceType": "comparison",
@@ -11819,6 +13356,18 @@
     "By invitation, for IndusInd Pioneer Private clients"
    ],
    "baseRewardPct": 3,
+   "rewardRates": [
+    {
+     "text": "3 points per ₹100 on all spends, about 3% back, with points worth ₹1 each",
+     "pct": 3.0,
+     "label": "3%"
+    },
+    {
+     "text": "About 0.7% back on utilities, insurance, education, government payments and rent",
+     "pct": 0.7,
+     "label": "0.7%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-pioneer-private",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11860,6 +13409,18 @@
    "eligibility": [
     "By invitation, for IndusInd Pioneer banking clients"
    ],
+   "rewardRates": [
+    {
+     "text": "Up to 2.5% back on spends abroad",
+     "pct": 2.5,
+     "label": "Up to 2.5%"
+    },
+    {
+     "text": "About 0.7% back on utilities, insurance, education and government payments",
+     "pct": 0.7,
+     "label": "0.7%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-pioneer-heritage",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11894,6 +13455,18 @@
    },
    "baseReward": "0.5% back on all spends",
    "baseRewardPct": 0.5,
+   "rewardRates": [
+    {
+     "text": "0.5% back on all spends",
+     "pct": 0.5,
+     "label": "0.5%"
+    },
+    {
+     "text": "0.35% back on utilities, insurance, education and government payments",
+     "pct": 0.35,
+     "label": "0.35%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-solitaire",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11931,6 +13504,18 @@
    "eligibility": [
     "By invitation"
    ],
+   "rewardRates": [
+    {
+     "text": "Up to 1.88% back on spends abroad",
+     "pct": 1.88,
+     "label": "Up to 1.88%"
+    },
+    {
+     "text": "About 0.53% back on utilities, insurance, education and government payments",
+     "pct": 0.53,
+     "label": "0.53%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-crest",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11962,6 +13547,18 @@
     "premium": 0.9,
     "travel": 0.7
    },
+   "rewardRates": [
+    {
+     "text": "Up to 2.25% back on spends abroad",
+     "pct": 2.25,
+     "label": "Up to 2.25%"
+    },
+    {
+     "text": "About 0.53% back on utilities, insurance, education and government payments",
+     "pct": 0.53,
+     "label": "0.53%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-celesta",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -11997,6 +13594,18 @@
    "eligibility": [
     "By invitation"
    ],
+   "rewardRates": [
+    {
+     "text": "1.5% back on all spends",
+     "pct": 1.5,
+     "label": "1.5%"
+    },
+    {
+     "text": "About 0.7% back on utilities, insurance, education and government payments",
+     "pct": 0.7,
+     "label": "0.7%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-indulge",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12025,6 +13634,18 @@
     "fuel": 0.8,
     "upi": 0.6
    },
+   "rewardRates": [
+    {
+     "text": "3% back on fuel at Jio-bp",
+     "pct": 3.0,
+     "label": "3%"
+    },
+    {
+     "text": "1.25% back on dining and groceries",
+     "pct": 1.25,
+     "label": "1.25%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-jio-bp",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12061,6 +13682,13 @@
    "eligibility": [
     "By invitation"
    ],
+   "rewardRates": [
+    {
+     "text": "2% back on all spends, with points worth ₹1 each",
+     "pct": 2.0,
+     "label": "2%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-lumiere",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12096,6 +13724,18 @@
    "eligibility": [
     "By invitation"
    ],
+   "rewardRates": [
+    {
+     "text": "2% back on all spends",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "6% back on flights and hotels booked on the Nova portal",
+     "pct": 6.0,
+     "label": "6%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-nova",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12126,6 +13766,18 @@
    },
    "baseReward": "1% back on other spends",
    "baseRewardPct": 1.0,
+   "rewardRates": [
+    {
+     "text": "About 7.5% back on fuel at IndianOil, up to 2,000 points a month",
+     "pct": 7.5,
+     "label": "7.5%"
+    },
+    {
+     "text": "1% back on other spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-indianoil-xtra",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12154,6 +13806,18 @@
    },
    "baseReward": "0.5% back on other spends",
    "baseRewardPct": 0.5,
+   "rewardRates": [
+    {
+     "text": "5% back on fuel at IndianOil",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "0.5% back on other spends",
+     "pct": 0.5,
+     "label": "0.5%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-indianoil",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12185,6 +13849,18 @@
     "travel": 0.7
    },
    "baseRewardPct": 1,
+   "rewardRates": [
+    {
+     "text": "2% cashback with no cap on flights, hotels, shopping and vouchers on the RBL rewards portal",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "1% cashback on everyday spends, up to ₹500 a month",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-apex",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12213,6 +13889,23 @@
     "travel": 0.7,
     "upi": 0.8
    },
+   "rewardRates": [
+    {
+     "text": "2.5% back on IRCTC train tickets",
+     "pct": 2.5,
+     "label": "2.5%"
+    },
+    {
+     "text": "1.5% back on FASTag recharges",
+     "pct": 1.5,
+     "label": "1.5%"
+    },
+    {
+     "text": "1% back on flights and hotels booked on IRCTC",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-irctc",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12242,6 +13935,13 @@
     "online": 0.8,
     "rewards": 0.6
    },
+   "rewardRates": [
+    {
+     "text": "3% back on online shopping, up to 800 points a month",
+     "pct": 3.0,
+     "label": "3%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-binge",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12269,6 +13969,13 @@
    },
    "baseReward": "1% cashback on all spends",
    "baseRewardPct": 1.0,
+   "rewardRates": [
+    {
+     "text": "1% cashback on all spends, up to ₹500 a month",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-paisabazaar-duet",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12298,6 +14005,13 @@
     "dining": 0.8,
     "travel": 0.7
    },
+   "rewardRates": [
+    {
+     "text": "2.5% cashback on travel and dining, up to ₹500 a month",
+     "pct": 2.5,
+     "label": "2.5%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-paisabazaar-duet-plus",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12343,6 +14057,13 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "baseRewardPct": 3,
+   "rewardRates": [
+    {
+     "text": "3 miles per ₹100 on other spends, about 3% back",
+     "pct": 3.0,
+     "label": "3%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/sbi-krisflyer-apex",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12389,6 +14110,18 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "baseRewardPct": 1,
+   "rewardRates": [
+    {
+     "text": "About 2.5% back in miles on spends abroad",
+     "pct": 2.5,
+     "label": "2.5%"
+    },
+    {
+     "text": "2 miles per ₹200 on other spends, about 1% back",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/sbi-krisflyer",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12428,6 +14161,18 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "baseRewardPct": 1,
+   "rewardRates": [
+    {
+     "text": "1 point per ₹100 on all spends, about 1% back",
+     "pct": 1.0,
+     "label": "1%"
+    },
+    {
+     "text": "3 times the points, about 3% back, at department stores, groceries, dining and on spends abroad",
+     "pct": 3.0,
+     "label": "3%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/sbi-tata-select",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12463,6 +14208,23 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "baseRewardPct": 1,
+   "rewardRates": [
+    {
+     "text": "1 point per ₹100 on all spends, about 1% back",
+     "pct": 1.0,
+     "label": "1%"
+    },
+    {
+     "text": "3 times the points, about 3% back, at department stores and groceries",
+     "pct": 3.0,
+     "label": "3%"
+    },
+    {
+     "text": "Up to 5% value back at select Tata outlets",
+     "pct": 5.0,
+     "label": "Up to 5%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/sbi-tata",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12516,6 +14278,23 @@
    "transfer": {
     "direct": "Tata NeuCoins"
    },
+   "rewardRates": [
+    {
+     "text": "2% back as NeuCoins on Tata Neu and Tata brands, with no cap",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "1% back on other spends, including UPI, up to 500 NeuCoins a cycle",
+     "pct": 1.0,
+     "label": "1%"
+    },
+    {
+     "text": "1% back on groceries, utilities and insurance, within monthly caps",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/sbi-tata-neu-plus",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12554,6 +14333,18 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "5% cashback on Uber, ixigo, Urban Company and Apollo 24|7, up to ₹1,000 a month",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "1% cashback on other spends, up to ₹500 a month",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://www.insideflyer.com/posts/sbi-card-and-eternal-introduce-ecosystem-linked-credit-card/",
    "sourceType": "comparison",
    "sourceName": "InsideFlyer",
@@ -12591,6 +14382,18 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income",
     "By invitation, for YES Private wealth clients"
+   ],
+   "rewardRates": [
+    {
+     "text": "About 2.5% back on all spends in India",
+     "pct": 2.5,
+     "label": "2.5%"
+    },
+    {
+     "text": "About 5% back on spends abroad",
+     "pct": 5.0,
+     "label": "5%"
+    }
    ],
    "sourceUrl": "https://cardadvisor.in/cards/yes-private",
    "sourceType": "comparison",
@@ -12644,6 +14447,20 @@
     ],
     "note": "Points move 1:1."
    },
+   "rewardRates": [
+    {
+     "text": "3 points per ₹100 on all spends, about 1.5% back",
+     "pct": 1.5,
+     "label": "1.5%"
+    },
+    {
+     "text": "9 points per ₹100 on spends abroad",
+     "pct": 4.5,
+     "label": "4.5%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.5,
    "sourceUrl": "https://cardmaven.in/equitas-powermiles-credit-card-review/",
    "sourceType": "comparison",
    "sourceName": "CardMaven",
@@ -12737,6 +14554,13 @@
     "Age 21 to 60",
     "Salaried or self-employed with a stable income"
    ],
+   "rewardRates": [
+    {
+     "text": "1% back on all spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/kiwi",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12768,6 +14592,13 @@
     "Salaried or self-employed with a stable income"
    ],
    "baseRewardPct": 0.75,
+   "rewardRates": [
+    {
+     "text": "3 Zagg Coins per ₹100 on UPI spends in the app, about 0.75% back",
+     "pct": 0.75,
+     "label": "0.75%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/zagg",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12794,6 +14625,13 @@
     "upi": 0.9
    },
    "status": "Not open to direct applications; the bank offers it by invitation",
+   "rewardRates": [
+    {
+     "text": "5% back on online shopping",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/indusind-cred",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12824,6 +14662,18 @@
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
+   "rewardRates": [
+    {
+     "text": "1% back on all spends",
+     "pct": 1.0,
+     "label": "1%"
+    },
+    {
+     "text": "3% back on QR code payments in the super.money app",
+     "pct": 3.0,
+     "label": "3%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/axis-supermoney",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12848,6 +14698,13 @@
    },
    "baseReward": "Up to 2.5% back on spends through the CheQ app",
    "baseRewardPct": 2.5,
+   "rewardRates": [
+    {
+     "text": "Up to 2.5% back on spends through the CheQ app",
+     "pct": 2.5,
+     "label": "Up to 2.5%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/cheq-au",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12877,6 +14734,13 @@
    },
    "baseReward": "0.2% back on all spends",
    "baseRewardPct": 0.2,
+   "rewardRates": [
+    {
+     "text": "0.2% back on all spends",
+     "pct": 0.2,
+     "label": "0.2%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/rbl-salaryse-up",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12905,6 +14769,13 @@
    },
    "baseReward": "1% back on all spends",
    "baseRewardPct": 1.0,
+   "rewardRates": [
+    {
+     "text": "1% back on all spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/jupiter-edge",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12931,6 +14802,13 @@
    },
    "baseReward": "1% back on all spends",
    "baseRewardPct": 1.0,
+   "rewardRates": [
+    {
+     "text": "1% back on all spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/slice",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12954,6 +14832,13 @@
    "lounge": "8 domestic and 2 international lounge visits a year",
    "forexMarkupPct": 3.5,
    "features": {},
+   "rewardRates": [
+    {
+     "text": "2% back on purchases converted to EMI",
+     "pct": 2.0,
+     "label": "2%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/bharatpe",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -12980,6 +14865,13 @@
     "cashback": 0.7,
     "upi": 0.9
    },
+   "rewardRates": [
+    {
+     "text": "Up to 20% back on two categories you pick each month, within caps",
+     "pct": 20.0,
+     "label": "Up to 20%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/roarbank",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -13005,6 +14897,13 @@
    },
    "baseReward": "1% back on all spends",
    "baseRewardPct": 1.0,
+   "rewardRates": [
+    {
+     "text": "1% back on all spends",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/utkarsh-supercard",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -13028,6 +14927,13 @@
    "features": {
     "upi": 0.9
    },
+   "rewardRates": [
+    {
+     "text": "2% back on UPI spends in the ZET app with ZET Plus",
+     "pct": 2.0,
+     "label": "2%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/sbm-zet",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -13057,6 +14963,18 @@
    },
    "baseReward": "0.2% back on all spends",
    "baseRewardPct": 0.2,
+   "rewardRates": [
+    {
+     "text": "0.2% back on all spends",
+     "pct": 0.2,
+     "label": "0.2%"
+    },
+    {
+     "text": "1% back on online UPI spends in the SalarySe app",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ],
    "sourceUrl": "https://cardadvisor.in/cards/cub-salaryse",
    "sourceType": "comparison",
    "sourceName": "CardAdvisor",
@@ -13099,6 +15017,20 @@
     "By invitation, for DBS Treasures and Elite clients. The annual fee is ₹10,000 for Elite, ₹20,000 for Treasures and ₹50,000 for others"
    ],
    "baseRewardPct": 2,
+   "rewardRates": [
+    {
+     "text": "4 Vantage Points per ₹200 on all spends in India, about 2% back, with points worth ₹1 each",
+     "pct": 2.0,
+     "label": "2%"
+    },
+    {
+     "text": "8 points per ₹200 on spends abroad",
+     "pct": 4.0,
+     "label": "4%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 1,
    "sourceUrl": "https://www.paisabazaar.com/dbs-bank/dbs-vantage-credit-card/",
    "sourceType": "comparison",
    "sourceName": "Paisabazaar",
@@ -13358,6 +15290,13 @@
    "eligibility": [
     "A fixed deposit with the bank, which secures the card"
    ],
+   "rewardRates": [
+    {
+     "text": "0.5% cashback on all spends, up to ₹3,000 a cycle",
+     "pct": 0.5,
+     "label": "0.5%"
+    }
+   ],
    "sourceUrl": "https://suryoday.bank.in/press-release/ssfb-launches-secured-credit-card-backed-by-fixed-deposits/",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -13388,6 +15327,13 @@
    "eligibility": [
     "A fixed deposit with the bank, which secures the card"
    ],
+   "rewardRates": [
+    {
+     "text": "0.5% cashback on all spends, up to ₹3,000 a cycle",
+     "pct": 0.5,
+     "label": "0.5%"
+    }
+   ],
    "sourceUrl": "https://suryoday.bank.in/press-release/ssfb-launches-secured-credit-card-backed-by-fixed-deposits/",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -13413,6 +15359,13 @@
     "bills": 0.7,
     "cashback": 0.8
    },
+   "rewardRates": [
+    {
+     "text": "5% cashback at supermarkets and department stores, up to ₹50 a month",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/dhanalakshmi-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
@@ -13447,6 +15400,13 @@
    },
    "baseReward": "2 points per ₹100 on all spends",
    "baseRewardPct": 0.1,
+   "rewardRates": [
+    {
+     "text": "5% cashback on groceries, up to ₹50 a cycle",
+     "pct": 5.0,
+     "label": "5%"
+    }
+   ],
    "sourceUrl": "https://www.bankbazaar.com/dhanalakshmi-bank-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
