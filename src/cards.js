@@ -198,13 +198,20 @@ ${transferHtml}
 
   // ---------- card finder ----------
   const picon = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg>`;
-  const finderWidget = ({ heading = 'h2' } = {}) => cards.length ? `<div class="finder" data-finder data-src="${href(CARDS_DATA)}" data-compare="${href(CARD_COMPARE)}">
-<div class="fd-head"><span class="fd-k">Card finder</span><${heading} class="fd-h">What matters most to you?</${heading}><p class="fd-sub">Tap up to <b>5 priorities</b>, most important first. We find the 5 of all ${cards.length} cards that match best and show them highest rated first.</p></div>
-${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.label)}</p><div class="fd-chips" role="group" aria-label="${esc(g.label)}">${PRIORITIES.filter((p) => p.group === g.key).map((p) => `<button type="button" class="fd-chip" data-p="${p.key}" aria-pressed="false"${p.note ? ` data-note="${esc(p.note)}"` : ''}><span class="fd-n" aria-hidden="true"></span>${picon(p)}<span class="fd-l">${esc(p.label)}</span></button>`).join('')}</div></div>`).join('')}
-<div class="fd-bar"><p class="fd-order" aria-live="polite">Pick your first priority.</p><button type="button" class="fd-reset" data-reset hidden>Start again</button></div>
+  // Two columns on wide screens: priorities on the left, the five matches on the right, so the whole
+  // finder fits one laptop screen. `head` replaces the default heading (the home page puts its h1 there).
+  const finderWidget = ({ heading = 'h2', head = null, cls = '' } = {}) => cards.length ? `<div class="finder${cls ? ` ${cls}` : ''}" data-finder data-src="${href(CARDS_DATA)}" data-compare="${href(CARD_COMPARE)}">
+<div class="fd-pick">
+${head ?? `<div class="fd-head"><span class="fd-k">Card finder</span><${heading} class="fd-h">What matters most to you?</${heading}><p class="fd-sub">Tap up to <b>5 priorities</b>, most important first. We find the 5 of all ${cards.length} cards that match best and show them highest rated first.</p></div>`}
+${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.label)}</p><div class="fd-chips" role="group" aria-label="${esc(g.label)}">${PRIORITIES.filter((p) => p.group === g.key).map((p) => `<button type="button" class="fd-chip" data-p="${p.key}" data-s="${esc(p.short ?? p.label)}" aria-pressed="false"${p.note ? ` data-note="${esc(p.note)}"` : ''}><span class="fd-n" aria-hidden="true"></span>${picon(p)}<span class="fd-l">${esc(p.label)}</span></button>`).join('')}</div></div>`).join('')}
+<div class="fd-bar"><p class="fd-order" aria-live="polite">Pick your first priority.</p><button type="button" class="fd-reset" data-reset hidden>Start again</button><button type="button" class="fd-jump" data-jump hidden>See matches ↓</button></div>
 <p class="fd-note" hidden></p>
+</div>
+<div class="fd-out">
+<div class="fd-ohr"><p class="fd-oh">Highest rated cards</p><a class="fd-cta" href="${href(CARD_COMPARE)}" data-cmp hidden>Compare top 3 →</a></div>
 <ol class="fd-results" aria-live="polite"></ol>
 <noscript><p class="small">The finder needs JavaScript. Every card is listed on the <a href="${href(CARD_HUB)}">credit cards page</a> and by <a href="${href(CARD_BANKS)}">bank</a>.</p></noscript>
+</div>
 </div>` : '';
 
   // Static "best for" lists (crawlable, and the no-script version of the finder).
@@ -249,7 +256,7 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
     const blocks = PRIORITIES.map((p) => [p, byRating(bestFor(cards, p.key, 3))]);
     const lounge = byRating(loungeBest());
     if (lounge.length) blocks.splice(blocks.findIndex(([p]) => p.key === 'travel') + 1, 0, [LOUNGE, lounge]);
-    return blocks.filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>${bfHead(p)}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? ` · ${fee(c.annualFee)} a year` : ' · no annual fee'}${c.forexMarkupPct != null && p.key === 'forex' ? ` · ${c.forexMarkupPct}% forex markup` : ''}${(p.key === 'travel' || p.key === 'lounge') && c.lounge ? ` · ${esc(c.lounge)}` : ''}</span></li>`).join('')}</ol></section>`).join('\n');
+    return blocks.filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>${bfHead(p)}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${[c.annualFee == null ? '' : c.annualFee ? `${fee(c.annualFee)} a year` : 'No annual fee', c.forexMarkupPct != null && p.key === 'forex' ? `${c.forexMarkupPct}% forex markup` : '', (p.key === 'travel' || p.key === 'lounge') && c.lounge ? esc(c.lounge) : ''].filter(Boolean).join(' · ')}</span></li>`).join('')}</ol></section>`).join('\n');
   };
   const goodFor = (c) => PRIORITIES.filter((p) => strength(c, p.key) >= 0.6);
   // Bank tiles (all banks page and home page).
@@ -865,7 +872,7 @@ ${trust(list)}`,
 <p class="lead">${esc(info.blurb)}</p>
 ${p?.note ? `<p class="note-line">${esc(p.note)}</p>` : ''}
 <h2>Top picks</h2>
-<ol class="toplist">${list.slice(0, 3).map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? ` · ${fee(c.annualFee)} a year` : ' · no annual fee'}</span></li>`).join('')}</ol>
+<ol class="toplist">${list.slice(0, 3).map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? `${fee(c.annualFee)} a year` : 'No annual fee'}</span></li>`).join('')}</ol>
 <h2>All ${list.length} card${list.length > 1 ? 's' : ''}</h2>
 ${list.length > 12 ? cardBrowser(list) : cardList(list)}
 <p class="note-line">Want a ranking for more than one need? The <a href="${href(CARD_FINDER)}">card finder</a> ranks every card by your own top priorities.</p>

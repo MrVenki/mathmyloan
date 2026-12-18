@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { emi, summary, schedule, yearly, loanForEmi, maxEmiFor, balanceTransfer, flatEmi, flatToReducing, ltvFor, maxLoanForValue, stampDuty, calendarYearly, monthLabel, inr, lakhLabel } from './math.js';
 import { ROOT, readJson, loadData, loadCards } from './data.js';
-import { cardSite, CARD_HUB, CARD_TOOLS, CARD_FINDER, CARD_COMPARE } from './cards.js';
+import { cardSite, CARD_HUB, CARD_TOOLS, CARD_FINDER, CARD_COMPARE, CARD_BANKS } from './cards.js';
 import { feeSite, FEES_HUB } from './cardfees.js';
 
 const OUT = path.join(ROOT, 'dist');
@@ -820,21 +820,23 @@ function homePage() {
       { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.siteName, url: `${cfg.siteUrl}/`, potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${cfg.siteUrl}/search/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } },
       faqLd(qa),
     ],
-    body: `<section class="hero"><div class="hero-grid">
-<div class="copy">
-<span class="eyebrow">Credit cards · India · ${esc(monthOf(today))}</span>
-<h1>Find the credit card that <em>fits how you spend</em></h1>
-<p class="lead">Tell us your top five priorities. We match them against ${nCards || 'every'} cards from ${cardsSite.issuers.length || 'every'} banks, each with its fees, rewards, pros, cons and our rating.</p>
-<form class="bigsearch hero-search" role="search" action="${href('/search/')}" data-search><label class="sr" for="hero-q">Search cards and calculators</label><input id="hero-q" type="search" name="q" placeholder="Search: lifetime free, lounge, fuel, HDFC…" autocomplete="off"><button class="btn-lg primary" type="submit">Search</button><div class="hs-list" role="listbox" hidden></div></form>
-<div class="hstats">
-${nCards ? `<div><b>${nCards} cards</b><span>From ${cardsSite.issuers.length} banks, with reviews</span></div>` : ''}
-<div><b>${CARD_TOOLS.length} calculators</b><span>Card interest, minimum due, EMI, rewards</span></div>
-${nCards ? `<div><b>Rated out of 5</b><span>Every card scored the same way</span></div>` : ''}
-</div>
-<p class="hero-links"><a href="${href(CARD_COMPARE)}">Compare cards side by side</a><a href="${href('/credit-cards/lifetime-free/')}">Lifetime free cards</a><a href="${href('/credit-cards/for-students/')}">Cards for students</a><a href="${href(CARD_TOOLS[0].url)}">Interest calculator</a></p>
-</div>
-<div class="hero-finder">${cardsSite.finderWidget() || `<div class="card"><p class="hc-k">What if I only pay the minimum due?</p>${cardsSite.minWidget()}</div>`}</div>
-</div></section>
+    // The finder is the hero: priorities on the left, matches on the right, all on one laptop screen.
+    body: `<section class="hero hero-fd">
+${nCards ? `<div class="hero-head"><h1>Find the credit card that <em>fits how you spend</em></h1>
+<p class="lead">Tap up to <b>5 priorities</b>, most important first. We rank all ${nCards} cards from ${cardsSite.issuers.length} banks and show your 5 best matches.</p></div>` : ''}
+${cardsSite.finderWidget({ cls: 'fd-hero', head: '' }) || `<div class="hero-grid"><div class="copy"><h1>Find the credit card that <em>fits how you spend</em></h1></div><div class="card"><p class="hc-k">What if I only pay the minimum due?</p>${cardsSite.minWidget()}</div></div>`}
+</section>
+<nav class="quick" aria-label="Popular">
+<form class="qsearch" role="search" action="${href('/search/')}" data-search><label class="sr" for="hero-q">Search cards and calculators</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hero-q" type="search" name="q" placeholder="Search a card, bank or benefit" autocomplete="off"><div class="hs-list" role="listbox" hidden></div></form>
+<a href="${href(CARD_COMPARE)}">Compare cards</a><a href="${href('/credit-cards/lifetime-free/')}">Lifetime free</a><a href="${href('/credit-cards/lounge-access/')}">Lounge access</a><a href="${href('/credit-cards/for-students/')}">For students</a><a href="${href(CARD_TOOLS[0].url)}">Interest calculator</a>
+</nav>
+
+<section class="trust">
+${nCards ? `<div><b>${nCards} cards</b><span>from ${cardsSite.issuers.length} banks, each with a full review</span></div>` : ''}
+<div><b>Out of 5</b><span>every card rated the same way</span></div>
+<div><b>No paid rankings</b><span>no bank pays for its position</span></div>
+<div><b>${CARD_TOOLS.length} calculators</b><span>interest, minimum due, EMI, rewards</span></div>
+</section>
 
 ${nCards ? `<section class="block">
 <h2>Best cards for what you care about</h2>
@@ -843,8 +845,8 @@ ${nCards ? `<section class="block">
 <section class="block">
 <h2>Browse credit cards by bank</h2>
 <p class="sub">Every card of every bank we list, with fees, rewards, pros and cons.</p>
-${cardsSite.bankGrid()}
-<p class="ctas"><a class="btn-lg primary" href="${href(CARD_HUB)}#all-cards">See all ${nCards} cards</a><a class="btn-lg ghost" href="${href(CARD_COMPARE)}">Compare up to 3 cards</a></p>
+${cardsSite.bankGrid(cardsSite.issuers.slice(0, 15))}
+<p class="ctas"><a class="btn-lg primary" href="${href(CARD_HUB)}#all-cards">See all ${nCards} cards</a><a class="btn-lg ghost" href="${href(CARD_BANKS)}">All ${cardsSite.issuers.length} banks</a><a class="btn-lg ghost" href="${href(CARD_COMPARE)}">Compare up to 3 cards</a></p>
 </section>` : ''}
 
 <section class="insight">
