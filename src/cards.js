@@ -224,7 +224,8 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
   // List pages for priorities with no card category of their own, so every "best for" heading has a page.
   const USE_PAGES = {
     welcome: { slug: 'welcome-bonus', name: 'Credit cards with a welcome bonus', blurb: 'Cards that give vouchers, points or cashback when you join or make your first spends.' },
-    easy: { slug: 'for-beginners', name: 'Credit cards for beginners', blurb: 'Easier-to-get cards for a first credit card, including cards against a fixed deposit.' },
+    students: { slug: 'for-students', name: 'Credit cards for students', blurb: 'Cards a student can get from age 18 without income proof, issued against a fixed deposit.', filter: (c) => (c.features?.easy ?? 0) >= 0.9 && !(c.eligibility ?? []).some((x) => /age 21|₹|salaried|self-employed|income|for street|government|defence/i.test(x)) },
+    easy: { slug: 'for-beginners', name: 'Credit cards for beginners', blurb: 'Easier-to-get cards for a first credit card, including cards against a fixed deposit.' , filter: (c) => (c.features?.easy ?? 0) >= 0.5 && !(c.eligibility ?? []).some((x) => /for street|government|defence/i.test(x)) },
     dining: { slug: 'dining', name: 'Credit cards for dining and food delivery', blurb: 'Cards with extra rewards or discounts on restaurants and food delivery apps.' },
     bills: { slug: 'groceries-and-bills', name: 'Credit cards for groceries and bills', blurb: 'Cards with extra rewards on groceries, utility bills and recharges.' },
     upi: { slug: 'rupay-upi', name: 'RuPay credit cards for UPI', blurb: 'RuPay credit cards you can link to UPI apps and pay by scanning QR codes.' },
@@ -237,7 +238,7 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
   };
   const useUrl = (k) => `/credit-cards/${USE_PAGES[k].slug}/`;
   // Every card that fits the use, highest rated first (the standing sort rule for card lists).
-  const useList = (k) => byRating(cards.filter((c) => strength(c, k) >= 0.5));
+  const useList = (k) => byRating(cards.filter(USE_PAGES[k].filter ?? ((c) => strength(c, k) >= 0.5)));
   const liveUses = Object.keys(USE_PAGES).filter((k) => useList(k).length);
   const bfHead = (p) => {
     const [t, cat] = BEST_HEADINGS[p.key] ?? [`Best credit cards with ${p.label.toLowerCase()}`];
@@ -435,12 +436,16 @@ ${cards.length ? trust(cards) : ''}`,
   // Every list is highest rated first. Wording is general; card facts come only from the card data.
   const yearFee = (c) => (c.annualFee == null ? '' : c.annualFee === 0 ? (c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee') : `${fee(c.annualFee)} + GST${c.waiverSpend != null ? `<span class="small">, waived on ${inrTxt(c.waiverSpend)} spend</span>` : ''}`);
   const bullet = (c, re) => (c.rewardBullets ?? c.highlights ?? []).find((b) => re.test(b));
-  const GENERIC = /^(lifetime free|no joining|no annual|secured card|rupay card)/i;
+  const GENERIC = /^(lifetime free|no joining|no annual|secured|issued against|rupay card)/i;
   const mainBenefit = (c) => (c.rewardBullets ?? []).find((b) => !GENERIC.test(b)) ?? (c.rewards && !GENERIC.test(c.rewards) ? c.rewards : null) ?? (c.highlights ?? []).find((b) => !GENERIC.test(b)) ?? '';
   const FUEL_RE = /fuel|hpcl|bpcl|indianoil|jio-bp|petrol|litres/i;
   const FUEL_BRANDS = [['HPCL', /hpcl/i], ['BPCL', /bpcl/i], ['IndianOil', /indianoil|iocl/i], ['Jio-bp', /jio-bp/i]];
   const isIntl = (c) => /international|priority pass|worldwide|abroad/i.test(c.lounge ?? '');
-  const firstBy = (list, test) => byRating(list).find(test);
+  // Best by type: the highest rated card that passes the test and is not already named in an earlier row.
+  let usedPicks = new Set();
+  const firstBy = (list, test, reuse = false) => { const c = byRating(list).find((x) => test(x) && (reuse || !usedPicks.has(x.slug))); if (c) usedPicks.add(c.slug); return c; };
+  const whoCan = (c) => (c.eligibility ?? []).filter((x) => !/fixed deposit/i.test(x)).join(', ') || 'Anyone 18 or older with a fixed deposit';
+  const simpleLtf = () => byRating(cards.filter((c) => c.joiningFee === 0 && c.annualFee === 0 && /1% back on all spends/i.test((c.rewardBullets ?? []).join(' '))));
   const linkCard = (c) => `<a href="${href(cardUrl(c))}">${esc(c.name)}</a>`;
   const DEEP = {
     fuel: {
@@ -449,8 +454,8 @@ ${cards.length ? trust(cards) : ''}`,
       col: ['Fuel benefit', (c) => bullet(c, FUEL_RE) ?? c.rewards ?? ''],
       intro: (l) => `${l.length} cards give extra value on fuel. Cards co-branded with an oil company (HPCL, BPCL, IndianOil or Jio-bp) return the most, but only at that company's pumps. Other cards mostly waive the 1% fuel surcharge. Below, every card is ranked by our rating, highest first.`,
       types: (l) => [
-        ['Best fuel card overall', byRating(l)[0]],
-        ...FUEL_BRANDS.map(([b, re]) => [`Best for ${b} pumps`, firstBy(l, (c) => re.test(c.name))]),
+        ['Best fuel card overall', firstBy(l, () => true)],
+        ...FUEL_BRANDS.map(([b, re]) => [`Best for ${b} pumps`, firstBy(l, (c) => re.test(c.name), true)]),
         ['Best lifetime free card with fuel benefits', firstBy(l, (c) => c.joiningFee === 0 && c.annualFee === 0)],
       ],
       picked: ['We include cards whose main benefits include extra rewards or cashback on fuel, free fuel, or a fuel surcharge waiver.', 'Each card is rated on the same four parts as every card on the site: value back, yearly cost, travel benefits and other benefits.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
@@ -480,7 +485,7 @@ ${cards.length ? trust(cards) : ''}`,
       col: ['Lounge access', (c) => c.lounge ?? ''],
       intro: (l) => { const ltf = l.filter((c) => c.joiningFee === 0 && c.annualFee === 0).length, intl = l.filter(isIntl).length; return `${l.length} cards include airport lounge visits${ltf ? `, ${ltf} of them lifetime free` : ''}${intl ? `, and ${intl} cover lounges abroad as well as in India` : ''}. Many banks now give the visits only after you spend a set amount, so check the condition next to each card. Every list is ranked by our rating, highest first.`; },
       types: (l) => [
-        ['Best for lounge access overall', byRating(l)[0]],
+        ['Best for lounge access overall', firstBy(l, () => true)],
         ['Best lifetime free card with lounge access', firstBy(l, (c) => c.joiningFee === 0 && c.annualFee === 0)],
         ['Best for international lounges', firstBy(l, isIntl)],
         ['Best for unlimited lounge visits', firstBy(l, (c) => /unlimited/i.test(c.lounge))],
@@ -517,7 +522,7 @@ ${cards.length ? trust(cards) : ''}`,
       col: ['Main benefit', mainBenefit],
       intro: (l) => { const lg = l.filter((c) => c.categories.includes('lounge-access')).length, upi = l.filter((c) => (c.features?.upi ?? 0) >= 0.8).length; return `${l.length} cards have no joining fee and no annual fee${upi ? `. ${upi} of them are RuPay cards that work with UPI` : ''}${lg ? `, and ${lg} include airport lounge visits` : ''}. Every list is ranked by our rating, highest first.`; },
       types: (l) => [
-        ['Best lifetime free card overall', byRating(l)[0]],
+        ['Best lifetime free card overall', firstBy(l, () => true)],
         ['Best lifetime free card for cashback', firstBy(l, (c) => (c.features?.cashback ?? 0) >= 0.8)],
         ['Best lifetime free card for online shopping', firstBy(l, (c) => (c.features?.online ?? 0) >= 0.9)],
         ['Best lifetime free card for UPI', firstBy(l, (c) => (c.features?.upi ?? 0) >= 0.9)],
@@ -549,11 +554,113 @@ ${cards.length ? trust(cards) : ''}`,
       },
       related: ['for-beginners', 'rupay-upi', 'cashback'],
     },
+    students: {
+      title: 'Best Credit Cards for Students in India',
+      h1: 'Best credit cards for students in India',
+      col: ['Who can apply', whoCan],
+      intro: (l) => `Most banks issue credit cards only to people with a salary or business income. A student's best route is a card issued against a fixed deposit: no income proof and no credit history needed, and ${l.filter((c) => c.joiningFee === 0 && c.annualFee === 0).length} of these ${l.length} cards are lifetime free. Every list is ranked by our rating, highest first.`,
+      types: (l) => [
+        ['Best credit card for students overall', firstBy(l, () => true)],
+        ['Best for UPI payments', firstBy(l, (c) => (c.features?.upi ?? 0) >= 0.8)],
+        ['Best for cashback', firstBy(l, (c) => (c.features?.cashback ?? 0) >= 0.8)],
+        ['Best for online shopping', firstBy(l, (c) => (c.features?.online ?? 0) >= 0.8)],
+        ['Best for spends abroad', firstBy(l, (c) => c.forexMarkupPct === 0 || /zero markup/i.test((c.rewardBullets ?? []).join(' ')))],
+      ],
+      lists: (l) => [['Lifetime free cards students can get', l.filter((c) => c.joiningFee === 0 && c.annualFee === 0)]],
+      picked: ['We include cards issued against a fixed deposit that are open to applicants from 18 years of age, with no income or credit history needed.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits, the same way as every card on the site.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
+      choose: `<ol class="steps-list">
+<li><b>Start with a fixed deposit card.</b> Open a fixed deposit with the bank, from your savings or with a parent's help, and the bank issues a card against it. Your limit is usually a large share of the deposit, and the deposit keeps earning interest.</li>
+<li><b>Or ask for an add-on card.</b> A parent with a credit card can get you an add-on card on their account. It is quick, but it builds their credit history, not yours.</li>
+<li><b>Pick a lifetime free card.</b> As a student you will not spend enough to justify an annual fee. Most fixed deposit cards are lifetime free.</li>
+<li><b>Use it to build your credit score.</b> Spend a little each month, keep it well under your limit, and pay the full bill by the due date. After 6 to 12 months of this, you have a credit history that helps with your first regular card and later loans.</li>
+<li><b>Avoid the costly habits.</b> Never pay only the minimum due, and avoid cash withdrawals: both are charged interest at the card's monthly rate.</li></ol>`,
+      qa: (l) => {
+        const top = byRating(l)[0];
+        return [
+          ['Which is the best credit card for students in India?', `By our rating, the ${top.name} is the best credit card for students right now. It is issued against a fixed deposit, so a student without income can get it.`],
+          ['Can a student get a credit card without income?', 'Yes, against a fixed deposit. The bank holds the deposit as security, so it needs no income proof and no credit history. You must be at least 18.'],
+          ['What is the minimum age for a credit card in India?', 'You need to be 18 for your own card. Some banks set 21 as the minimum for cards that are not secured by a deposit.'],
+          ['Does a student credit card build a credit score?', 'Yes. A card in your own name, including one against a fixed deposit, is reported to credit bureaus. Paying the full bill on time every month builds a good score.'],
+          ['Is an add-on card better for a student?', 'An add-on card is easy to get, but the account is your parent\'s, so it does not build your own credit history. A fixed deposit card in your own name does.'],
+          ['How much fixed deposit do I need for a credit card?', 'It depends on the bank. Some start from very small deposits. Your credit limit is usually a large share of the deposit amount.'],
+        ];
+      },
+      related: ['for-beginners', 'lifetime-free', 'rupay-upi'],
+    },
+    easy: {
+      title: 'Best Credit Cards for Beginners in India',
+      h1: 'Best credit cards for beginners in India',
+      col: ['Main benefit', mainBenefit],
+      intro: (l) => `If this is your first credit card, the easiest one to get is a card issued against a fixed deposit: no credit history needed, and approval is quick. ${l.length} such cards are ranked below by our rating, highest first, along with simple lifetime free cards to move up to once you have a credit score.`,
+      types: (l) => [
+        ['Best first credit card overall', firstBy(l, () => true)],
+        ['Best lifetime free first card', firstBy(l, (c) => c.joiningFee === 0 && c.annualFee === 0)],
+        ['Best first card for UPI', firstBy(l, (c) => (c.features?.upi ?? 0) >= 0.8)],
+        ['Best first card for cashback', firstBy(l, (c) => (c.features?.cashback ?? 0) >= 0.8)],
+      ],
+      lists: () => [['Simple lifetime free cards for your next step', simpleLtf()]],
+      picked: ['We include cards made for people with no credit history, mostly cards issued against a fixed deposit.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits, the same way as every card on the site.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
+      choose: `<ol class="steps-list">
+<li><b>No credit history? Start secured.</b> A fixed deposit card is approved on the deposit, not on your credit score, so it is the surest way in.</li>
+<li><b>Keep it free.</b> A first card should not charge an annual fee. Pick a lifetime free card and spend on it only what you would spend anyway.</li>
+<li><b>Simple rewards beat complex ones.</b> A flat 1% back on everything is easier to use than points with caps and partner rules.</li>
+<li><b>Pay in full, every month.</b> Interest on credit cards is charged by the month and adds up quickly. Paying the full bill keeps the card free and builds your score.</li>
+<li><b>Move up after a year.</b> With 6 to 12 months of on-time payments, you can apply for an unsecured card with better rewards.</li></ol>`,
+      qa: (l) => {
+        const top = byRating(l)[0];
+        return [
+          ['Which is the best credit card for beginners in India?', `By our rating, the ${top.name} is the best first credit card right now. It needs no credit history.`],
+          ['Which credit card is easiest to get approved for?', 'A card issued against a fixed deposit. The deposit secures the card, so banks approve it without a credit score or income proof.'],
+          ['Can I get a credit card with no credit score?', 'Yes. Cards against a fixed deposit are made for this. Some banks also issue unsecured cards to new-to-credit customers with a steady salary.'],
+          ['How long does it take to build a credit score with my first card?', 'A score usually appears after about 6 months of card use. Paying every bill in full and on time, and using a small share of your limit, builds it fastest.'],
+          ['Should a beginner take a card with an annual fee?', 'Usually not. A first card is for building credit history, and many good first cards are lifetime free.'],
+        ];
+      },
+      related: ['for-students', 'lifetime-free', 'cashback'],
+    },
+    upi: {
+      title: 'Best RuPay Credit Cards for UPI in India',
+      h1: 'Best RuPay credit cards for UPI in India',
+      col: ['UPI benefit', (c) => bullet(c, /^(?=.*\d)(?=.*(upi|qr))/i) ?? (/\d/.test(mainBenefit(c)) ? mainBenefit(c) : null) ?? bullet(c, /upi|qr/i) ?? mainBenefit(c)],
+      intro: (l) => `Only RuPay credit cards can be linked to UPI apps, to pay merchants by scanning a QR code. ${l.length} cards do this, and ${l.filter((c) => c.joiningFee === 0 && c.annualFee === 0).length} of them are lifetime free. Every list is ranked by our rating, highest first.`,
+      types: (l) => [
+        ['Best RuPay card for UPI overall', firstBy(l, () => true)],
+        ['Best lifetime free card for UPI', firstBy(l, (c) => c.joiningFee === 0 && c.annualFee === 0)],
+        ['Best for flat cashback on UPI', firstBy(l, (c) => /1% back on all spends|cashback/i.test((c.rewardBullets ?? []).join(' ')) && c.annualFee === 0)],
+        ['Best UPI card with lounge access', firstBy(l, (c) => c.categories.includes('lounge-access'))],
+        ['Best UPI card with no credit history needed', firstBy(l, (c) => (c.features?.easy ?? 0) >= 0.9)],
+      ],
+      lists: (l) => [
+        ['Lifetime free RuPay credit cards for UPI', l.filter((c) => c.joiningFee === 0 && c.annualFee === 0)],
+        ['UPI credit cards used through an app', l.filter((c) => /\bapp\b/i.test((c.rewardBullets ?? []).join(' ')))],
+      ],
+      picked: ['We include RuPay credit cards that can be linked to UPI apps.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits, the same way as every card on the site.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
+      choose: `<ol class="steps-list">
+<li><b>It must be RuPay.</b> Visa and Mastercard credit cards cannot be linked to UPI. Check that the card you pick is issued on RuPay.</li>
+<li><b>Check rewards on UPI spends.</b> Some cards give full rewards on UPI, some give less, and some give none. The cards below show what they pay on UPI.</li>
+<li><b>Merchants only.</b> A credit card on UPI pays shops and merchants by QR code. Sending money to a person from your credit card is not allowed.</li>
+<li><b>Know the app.</b> Some cards work in any UPI app, others are built into one app. If you already use one UPI app every day, a card made for it can pay more.</li>
+<li><b>Same bill, same rules.</b> UPI spends land on your card bill. Pay the full bill by the due date to stay interest free.</li></ol>`,
+      qa: (l) => {
+        const top = byRating(l)[0], ltf = byRating(l).filter((c) => c.joiningFee === 0 && c.annualFee === 0);
+        return [
+          ['Which is the best credit card for UPI payments?', `By our rating, the ${top.name} is the best RuPay credit card for UPI right now.${ltf.length ? ` The best lifetime free one is the ${ltf[0].name}.` : ''}`],
+          ['Can I link any credit card to UPI?', 'No. Only RuPay credit cards can be linked to UPI apps. Visa and Mastercard credit cards cannot.'],
+          ['Can I send money to a friend from my credit card on UPI?', 'No. A credit card on UPI can pay merchants, usually by scanning a QR code, but not other people.'],
+          ['Do I get rewards on UPI credit card payments?', 'It depends on the card. Many RuPay cards give rewards on UPI spends, some at a lower rate or within a monthly cap. Check the card\'s UPI benefit in the table.'],
+          ['Is there a fee for using a credit card on UPI?', 'You usually pay nothing extra for normal merchant payments. Your card\'s usual interest and fees apply if you do not pay the full bill on time.'],
+          ...(ltf.length ? [['Which lifetime free credit cards work with UPI?', `${ltf.slice(0, 4).map((c) => c.name).join(', ')} and ${Math.max(ltf.length - 4, 0)} more are lifetime free RuPay cards for UPI.`]] : []),
+        ];
+      },
+      related: ['lifetime-free', 'cashback', 'for-students'],
+    },
   };
   const relLink = (slug) => { const k = Object.keys(CATEGORY_INFO).find((x) => x === slug); if (k && liveCats.includes(k)) return [catUrl(k), CATEGORY_INFO[k].name]; const u = Object.keys(USE_PAGES).find((x) => USE_PAGES[x].slug === slug); return u && liveUses.includes(u) ? [useUrl(u), USE_PAGES[u].name] : null; };
+  const deepDesc = (list) => `${byRating(list).slice(0, 3).map((c) => c.name).join(', ')}${list.length > 3 ? ` and ${list.length - 3} more` : ''}, ranked by our rating. Compare fees and benefits, see the best card by type, and learn how to choose.`.slice(0, 300);
   const deepBody = (k, list, d) => {
     const ranked = byRating(list);
     const top = ranked.slice(0, 10), picks = ranked.slice(0, 5);
+    usedPicks = new Set();
     const types = d.types(list).filter(([, c]) => c);
     const lists = (d.lists ? d.lists(list) : []).filter(([, l]) => l.length > 1);
     const [colName, colOf] = d.col;
@@ -592,7 +699,7 @@ ${trust(list)}`;
     const info = CATEGORY_INFO[k];
     add(`${catUrl(k).slice(1)}index.html`, () => layout({
       title: DEEP[k] ? titledGuide(`${DEEP[k].title}${month ? ` (${month})` : ''}`) : titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
-      desc: DEEP[k] ? `${byRating(list).slice(0, 3).map((c) => c.name).join(', ')} and ${list.length - 3} more, ranked by our rating. Compare fees and benefits, see the best card by type, and learn how to choose.`.slice(0, 300) : `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
+      desc: DEEP[k] ? deepDesc(list) : `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
       url: catUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.short, url: catUrl(k) }],
       jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byRating(list).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }, ...(DEEP[k] ? [faqLd(DEEP[k].qa(list))] : [])],
@@ -612,13 +719,13 @@ ${trust(list)}`,
     const info = USE_PAGES[k];
     const p = PRIORITIES.find((x) => x.key === k);
     add(`${useUrl(k).slice(1)}index.html`, () => layout({
-      title: titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
-      desc: `${info.blurb} ${list.length} card${list.length > 1 ? 's' : ''} ranked by our rating, with fees, pros and cons.`,
+      title: DEEP[k] ? titledGuide(`${DEEP[k].title}${month ? ` (${month})` : ''}`) : titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
+      desc: DEEP[k] ? deepDesc(list) : `${info.blurb} ${list.length} card${list.length > 1 ? 's' : ''} ranked by our rating, with fees, pros and cons.`,
       url: useUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.name.replace(/^Credit cards (for|with) /, '').replace(/^./, (x) => x.toUpperCase()), url: useUrl(k) }],
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }, ...(DEEP[k] ? [faqLd(DEEP[k].qa(list))] : [])],
       updated: list.map((c) => c.retrievedOn).sort().at(-1),
-      body: `<h1>${esc(info.name)}</h1>
+      body: DEEP[k] ? deepBody(k, list, DEEP[k]) : `<h1>${esc(info.name)}</h1>
 <p class="lead">${esc(info.blurb)}</p>
 ${p?.note ? `<p class="note-line">${esc(p.note)}</p>` : ''}
 <h2>Top picks</h2>
