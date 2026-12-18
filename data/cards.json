@@ -1541,7 +1541,6 @@
    "name": "IRCTC SBI Platinum Card",
    "generated": true,
    "categories": [
-    "fuel",
     "rewards",
     "travel"
    ],
@@ -1554,7 +1553,6 @@
    ],
    "lounge": "4 railway lounge visits a year",
    "features": {
-    "fuel": 0.7,
     "rail": 0.9,
     "rewards": 0.6
    },

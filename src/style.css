@@ -761,3 +761,25 @@ ul.ticks li,ul.crosses li{position:relative;padding-left:26px;line-height:1.5}
 @media (max-width:640px){.rate-box{grid-template-columns:1fr}}
 .chips.static span{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--navy50);color:var(--navy);font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
 .fd-top .rating{display:flex;margin-top:2px}
+/* deep "best ..." guide pages */
+.deep-t td,.deep-t th{text-align:left;vertical-align:top}
+.deep-t th[scope=row]{text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);background:#fff;width:32%}
+.deep-t .rating{white-space:nowrap}
+.pick{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;background:#fff}
+.pick h3{display:flex;align-items:center;gap:10px;margin:0}
+.pick-n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent,#E8650A);color:#fff;font-size:.9rem;flex:none}
+.pick .pc-col h4{margin:0 0 8px;font-size:.95rem}
+.pick-links{display:flex;gap:18px;margin:8px 0 0;font-weight:600}
+.steps-list{padding-left:20px;display:grid;gap:10px;line-height:1.6}
+@media (max-width:640px){.pick .pc{grid-template-columns:1fr}}
+.pc.one{grid-template-columns:1fr}
+.deep-t .dl{display:none}
+@media (max-width:640px){
+  .deep-wrap{background:#fff!important}
+  .deep-t.dstack thead{display:none}
+  .deep-t.dstack tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line2)}
+  .deep-t.dstack tr:last-child{border-bottom:0}
+  .deep-t.dstack td,.deep-t.dstack th{display:block;border:0;padding:2px 0;width:auto}
+  .deep-t.dstack td:first-child,.deep-t.dstack th:first-child{font-weight:600;margin-bottom:4px}
+  .deep-t.dstack .dl{display:inline;color:var(--muted);font-size:.8rem}
+}

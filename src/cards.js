@@ -118,7 +118,7 @@ ${cardList(list)}
     if (c.joiningFee === 0 && c.annualFee === 0) p.push('No joining fee and no annual fee');
     else if (c.joiningFee === 0 && c.annualFee != null) p.push('No joining fee');
     if (c.annualFee && c.waiverSpend != null) p.push(`Annual fee waived if you spend ${inrTxt(c.waiverSpend)} or more in a year`);
-    if (c.lounge) p.push(`Airport lounge access: ${c.lounge}`);
+    if (c.lounge) p.push(`${/railway/i.test(c.lounge) && !/airport/i.test(c.lounge) ? 'Railway' : 'Airport'} lounge access: ${c.lounge}`);
     if (c.forexMarkupPct === 0) p.push('No foreign currency markup on spends abroad');
     else if (c.forexMarkupPct != null && c.forexMarkupPct <= 2) p.push(`Low foreign currency markup of ${c.forexMarkupPct}%`);
     const f = c.features ?? {};
@@ -236,8 +236,8 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
     govt: { slug: 'tax-payments', name: 'Credit cards for tax and government payments', blurb: 'Cards known to give rewards on income tax and government payments.' },
   };
   const useUrl = (k) => `/credit-cards/${USE_PAGES[k].slug}/`;
-  const useList = (k) => cards.map((c) => ({ c, s: strength(c, k) })).filter((x) => x.s >= 0.5)
-    .sort((a, b) => b.s - a.s || (a.c.sourceType === 'official' ? 0 : 1) - (b.c.sourceType === 'official' ? 0 : 1) || feeSum(a.c) - feeSum(b.c) || a.c.name.localeCompare(b.c.name)).map((x) => x.c);
+  // Every card that fits the use, highest rated first (the standing sort rule for card lists).
+  const useList = (k) => byRating(cards.filter((c) => strength(c, k) >= 0.5));
   const liveUses = Object.keys(USE_PAGES).filter((k) => useList(k).length);
   const bfHead = (p) => {
     const [t, cat] = BEST_HEADINGS[p.key] ?? [`Best credit cards with ${p.label.toLowerCase()}`];
@@ -428,19 +428,176 @@ ${cards.length ? trust(cards) : ''}`,
   const loungeTable = (list) => {
     return `<h2>Lounge visits on each card</h2>
 <p>${list.length} cards include airport lounge visits. Many banks now give the visits only after you spend a set amount, often in the previous quarter, so check the condition before you count on it.</p>
-<div class="scroll"><table><thead><tr><th>Card</th><th>Lounge access</th><th>Annual fee</th></tr></thead><tbody>${byFee(list).map((c) => `<tr><td><a href="${href(cardUrl(c))}">${esc(c.name)}</a></td><td>${esc(c.lounge)}</td><td>${c.annualFee == null ? '' : fee(c.annualFee)}</td></tr>`).join('')}</tbody></table></div>`;
+<div class="scroll"><table><thead><tr><th>Card</th><th>Lounge access</th><th>Annual fee</th></tr></thead><tbody>${byRating(list).map((c) => `<tr><td><a href="${href(cardUrl(c))}">${esc(c.name)}</a></td><td>${esc(c.lounge)}</td><td>${c.annualFee == null ? '' : fee(c.annualFee)}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  // ---------- deep "best ... credit cards" pages ----------
+  // Search-style guide pages: quick comparison, top picks with reasons, best by type, how to choose and FAQs.
+  // Every list is highest rated first. Wording is general; card facts come only from the card data.
+  const yearFee = (c) => (c.annualFee == null ? '' : c.annualFee === 0 ? (c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee') : `${fee(c.annualFee)} + GST${c.waiverSpend != null ? `<span class="small">, waived on ${inrTxt(c.waiverSpend)} spend</span>` : ''}`);
+  const bullet = (c, re) => (c.rewardBullets ?? c.highlights ?? []).find((b) => re.test(b));
+  const GENERIC = /^(lifetime free|no joining|no annual|secured card|rupay card)/i;
+  const mainBenefit = (c) => (c.rewardBullets ?? []).find((b) => !GENERIC.test(b)) ?? (c.rewards && !GENERIC.test(c.rewards) ? c.rewards : null) ?? (c.highlights ?? []).find((b) => !GENERIC.test(b)) ?? '';
+  const FUEL_RE = /fuel|hpcl|bpcl|indianoil|jio-bp|petrol|litres/i;
+  const FUEL_BRANDS = [['HPCL', /hpcl/i], ['BPCL', /bpcl/i], ['IndianOil', /indianoil|iocl/i], ['Jio-bp', /jio-bp/i]];
+  const isIntl = (c) => /international|priority pass|worldwide|abroad/i.test(c.lounge ?? '');
+  const firstBy = (list, test) => byRating(list).find(test);
+  const linkCard = (c) => `<a href="${href(cardUrl(c))}">${esc(c.name)}</a>`;
+  const DEEP = {
+    fuel: {
+      title: 'Best Fuel Credit Cards in India',
+      h1: 'Best fuel credit cards in India',
+      col: ['Fuel benefit', (c) => bullet(c, FUEL_RE) ?? c.rewards ?? ''],
+      intro: (l) => `${l.length} cards give extra value on fuel. Cards co-branded with an oil company (HPCL, BPCL, IndianOil or Jio-bp) return the most, but only at that company's pumps. Other cards mostly waive the 1% fuel surcharge. Below, every card is ranked by our rating, highest first.`,
+      types: (l) => [
+        ['Best fuel card overall', byRating(l)[0]],
+        ...FUEL_BRANDS.map(([b, re]) => [`Best for ${b} pumps`, firstBy(l, (c) => re.test(c.name))]),
+        ['Best lifetime free card with fuel benefits', firstBy(l, (c) => c.joiningFee === 0 && c.annualFee === 0)],
+      ],
+      picked: ['We include cards whose main benefits include extra rewards or cashback on fuel, free fuel, or a fuel surcharge waiver.', 'Each card is rated on the same four parts as every card on the site: value back, yearly cost, travel benefits and other benefits.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
+      choose: `<ol class="steps-list">
+<li><b>Match the card to your pump.</b> A co-branded card pays its high rate only at its partner's pumps. If you fill up at HPCL, an HPCL card beats a higher-rated BPCL card for you.</li>
+<li><b>Check the monthly cap.</b> Most fuel cards cap the fuel reward each month. At ₹5,000 of fuel a month, 5% back is ₹250 a month, or ₹3,000 a year, if the cap allows it.</li>
+<li><b>Set the savings against the fee.</b> A ₹500 annual fee is easily covered by ₹3,000 a year of fuel savings, and many fuel cards waive the fee once you spend a set amount in a year.</li>
+<li><b>Know how the surcharge waiver works.</b> Pumps add a surcharge of about 1% on card payments. Cards refund it only on transactions within a set range and up to a monthly limit, and GST on the surcharge is usually not refunded.</li>
+<li><b>Look at the rest of your spending.</b> Many fuel cards also reward groceries, bills or dining. A card that pays well on both can be worth more than a fuel-only card.</li></ol>`,
+      example: () => `<h2>What a fuel card can save you</h2><div class="scroll"><table><thead><tr><th>Monthly fuel spend</th><th>At 2.5% back</th><th>At 4% back</th><th>At 5% back</th></tr></thead><tbody>${[3000, 5000, 8000].map((m) => `<tr><td>${inrTxt(m)}</td>${[2.5, 4, 5].map((p) => `<td>${inrTxt(m * 12 * p / 100)} a year</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="small">Before monthly caps and the annual fee. Rewards are usually given as points or cashback at the stated value.</p>`,
+      qa: (l) => {
+        const top = byRating(l)[0], ltf = byRating(l).filter((c) => c.joiningFee === 0 && c.annualFee === 0);
+        return [
+          ['Which is the best fuel credit card in India?', `By our rating, the ${top.name} is the best fuel credit card right now. The right card for you depends on which oil company's pumps you use, because co-branded cards pay their best rate only at their partner's pumps.`],
+          ['What is a fuel surcharge waiver?', 'Petrol pumps add a surcharge of about 1% when you pay by card. A surcharge waiver refunds it, usually only on transactions within a set range and up to a monthly limit. GST on the surcharge is usually not refunded.'],
+          ['Can I use a fuel credit card at any petrol pump?', 'Yes, you can pay at any pump that takes cards. The high fuel reward applies only at the partner company\'s pumps. At other pumps you usually get the surcharge waiver at most.'],
+          ['Is a fuel credit card worth it?', 'Usually yes if you spend ₹3,000 or more a month on fuel at one company\'s pumps. At 5% back that is ₹1,800 or more a year, above the typical ₹500 annual fee, and many cards waive the fee on a yearly spend target.'],
+          ...(ltf.length ? [['Is there a lifetime free fuel credit card?', `Yes. ${ltf.slice(0, 3).map((c) => c.name).join(', ')} ${ltf.length > 1 ? 'have' : 'has'} no joining or annual fee and include fuel benefits. Co-branded fuel cards with higher fuel rewards usually charge a small annual fee.`]] : []),
+          ['Do fuel rewards have a monthly limit?', 'Almost always. Each card caps the fuel points or cashback it gives in a month or a statement cycle. Check the cap on the card\'s review before you choose.'],
+        ];
+      },
+      related: ['cashback', 'groceries-and-bills', 'lifetime-free'],
+    },
+    'lounge-access': {
+      title: 'Best Credit Cards with Lounge Access in India',
+      h1: 'Best credit cards with lounge access in India',
+      col: ['Lounge access', (c) => c.lounge ?? ''],
+      intro: (l) => { const ltf = l.filter((c) => c.joiningFee === 0 && c.annualFee === 0).length, intl = l.filter(isIntl).length; return `${l.length} cards include airport lounge visits${ltf ? `, ${ltf} of them lifetime free` : ''}${intl ? `, and ${intl} cover lounges abroad as well as in India` : ''}. Many banks now give the visits only after you spend a set amount, so check the condition next to each card. Every list is ranked by our rating, highest first.`; },
+      types: (l) => [
+        ['Best for lounge access overall', byRating(l)[0]],
+        ['Best lifetime free card with lounge access', firstBy(l, (c) => c.joiningFee === 0 && c.annualFee === 0)],
+        ['Best for international lounges', firstBy(l, isIntl)],
+        ['Best for unlimited lounge visits', firstBy(l, (c) => /unlimited/i.test(c.lounge))],
+        ['Best low-fee card with lounge access', firstBy(l, (c) => c.annualFee != null && c.annualFee > 0 && c.annualFee <= 1000)],
+      ],
+      lists: (l) => [
+        ['Lifetime free credit cards with lounge access', l.filter((c) => c.joiningFee === 0 && c.annualFee === 0)],
+        ['Credit cards with international lounge access', l.filter(isIntl)],
+        ['Credit cards with unlimited lounge access', l.filter((c) => /unlimited/i.test(c.lounge))],
+      ],
+      picked: ['We include every card whose benefits include airport lounge visits in India or abroad.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits. Lounge visits, low forex markup and points transfer all count towards travel.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
+      choose: `<ol class="steps-list">
+<li><b>Count the visits you will really use.</b> Two or three trips a year are covered by most cards with 4 to 8 domestic visits. Frequent flyers should look at cards with unlimited visits.</li>
+<li><b>Read the spend condition.</b> Many cards now unlock lounge visits only after a set spend, often in the previous quarter. If you will not reach it, the visits are worth nothing to you.</li>
+<li><b>Domestic or international.</b> If you fly abroad, pick a card that covers lounges outside India, often through a membership such as Priority Pass.</li>
+<li><b>Guests and add-on cards.</b> Some cards let a guest in or give add-on cardholders their own visits. Others do not, and you pay the lounge's charge for a guest.</li>
+<li><b>Set the fee against what you get.</b> Lounges charge a walk-in fee to people without access, so a few free visits a year can cover a mid-range annual fee if you would otherwise pay to get in.</li></ol>`,
+      qa: (l) => {
+        const top = byRating(l)[0], ltf = byRating(l).filter((c) => c.joiningFee === 0 && c.annualFee === 0), intl = byRating(l).filter(isIntl);
+        return [
+          ['Which credit card gives the best airport lounge access?', `By our rating, the ${top.name} is the best card with lounge access right now (${top.lounge}). For frequent flyers, cards with unlimited visits are worth a look even with a higher fee.`],
+          ...(ltf.length ? [['Which lifetime free credit card has lounge access?', `${ltf.slice(0, 3).map((c) => c.name).join(', ')} ${ltf.length > 1 ? 'are' : 'is'} lifetime free and include airport lounge visits. In all, ${ltf.length} lifetime free cards in our list do.`]] : []),
+          ...(intl.length ? [['Which credit cards give international lounge access?', `${intl.length} cards in our list cover lounges abroad. The highest rated are ${intl.slice(0, 3).map((c) => c.name).join(', ')}.`]] : []),
+          ['Do I need to spend to get lounge access?', 'On many cards, yes. Banks increasingly give lounge visits only after a set spend, often in the previous quarter. Each card in the table shows its condition.'],
+          ['Can I take a guest into the lounge with my credit card?', 'Only if the card includes guest visits. Otherwise the lounge charges the guest. Check the lounge details of the card before you travel.'],
+          ['What is Priority Pass?', 'Priority Pass is a lounge membership programme that gives entry to airport lounges around the world. Some premium Indian credit cards include it.'],
+        ];
+      },
+      related: ['travel', 'premium', 'low-forex-markup'],
+    },
+    'lifetime-free': {
+      title: 'Best Lifetime Free Credit Cards in India',
+      h1: 'Best lifetime free credit cards in India',
+      col: ['Main benefit', mainBenefit],
+      intro: (l) => { const lg = l.filter((c) => c.categories.includes('lounge-access')).length, upi = l.filter((c) => (c.features?.upi ?? 0) >= 0.8).length; return `${l.length} cards have no joining fee and no annual fee${upi ? `. ${upi} of them are RuPay cards that work with UPI` : ''}${lg ? `, and ${lg} include airport lounge visits` : ''}. Every list is ranked by our rating, highest first.`; },
+      types: (l) => [
+        ['Best lifetime free card overall', byRating(l)[0]],
+        ['Best lifetime free card for cashback', firstBy(l, (c) => (c.features?.cashback ?? 0) >= 0.8)],
+        ['Best lifetime free card for online shopping', firstBy(l, (c) => (c.features?.online ?? 0) >= 0.9)],
+        ['Best lifetime free card for UPI', firstBy(l, (c) => (c.features?.upi ?? 0) >= 0.9)],
+        ['Best lifetime free card with lounge access', firstBy(l, (c) => c.categories.includes('lounge-access'))],
+        ['Best lifetime free card for a first card', firstBy(l, (c) => (c.features?.easy ?? 0) >= 0.9)],
+      ],
+      lists: (l) => [
+        ['Lifetime free RuPay cards for UPI', l.filter((c) => (c.features?.upi ?? 0) >= 0.8)],
+        ['Lifetime free cards with lounge access', l.filter((c) => c.categories.includes('lounge-access'))],
+        ['Lifetime free cards against a fixed deposit', l.filter((c) => (c.features?.easy ?? 0) >= 0.9)],
+      ],
+      picked: ['We include every card with no joining fee and no annual fee as standard, not just as a limited-time offer.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits. All of these cards score full marks on cost, so value back and benefits decide the order.', 'Lists are sorted by that rating, highest first.'],
+      choose: `<ol class="steps-list">
+<li><b>Lifetime free, not first-year free.</b> A first-year-free card starts charging from the second year. A lifetime free card has no joining or annual fee as long as you hold it.</li>
+<li><b>Pick by where you spend.</b> With no fee to recover, the card that pays most on your biggest spends wins: online shopping, UPI, dining or bills.</li>
+<li><b>Other charges still apply.</b> Interest on unpaid balances, late payment fees, cash withdrawal fees and forex markup apply on free cards too. Pay the full bill on time.</li>
+<li><b>Check the reward value.</b> Points can be worth as little as ₹0.20 each. Cards that state their value back in rupees or percent are easier to compare.</li>
+<li><b>No credit history?</b> Cards issued against a fixed deposit are often lifetime free and are the easiest way to build a credit score.</li></ol>`,
+      qa: (l) => {
+        const top = byRating(l)[0], upi = byRating(l).filter((c) => (c.features?.upi ?? 0) >= 0.9), fd = byRating(l).filter((c) => (c.features?.easy ?? 0) >= 0.9);
+        return [
+          ['Which is the best lifetime free credit card in India?', `By our rating, the ${top.name} is the best lifetime free credit card right now. ${byRating(l).slice(1, 3).map((c) => `The ${c.name}`).join(' and ')} come next.`],
+          ['Are lifetime free credit cards really free?', 'They have no joining fee and no annual fee. Interest on unpaid balances, late payment fees, cash withdrawal fees and forex markup still apply, so they cost nothing only if you pay the full bill on time.'],
+          ['What is the difference between lifetime free and first year free?', 'A lifetime free card never charges a joining or annual fee. A first year free card waives the fee only in the first year and charges it every year after that, unless you meet a spend target.'],
+          ...(upi.length ? [['Which lifetime free credit card is best for UPI?', `${upi.slice(0, 3).map((c) => c.name).join(', ')} ${upi.length > 1 ? 'are' : 'is'} lifetime free RuPay cards you can link to UPI apps.`]] : []),
+          ...(fd.length ? [['Can I get a lifetime free credit card with no credit history?', `Yes. Cards issued against a fixed deposit, such as the ${fd.slice(0, 2).map((c) => c.name).join(' and the ')}, are lifetime free and need no credit history.`]] : []),
+          ['Can a bank start charging a fee on a lifetime free card?', 'A bank can change its charges, but it must tell you in advance. If a fee is added, you can close the card at no cost once your dues are paid.'],
+        ];
+      },
+      related: ['for-beginners', 'rupay-upi', 'cashback'],
+    },
+  };
+  const relLink = (slug) => { const k = Object.keys(CATEGORY_INFO).find((x) => x === slug); if (k && liveCats.includes(k)) return [catUrl(k), CATEGORY_INFO[k].name]; const u = Object.keys(USE_PAGES).find((x) => USE_PAGES[x].slug === slug); return u && liveUses.includes(u) ? [useUrl(u), USE_PAGES[u].name] : null; };
+  const deepBody = (k, list, d) => {
+    const ranked = byRating(list);
+    const top = ranked.slice(0, 10), picks = ranked.slice(0, 5);
+    const types = d.types(list).filter(([, c]) => c);
+    const lists = (d.lists ? d.lists(list) : []).filter(([, l]) => l.length > 1);
+    const [colName, colOf] = d.col;
+    const allFree = list.every((c) => c.joiningFee === 0 && c.annualFee === 0);
+    const related = d.related.map(relLink).filter(Boolean);
+    return `<h1>${esc(d.h1)}${month ? ` (${esc(month)})` : ''}</h1>
+<p class="lead">${esc(d.intro(list))}</p>
+<p class="meta-line"><span>Updated ${esc(fmtDate(list.map((c) => c.retrievedOn).sort().at(-1)))}</span><span>${list.length} cards rated</span><span><a href="#all">See all ${list.length}</a></span></p>
+<h2 id="compare">Top ${top.length} compared</h2>
+<div class="scroll deep-wrap"><table class="deep-t dstack"><thead><tr><th>Card</th><th>Our rating</th>${allFree ? '' : '<th>Annual fee</th>'}<th>${esc(colName)}</th></tr></thead><tbody>${top.map((c, i) => `<tr><td><span class="small">${i + 1}.</span> ${linkCard(c)}<span class="small"> · ${esc(c.issuerInfo.short)}</span></td><td><span class="dl">Our rating: </span>${stars(ratingOf(c))}</td>${allFree ? '' : `<td><span class="dl">Annual fee: </span>${yearFee(c) || '—'}</td>`}<td><span class="dl">${esc(colName)}: </span>${esc(colOf(c))}</td></tr>`).join('')}</tbody></table></div>
+${types.length ? `<h2 id="by-type">Best by type</h2><div class="scroll deep-wrap"><table class="deep-t dstack"><tbody>${types.map(([t, c]) => `<tr><th scope="row">${esc(t)}</th><td>${linkCard(c)}<span class="small"> · ${stars(ratingOf(c))}</span></td><td>${esc(colOf(c))}</td></tr>`).join('')}</tbody></table></div>` : ''}
+<h2 id="top-picks">Our top picks</h2>
+${picks.map((c, i) => { const pros = prosOf(c).slice(0, 3), cons = consOf(c).slice(0, 1); return `<section class="pick"><h3><span class="pick-n">${i + 1}</span>${linkCard(c)}</h3>
+<p class="meta-line">${stars(ratingOf(c))}<span>${c.issuerInfo.name ? esc(c.issuerInfo.name) : ''}</span>${c.annualFee != null ? `<span>${c.annualFee ? `${fee(c.annualFee)} a year` : c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee'}</span>` : ''}</p>
+${colOf(c) ? `<p><b>${esc(colName)}:</b> ${esc(colOf(c))}</p>` : ''}
+<div class="pc${cons.length ? '' : ' one'}"><div class="pc-col pc-pro"><h4>Why we like it</h4><ul>${pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>${cons.length ? `<div class="pc-col pc-con"><h4>Keep in mind</h4><ul>${cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>
+<p class="pick-links"><a href="${href(cardUrl(c))}">Read the full review</a><a href="${href(CARD_COMPARE)}#c=${c.slug}">Compare it</a></p></section>`; }).join('\n')}
+${d.example ? d.example() : ''}
+${lists.map(([t, l]) => `<h2>${esc(t)}</h2><ol class="toplist">${byRating(l).slice(0, 8).map((c) => `<li>${linkCard(c)}<span class="small"> · ${ratingOf(c).toFixed(1)}/5${colOf(c) ? ` · ${esc(colOf(c))}` : ''}</span></li>`).join('')}</ol>`).join('\n')}
+<h2 id="how-to-choose">How to choose</h2>
+${d.choose}
+<h2 id="how-we-picked">How we picked these cards</h2>
+<ul class="ticks">${d.picked.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<h2 id="all">All ${list.length} cards</h2>
+${list.length > 12 ? cardBrowser(list) : cardList(list)}
+${k === 'lounge-access' ? loungeTable(list) : ''}
+<h2>Frequently asked questions</h2>
+${faqHtml(d.qa(list))}
+${related.length ? `<h2>Related lists</h2><p class="chips">${related.map(([u, n]) => `<a href="${href(u)}">${esc(n)}</a>`).join('')}<a href="${href(CARD_FINDER)}">Card finder: match my top 5</a></p>` : ''}
+<h2>Work out the value for your spending</h2>
+${toolChips('')}
+${trust(list)}`;
   };
   for (const k of liveCats) {
     const list = inCat(k);
     const info = CATEGORY_INFO[k];
     add(`${catUrl(k).slice(1)}index.html`, () => layout({
-      title: titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
-      desc: `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
+      title: DEEP[k] ? titledGuide(`${DEEP[k].title}${month ? ` (${month})` : ''}`) : titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
+      desc: DEEP[k] ? `${byRating(list).slice(0, 3).map((c) => c.name).join(', ')} and ${list.length - 3} more, ranked by our rating. Compare fees and benefits, see the best card by type, and learn how to choose.`.slice(0, 300) : `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
       url: catUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.short, url: catUrl(k) }],
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byRating(list).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],
+      jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byRating(list).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }, ...(DEEP[k] ? [faqLd(DEEP[k].qa(list))] : [])],
       updated: list.map((c) => c.retrievedOn).sort().at(-1),
-      body: `<h1>${esc(info.name)}</h1>
+      body: DEEP[k] ? deepBody(k, list, DEEP[k]) : `<h1>${esc(info.name)}</h1>
 <p class="lead">${esc(info.blurb)} Sorted by our rating, highest first.</p>
 ${list.length > 12 ? cardBrowser(list) : cardList(list)}
 ${k === 'lounge-access' ? loungeTable(list) : ''}
@@ -456,7 +613,7 @@ ${trust(list)}`,
     const p = PRIORITIES.find((x) => x.key === k);
     add(`${useUrl(k).slice(1)}index.html`, () => layout({
       title: titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
-      desc: `${info.blurb} ${list.length} card${list.length > 1 ? 's' : ''} ranked by how well they fit, with fees, pros and cons.`,
+      desc: `${info.blurb} ${list.length} card${list.length > 1 ? 's' : ''} ranked by our rating, with fees, pros and cons.`,
       url: useUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.name.replace(/^Credit cards (for|with) /, '').replace(/^./, (x) => x.toUpperCase()), url: useUrl(k) }],
       jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }],

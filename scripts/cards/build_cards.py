@@ -94,7 +94,7 @@ def features(name, bullets, lounge, annual, extra):
     if kw(t, r'online', r'amazon', r'flipkart', r'myntra', r'ajio', r'nykaa', r'shopping', r'e-?commerce'): f['online'] = 0.8
     if kw(t, r'dining', r'swiggy', r'zomato', r'restaurant', r'food'): f['dining'] = 0.8
     if kw(t, r'miles', r'flight', r'hotel', r'travel', r'airline', r'air india', r'indigo', r'makemytrip', r'yatra', r'cleartrip', r'marriott'): f['travel'] = 0.7
-    if kw(t, r'fuel', r'hpcl', r'bpcl', r'indianoil', r'iocl', r'petrol') and not re.search(r'not on[^);]*fuel', t, re.I): f['fuel'] = 0.7
+    if kw(t, r'fuel', r'hpcl', r'bpcl', r'indianoil', r'iocl', r'petrol') and not re.search(r'not on[^);]*fuel|non-fuel', t, re.I): f['fuel'] = 0.7
     if kw(name, r'hpcl', r'bpcl', r'indianoil', r'iocl', r'jio-bp', r'fuel'):
         # Fuel co-brand cards: score by the value back on the partner's fuel, so a 5% card beats a 4% one.
         pct = [float(x) for seg in bullets.split(';') if kw(seg, r'fuel', r'hpcl', r'bpcl', r'indianoil', r'iocl') for x in re.findall(r'([0-9.]+)%', seg)]
