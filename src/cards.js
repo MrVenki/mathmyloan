@@ -84,8 +84,8 @@ export function cardSite(h) {
   const toolIcon = (i) => `<svg class="li" viewBox="0 0 24 24" aria-hidden="true" style="--c:#C4520A;--cd:#E8650A">${TOOL_ICONS[i]}</svg>`;
   // Menu entries for the header.
   const navMenu = () =>
-    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
-  const footerLinks = () => [[CARD_FINDER, 'Credit card finder'], [CARD_COMPARE, 'Compare cards side by side'], [CARD_HUB, 'All credit cards'], [CARD_BANKS, 'Credit cards by bank'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
+    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}${['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => `<a href="${href(useUrl(k))}">${mi(k === 'upi' ? 'finder' : 'lifetime-free')}${esc(USE_PAGES[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
+  const footerLinks = () => [[CARD_FINDER, 'Credit card finder'], [CARD_COMPARE, 'Compare cards side by side'], [CARD_HUB, 'All credit cards'], [CARD_BANKS, 'Credit cards by bank'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => [useUrl(k), USE_PAGES[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
 
   // One card in a list.
   const cardRow = (c) => `<a class="ccard" href="${href(cardUrl(c))}" data-bank="${c.issuer}" data-fee="${c.joiningFee === 0 && c.annualFee === 0 ? 0 : c.annualFee ?? -1}" data-cats="${c.categories.join(' ')}" data-name="${esc(`${c.name} ${c.issuerInfo.short}`.toLowerCase())}">
@@ -875,6 +875,11 @@ ${trust(list)}`,
     }));
   }
 
+  // Where each card ranks on the "best ..." list pages, for links from its own page.
+  const rankedIn = new Map();
+  const listPages = [...liveCats.map((k) => [DEEP[k]?.h1 ?? CATEGORY_INFO[k].name, catUrl(k), byRating(inCat(k))]), ...liveUses.map((k) => [DEEP[k]?.h1 ?? USE_PAGES[k].name, useUrl(k), useList(k)])];
+  for (const [name, url, list] of listPages) list.forEach((c, i) => { if (!rankedIn.has(c.slug)) rankedIn.set(c.slug, []); rankedIn.get(c.slug).push({ name: name.replace(/ in India$/, ''), url, rank: i + 1, of: list.length }); });
+  const rankChips = (c) => { const r = (rankedIn.get(c.slug) ?? []).filter((x) => x.rank <= 25).sort((a, b) => a.rank / a.of - b.rank / b.of).slice(0, 6); return r.length ? `<p class="chips ranked"><span class="small">Ranked in</span>${r.map((x) => `<a href="${href(x.url)}">No. ${x.rank} in ${esc(x.name.replace(/^Best/, 'best'))}</a>`).join('')}</p>` : ''; };
   for (const c of cards) {
     const rows = [
       c.joiningFee != null && ['Joining fee', fee(c.joiningFee) + (c.joiningFee ? ' + GST' : '')],
@@ -910,6 +915,7 @@ ${trust(list)}`,
 ${c.status ? `<p class="warn-box">${esc(c.status)}.</p>` : ''}
 <div class="scroll"><table class="kv"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
 ${goodFor(c).length ? `<p class="goodfor"><span class="small">Good for</span> ${goodFor(c).map((p) => `<span class="pill">${esc(p.label)}</span>`).join(' ')}</p>` : ''}
+${rankChips(c)}
 <p class="ctas">${link ? `<a class="btn-lg primary" rel="nofollow noopener" href="${esc(link)}">Apply on ${esc(c.issuerInfo.short)}'s website</a>` : ''}<a class="btn-lg ${link ? 'ghost' : 'primary'}" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
 ${reviewHtml(c)}
 ${c.annualFee != null ? `<h2>Is it worth it for you?</h2>
