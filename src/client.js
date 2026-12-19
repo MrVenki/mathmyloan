@@ -742,6 +742,34 @@
     });
   }
 
+  // Header drop-downs: only one open at a time, and they close on a click or tap anywhere
+  // else, or on Escape. The phone menu closes the same way.
+  var navDrops = document.querySelectorAll('#main-nav .nav-more');
+  function closeDrops(except) {
+    navDrops.forEach(function (d) { if (d !== except) d.open = false; });
+  }
+  function closeMenu() {
+    if (mainNav && mainNav.classList.contains('open')) {
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Open menu');
+    }
+  }
+  navDrops.forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) closeDrops(d); });
+  });
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t.closest('.nav-more')) closeDrops();
+    if (mainNav && !t.closest('#main-nav') && !t.closest('.menu-btn')) closeMenu();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var openDrop = document.querySelector('#main-nav .nav-more[open]');
+    if (openDrop) { closeDrops(); openDrop.querySelector('summary').focus(); }
+    else if (mainNav && mainNav.classList.contains('open')) { closeMenu(); menuBtn.focus(); }
+  });
+
   // Copy-to-clipboard buttons (embed code).
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
