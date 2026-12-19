@@ -50,3 +50,15 @@ test('build produces the keyword-target pages with no broken values', () => {
   }
   assert.ok(fs.readFileSync(dist('embed/emi/index.html'), 'utf8').includes('noindex'));
 });
+
+test('every page carries the security policy and inline data cannot close its script tag', () => {
+  if (!fs.existsSync(dist('index.html'))) execFileSync(process.execPath, [path.join(ROOT, 'src', 'build.js')], { cwd: ROOT, stdio: 'pipe' });
+  for (const p of ['index.html', 'home-loan/index.html', 'credit-cards/index.html', 'embed/emi/index.html', 'loan-against-fd/index.html']) {
+    const html = fs.readFileSync(dist(p), 'utf8');
+    assert.match(html, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';[^"]*object-src 'none'/, p);
+    for (const [, js] of html.matchAll(/<script(?: type="application\/ld\+json")?>([\s\S]*?)<\/script>/g)) assert.ok(!js.includes('<'), `${p}: raw "<" inside an inline script`);
+  }
+  const admin = fs.readFileSync(dist('admin/index.html'), 'utf8');
+  assert.match(admin, /script-src 'self';[^"]*connect-src https:\/\/api\.github\.com/);
+  assert.doesNotMatch(fs.readFileSync(dist('admin/admin.js'), 'utf8'), /__REPO__|__BRANCH__/);
+});

@@ -14,6 +14,26 @@ const pages = [];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const href = (p) => cfg.basePath + p;
+// JSON placed inside an inline <script>: "<" is escaped so data can never close the tag early.
+const inlineJson = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
+// Content Security Policy, as a meta tag because GitHub Pages cannot send custom headers.
+// It limits where scripts, styles, fonts and network calls can come from: this site, Google Fonts
+// and the lead worker. Adding a new outside service (analytics, ads, a widget) means adding it here.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob:",
+  `connect-src 'self'${cfg.workerUrl ? ' ' + new URL(cfg.workerUrl).origin : ''}`,
+  "frame-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  'upgrade-insecure-requests',
+].join('; ');
+const SECURITY_META = `<meta http-equiv="Content-Security-Policy" content="${CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">`;
 // Bank logos are the banks' own site icons, saved by scripts/fetch-logos.mjs and self-hosted.
 const logoManifest = (() => {
   try {
@@ -136,6 +156,7 @@ function layout({ title, desc, url, body, crumbs = [], jsonld = [], extraScript 
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+${SECURITY_META}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -176,7 +197,7 @@ ${cardPage
   ? `<div class="mbar"><a href="${href(CARD_COMPARE)}">Compare cards</a><a class="go" href="${href(CARD_FINDER)}">Find my card</a></div>`
   : `<div class="mbar"><a href="${href('/home-loan-eligibility-calculator/')}">Eligibility</a><a class="go" href="${callbackHref}">Free call back</a></div>`}
 ${body.includes('data-lead') || cardPage ? '' : `<template id="callback-tpl">${leadForm({ heading: 'Get a free call back' })}</template>`}
-<script>window.CALC={worker:${JSON.stringify(cfg.workerUrl)}};window.LOGOS=${JSON.stringify(logoMap)};${extraScript}</script>
+<script>window.CALC={worker:${inlineJson(cfg.workerUrl)}};window.LOGOS=${inlineJson(logoMap)};${extraScript}</script>
 <script src="${href('/app.js')}" defer></script>
 </body>
 </html>
@@ -1178,6 +1199,7 @@ function embedEmiPage() {
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+${SECURITY_META}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home Loan EMI Calculator</title>
 <meta name="robots" content="noindex,follow">
@@ -1189,7 +1211,7 @@ ${ICON_LINKS}
 ${calcWidget(5000000, 8.5, 20)}
 <p class="small">EMI calculator by <a href="${esc(cfg.siteUrl)}/home-loan-emi-calculator/" target="_blank" rel="noopener">${esc(cfg.siteName)}</a>. Compare bank rates at <a href="${esc(cfg.siteUrl)}/home-loan/" target="_blank" rel="noopener">${esc(cfg.siteName)}</a>.</p>
 </main>
-<script>window.CALC={worker:${JSON.stringify(cfg.workerUrl)}};window.LOGOS={};</script>
+<script>window.CALC={worker:${inlineJson(cfg.workerUrl)}};window.LOGOS={};</script>
 <script src="${href('/app.js')}" defer></script>
 </body></html>
 `;
@@ -1597,7 +1619,7 @@ function fdPage() {
     crumbs: [{ name: 'Loan Against FD', url: FD_URL }],
     jsonld: [faqLd(qa)],
     updated: latest,
-    extraScript: `window.FDLOANS=${JSON.stringify(list.map((b) => ({ name: b.bankInfo.short, m: b.margin })))};`,
+    extraScript: `window.FDLOANS=${inlineJson(list.map((b) => ({ name: b.bankInfo.short, m: b.margin })))};`,
     body: `<div class="phead"><div class="phead-t">
 <div class="h1row">${loanTile('loan-against-fd', 'big')}<h1>Loan Against FD Interest Rates ${esc(month)}: Compare ${list.length} Banks</h1></div>
 <p class="meta-line"><span>Updated ${esc(fmtDate(latest))}</span><span>By MathMyLoan research team</span><span>Rates from ${list.length} official bank websites</span><a href="${href('/about/')}">How we check rates</a></p>
@@ -1709,7 +1731,7 @@ write('search/index.html', layout({
 // Search index for the header box and /search/: every indexed page except the many EMI-amount and bank-vs-bank pages.
 write('search-index.json', JSON.stringify(pages.filter((p) => !/\/emi-[^/]+\/$|-vs-/.test(p.url)).map((p) => ({ u: href(p.url), t: p.title, d: (p.desc ?? '').slice(0, 140) }))));
 if (cfg.domain) write('CNAME', cfg.domain);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
 write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages

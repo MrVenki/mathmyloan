@@ -61,6 +61,13 @@ Look and feel: the indiapropertytalk palette (saffron `#E8650A`, navy `#1A3A5C`,
 
 Categories: `lifetime-free` (added automatically when both fees are 0), `cashback`, `rewards`, `travel`, `fuel`, `shopping`, `premium`. Pages: `/credit-cards/` hub, `/credit-cards/{category}/` (only when it has a card), `/credit-cards/{issuer}/{card}/`, four card calculators and a guide on how card interest works. Loan pages keep their addresses and sit under the "Loans" menu.
 
+## Security
+- The site is static (GitHub Pages): no server, database, user accounts or passwords. The only thing that writes is the admin page, and it can only do what the GitHub token you sign in with allows. Use a fine-grained token limited to this repository, with an expiry date.
+- Every page has a Content Security Policy meta tag (`CSP` in `src/build.js`): scripts only from this site, network calls only to this site and the lead worker, fonts from Google Fonts. **When you add an outside service (analytics, ads, a chat widget), add its address there, or the browser will block it.** The admin page has a stricter policy: its own script only, network calls only to `api.github.com`.
+- Data placed in inline `<script>` tags goes through `inlineJson`, which escapes `<`.
+- Secrets live only in GitHub repository secrets (or a git-ignored `.env` for local runs). The IndexNow key in `config.json` is public by design: search engines read it from the site.
+- The lead form's server side (rate limiting, CORS, storage) is the Cloudflare worker in the separate `DealAgents/worker` repository.
+
 ## Adding data by hand
 Add an entry to `data/products.json` copied from the bank's official page, with `sourceUrl` and `retrievedOn`, or use the admin Rates tab.
 
