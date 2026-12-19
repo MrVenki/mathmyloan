@@ -977,19 +977,27 @@
       out.innerHTML = ranked.map(function (x, i) {
         var c = x.c;
         var hits = picks.filter(function (k) { return strength(c, k) >= 0.5; });
-        var logo = LOGOS[c.issuer] ? '<span class="fd-lg"><img src="' + LOGOS[c.issuer] + '" alt="' + esc(c.issuerName) + '" title="' + esc(c.issuerName) + '" loading="lazy" decoding="async"></span>' : '';
-        var meta = logo ? [] : [esc(c.issuerName)];
-        if (c.annualFee != null) meta.push('Annual <b>' + feeTxt(c.annualFee) + '</b>');
-        if (c.forexMarkupPct != null) meta.push('Forex <b>' + c.forexMarkupPct + '%</b>');
-        return '<li class="fd-card">' +
-          '<div class="fd-rank">' + (i + 1) + '</div>' +
-          '<div class="fd-main"><a class="fd-name" href="' + c.url + '">' + esc(c.name) + '</a>' +
-          '<p class="fd-meta">' + logo + (c.rating ? '<span class="fd-rt" role="img" aria-label="Rated ' + c.rating.toFixed(1) + ' out of 5">★ ' + c.rating.toFixed(1) + '</span>' : '') + '<span>' + meta.join(' · ') + '</span></p>' +
-          (hits.length ? '<p class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok" title="' + esc(label[k]) + '">✓ ' + esc(short[k]) + '</span>'; }).join('') + '</p>' : '') +
-          (c.status ? '<p class="fd-perk warn">' + esc(c.status) + '</p>' : '') +
-          '</div>' +
-          (x.s != null ? '<div class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></div>' : '') +
-          '</li>';
+        // Fixed logo slot, so every name starts at the same place; initials when we have no logo.
+        var logo = LOGOS[c.issuer]
+          ? '<span class="fd-logo"><img src="' + LOGOS[c.issuer] + '" alt="' + esc(c.issuerName) + '" loading="lazy" decoding="async"></span>'
+          : '<span class="fd-logo fd-ini" style="--h:' + hue(c.issuerName) + '" aria-hidden="true">' + esc(initials(c.short || c.issuerName)) + '</span>';
+        // Three plain facts: our rating, the yearly fee, and the best % back.
+        var facts = [];
+        if (c.rating) facts.push('<span class="fd-star" aria-label="Rated ' + c.rating.toFixed(1) + ' out of 5"><i aria-hidden="true">★</i>' + c.rating.toFixed(1) + '</span>');
+        if (c.annualFee === 0) facts.push('<span class="fd-fee free">No annual fee</span>');
+        else if (c.annualFee != null) facts.push('<span class="fd-fee">' + inr(c.annualFee) + ' a year</span>');
+        var best = Math.max.apply(null, (c.rewardPct || []).map(function (l) { return parseFloat(l) || 0; }).concat(0));
+        if (best > 0) facts.push('<span class="fd-back">Up to ' + best + '% back</span>');
+        var name = c.name.replace(/\s+credit card$/i, '');
+        return '<li class="fd-row' + (i === 0 ? ' top' : '') + '"><a href="' + c.url + '" title="' + esc(c.name) + '">' +
+          '<span class="fd-pos" aria-hidden="true">' + (i + 1) + '</span>' + logo +
+          '<span class="fd-body"><span class="fd-nm">' + esc(name) + '</span>' +
+          '<span class="fd-facts">' + facts.join('') + '</span>' +
+          (hits.length ? '<span class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok">✓ ' + esc(short[k]) + '</span>'; }).join('') + '</span>' : '') +
+          (c.status ? '<span class="fd-perk warn">' + esc(c.status) + '</span>' : '') +
+          '</span>' +
+          (x.s != null ? '<span class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></span>' : '<span class="fd-go" aria-hidden="true">›</span>') +
+          '</a></li>';
       }).join('');
       cta.hidden = false;
       cmpLink.href = (cmpUrl || cmpLink.getAttribute('href')) + '#c=' + ranked.slice(0, 3).map(function (r) { return r.c.slug; }).join(',');
