@@ -567,6 +567,16 @@ a.brand{color:var(--navy)}
 .cta-top:hover{background:var(--saffron700)}
 .menu-btn{color:var(--navy)!important;border-color:var(--line)!important;background:#fff!important}
 .menu-btn:hover{background:#f3f4f6!important}
+/* phone and tablet menu: full width under the header, left aligned, scrolls if long */
+@media (max-width:1180px){
+  #main-nav{flex:1 1 100%;width:100%;margin-left:0;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain;padding:6px 0 10px}
+  #main-nav>a,.nav-more>summary{display:flex;align-items:center;padding:14px 8px;border-radius:0;font-size:1rem;font-weight:600}
+  #main-nav>a+a,#main-nav>a+.nav-more,.nav-more+a,.nav-more+.nav-more{border-top:1px solid #eef0f3}
+  .nav-more>summary::after{margin-left:auto;margin-right:6px}
+  .nav-more[open]>summary{background:#f6f7f9}
+  .nav-more .nav-menu{margin:4px 0 8px 12px;padding:0 0 0 10px;border:0;border-left:2px solid var(--accent100);border-radius:0;box-shadow:none;background:transparent}
+  #main-nav .nav-menu a{padding:11px 8px;font-size:.95rem;font-weight:500;white-space:normal}
+}
 @media (max-width:1180px){#main-nav{border-top:1px solid var(--line)}#main-nav a,.nav-more>summary{color:var(--ink)}#main-nav .nav-menu a{color:#3f4754!important}}
 .hsearch{position:relative;display:flex;align-items:center;flex:0 1 270px;min-width:170px}
 .hsearch svg,.search-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
