@@ -24,6 +24,8 @@
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   };
+  // Links built from data files: only https addresses become links, so a bad entry cannot run script.
+  var safeUrl = function (u) { return /^https:\/\//i.test(String(u == null ? '' : u)) ? esc(u) : '#'; };
   var pct = function (v) { return v == null || v === '' ? '–' : v + '%'; };
 
   // ---------- GitHub API ----------
@@ -242,10 +244,10 @@
       var pr = i.proposed || {};
       var p = productOf(i.bank, i.loan);
       return '<div class="card item" data-i="' + idx + '"><div>' +
-        '<div class="row"><span class="badge ' + i.status + '">' + esc(STATUS[i.status]) + '</span>' + (i.review !== 'pending' ? '<span class="badge ' + i.review + '">' + esc(i.review) + '</span>' : '') +
+        '<div class="row"><span class="badge ' + esc(i.status) + '">' + esc(STATUS[i.status]) + '</span>' + (i.review !== 'pending' ? '<span class="badge ' + esc(i.review) + '">' + esc(i.review) + '</span>' : '') +
         (i.liveHeld ? '<span class="badge suspect">live rate is held</span>' : '') + '<h3>' + esc(bankName(i.bank)) + ' · ' + esc(loanName(i.loan)) + '</h3></div>' +
         '<div class="rates">' + (i.live != null && i.found !== i.live ? '<s>' + esc(pct(i.live)) + '</s> → ' : '') + '<b>' + esc(pct(i.found != null ? i.found : i.live)) + '</b> <span class="muted" style="font-size:.85rem">' +
-        (i.found != null ? 'found by ' + esc(i.method) + ' via ' + esc(i.via) : '') + ' · <a href="' + esc(i.url) + '" target="_blank" rel="noopener">source page</a>' + (p ? ' · live checked ' + esc(p.retrievedOn) : '') + '</span></div>' +
+        (i.found != null ? 'found by ' + esc(i.method) + ' via ' + esc(i.via) : '') + ' · <a href="' + safeUrl(i.url) + '" target="_blank" rel="noopener">source page</a>' + (p ? ' · live checked ' + esc(p.retrievedOn) : '') + '</span></div>' +
         (i.error ? '<div class="muted">' + esc(i.error) + '</div>' : '') +
         (i.live != null && i.found != null && i.found !== i.live && staleText(pr.conditions, i.live) ? '<div class="msg info" style="margin:6px 0 0">The conditions still mention ' + esc(pct(i.live)) + '. Update them under "Edit before approving".</div>' : '') +
         (i.evidence ? '<pre class="ev">' + esc(i.evidence) + '</pre>' : '') +
@@ -445,7 +447,7 @@
   function loadRuns() {
     gh('/actions/workflows/scrape.yml/runs?per_page=6').then(function (r) {
       $('#runs').innerHTML = (r.workflow_runs || []).map(function (w) {
-        return '<div><a href="' + esc(w.html_url) + '" target="_blank" rel="noopener">' + esc(new Date(w.created_at).toLocaleString('en-IN')) + '</a> · ' + esc(w.event) + ' · ' + esc(w.conclusion || w.status) + '</div>';
+        return '<div><a href="' + safeUrl(w.html_url) + '" target="_blank" rel="noopener">' + esc(new Date(w.created_at).toLocaleString('en-IN')) + '</a> · ' + esc(w.event) + ' · ' + esc(w.conclusion || w.status) + '</div>';
       }).join('') || 'No runs yet.';
     }, function () { $('#runs').textContent = 'Could not list runs (the token may lack Actions read permission).'; });
   }

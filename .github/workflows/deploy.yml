@@ -11,8 +11,9 @@ on:
     - cron: "0 3 * * 1"   # weekly rebuild, Monday 08:30 IST, so dates and month names stay current
   workflow_dispatch:
 
+# Least privilege: this job only reads the code and publishes to Pages; it never pushes commits.
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
