@@ -428,6 +428,11 @@ ${faqHtml(guideQa)}
 <h2>Credit card calculators</h2>
 ${toolChips('')}`,
   }));
+  // Longest review title that fits a search result. Measured escaped, as the page source and QA count it.
+  function reviewTitle(c) {
+    const options = ['Review: Fees, Rewards, Pros and Cons', 'Review: Fees & Rewards', 'Review'].map((x) => `${c.name} ${x}`);
+    return titledGuide(options.find((t) => esc(t).length <= 70) ?? options.at(-1));
+  }
   function titledGuide(s) { return s.length + cfg.siteName.length + 3 <= 65 ? `${s} | ${cfg.siteName}` : s; }
 
   // ---------- hub, categories and cards ----------
@@ -912,7 +917,7 @@ ${trust(list)}`,
     // Only ever the bank's own card page, as an "apply" link.
     const link = c.officialUrl ?? (c.sourceType === 'official' ? c.applyUrl ?? c.sourceUrl : null);
     add(`${cardUrl(c).slice(1)}index.html`, () => layout({
-      title: titledGuide(`${c.name} Review: Fees, Rewards, Pros and Cons`),
+      title: reviewTitle(c),
       desc: `${c.name} by ${c.issuerInfo.name}${c.joiningFee != null ? `: joining fee ${fee(c.joiningFee)}` : ''}${c.annualFee != null ? `, annual fee ${fee(c.annualFee)}` : ''}${c.rewards ? `, ${c.rewards}` : ''}. Review with pros, cons and exclusions.`.slice(0, 300),
       url: cardUrl(c),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: c.issuerInfo.short, url: bankUrl(c.issuer) }, { name: c.name, url: cardUrl(c) }],
@@ -944,6 +949,8 @@ ${trust([c])}`,
   for (const i of issuers) {
     const list = byRating(i.list);
     const free = list.filter((c) => c.joiningFee === 0 && c.annualFee === 0);
+    // Cards another issuer runs under this bank's name, such as SBI Card's partner-bank cards.
+    const coBranded = byRating(cards.filter((c) => c.issuer !== i.slug && c.name.startsWith(`${i.name} `)));
     const bankQa = [
       [`How many credit cards does ${i.name} offer?`, `We list ${list.length} ${i.name} credit card${list.length > 1 ? 's' : ''}. Banks add and withdraw cards often, so check ${i.name}'s website for the current range.`],
       ...(free.length ? [[`Which ${i.name} credit cards are lifetime free?`, `${free.slice(0, 6).map((c) => c.name).join(', ')}${free.length > 6 ? ` and ${free.length - 6} more` : ''} have no joining or annual fee.`]] : []),
@@ -959,6 +966,7 @@ ${trust([c])}`,
       body: `<div class="h1row">${avatar(i.short, i.slug)}<h1>${esc(i.name)} credit cards</h1></div>
 <p class="lead">All ${list.length} ${esc(i.name)} credit cards we list, sorted by our rating, highest first${free.length ? `. ${free.length} of them are lifetime free` : ''}. Open any card for its review, pros and cons.</p>
 ${list.length > 12 ? cardBrowser(list, { bank: false }) : cardList(list)}
+${coBranded.length ? `<p class="note-line">${esc(i.name)} customers can also get ${coBranded.length > 1 ? 'these cards' : 'this card'} from ${esc(coBranded[0].issuerInfo.short)}: ${coBranded.map(linkCard).join(', ')}.</p>` : ''}
 <p class="ctas"><a class="btn-lg primary" href="${href(CARD_COMPARE)}#c=${list.slice(0, 3).map((c) => c.slug).join(',')}">Compare ${esc(i.short)} cards</a><a class="btn-lg ghost" href="${href(CARD_BANKS)}">Cards from other banks</a></p>
 ${feeLink(i.slug)}
 <h2>Frequently asked questions</h2>

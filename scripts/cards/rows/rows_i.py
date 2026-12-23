@@ -62,12 +62,6 @@ ROWS = [
 ('south-indian-bank', 'Secured SIB One Credit Card', 0, 0, None,
  'Secured by a fixed deposit, so no income proof or credit score is needed;5 times the points on your top two spend categories each month',
  None, 1, 'https://www.southindianbank.bank.in/personal/cards/credit-card', {'src': 'official', 'easy': 0.9}),
-('south-indian-bank', 'South Indian Bank SBI Platinum Card', None, None, None,
- 'Reward points on every spend, used for vouchers, gifts or cashback;Issued with SBI Card for South Indian Bank customers',
- None, 3.5, 'https://www.sbicard.com/en/personal/credit-cards/banking-partnership/south-india-bank-sbi-platinum-card.page', {'src': 'official'}),
-('south-indian-bank', 'South Indian Bank SimplySAVE SBI Card', None, None, None,
- 'Extra points on dining, movies, groceries and department stores;Issued with SBI Card for South Indian Bank customers',
- None, 3.5, 'https://www.southindianbank.bank.in/personal/cards/credit-card', {'src': 'official'}),
 # Bandhan Bank (launched September 2026)
 ('bandhan-bank', 'Bandhan Bank Sparks Credit Card', None, None, None,
  'Extra rewards on groceries and clothing;Welcome bonus points;BookMyShow offers;Cashback on EMI purchases;Fuel surcharge waiver',

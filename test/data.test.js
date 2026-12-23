@@ -232,3 +232,34 @@ test('cards from comparison sites need a named source, and fees may be not state
   assert.ok(!publishableCard({ ...card, sourceType: 'official', officialUrl: 'http://bank.example' }, 90, NOW).ok);
   assert.ok(!publishableCard({ ...card, sourceType: 'official', rewardBullets: 'not a list' }, 90, NOW).ok);
 });
+
+const allCards = () => JSON.parse(fs.readFileSync(new URL('../data/cards.json', import.meta.url), 'utf8')).cards;
+
+test('no two cards share a name, even under different issuers', () => {
+  // Same normalising as norm() in scripts/cards/build_cards.py.
+  const norm = (s) => s.toLowerCase().replaceAll('+', ' plus ').replace(/\b(bank|credit|card|the|ltd)\b/g, ' ').replace(/[^a-z0-9]/g, '');
+  const seen = new Map();
+  for (const c of allCards()) {
+    const key = norm(c.name);
+    assert.ok(!seen.has(key), `${c.issuer}/${c.slug} repeats ${seen.get(key)}: keep one and redirect the other in data/redirects.json`);
+    seen.set(key, `${c.issuer}/${c.slug}`);
+  }
+});
+
+test('South Indian Bank SBI cards keep the fees and markup merged from their two old entries', () => {
+  const want = {
+    'south-indian-bank-simplysave-sbi-card': { annualFee: 499, waiverSpend: 100000, forexMarkupPct: 3.5 },
+    'south-indian-bank-sbi-platinum-card': { annualFee: 2999, forexMarkupPct: 3.5 },
+  };
+  // A card that is later withdrawn has nothing to check.
+  for (const c of allCards().filter((x) => want[x.slug])) {
+    for (const [k, v] of Object.entries(want[c.slug])) assert.equal(c[k], v, `${c.slug} ${k}`);
+  }
+});
+
+test('fee waiver amounts use Indian digit grouping', () => {
+  for (const c of allCards().filter((x) => x.feeWaiver)) {
+    for (const [, n] of c.feeWaiver.matchAll(/₹([\d,]*\d)/g)) assert.equal(n, Number(n.replaceAll(',', '')).toLocaleString('en-IN'), `${c.slug}: ${c.feeWaiver}`);
+    if (c.generated && c.waiverSpend) assert.ok(c.feeWaiver.includes(`₹${c.waiverSpend.toLocaleString('en-IN')} `), `${c.slug}: waiver text does not match waiverSpend`);
+  }
+});

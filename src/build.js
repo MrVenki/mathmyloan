@@ -1641,6 +1641,21 @@ ${leadForm({ loan: 'loan-against-fd', heading: 'Get a call back about a loan aga
   });
 }
 
+// A moved page: GitHub Pages has no server redirects, so an instant refresh plus a canonical link does the job.
+const redirectPage = (to) => `<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+${SECURITY_META}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page moved | ${esc(cfg.siteName)}</title>
+<link rel="canonical" href="${esc(cfg.siteUrl + to)}">
+<meta http-equiv="refresh" content="0; url=${esc(href(to))}">
+</head>
+<body><h1>This page has moved</h1><p><a href="${esc(href(to))}">Go to the new page</a></p></body>
+</html>
+`;
+
 // ---------- build ----------
 
 const feesSite = feeSite({ layout, esc, href, faqLd, faqHtml, fmtDate, write, avatar, field, data: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cardfees.json'), 'utf8')) });
@@ -1733,6 +1748,10 @@ write('search/index.html', layout({
 }));
 // Search index for the header box and /search/: every indexed page except the many EMI-amount and bank-vs-bank pages.
 write('search-index.json', JSON.stringify(pages.filter((p) => !/\/emi-[^/]+\/$|-vs-/.test(p.url)).map((p) => ({ u: href(p.url), t: p.title, d: (p.desc ?? '').slice(0, 140) }))));
+for (const [from, to] of Object.entries(readJson('data/redirects.json'))) {
+  if (pages.some((p) => p.url === from) || !pages.some((p) => p.url === to)) console.warn(`[redirects] skipped ${from}: ${to} is not built, or the old page still is`);
+  else write(`${from.slice(1)}index.html`, redirectPage(to));
+}
 if (cfg.domain) write('CNAME', cfg.domain);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`);
 write(

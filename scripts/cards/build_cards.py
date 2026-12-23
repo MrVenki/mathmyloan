@@ -78,6 +78,11 @@ def norm(s):
     s = re.sub(r'\b(bank|credit|card|the|ltd)\b', ' ', s)
     return re.sub(r'[^a-z0-9]', '', s)
 
+def inr(n):
+    """Whole rupees in Indian grouping: 100000 -> 1,00,000."""
+    s = str(int(n))
+    return re.sub(r'(?<=\d)(?=(\d\d)+$)', ',', s[:-3]) + ',' + s[-3:] if len(s) > 3 else s
+
 def host_of(u):
     return re.sub(r'^www\.', '', u.split('/')[2])
 
@@ -270,7 +275,7 @@ def main():
             'categories': categories(f, annual, lounge),
             'joiningFee': joining, 'annualFee': annual,
         }
-        if waiver: c['waiverSpend'] = waiver; c['feeWaiver'] = f'Annual fee waived if you spend ₹{waiver:,} or more in a year'.replace(',', ',')
+        if waiver: c['waiverSpend'] = waiver; c['feeWaiver'] = f'Annual fee waived if you spend ₹{inr(waiver)} or more in a year'
         c['rewards'] = blist[0] if blist else ''
         c['rewardBullets'] = blist
         if lounge: c['lounge'] = lounge

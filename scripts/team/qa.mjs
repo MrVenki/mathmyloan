@@ -8,6 +8,7 @@ import { readGuides, checkGuide, typedFigures, SOURCE_NAMES } from '../../src/gu
 const DIST = path.join(ROOT, 'dist');
 const cfg = readJson('config.json');
 const cards = readJson('data/cards.json').cards;
+const redirects = readJson('data/redirects.json');
 const DAY = 86400000;
 const coBranded = cards.map((c) => c.name).filter((n) => SOURCE_NAMES.test(n)).sort((a, b) => b.length - a.length);
 const problems = [];
@@ -25,6 +26,12 @@ const titles = new Map();
 const broken = new Map();
 const longTitle = [], oddDesc = [];
 for (const [url, html] of pages) {
+  // Only an address listed in data/redirects.json may be a redirect; its target must be a real, listed page.
+  const refresh = /<meta http-equiv="refresh" content="0; url=([^"]*)"/.exec(html)?.[1];
+  if (redirects[url] || refresh != null) {
+    if (!redirects[url] || refresh !== cfg.basePath + redirects[url] || !html.includes(`<link rel="canonical" href="${cfg.siteUrl}${redirects[url]}">`)) problems.push(`${url} is not the redirect data/redirects.json asks for`);
+    continue;
+  }
   const noindex = /<meta name="robots" content="noindex/.test(html);
   const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
   const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
@@ -53,6 +60,12 @@ for (const [target, from] of broken) problems.push(`broken link to ${target} (on
 for (const [t, urls] of titles) if (urls.length > 1) problems.push(`same title "${t}" on ${some(urls, 3)}`);
 const sitemap = [...fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].slice(cfg.siteUrl.length));
 for (const u of sitemap) if (!pages.has(u)) problems.push(`sitemap lists ${u}, which is not built`);
+for (const [from, to] of Object.entries(redirects)) {
+  if (!pages.has(from)) problems.push(`redirect ${from} is not built`);
+  if (!sitemap.includes(to)) problems.push(`redirect ${from} goes to ${to}, which is not in the sitemap`);
+  if (sitemap.includes(from)) problems.push(`sitemap lists the redirect ${from}`);
+  if (linked.has(from)) problems.push(`a page links to the moved address ${from}`);
+}
 const orphans = sitemap.filter((u) => !linked.has(u));
 if (orphans.length) warnings.push(`${orphans.length} page(s) nothing links to: ${some(orphans)}`);
 if (longTitle.length) warnings.push(`${longTitle.length} title(s) over 70 characters: ${some(longTitle)}`);

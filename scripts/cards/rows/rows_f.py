@@ -20,8 +20,8 @@ ROWS=[
 ('indian-bank','Indian Bank Bharat Credit Card',0,0,None,'50 paise back per ₹100;Works only in India',None,None,BB_INB,{}),
 ('indian-bank','Indian Bank Platinum Credit Card',None,250,None,'1 point per ₹200;EMI option',None,None,BB_INB,{}),
 # SBI Card partner-bank variants
-('sbi-card','South Indian Bank SimplySAVE SBI Card',499,499,100000,S_SAVE,None,None,BB_SBI,{}),
-('sbi-card','South Indian Bank SBI Platinum Card',2999,2999,None,S_PLAT,'2 domestic visits a quarter',None,BB_SBI,{}),
+('sbi-card','South Indian Bank SimplySAVE SBI Card',499,499,100000,S_SAVE,None,3.5,BB_SBI,{}),
+('sbi-card','South Indian Bank SBI Platinum Card',2999,2999,None,S_PLAT,'2 domestic visits a quarter',3.5,BB_SBI,{'official':'https://www.sbicard.com/en/personal/credit-cards/banking-partnership/south-india-bank-sbi-platinum-card.page'}),
 ('sbi-card','Karur Vysya Bank SimplySAVE SBI Card',499,499,100000,S_SAVE,None,None,BB_SBI,{}),
 ('sbi-card','Karur Vysya Bank SBI Platinum Card',2999,2999,None,S_PLAT,'2 domestic visits a quarter',None,BB_SBI,{}),
 ('sbi-card','Karur Vysya Bank SBI Signature Card',4999,4999,None,'5X points on dining, department stores and supermarkets;2 points elsewhere','8 domestic visits a year, up to 2 a quarter',None,BB_SBI,{}),
