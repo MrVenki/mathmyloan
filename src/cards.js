@@ -39,7 +39,7 @@ const TOOL_ICONS = [
 ];
 
 export function cardSite(h) {
-  const { layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today, feeLink = () => '' } = h;
+  const { layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today, feeLink = () => '', guidesUrl = null } = h;
   const svg = (inner) => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
   const fee = (n) => (n == null ? '—' : n === 0 ? 'Free' : `₹${Math.round(n).toLocaleString('en-IN')}`);
   const inrTxt = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
@@ -87,7 +87,7 @@ export function cardSite(h) {
   const toolIcon = (i) => `<svg class="li" viewBox="0 0 24 24" aria-hidden="true" style="--c:#C4520A;--cd:#E8650A">${TOOL_ICONS[i]}</svg>`;
   // Menu entries for the header.
   const navMenu = () =>
-    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}${['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => `<a href="${href(useUrl(k))}">${mi(k === 'upi' ? 'finder' : 'lifetime-free')}${esc(USE_PAGES[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
+    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}${['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => `<a href="${href(useUrl(k))}">${mi(k === 'upi' ? 'finder' : 'lifetime-free')}${esc(USE_PAGES[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a>${guidesUrl ? `<a href="${href(guidesUrl)}">${mi('guide')}Credit card guides</a>` : ''}</div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
   const footerLinks = () => [[CARD_FINDER, 'Credit card finder'], [CARD_COMPARE, 'Compare cards side by side'], [CARD_HUB, 'All credit cards'], [CARD_BANKS, 'Credit cards by bank'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => [useUrl(k), USE_PAGES[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
 
   // One card in a list.
@@ -120,7 +120,7 @@ ${cardList(list)}
     const p = [];
     if (c.joiningFee === 0 && c.annualFee === 0) p.push('No joining fee and no annual fee');
     else if (c.joiningFee === 0 && c.annualFee != null) p.push('No joining fee');
-    if (c.annualFee && c.waiverSpend != null) p.push(`Annual fee waived if you spend ${inrTxt(c.waiverSpend)} or more in a year`);
+    if (c.annualFee && c.waiverSpend != null) p.push(/\b(more than|over|above)\b/i.test(c.feeWaiver ?? '') ? `Annual fee waived if you spend more than ${inrTxt(c.waiverSpend)} in a year` : `Annual fee waived if you spend ${inrTxt(c.waiverSpend)} or more in a year`);
     if (c.lounge) p.push(`${/railway/i.test(c.lounge) && !/airport/i.test(c.lounge) ? 'Railway' : 'Airport'} lounge access: ${c.lounge}`);
     if (c.forexMarkupPct === 0) p.push('No foreign currency markup on spends abroad');
     else if (c.forexMarkupPct != null && c.forexMarkupPct <= 2) p.push(`Low foreign currency markup of ${c.forexMarkupPct}%`);
@@ -428,6 +428,11 @@ ${faqHtml(guideQa)}
 <h2>Credit card calculators</h2>
 ${toolChips('')}`,
   }));
+  // Longest review title that fits a search result. Measured escaped, as the page source and QA count it.
+  function reviewTitle(c) {
+    const options = ['Review: Fees, Rewards, Pros and Cons', 'Review: Fees & Rewards', 'Review'].map((x) => `${c.name} ${x}`);
+    return titledGuide(options.find((t) => esc(t).length <= 70) ?? options.at(-1));
+  }
   function titledGuide(s) { return s.length + cfg.siteName.length + 3 <= 65 ? `${s} | ${cfg.siteName}` : s; }
 
   // ---------- hub, categories and cards ----------
@@ -912,7 +917,7 @@ ${trust(list)}`,
     // Only ever the bank's own card page, as an "apply" link.
     const link = c.officialUrl ?? (c.sourceType === 'official' ? c.applyUrl ?? c.sourceUrl : null);
     add(`${cardUrl(c).slice(1)}index.html`, () => layout({
-      title: titledGuide(`${c.name} Review: Fees, Rewards, Pros and Cons`),
+      title: reviewTitle(c),
       desc: `${c.name} by ${c.issuerInfo.name}${c.joiningFee != null ? `: joining fee ${fee(c.joiningFee)}` : ''}${c.annualFee != null ? `, annual fee ${fee(c.annualFee)}` : ''}${c.rewards ? `, ${c.rewards}` : ''}. Review with pros, cons and exclusions.`.slice(0, 300),
       url: cardUrl(c),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: c.issuerInfo.short, url: bankUrl(c.issuer) }, { name: c.name, url: cardUrl(c) }],
@@ -944,6 +949,8 @@ ${trust([c])}`,
   for (const i of issuers) {
     const list = byRating(i.list);
     const free = list.filter((c) => c.joiningFee === 0 && c.annualFee === 0);
+    // Cards another issuer runs under this bank's name, such as SBI Card's partner-bank cards.
+    const coBranded = byRating(cards.filter((c) => c.issuer !== i.slug && c.name.startsWith(`${i.name} `)));
     const bankQa = [
       [`How many credit cards does ${i.name} offer?`, `We list ${list.length} ${i.name} credit card${list.length > 1 ? 's' : ''}. Banks add and withdraw cards often, so check ${i.name}'s website for the current range.`],
       ...(free.length ? [[`Which ${i.name} credit cards are lifetime free?`, `${free.slice(0, 6).map((c) => c.name).join(', ')}${free.length > 6 ? ` and ${free.length - 6} more` : ''} have no joining or annual fee.`]] : []),
@@ -959,6 +966,7 @@ ${trust([c])}`,
       body: `<div class="h1row">${avatar(i.short, i.slug)}<h1>${esc(i.name)} credit cards</h1></div>
 <p class="lead">All ${list.length} ${esc(i.name)} credit cards we list, sorted by our rating, highest first${free.length ? `. ${free.length} of them are lifetime free` : ''}. Open any card for its review, pros and cons.</p>
 ${list.length > 12 ? cardBrowser(list, { bank: false }) : cardList(list)}
+${coBranded.length ? `<p class="note-line">${esc(i.name)} customers can also get ${coBranded.length > 1 ? 'these cards' : 'this card'} from ${esc(coBranded[0].issuerInfo.short)}: ${coBranded.map(linkCard).join(', ')}.</p>` : ''}
 <p class="ctas"><a class="btn-lg primary" href="${href(CARD_COMPARE)}#c=${list.slice(0, 3).map((c) => c.slug).join(',')}">Compare ${esc(i.short)} cards</a><a class="btn-lg ghost" href="${href(CARD_BANKS)}">Cards from other banks</a></p>
 ${feeLink(i.slug)}
 <h2>Frequently asked questions</h2>
@@ -1056,7 +1064,7 @@ ${faqHtml(cmpQa)}`,
       : '';
 
   return {
-    navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList, bankGrid, issuers,
+    stars, navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList, bankGrid, issuers,
     writeAll: () => {
       for (const [rel, render] of pagesList) write(rel, render());
       if (cards.length) write(CARDS_DATA.slice(1), JSON.stringify({ priorities: PRIORITIES.map(({ key, short, label }) => ({ key, short, label })), cards: cardsForClient(byRating(cards), cardUrl, href) }));

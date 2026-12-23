@@ -250,9 +250,9 @@
    "rewards": "2 reward points per ₹100 on retail spends, 1 point per ₹100 on utilities and insurance",
    "interestMonthlyPct": 3.75,
    "forexMarkupPct": 3.5,
-   "lounge": "1 domestic airport lounge visit on eligible spends of ₹75,000 or more",
+   "lounge": "1 domestic airport lounge visit a quarter if you spent ₹75,000 in the previous quarter",
    "highlights": [
-    "25% off, up to ₹100, on BookMyShow movie tickets twice a month",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter",
     "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
    ],
    "features": {
@@ -262,19 +262,19 @@
     "travel": 0.3
    },
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
-   "retrievedOn": "2026-12-16",
+   "retrievedOn": "2026-12-23",
    "sourceType": "official",
    "rewardBullets": [
     "2 points per ₹100 on retail spends",
     "1 point per ₹100 on utilities and insurance",
-    "25% off, up to ₹100, on BookMyShow movie tickets twice a month",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter",
     "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
    ],
    "baseReward": "2 points per ₹100 on retail spends",
    "perks": [
     "A free railway lounge visit every quarter",
-    "A free airport lounge visit every quarter on ₹75,000 quarterly spend",
-    "25% off movie tickets on BookMyShow and INOX, twice a month"
+    "A free airport lounge visit a quarter if you spent ₹75,000 in the previous quarter",
+    "25% off BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter"
    ],
    "eligibility": [
     "Age 21 or older",
@@ -619,7 +619,7 @@
     "travel": 0.4
    },
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
-   "retrievedOn": "2026-12-16",
+   "retrievedOn": "2026-12-23",
    "sourceType": "official",
    "rewardBullets": [
     "10% cashback on dining, food delivery, grocery, shopping and utility spends, up to ₹1,200 a month",
@@ -629,14 +629,13 @@
    "baseReward": "1.5% cashback with no cap on most other spends",
    "baseRewardPct": 1.5,
    "perks": [
-    "₹1,000 cashback on ₹20,000 spend in the first 30 days",
-    "4 domestic lounge visits a year",
-    "Annual fee waived on ₹2 lakh yearly spend"
+    "₹1,000 cashback when you log in to the app and spend ₹25,000 in the first 30 days",
+    "2 domestic and 1 international lounge visits a year",
+    "Annual fee waived if you spend more than ₹2 lakh a year"
    ],
    "eligibility": [
-    "Age 18 to 65",
     "Living in a city where the bank issues cards",
-    "Minimum income: ₹4 lakh a year"
+    "Age 18 to 65 and income of ₹6 lakh a year if salaried; age 25 to 65 and ₹12 lakh a year if self-employed"
    ],
    "rewardRates": [
     {
@@ -721,7 +720,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10X reward points at partner sites",
    "rewardBullets": [
     "10X reward points at partner sites",
@@ -769,7 +768,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, dining, movies and department stores",
    "rewardBullets": [
     "10 points per ₹150 on groceries, dining, movies and department stores"
@@ -817,7 +816,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10X reward points at partner sites",
    "rewardBullets": [
     "10X reward points at partner sites",
@@ -847,7 +846,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, department stores, dining and entertainment",
    "rewardBullets": [
     "10 points per ₹150 on groceries, department stores, dining and entertainment"
@@ -932,7 +931,7 @@
    "joiningFee": 4999,
    "annualFee": 4999,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "10 points per ₹100 on dining, department stores and groceries",
    "rewardBullets": [
     "10 points per ₹100 on dining, department stores and groceries",
@@ -1030,7 +1029,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "10 points per ₹100 at chemists, pharmacies, sports stores, dining and movies",
    "rewardBullets": [
     "10 points per ₹100 at chemists, pharmacies, sports stores, dining and movies",
@@ -1081,7 +1080,7 @@
    "joiningFee": 4999,
    "annualFee": 4999,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "5 points per ₹100 on dining, department stores and groceries",
    "rewardBullets": [
     "5 points per ₹100 on dining, department stores and groceries",
@@ -1131,7 +1130,7 @@
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "10 points per ₹100 on movies, groceries, dining and department stores",
    "rewardBullets": [
     "10 points per ₹100 on movies, groceries, dining and department stores",
@@ -1203,7 +1202,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "5% NeuCoins on Tata Neu and partner brands",
    "rewardBullets": [
     "5% NeuCoins on Tata Neu and partner brands",
@@ -1252,7 +1251,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "10 points per ₹100 at Apollo",
    "rewardBullets": [
     "10 points per ₹100 at Apollo",
@@ -1287,7 +1286,7 @@
    "joiningFee": 999,
    "annualFee": 999,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "5% cashback on online spends (up to ₹2,000 a statement)",
    "rewardBullets": [
     "5% cashback on online spends (up to ₹2,000 a statement)",
@@ -1398,7 +1397,7 @@
    "joiningFee": 0,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "7% of Ola rides back as points",
    "rewardBullets": [
     "7% of Ola rides back as points",
@@ -1437,7 +1436,7 @@
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "20 points per ₹100 on birthday and utility standing instructions",
    "rewardBullets": [
     "20 points per ₹100 on birthday and utility standing instructions",
@@ -1565,7 +1564,7 @@
    "joiningFee": 500,
    "annualFee": 500,
    "waiverSpend": 350000,
-   "feeWaiver": "Annual fee waived if you spend ₹350,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,50,000 or more in a year",
    "rewards": "7.5% cashback on Myntra",
    "rewardBullets": [
     "7.5% cashback on Myntra",
@@ -1613,7 +1612,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹100 on AJIO and JioMart",
    "rewardBullets": [
     "10 points per ₹100 on AJIO and JioMart",
@@ -1647,7 +1646,7 @@
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "20 points per ₹100 on AJIO and JioMart",
    "rewardBullets": [
     "20 points per ₹100 on AJIO and JioMart",
@@ -1754,7 +1753,7 @@
    "joiningFee": 0,
    "annualFee": 1499,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "5X points at CSD, dining, entertainment, department stores and groceries",
    "rewardBullets": [
     "5X points at CSD, dining, entertainment, department stores and groceries",
@@ -1791,7 +1790,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "25 points per ₹100 on BPCL fuel and Bharat Gas",
    "rewardBullets": [
     "25 points per ₹100 on BPCL fuel and Bharat Gas",
@@ -1835,7 +1834,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "13X points (4.25% value back) on BPCL fuel",
    "rewardBullets": [
     "13X points (4.25% value back) on BPCL fuel",
@@ -1882,7 +1881,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "Value back on IRCTC train bookings",
    "rewardBullets": [
     "Value back on IRCTC train bookings",
@@ -1959,7 +1958,7 @@
    "joiningFee": 4999,
    "annualFee": 4999,
    "waiverSpend": 1500000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,500,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹15,00,000 or more in a year",
    "rewards": "6 Travel Credits per ₹200 on travel",
    "rewardBullets": [
     "6 Travel Credits per ₹200 on travel",
@@ -2582,7 +2581,7 @@
    "joiningFee": 3000,
    "annualFee": 3000,
    "waiverSpend": 800000,
-   "feeWaiver": "Annual fee waived if you spend ₹800,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹8,00,000 or more in a year",
    "rewards": "10 EDGE points per ₹200",
    "rewardBullets": [
     "10 EDGE points per ₹200",
@@ -2691,7 +2690,7 @@
    "joiningFee": 12500,
    "annualFee": 12500,
    "waiverSpend": 2500000,
-   "feeWaiver": "Annual fee waived if you spend ₹2,500,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹25,00,000 or more in a year",
    "rewards": "12 EDGE points per ₹200 up to ₹1.5 lakh a month",
    "rewardBullets": [
     "12 EDGE points per ₹200 up to ₹1.5 lakh a month",
@@ -2761,7 +2760,7 @@
    "joiningFee": 50000,
    "annualFee": 50000,
    "waiverSpend": 3500000,
-   "feeWaiver": "Annual fee waived if you spend ₹3,500,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹35,00,000 or more in a year",
    "rewards": "Super-premium travel and lifestyle benefits",
    "rewardBullets": [
     "Super-premium travel and lifestyle benefits"
@@ -2925,13 +2924,16 @@
    "rewards": "2 points per ₹100 online",
    "rewardBullets": [
     "2 points per ₹100 online",
+    "1 point per ₹100 offline",
     "500 bonus points on ₹3,000 spend in 30 days"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
     "online": 0.8,
     "rewards": 0.6,
     "welcome": 0.6
    },
+   "baseReward": "1 point per ₹100 offline",
    "perks": [
     "500 points when you spend ₹3,000 in the first 30 days",
     "Annual fee waived on ₹50,000 yearly spend",
@@ -2943,7 +2945,7 @@
    ],
    "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-811-credit-card.html",
    "sourceType": "official",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2026-12-23"
   },
   {
    "slug": "league-platinum-credit-card",
@@ -3068,12 +3070,15 @@
    ],
    "joiningFee": 1500,
    "annualFee": 1500,
+   "waiverSpend": 150000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "10 points per ₹150 on shopping",
    "rewardBullets": [
     "10 points per ₹150 on shopping",
     "5 points per ₹150 elsewhere"
    ],
-   "lounge": "2 domestic visits a quarter and 3 Priority Pass visits abroad a year",
+   "lounge": "2 domestic visits a quarter if you spent ₹75,000 in the previous quarter, and 3 Priority Pass visits abroad a year",
+   "forexMarkupPct": 3.5,
    "features": {
     "online": 0.8,
     "rewards": 0.8
@@ -3081,32 +3086,31 @@
    "baseReward": "5 points per ₹150 elsewhere",
    "perks": [
     "Bonus points at ₹3 lakh and ₹6 lakh yearly spend",
-    "2 domestic lounge visits a quarter and 3 international visits a year"
+    "2 domestic lounge visits a quarter if you spent ₹75,000 in the previous quarter, and 3 international visits a year"
    ],
    "eligibility": [
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
-   "waiverSpend": 150000,
    "rewardRates": [
     {
      "text": "10 points per ₹150 on shopping",
-     "pct": 1.67,
-     "label": "1.67%",
+     "pct": 1.33,
+     "label": "1.33%",
      "fromPoints": true
     },
     {
      "text": "5 points per ₹150 elsewhere",
-     "pct": 0.83,
-     "label": "0.83%",
+     "pct": 0.67,
+     "label": "0.67%",
      "fromPoints": true
     }
    ],
-   "pointValue": 0.25,
-   "baseRewardPct": 0.83,
-   "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "pointValue": 0.2,
+   "baseRewardPct": 0.67,
+   "sourceUrl": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-zensignature.pdf",
    "sourceType": "official",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2026-12-23"
   },
   {
    "slug": "811-dreamdifferent-credit-card",
@@ -3894,6 +3898,8 @@
    ],
    "joiningFee": null,
    "annualFee": 12500,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "Invite-only",
    "rewardBullets": [
     "Invite-only",
@@ -3907,9 +3913,9 @@
     "Age 18 or older",
     "Salaried or self-employed"
    ],
-   "sourceUrl": "https://www.idfcfirst.bank.in/credit-card",
+   "sourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/GAJ-TnC-Annual-Fee-Waiver-16-12-25.pdf",
    "sourceType": "official",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2026-12-23"
   },
   {
    "slug": "idfc-first-quantum-plus-credit-card",
@@ -3999,7 +4005,7 @@
    "joiningFee": 1000,
    "annualFee": 1000,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "5X points on Swiggy and Zomato",
    "rewardBullets": [
     "5X points on Swiggy and Zomato",
@@ -4094,7 +4100,7 @@
    "joiningFee": 500,
    "annualFee": 500,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "5% cashback on brand packs you choose and SmartBuy",
    "rewardBullets": [
     "5% cashback on brand packs you choose and SmartBuy",
@@ -4180,7 +4186,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "5% NeuCoins on Tata Neu and partner brands",
    "rewardBullets": [
     "5% NeuCoins on Tata Neu and partner brands",
@@ -4238,7 +4244,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "2% NeuCoins on Tata Neu and partner brands",
    "rewardBullets": [
     "2% NeuCoins on Tata Neu and partner brands",
@@ -4497,7 +4503,7 @@
    "joiningFee": 2500,
    "annualFee": 2500,
    "waiverSpend": 400000,
-   "feeWaiver": "Annual fee waived if you spend ₹400,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹4,00,000 or more in a year",
    "rewards": "20 points per ₹150 at M&S, Myntra, Nykaa and Reliance Digital (5X)",
    "rewardBullets": [
     "20 points per ₹150 at M&S, Myntra, Nykaa and Reliance Digital (5X)",
@@ -4577,7 +4583,7 @@
    "joiningFee": 10000,
    "annualFee": 10000,
    "waiverSpend": 800000,
-   "feeWaiver": "Annual fee waived if you spend ₹800,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹8,00,000 or more in a year",
    "rewards": "2X points on weekend dining",
    "rewardBullets": [
     "2X points on weekend dining",
@@ -4952,7 +4958,7 @@
    "joiningFee": null,
    "annualFee": 999,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "Reward points on spends",
    "rewardBullets": [
     "Reward points on spends"
@@ -4979,7 +4985,7 @@
    "joiningFee": null,
    "annualFee": 999,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10% cashback on fuel and Ola/Uber, up to ₹400 a month",
    "rewardBullets": [
     "10% cashback on fuel and Ola/Uber, up to ₹400 a month"
@@ -5012,7 +5018,7 @@
    "joiningFee": null,
    "annualFee": 1000,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "2 points per ₹100",
    "rewardBullets": [
     "2 points per ₹100",
@@ -5193,7 +5199,7 @@
    "joiningFee": null,
    "annualFee": 500,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "BookMyShow movie benefits",
    "rewardBullets": [
     "BookMyShow movie benefits"
@@ -5313,7 +5319,7 @@
    "joiningFee": 9999,
    "annualFee": 4999,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "36 points per ₹200 online",
    "rewardBullets": [
     "36 points per ₹200 online",
@@ -5379,7 +5385,7 @@
    "joiningFee": 2499,
    "annualFee": 2499,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "24 points per ₹200 online",
    "rewardBullets": [
     "24 points per ₹200 online",
@@ -5443,7 +5449,7 @@
    "joiningFee": 999,
    "annualFee": 999,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "12 points per ₹200 online",
    "rewardBullets": [
     "12 points per ₹200 online",
@@ -5508,7 +5514,7 @@
    "joiningFee": 599,
    "annualFee": 599,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "8 points per ₹200 online",
    "rewardBullets": [
     "8 points per ₹200 online",
@@ -5717,7 +5723,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 120000,
-   "feeWaiver": "Annual fee waived if you spend ₹120,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,20,000 or more in a year",
    "rewards": "1% cashback on non-EMI spends, up to ₹500 a month",
    "rewardBullets": [
     "1% cashback on non-EMI spends, up to ₹500 a month"
@@ -5801,7 +5807,7 @@
    "joiningFee": 0,
    "annualFee": 499,
    "waiverSpend": 120000,
-   "feeWaiver": "Annual fee waived if you spend ₹120,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,20,000 or more in a year",
    "rewards": "24 points per ₹200 in key categories",
    "rewardBullets": [
     "24 points per ₹200 in key categories",
@@ -5844,7 +5850,7 @@
    "joiningFee": 0,
    "annualFee": 399,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "10 POPcoins per ₹100 online",
    "rewardBullets": [
     "10 POPcoins per ₹100 online",
@@ -5984,7 +5990,7 @@
    "joiningFee": 20000,
    "annualFee": 10000,
    "waiverSpend": 2000000,
-   "feeWaiver": "Annual fee waived if you spend ₹2,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹20,00,000 or more in a year",
    "rewards": "Invitation only",
    "rewardBullets": [
     "Invitation only",
@@ -6385,7 +6391,7 @@
    "joiningFee": 4999,
    "annualFee": 4999,
    "waiverSpend": 800000,
-   "feeWaiver": "Annual fee waived if you spend ₹800,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹8,00,000 or more in a year",
    "rewards": "4 points per ₹100 on flights, travel sites and forex",
    "rewardBullets": [
     "4 points per ₹100 on flights, travel sites and forex",
@@ -6554,7 +6560,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 120000,
-   "feeWaiver": "Annual fee waived if you spend ₹120,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,20,000 or more in a year",
    "rewards": "2% cashback online, up to ₹1,000 a month",
    "rewardBullets": [
     "2% cashback online, up to ₹1,000 a month",
@@ -6639,7 +6645,7 @@
    "joiningFee": 0,
    "annualFee": 1000,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "4 points per ₹150 on retail spends",
    "rewardBullets": [
     "4 points per ₹150 on retail spends",
@@ -6946,7 +6952,7 @@
    "joiningFee": 1000,
    "annualFee": 4500,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "1 point per ₹50 (not on fuel, insurance, utilities or cash)",
    "rewardBullets": [
     "1 point per ₹50 (not on fuel, insurance, utilities or cash)",
@@ -7620,7 +7626,7 @@
    "joiningFee": 1000,
    "annualFee": 1000,
    "waiverSpend": 120000,
-   "feeWaiver": "Annual fee waived if you spend ₹120,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,20,000 or more in a year",
    "rewards": "5X points on travel, dining and spends abroad",
    "rewardBullets": [
     "5X points on travel, dining and spends abroad"
@@ -8474,7 +8480,7 @@
    "joiningFee": null,
    "annualFee": null,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "3X points on travel and spends abroad",
    "rewardBullets": [
     "3X points on travel and spends abroad",
@@ -8504,7 +8510,7 @@
    "joiningFee": null,
    "annualFee": null,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "3X points on groceries and healthcare",
    "rewardBullets": [
     "3X points on groceries and healthcare",
@@ -8872,7 +8878,7 @@
    "joiningFee": 399,
    "annualFee": 999,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "Bonus points on activation",
    "rewardBullets": [
     "Bonus points on activation"
@@ -9006,7 +9012,7 @@
    "joiningFee": 1500,
    "annualFee": 2000,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "Premium Visa card",
    "rewardBullets": [
     "Premium Visa card"
@@ -9442,7 +9448,7 @@
    "joiningFee": 11999,
    "annualFee": 11999,
    "waiverSpend": 800000,
-   "feeWaiver": "Annual fee waived if you spend ₹800,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹8,00,000 or more in a year",
    "rewards": "Joining fee waived on ₹2.5 lakh spend in 90 days",
    "rewardBullets": [
     "Joining fee waived on ₹2.5 lakh spend in 90 days"
@@ -9702,7 +9708,7 @@
    "joiningFee": 500,
    "annualFee": 500,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "10% cashback on the Swiggy app (food, Instamart, Dineout)",
    "rewardBullets": [
     "10% cashback on the Swiggy app (food, Instamart, Dineout)",
@@ -11948,7 +11954,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "PhonePe rewards on spends",
    "rewardBullets": [
     "PhonePe rewards on spends",
@@ -12137,7 +12143,7 @@
    "joiningFee": null,
    "annualFee": 750,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "Reward points",
    "rewardBullets": [
     "Reward points"
@@ -12194,7 +12200,7 @@
    "joiningFee": null,
    "annualFee": 250,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "1 point per ₹100",
    "rewardBullets": [
     "1 point per ₹100"
@@ -12221,7 +12227,7 @@
    "joiningFee": null,
    "annualFee": 500,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "1 point per ₹100",
    "rewardBullets": [
     "1 point per ₹100"
@@ -12325,12 +12331,13 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, department stores, dining and movies",
    "rewardBullets": [
     "10 points per ₹150 on groceries, department stores, dining and movies",
     "1 point per ₹150 elsewhere"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "dining": 0.8,
@@ -12380,6 +12387,7 @@
     "2 points elsewhere"
    ],
    "lounge": "2 domestic visits a quarter",
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "dining": 0.8,
@@ -12392,6 +12400,7 @@
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
+   "officialUrl": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/south-india-bank-sbi-platinum-card.page",
    "retrievedOn": "2026-12-16"
   },
   {
@@ -12405,7 +12414,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, department stores, dining and movies",
    "rewardBullets": [
     "10 points per ₹150 on groceries, department stores, dining and movies",
@@ -12517,7 +12526,7 @@
    "joiningFee": 4999,
    "annualFee": 4999,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "5X points on dining, department stores and groceries",
    "rewardBullets": [
     "5X points on dining, department stores and groceries",
@@ -12562,7 +12571,7 @@
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "20 points per ₹100 on utility standing instructions",
    "rewardBullets": [
     "20 points per ₹100 on utility standing instructions",
@@ -12617,7 +12626,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, department stores, dining and movies",
    "rewardBullets": [
     "10 points per ₹150 on groceries, department stores, dining and movies",
@@ -12667,7 +12676,7 @@
    "joiningFee": 4999,
    "annualFee": 4999,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "5X points on dining, department stores and groceries",
    "rewardBullets": [
     "5X points on dining, department stores and groceries",
@@ -12712,7 +12721,7 @@
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "20 points per ₹100 on utility standing instructions",
    "rewardBullets": [
     "20 points per ₹100 on utility standing instructions",
@@ -12767,7 +12776,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, department stores, dining and movies",
    "rewardBullets": [
     "10 points per ₹150 on groceries, department stores, dining and movies",
@@ -12817,7 +12826,7 @@
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "20 points per ₹100 on utility standing instructions",
    "rewardBullets": [
     "20 points per ₹100 on utility standing instructions",
@@ -12872,7 +12881,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, department stores, dining and movies",
    "rewardBullets": [
     "10 points per ₹150 on groceries, department stores, dining and movies",
@@ -12927,7 +12936,7 @@
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
-   "feeWaiver": "Annual fee waived if you spend ₹300,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
    "rewards": "20 points per ₹100 on utility standing instructions",
    "rewardBullets": [
     "20 points per ₹100 on utility standing instructions",
@@ -12988,7 +12997,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, department stores, dining and movies",
    "rewardBullets": [
     "10 points per ₹150 on groceries, department stores, dining and movies",
@@ -13070,7 +13079,7 @@
    "joiningFee": 12499,
    "annualFee": 12499,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "6 points per ₹200 on retail spends",
    "rewardBullets": [
     "6 points per ₹200 on retail spends",
@@ -13268,7 +13277,7 @@
    "joiningFee": 5000,
    "annualFee": 5000,
    "waiverSpend": 700000,
-   "feeWaiver": "Annual fee waived if you spend ₹700,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹7,00,000 or more in a year",
    "rewards": "10% back on Samsung products, up to ₹5,000 a month and ₹20,000 a year",
    "rewardBullets": [
     "10% back on Samsung products, up to ₹5,000 a month and ₹20,000 a year",
@@ -13358,7 +13367,7 @@
    "joiningFee": 1000,
    "annualFee": 1000,
    "waiverSpend": 400000,
-   "feeWaiver": "Annual fee waived if you spend ₹400,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹4,00,000 or more in a year",
    "rewards": "Online cashback that climbs to 7% as monthly spend grows, up to ₹4,000 a month",
    "rewardBullets": [
     "Online cashback that climbs to 7% as monthly spend grows, up to ₹4,000 a month",
@@ -13411,7 +13420,7 @@
    "joiningFee": 500,
    "annualFee": 500,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "20 First Citizen points per ₹200 on Shoppers Stop exclusive brands",
    "rewardBullets": [
     "20 First Citizen points per ₹200 on Shoppers Stop exclusive brands",
@@ -13571,7 +13580,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "5% back on HPCL fuel",
    "rewardBullets": [
     "5% back on HPCL fuel",
@@ -13620,7 +13629,7 @@
    "joiningFee": 750,
    "annualFee": 750,
    "waiverSpend": 150000,
-   "feeWaiver": "Annual fee waived if you spend ₹150,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "Secured by a fixed deposit, so no income proof or credit score is needed",
    "rewardBullets": [
     "Secured by a fixed deposit, so no income proof or credit score is needed",
@@ -13663,7 +13672,7 @@
    "joiningFee": null,
    "annualFee": 25000,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "3 points per ₹100 on all spends, about 3% back, with points worth ₹1 each",
    "rewardBullets": [
     "3 points per ₹100 on all spends, about 3% back, with points worth ₹1 each",
@@ -13717,7 +13726,7 @@
    "joiningFee": 100000,
    "annualFee": 25000,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "Up to 2.5% back on spends abroad",
    "rewardBullets": [
     "Up to 2.5% back on spends abroad",
@@ -13769,7 +13778,7 @@
    "joiningFee": 30000,
    "annualFee": 10000,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "0.5% back on all spends",
    "rewardBullets": [
     "0.5% back on all spends",
@@ -13816,7 +13825,7 @@
    "joiningFee": 75000,
    "annualFee": 10000,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "Up to 1.88% back on spends abroad",
    "rewardBullets": [
     "Up to 1.88% back on spends abroad",
@@ -13864,7 +13873,7 @@
    "joiningFee": 25000,
    "annualFee": 5000,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "Up to 2.25% back on spends abroad",
    "rewardBullets": [
     "Up to 2.25% back on spends abroad",
@@ -13906,7 +13915,7 @@
    "joiningFee": 75000,
    "annualFee": 10000,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "1.5% back on all spends",
    "rewardBullets": [
     "1.5% back on all spends",
@@ -14037,7 +14046,7 @@
    "joiningFee": 12500,
    "annualFee": 12500,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "2% back on all spends",
    "rewardBullets": [
     "2% back on all spends",
@@ -14084,7 +14093,7 @@
    "joiningFee": 1500,
    "annualFee": 1500,
    "waiverSpend": 275000,
-   "feeWaiver": "Annual fee waived if you spend ₹275,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,75,000 or more in a year",
    "rewards": "About 7.5% back on fuel at IndianOil, up to 2,000 points a month",
    "rewardBullets": [
     "About 7.5% back on fuel at IndianOil, up to 2,000 points a month",
@@ -14125,7 +14134,7 @@
    "joiningFee": 500,
    "annualFee": 500,
    "waiverSpend": 175000,
-   "feeWaiver": "Annual fee waived if you spend ₹175,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,75,000 or more in a year",
    "rewards": "5% back on fuel at IndianOil",
    "rewardBullets": [
     "5% back on fuel at IndianOil",
@@ -14254,7 +14263,7 @@
    "joiningFee": 999,
    "annualFee": 999,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "3% back on online shopping, up to 800 points a month",
    "rewardBullets": [
     "3% back on online shopping, up to 800 points a month",
@@ -14324,7 +14333,7 @@
    "joiningFee": 1499,
    "annualFee": 1499,
    "waiverSpend": 400000,
-   "feeWaiver": "Annual fee waived if you spend ₹400,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹4,00,000 or more in a year",
    "rewards": "2.5% cashback on travel and dining, up to ₹500 a month",
    "rewardBullets": [
     "2.5% cashback on travel and dining, up to ₹500 a month",
@@ -14520,7 +14529,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "1 point per ₹100 on all spends, about 1% back",
    "rewardBullets": [
     "1 point per ₹100 on all spends, about 1% back",
@@ -14574,7 +14583,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "2% back as NeuCoins on Tata Neu and Tata brands, with no cap",
    "rewardBullets": [
     "2% back as NeuCoins on Tata Neu and Tata brands, with no cap",
@@ -14644,7 +14653,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "5% cashback on Uber, ixigo, Urban Company and Apollo 24|7, up to ₹1,000 a month",
    "rewardBullets": [
     "5% cashback on Uber, ixigo, Urban Company and Apollo 24|7, up to ₹1,000 a month",
@@ -14693,7 +14702,7 @@
    "joiningFee": 50000,
    "annualFee": 10000,
    "waiverSpend": 2500000,
-   "feeWaiver": "Annual fee waived if you spend ₹2,500,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹25,00,000 or more in a year",
    "rewards": "About 2.5% back on all spends in India",
    "rewardBullets": [
     "About 2.5% back on all spends in India",
@@ -15052,7 +15061,7 @@
    "joiningFee": 499,
    "annualFee": 499,
    "waiverSpend": 200000,
-   "feeWaiver": "Annual fee waived if you spend ₹200,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "0.2% back on all spends",
    "rewardBullets": [
     "0.2% back on all spends",
@@ -15324,7 +15333,7 @@
    "joiningFee": null,
    "annualFee": 10000,
    "waiverSpend": 1000000,
-   "feeWaiver": "Annual fee waived if you spend ₹1,000,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "4 Vantage Points per ₹200 on all spends in India, about 2% back, with points worth ₹1 each",
    "rewardBullets": [
     "4 Vantage Points per ₹200 on all spends in India, about 2% back, with points worth ₹1 each",
@@ -15416,57 +15425,6 @@
    "eligibility": [
     "A fixed deposit with the bank, which secures the card"
    ],
-   "sourceUrl": "https://www.southindianbank.bank.in/personal/cards/credit-card",
-   "sourceType": "official",
-   "retrievedOn": "2026-12-16"
-  },
-  {
-   "slug": "south-indian-bank-sbi-platinum-card-south",
-   "issuer": "south-indian-bank",
-   "name": "South Indian Bank SBI Platinum Card",
-   "generated": true,
-   "categories": [
-    "cashback",
-    "rewards"
-   ],
-   "joiningFee": null,
-   "annualFee": null,
-   "rewards": "Reward points on every spend, used for vouchers, gifts or cashback",
-   "rewardBullets": [
-    "Reward points on every spend, used for vouchers, gifts or cashback",
-    "Issued with SBI Card for South Indian Bank customers"
-   ],
-   "forexMarkupPct": 3.5,
-   "features": {
-    "cashback": 0.8,
-    "rewards": 0.6
-   },
-   "sourceUrl": "https://www.sbicard.com/en/personal/credit-cards/banking-partnership/south-india-bank-sbi-platinum-card.page",
-   "sourceType": "official",
-   "retrievedOn": "2026-12-16"
-  },
-  {
-   "slug": "south-indian-bank-simplysave-sbi-card-south",
-   "issuer": "south-indian-bank",
-   "name": "South Indian Bank SimplySAVE SBI Card",
-   "generated": true,
-   "categories": [
-    "rewards"
-   ],
-   "joiningFee": null,
-   "annualFee": null,
-   "rewards": "Extra points on dining, movies, groceries and department stores",
-   "rewardBullets": [
-    "Extra points on dining, movies, groceries and department stores",
-    "Issued with SBI Card for South Indian Bank customers"
-   ],
-   "forexMarkupPct": 3.5,
-   "features": {
-    "bills": 0.7,
-    "dining": 0.8,
-    "movies": 0.7,
-    "rewards": 0.6
-   },
    "sourceUrl": "https://www.southindianbank.bank.in/personal/cards/credit-card",
    "sourceType": "official",
    "retrievedOn": "2026-12-16"
@@ -15715,7 +15673,7 @@
    "joiningFee": 0,
    "annualFee": 800,
    "waiverSpend": 100000,
-   "feeWaiver": "Annual fee waived if you spend ₹100,000 or more in a year",
+   "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "2 points per ₹100 on all spends",
    "rewardBullets": [
     "2 points per ₹100 on all spends",

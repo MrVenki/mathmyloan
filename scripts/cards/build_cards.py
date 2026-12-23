@@ -78,6 +78,11 @@ def norm(s):
     s = re.sub(r'\b(bank|credit|card|the|ltd)\b', ' ', s)
     return re.sub(r'[^a-z0-9]', '', s)
 
+def inr(n):
+    """Whole rupees in Indian grouping: 100000 -> 1,00,000."""
+    s = str(int(n))
+    return re.sub(r'(?<=\d)(?=(\d\d)+$)', ',', s[:-3]) + ',' + s[-3:] if len(s) > 3 else s
+
 def host_of(u):
     return re.sub(r'^www\.', '', u.split('/')[2])
 
@@ -240,6 +245,8 @@ def enrich(c, extra=None):
 def main():
     path = os.path.join(ROOT, 'data', 'cards.json')
     data = json.load(open(path, encoding='utf8'))
+    # Cards re-checked since CHECKED: {slug: 'YYYY-MM-DD'}, written by scripts/team/mark-checked.mjs.
+    checks = json.load(open(os.path.join(ROOT, 'data', 'card-checks.json'), encoding='utf8'))
     keep = [c for c in data['cards'] if not c.get('generated')]
     have_issuers = {i['slug'] for i in data['issuers']}
     for slug, name, short in NEW_ISSUERS:
@@ -268,7 +275,7 @@ def main():
             'categories': categories(f, annual, lounge),
             'joiningFee': joining, 'annualFee': annual,
         }
-        if waiver: c['waiverSpend'] = waiver; c['feeWaiver'] = f'Annual fee waived if you spend ₹{waiver:,} or more in a year'.replace(',', ',')
+        if waiver: c['waiverSpend'] = waiver; c['feeWaiver'] = f'Annual fee waived if you spend ₹{inr(waiver)} or more in a year'
         c['rewards'] = blist[0] if blist else ''
         c['rewardBullets'] = blist
         if lounge: c['lounge'] = lounge
@@ -284,11 +291,12 @@ def main():
         if not official: c['sourceName'] = SOURCE_NAMES[host]
         if extra.get('official'): c['officialUrl'] = extra['official']
         if sp.get('bullet'): c['extraSource'] = CARDMAVEN
-        c['retrievedOn'] = CHECKED
+        c['retrievedOn'] = checks.get(slug, CHECKED)
         out.append(c)
     for c in keep:
         c.setdefault('sourceType', 'official')
         for k in ('perks', 'eligibility', 'transfer'): c.pop(k, None)
+        c['retrievedOn'] = checks.get(c['slug'], c['retrievedOn'])
         enrich(c)
     data['cards'] = keep + out
     with open(path, 'w', encoding='utf8') as fh:

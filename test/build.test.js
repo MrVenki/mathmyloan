@@ -51,6 +51,14 @@ test('build produces the keyword-target pages with no broken values', () => {
   assert.ok(fs.readFileSync(dist('embed/emi/index.html'), 'utf8').includes('noindex'));
 });
 
+test('the pros list words a fee waiver the way the card does', () => {
+  const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), 'utf8')).cards;
+  for (const c of cards.filter((x) => x.annualFee && x.waiverSpend != null && /more than|over|above/i.test(x.feeWaiver ?? ''))) {
+    const f = dist(`credit-cards/${c.issuer}/${c.slug}/index.html`);
+    if (fs.existsSync(f)) assert.match(fs.readFileSync(f, 'utf8'), /Annual fee waived if you spend more than ₹/, c.slug);
+  }
+});
+
 test('every page carries the security policy and inline data cannot close its script tag', () => {
   if (!fs.existsSync(dist('index.html'))) execFileSync(process.execPath, [path.join(ROOT, 'src', 'build.js')], { cwd: ROOT, stdio: 'pipe' });
   for (const p of ['index.html', 'home-loan/index.html', 'credit-cards/index.html', 'embed/emi/index.html', 'loan-against-fd/index.html']) {
@@ -61,4 +69,53 @@ test('every page carries the security policy and inline data cannot close its sc
   const admin = fs.readFileSync(dist('admin/index.html'), 'utf8');
   assert.match(admin, /script-src 'self';[^"]*connect-src https:\/\/api\.github\.com/);
   assert.doesNotMatch(fs.readFileSync(dist('admin/admin.js'), 'utf8'), /__REPO__|__BRANCH__/);
+});
+
+const json = (...p) => JSON.parse(fs.readFileSync(path.join(ROOT, ...p), 'utf8'));
+const cfg = json('config.json');
+const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ensureBuilt = () => { if (!fs.existsSync(dist('index.html'))) execFileSync(process.execPath, [path.join(ROOT, 'src', 'build.js')], { cwd: ROOT, stdio: 'pipe' }); };
+const pageFile = (url) => dist(`${url.slice(1)}index.html`);
+const cardPath = (c) => `/credit-cards/${c.issuer}/${c.slug}/`;
+// Cards drop off the site as their check dates age, so these tests only look at cards that were built.
+const liveCards = () => json('data', 'cards.json').cards.filter((c) => fs.existsSync(pageFile(cardPath(c))));
+
+test('moved pages send readers and search engines to the new address', () => {
+  ensureBuilt();
+  const lists = ['sitemap.xml', 'search-index.json', 'urls.json', 'cards-data.json'].map((f) => [f, fs.readFileSync(dist(f), 'utf8')]);
+  for (const [from, to] of Object.entries(json('data', 'redirects.json'))) {
+    assert.ok(from.startsWith('/') && from.endsWith('/') && to.startsWith('/') && to.endsWith('/'), `${from}: both addresses start and end with "/"`);
+    // A target that has dropped off the site gets no redirect.
+    if (!fs.existsSync(pageFile(to))) continue;
+    const html = fs.readFileSync(pageFile(from), 'utf8');
+    assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=${cfg.basePath}${to}">`), `${from}: refresh`);
+    assert.ok(html.includes(`<link rel="canonical" href="${cfg.siteUrl}${to}">`), `${from}: canonical`);
+    assert.equal(html.match(/<h1[\s>]/g)?.length, 1, `${from}: one h1`);
+    assert.match(html, /<meta http-equiv="Content-Security-Policy" content="default-src 'self';/, `${from}: security policy`);
+    assert.doesNotMatch(html, /noindex/, `${from}: noindex would stop the old page passing on its ranking`);
+    const slug = from.split('/').at(-2);
+    for (const [f, text] of lists) assert.ok(!text.includes(from) && !text.includes(`"${slug}"`), `${f} still lists ${from}`);
+  }
+});
+
+test('card review titles fit a search result, lead with the card name and are unique', () => {
+  ensureBuilt();
+  const seen = new Map();
+  for (const c of liveCards()) {
+    const title = /<title>([^<]*)<\/title>/.exec(fs.readFileSync(pageFile(cardPath(c)), 'utf8'))[1];
+    assert.ok(title.length <= 70, `${c.slug}: title is ${title.length} characters`);
+    assert.ok(title.startsWith(escHtml(c.name)), `${c.slug}: "${title}" does not start with the card name`);
+    assert.ok(!seen.has(title), `${c.slug} and ${seen.get(title)} share the title "${title}"`);
+    seen.set(title, c.slug);
+  }
+});
+
+test('the South Indian Bank page links to its co-branded cards from other issuers', () => {
+  ensureBuilt();
+  const page = pageFile('/credit-cards/south-indian-bank/');
+  if (!fs.existsSync(page)) return;
+  const html = fs.readFileSync(page, 'utf8');
+  for (const c of liveCards().filter((x) => x.issuer !== 'south-indian-bank' && x.name.startsWith('South Indian Bank '))) {
+    assert.ok(html.includes(`<a href="${cfg.basePath}${cardPath(c)}">`), `no link to ${c.slug}`);
+  }
 });

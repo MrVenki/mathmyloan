@@ -33,7 +33,7 @@ PERKS = {
  'HDFC Bank Diners Club Black Metal Edition': ['Unlimited airport lounge access', '6 golf games a quarter', '10,000 bonus points on ₹4 lakh spend in a quarter', 'Club Marriott, Amazon Prime and Swiggy One memberships', 'Annual fee waived on ₹8 lakh yearly spend'],
  # ICICI Bank
  'ICICI Bank Emeralde Private Metal Credit Card': ['Taj Epicure Plus and EazyDiner Prime memberships and 12,500 points on joining', 'Unlimited golf rounds or lessons every month', 'EaseMyTrip vouchers at ₹4 lakh and ₹8 lakh yearly spend', 'Buy one, get one movie tickets on BookMyShow twice a month', 'No cancellation charges on domestic flight and hotel bookings up to ₹12,000', 'Annual fee waived on ₹10 lakh yearly spend'],
- 'ICICI Bank Coral Credit Card': ['A free railway lounge visit every quarter', 'A free airport lounge visit every quarter on ₹75,000 quarterly spend', '25% off movie tickets on BookMyShow and INOX, twice a month'],
+ 'ICICI Bank Coral Credit Card': ['A free railway lounge visit every quarter', 'A free airport lounge visit a quarter if you spent ₹75,000 in the previous quarter', '25% off BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter'],
  'ICICI Bank Rubyx Credit Card': ['25% off movie tickets, twice a month'],
  'ICICI Bank Sapphiro Credit Card': ['Domestic airport lounge access 4 times a quarter', '2 international lounge visits a year'],
  'ICICI Bank Expressions Credit Card': ['3 points per ₹100 on everyday spends', 'Movie ticket discounts every month'],
@@ -59,7 +59,7 @@ PERKS = {
  'League Platinum Credit Card': ['5,000 points (worth ₹500) on joining', '8 points per ₹150 spent', 'Cover against fraud on a lost or stolen card'],
  'IndianOil Kotak Credit Card': ['1,000 points when you spend ₹500 in the first 30 days', '₹2 lakh personal accident cover'],
  'Kotak White Credit Card': ['Up to 4 international and 8 domestic lounge visits a year', 'Milestone benefits worth up to ₹27,000 a year'],
- 'Kotak Zen Credit Card': ['Bonus points at ₹3 lakh and ₹6 lakh yearly spend', '2 domestic lounge visits a quarter and 3 international visits a year'],
+ 'Kotak Zen Credit Card': ['Bonus points at ₹3 lakh and ₹6 lakh yearly spend', '2 domestic lounge visits a quarter if you spent ₹75,000 in the previous quarter, and 3 international visits a year'],
  '811 #DreamDifferent Credit Card': ['1% fuel surcharge waiver and a railway surcharge waiver'],
  'Kotak White Reserve Credit Card': ['Milestone benefits worth up to ₹67,000 a year', 'Airport lounge access'],
  'NRI Royale Signature Credit Card': ['Domestic lounge access in India', 'Fuel and railway surcharge waivers'],
@@ -96,7 +96,7 @@ PERKS = {
  'Standard Chartered Platinum Rewards Credit Card': ['Extra points on dining and fuel'],
  # HSBC
  'HSBC Visa Platinum Credit Card': ['₹500 cashback on ₹5,000 spend in the first month', '5X points once yearly spend crosses ₹4 lakh', 'Fuel surcharge waiver up to ₹3,000 a year'],
- 'HSBC Live+ Credit Card': ['₹1,000 cashback on ₹20,000 spend in the first 30 days', '4 domestic lounge visits a year', 'Annual fee waived on ₹2 lakh yearly spend'],
+ 'HSBC Live+ Credit Card': ['₹1,000 cashback when you log in to the app and spend ₹25,000 in the first 30 days', '2 domestic and 1 international lounge visits a year', 'Annual fee waived if you spend more than ₹2 lakh a year'],
  'HSBC Premier Credit Card': ['20,000 bonus points once you start using the card', 'Forex markup of just 0.99%', 'Unlimited lounge access in India and abroad, with 8 guest visits', '1% fuel surcharge waiver on ₹400 to ₹4,000', 'International travel insurance for lost luggage and delays', 'Buy one, get one movie tickets on BookMyShow and District'],
  'HSBC Taj Credit Card': ['Taj InnerCircle Platinum membership and free stays at Taj hotels', 'Unlimited international lounge access', 'Buy one, get one movie tickets twice a month'],
  'HSBC TravelOne Credit Card': ['₹1,000 cashback and a ₹3,000 hotel voucher on ₹10,000 spend in 30 days', '6 domestic and 4 international lounge visits a year', '4 golf rounds and 12 lessons a year', 'Buy one, get one movie tickets twice a month'],
@@ -128,7 +128,7 @@ INCOME = {
  'SBI Card PRIME': '₹32,000 a month', 'SimplyCLICK SBI Card': '₹20,000 a month', 'SimplySAVE UPI SBI Card': '₹20,000 a month',
  'BPCL SBI Card': '₹20,000 a month', 'Yatra SBI Card': '₹20,000 a month', 'SBI Card PULSE': '₹2 lakh a year', 'AURUM SBI Card': 'By invitation',
  'Axis Bank SELECT Credit Card': '₹6 lakh a year', 'Axis Bank Atlas Credit Card': '₹12 lakh a year (salaried), ₹15 lakh (self-employed)',
- 'HSBC Visa Platinum Credit Card': '₹4 lakh a year', 'HSBC Live+ Credit Card': '₹4 lakh a year', 'HSBC TravelOne Credit Card': '₹4 lakh a year',
+ 'HSBC Visa Platinum Credit Card': '₹4 lakh a year', 'HSBC Live+ Credit Card': 'Age 18 to 65 and income of ₹6 lakh a year if salaried; age 25 to 65 and ₹12 lakh a year if self-employed', 'HSBC TravelOne Credit Card': '₹4 lakh a year',
  'YES Private Prime Credit Card': 'By invitation', 'Times Black ICICI Bank Credit Card': 'By invitation',
 }
 ELIG = {
@@ -205,7 +205,7 @@ PATCH = {
  'IDFC FIRST Select Credit Card': {'rewardBullets': ["10 points per ₹200 (10X) on dining, travel, spends abroad and on your birthday", "3 points per ₹200 (3X) on other spends", "1 point per ₹200 on utilities, insurance, railways and FASTag", "Zero forex markup on international spends", "₹500 gift voucher when you spend ₹5,000 within 30 days", "1% fuel surcharge waiver, up to ₹300 a statement cycle", "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"]},
  'IDFC FIRST WOW! Credit Card': {'baseRewardPct': 0.5, 'rewardBullets': ["4 points per ₹200 (4X) on all spends in India and abroad", "1 point per ₹200 on utilities, insurance, railways and FASTag", "Issued against a fixed deposit of at least ₹20,000, so it suits first-time card users", "Zero forex markup", "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"]},
  'Amazon Pay ICICI Bank Credit Card': {'rewardBullets': ["5% back on Amazon for Prime members (3% for others)", "2% back at 100+ Amazon Pay partner merchants", "1% back on other spends", "No joining fee and no annual fee", "1% fuel surcharge waiver", "Forex markup of 1.99% on international spends"]},
- 'ICICI Bank Coral Credit Card': {'rewardBullets': ["2 points per ₹100 on retail spends", "1 point per ₹100 on utilities and insurance", "25% off, up to ₹100, on BookMyShow movie tickets twice a month", "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"]},
+ 'ICICI Bank Coral Credit Card': {'rewardBullets': ["2 points per ₹100 on retail spends", "1 point per ₹100 on utilities and insurance", "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter", "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"]},
  'ICICI Bank Platinum Chip Credit Card': {'rewardBullets': ["2 points per ₹100 on retail spends", "1 point per ₹100 on utilities and insurance", "No joining fee and no annual fee", "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"]},
  'HSBC Live+ Credit Card': {'rewardBullets': ["10% cashback on dining, food delivery, grocery, shopping and utility spends, up to ₹1,200 a month", "1.5% cashback with no cap on most other spends", "₹1,000 welcome cashback: log in to the HSBC India app and spend ₹25,000 within 30 days"]},
  'HDFC Bank Regalia Gold Credit Card': {'forexMarkupPct': 2, 'lounge': 'Up to 3 domestic visits a quarter after ₹60,000 spend in the previous quarter, plus Priority Pass visits abroad',

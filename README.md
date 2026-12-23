@@ -44,6 +44,8 @@ The site leads with credit cards. A card is shown only with an `https` `sourceUr
 
 Most cards are generated from `scripts/cards/rows/*.py` by `python3 scripts/cards/build_cards.py` (it keeps hand-entered official cards and replaces the generated ones, marked `"generated": true`). Optional fields: `rewardBullets`, `exclusions` (+ `exclusionsSource`), `officialUrl`, `note` (eligibility), `status` (e.g. applications paused), `extraSource`. Card pages show a review built from these facts: pros, cons, reward bullets and exclusions (the card's own list when known, otherwise a labelled list of commonly excluded spends).
 
+When a page moves or a duplicate card is removed, add `"/old/address/": "/new/address/"` to `data/redirects.json`. The build writes a small page at the old address that sends readers and search engines to the new one, and leaves the old address out of the sitemap and search. It skips the entry, with a warning, if the new page isn't built or the old page still is. `npm run qa` fails if a redirect is missing or any page still links to the old address.
+
 `issuers` lists card issuers (`slug`, `name`, `short`; a slug that matches a bank in `banks.json` reuses its logo). Each entry in `cards`:
 
 ```json
