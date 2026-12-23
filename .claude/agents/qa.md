@@ -14,4 +14,4 @@ Read `team/rules.md`, the acceptance checks and `git diff main`.
 4. **Search.** One clear topic, title and description that match the page, links in and out, no overlap with an existing page.
 5. **Rules.** Go through `team/rules.md` line by line for what changed.
 
-Return PASS or FAIL first. Then a numbered list: BLOCKER (wrong fact, broken page, broken rule, confusing step) or MINOR, where it is, what is wrong, how you know. FAIL if there is any blocker. If you could not check something, say so; an unchecked fact is a blocker.
+Your PASS publishes the work, with no person checking after you. Return PASS or FAIL first. Then a numbered list: BLOCKER (wrong fact, broken page, broken rule, confusing step) or MINOR, where it is, what is wrong, how you know. FAIL if there is any blocker. If you could not check something, say so; an unchecked fact is a blocker.

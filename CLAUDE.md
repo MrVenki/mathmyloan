@@ -8,4 +8,4 @@ Static site for Indian credit cards (first) and loans (second). Plain Node 22, n
 - Owner's standing rules: `team/rules.md`. Read it before changing content, card data or layout.
 
 ## The team
-Six roles live in `.claude/agents/`: product-owner, card-expert, architect, marketing, developer, qa. `/site-team` runs them in order and ends with a pull request. Guides are written as described in `team/guide-format.md`.
+Six roles live in `.claude/agents/`: product-owner, card-expert, architect, marketing, developer, qa. `/site-team` runs them in order and publishes what QA and the product owner approve. Guides are written as described in `team/guide-format.md`.

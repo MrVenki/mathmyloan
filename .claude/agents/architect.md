@@ -15,4 +15,4 @@ Return a short design:
 - **Risks:** speed (page weight, scripts), security policy, old pages affected, and how to undo it.
 - **Tests:** what the developer must add so this can't quietly break.
 
-Prefer data over code, and the build over the browser. No new dependency, framework or outside service without the owner's approval; if one is truly needed, say so and stop. If the change needs no design, say "no design needed" in one line.
+Prefer data over code, and the build over the browser. No new dependency, framework or outside service: that is the owner's decision. If one is truly needed, say so and stop. If the change needs no design, say "no design needed" in one line.
