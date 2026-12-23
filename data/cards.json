@@ -250,9 +250,9 @@
    "rewards": "2 reward points per ₹100 on retail spends, 1 point per ₹100 on utilities and insurance",
    "interestMonthlyPct": 3.75,
    "forexMarkupPct": 3.5,
-   "lounge": "1 domestic airport lounge visit on eligible spends of ₹75,000 or more",
+   "lounge": "1 domestic airport lounge visit a quarter if you spent ₹75,000 in the previous quarter",
    "highlights": [
-    "25% off, up to ₹100, on BookMyShow movie tickets twice a month",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter",
     "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
    ],
    "features": {
@@ -262,19 +262,19 @@
     "travel": 0.3
    },
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
-   "retrievedOn": "2026-12-16",
+   "retrievedOn": "2026-12-23",
    "sourceType": "official",
    "rewardBullets": [
     "2 points per ₹100 on retail spends",
     "1 point per ₹100 on utilities and insurance",
-    "25% off, up to ₹100, on BookMyShow movie tickets twice a month",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter",
     "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
    ],
    "baseReward": "2 points per ₹100 on retail spends",
    "perks": [
     "A free railway lounge visit every quarter",
-    "A free airport lounge visit every quarter on ₹75,000 quarterly spend",
-    "25% off movie tickets on BookMyShow and INOX, twice a month"
+    "A free airport lounge visit a quarter if you spent ₹75,000 in the previous quarter",
+    "25% off BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter"
    ],
    "eligibility": [
     "Age 21 or older",
@@ -619,7 +619,7 @@
     "travel": 0.4
    },
    "sourceUrl": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
-   "retrievedOn": "2026-12-16",
+   "retrievedOn": "2026-12-23",
    "sourceType": "official",
    "rewardBullets": [
     "10% cashback on dining, food delivery, grocery, shopping and utility spends, up to ₹1,200 a month",
@@ -629,14 +629,14 @@
    "baseReward": "1.5% cashback with no cap on most other spends",
    "baseRewardPct": 1.5,
    "perks": [
-    "₹1,000 cashback on ₹20,000 spend in the first 30 days",
-    "4 domestic lounge visits a year",
-    "Annual fee waived on ₹2 lakh yearly spend"
+    "₹1,000 cashback when you log in to the app and spend ₹25,000 in the first 30 days",
+    "2 domestic and 1 international lounge visits a year",
+    "Annual fee waived if you spend more than ₹2 lakh a year"
    ],
    "eligibility": [
     "Age 18 to 65",
     "Living in a city where the bank issues cards",
-    "Minimum income: ₹4 lakh a year"
+    "Minimum income: ₹6 lakh a year (salaried) or ₹12 lakh a year (self-employed)"
    ],
    "rewardRates": [
     {
@@ -2925,13 +2925,16 @@
    "rewards": "2 points per ₹100 online",
    "rewardBullets": [
     "2 points per ₹100 online",
+    "1 point per ₹100 offline",
     "500 bonus points on ₹3,000 spend in 30 days"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
     "online": 0.8,
     "rewards": 0.6,
     "welcome": 0.6
    },
+   "baseReward": "1 point per ₹100 offline",
    "perks": [
     "500 points when you spend ₹3,000 in the first 30 days",
     "Annual fee waived on ₹50,000 yearly spend",
@@ -2943,7 +2946,7 @@
    ],
    "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-811-credit-card.html",
    "sourceType": "official",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2026-12-23"
   },
   {
    "slug": "league-platinum-credit-card",
@@ -3068,12 +3071,15 @@
    ],
    "joiningFee": 1500,
    "annualFee": 1500,
+   "waiverSpend": 150000,
+   "feeWaiver": "Annual fee waived if you spend ₹1,50,000 or more in a year",
    "rewards": "10 points per ₹150 on shopping",
    "rewardBullets": [
     "10 points per ₹150 on shopping",
     "5 points per ₹150 elsewhere"
    ],
-   "lounge": "2 domestic visits a quarter and 3 Priority Pass visits abroad a year",
+   "lounge": "2 domestic visits a quarter on ₹75,000 quarterly spend, and 3 Priority Pass visits abroad a year",
+   "forexMarkupPct": 3.5,
    "features": {
     "online": 0.8,
     "rewards": 0.8
@@ -3087,7 +3093,6 @@
     "Age 18 or older",
     "Resident Indian, salaried or self-employed"
    ],
-   "waiverSpend": 150000,
    "rewardRates": [
     {
      "text": "10 points per ₹150 on shopping",
@@ -3104,9 +3109,9 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.83,
-   "sourceUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+   "sourceUrl": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-zensignature.pdf",
    "sourceType": "official",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2026-12-23"
   },
   {
    "slug": "811-dreamdifferent-credit-card",
@@ -3894,6 +3899,8 @@
    ],
    "joiningFee": null,
    "annualFee": 12500,
+   "waiverSpend": 1000000,
+   "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
    "rewards": "Invite-only",
    "rewardBullets": [
     "Invite-only",
@@ -3907,9 +3914,9 @@
     "Age 18 or older",
     "Salaried or self-employed"
    ],
-   "sourceUrl": "https://www.idfcfirst.bank.in/credit-card",
+   "sourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/GAJ-TnC-Annual-Fee-Waiver-16-12-25.pdf",
    "sourceType": "official",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2026-12-23"
   },
   {
    "slug": "idfc-first-quantum-plus-credit-card",
