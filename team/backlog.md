@@ -9,7 +9,6 @@ Reach is the product owner's own estimate, not a measured number.
 ## Guides
 | Topic | Search it answers | Reach | Value | Effort | Score |
 |---|---|---|---|---|---|
-| **Chosen for run 1.** How to get your annual fee waived: the yearly spend it takes, what may not count, and when chasing it costs more than the fee | credit card annual fee waiver | 3 | 5 | 1 | 15 |
 | How to close a credit card: steps, the RBI seven-working-day rule and the penalty for delay | how to close a credit card | 4 | 4 | 2 | 8 |
 | Billing cycle, statement date and due date, with a dated example (check overlap with the interest page first) | credit card billing cycle and due date | 4 | 4 | 2 | 8 |
 | RuPay credit card on UPI: who pays charges, daily limits, what is not allowed (improve `/credit-cards/rupay-upi/` first; new page only if it doesn't fit) | RuPay credit card UPI charges | 4 | 4 | 2 | 8 |
@@ -24,5 +23,13 @@ Reach is the product owner's own estimate, not a measured number.
 | Fee waiver filter or column in the card lists | Readers can't sort paid cards by the spend that makes them free | 3 | 3 | 2 | 4.5 |
 | Shorten the roughly 49 remaining long titles, on pages other than card reviews (mostly loan pages) | Google may cut them off | 2 | 2 | 1 | 4 |
 | Fix the 63 search descriptions that are too short or too long | Weak or cut-off text in search results | 2 | 2 | 1 | 4 |
+
+## Cards to re-check first
+- `flipkart-axis-bank-credit-card`: we show no joining fee as a limited offer; Axis's fee documents say ₹500.
+- `phonepe-sbi-card-select-black-credit-card`: rewards changed on 1 July 2026 and the insurance points cap looks out of date.
+- `sbi-card-miles-credit-card`: two sources disagree on lounge visits.
+- `kotak-811-credit-card`: confirm the value of a point with Kotak.
+- HSBC cards: minimum age for self-employed applicants is 25 on Live+; check the others.
+- Missing cards: South Indian Bank SBI PRIME.
 
 ## Waiting on the owner

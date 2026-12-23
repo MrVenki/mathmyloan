@@ -18,6 +18,7 @@ export const FACTS = {
   joiningFee: (c) => (c.joiningFee == null ? null : c.joiningFee === 0 ? 'no joining fee' : `${rupees(c.joiningFee)} + GST`),
   annualFee: (c) => (c.annualFee == null ? null : c.annualFee === 0 ? 'no annual fee' : `${rupees(c.annualFee)} + GST`),
   waiverSpend: (c) => (c.waiverSpend == null ? null : rupees(c.waiverSpend)),
+  monthlyTarget: (c) => (c.waiverSpend == null ? null : rupees(Math.ceil(c.waiverSpend / 12))),
   forexMarkup: (c) => (c.forexMarkupPct == null ? null : `${c.forexMarkupPct}%`),
   baseReward: (c) => { const p = c.baseRewardPct ?? c.rewardRatePct; return p == null ? null : `${p}%`; },
   rewards: (c) => c.rewards || null,
@@ -118,6 +119,12 @@ export function guideSite({ layout, esc, href, faqLd, faqHtml, fmtDate, write, c
     .replace(/\[([^\]]+)\]\((\/[a-z0-9/#-]*)\)/g, (_, t, u) => `<a href="${href(u)}">${t}</a>`);
   const cells = (row) => row.replace(/^\||\|$/g, '').split('|').map((c) => inline(c.trim()));
 
+  // A table whose every row starts with a {{card}} is a card list, so it follows the sort rule too.
+  const cardRows = (rows) => {
+    const found = rows.map((r) => raw.get(/^\|\s*\{\{([a-z0-9-]+)\}\}\s*\|/.exec(r)?.[1]));
+    return found.every(Boolean) ? byRating(found).map((c) => rows[found.indexOf(c)]) : rows;
+  };
+
   // The small part of Markdown the guides use: ## and ###, paragraphs, - and 1. lists, | tables |.
   const markdown = (text) => text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).map((b) => {
     const list = /^\{\{(cards [^{}]+)\}\}$/.exec(b);
@@ -127,7 +134,7 @@ export function guideSite({ layout, esc, href, faqLd, faqHtml, fmtDate, write, c
     if (h) return `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>${lines.length > 1 ? markdown(lines.slice(1).join('\n')) : ''}`;
     if (lines.every((l) => /^- /.test(l))) return `<ul class="clean">${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
     if (lines.every((l) => /^\d+\. /.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
-    if (lines.length > 2 && lines[0].startsWith('|') && /^\|[\s|:-]+\|$/.test(lines[1])) return `<div class="scroll"><table><thead><tr>${cells(lines[0]).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${lines.slice(2).map((l) => `<tr>${cells(l).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (lines.length > 2 && lines[0].startsWith('|') && /^\|[\s|:-]+\|$/.test(lines[1])) return `<div class="scroll"><table><thead><tr>${cells(lines[0]).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${cardRows(lines.slice(2)).map((l) => `<tr>${cells(l).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return `<p>${inline(lines.join(' '))}</p>`;
   }).join('\n');
 

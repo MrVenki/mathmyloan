@@ -3087,7 +3087,7 @@
    "baseReward": "5 points per ₹150 elsewhere",
    "perks": [
     "Bonus points at ₹3 lakh and ₹6 lakh yearly spend",
-    "2 domestic lounge visits a quarter and 3 international visits a year"
+    "2 domestic lounge visits a quarter on ₹75,000 quarterly spend, and 3 international visits a year"
    ],
    "eligibility": [
     "Age 18 or older",
@@ -3096,19 +3096,19 @@
    "rewardRates": [
     {
      "text": "10 points per ₹150 on shopping",
-     "pct": 1.67,
-     "label": "1.67%",
+     "pct": 1.33,
+     "label": "1.33%",
      "fromPoints": true
     },
     {
      "text": "5 points per ₹150 elsewhere",
-     "pct": 0.83,
-     "label": "0.83%",
+     "pct": 0.67,
+     "label": "0.67%",
      "fromPoints": true
     }
    ],
-   "pointValue": 0.25,
-   "baseRewardPct": 0.83,
+   "pointValue": 0.2,
+   "baseRewardPct": 0.67,
    "sourceUrl": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-zensignature.pdf",
    "sourceType": "official",
    "retrievedOn": "2026-12-23"

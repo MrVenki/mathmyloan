@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from '../src/data.js';
-import { parseGuide, readGuides, checkGuide } from '../src/guides.js';
+import { parseGuide, readGuides, checkGuide, guideSite } from '../src/guides.js';
+import { ratingOf } from '../src/finder.js';
 
 const cards = readJson('data/cards.json').cards;
 
@@ -31,4 +32,18 @@ test('the guide rules catch the mistakes they are there for', () => {
   ]) assert.match(check(extra).join('; '), want, extra);
   assert.match(check('', { updated: '2027-01-01' }).join(), /updated date/);
   assert.match(check('', { sources: [] }).join(), /sources/);
+});
+
+test('card tables in guides are highest rated first', () => {
+  const out = [];
+  const esc = (s) => String(s);
+  guideSite({
+    layout: (p) => p.body, esc, href: esc, faqLd: () => ({}), faqHtml: () => '', fmtDate: esc, stars: esc,
+    write: (_, html) => out.push(html), cfg: { siteName: 'x', siteUrl: 'https://x' }, cards, allCards: cards,
+  }).writeAll();
+  const byName = new Map(cards.map((c) => [c.name, c]));
+  for (const [, body] of out.join('\n').matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)) {
+    const list = [...body.matchAll(/<tr><td><a [^>]*>([^<]*)<\/a><\/td>/g)].map((m) => ratingOf(byName.get(m[1])));
+    assert.deepEqual(list, [...list].sort((a, b) => b - a));
+  }
 });

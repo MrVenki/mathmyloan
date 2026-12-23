@@ -35,8 +35,8 @@ CARD = {
     'HDFC Bank Regalia Gold Credit Card': (0.5, 'on flights and hotels booked through SmartBuy; ₹0.20 as statement credit', None),
     'HDFC Bank Diners Club Privilege Credit Card': (0.5, 'on flights and hotels booked through SmartBuy', None),
     'HDFC Bank Diners Club Black Metal Edition': (1, 'on flights and hotels booked through SmartBuy', None),
-    # Kotak: Zen ₹0.25 (CardAdvisor); UPI RuPay 1,000 points = ₹100 (card data; CardAdvisor 0.3% base).
-    'Kotak Zen Credit Card': (0.25, None, None),
+    # Kotak: Zen ₹0.20 since 1 June 2025 (Kotak's Zen value chart, checked 2026-12-23); UPI RuPay 1,000 points = ₹100 (card data; CardAdvisor 0.3% base).
+    'Kotak Zen Credit Card': (0.2, None, None),
     'Kotak UPI RuPay Credit Card': (0.1, None, None),
     # IndusInd (CardAdvisor IndusInd page; rates match its listed %): Nexxt and Pinnacle ₹0.75, Platinum ₹0.40, Pioneer Private ₹1.
     'IndusInd Bank Nexxt Credit Card': (0.75, None, None),
