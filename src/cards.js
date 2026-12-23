@@ -39,7 +39,7 @@ const TOOL_ICONS = [
 ];
 
 export function cardSite(h) {
-  const { layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today, feeLink = () => '' } = h;
+  const { layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today, feeLink = () => '', guidesUrl = null } = h;
   const svg = (inner) => `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
   const fee = (n) => (n == null ? '—' : n === 0 ? 'Free' : `₹${Math.round(n).toLocaleString('en-IN')}`);
   const inrTxt = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
@@ -87,7 +87,7 @@ export function cardSite(h) {
   const toolIcon = (i) => `<svg class="li" viewBox="0 0 24 24" aria-hidden="true" style="--c:#C4520A;--cd:#E8650A">${TOOL_ICONS[i]}</svg>`;
   // Menu entries for the header.
   const navMenu = () =>
-    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}${['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => `<a href="${href(useUrl(k))}">${mi(k === 'upi' ? 'finder' : 'lifetime-free')}${esc(USE_PAGES[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a></div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
+    `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}${['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => `<a href="${href(useUrl(k))}">${mi(k === 'upi' ? 'finder' : 'lifetime-free')}${esc(USE_PAGES[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a>${guidesUrl ? `<a href="${href(guidesUrl)}">${mi('guide')}Credit card guides</a>` : ''}</div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
   const footerLinks = () => [[CARD_FINDER, 'Credit card finder'], [CARD_COMPARE, 'Compare cards side by side'], [CARD_HUB, 'All credit cards'], [CARD_BANKS, 'Credit cards by bank'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => [useUrl(k), USE_PAGES[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
 
   // One card in a list.
@@ -1056,7 +1056,7 @@ ${faqHtml(cmpQa)}`,
       : '';
 
   return {
-    navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList, bankGrid, issuers,
+    stars, navMenu, footerLinks, toolCards, homeTiles, finderWidget, bestForBlocks, rights, interestWidget, minWidget, cards, liveCats, cardList, bankGrid, issuers,
     writeAll: () => {
       for (const [rel, render] of pagesList) write(rel, render());
       if (cards.length) write(CARDS_DATA.slice(1), JSON.stringify({ priorities: PRIORITIES.map(({ key, short, label }) => ({ key, short, label })), cards: cardsForClient(byRating(cards), cardUrl, href) }));

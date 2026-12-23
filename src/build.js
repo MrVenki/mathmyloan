@@ -4,6 +4,7 @@ import { emi, summary, schedule, yearly, loanForEmi, maxEmiFor, balanceTransfer,
 import { ROOT, readJson, loadData, loadCards } from './data.js';
 import { cardSite, CARD_HUB, CARD_TOOLS, CARD_FINDER, CARD_COMPARE, CARD_BANKS } from './cards.js';
 import { feeSite, FEES_HUB } from './cardfees.js';
+import { guideSite, readGuides, GUIDES_HUB } from './guides.js';
 
 const OUT = path.join(ROOT, 'dist');
 const cfg = readJson('config.json');
@@ -125,7 +126,7 @@ function footer() {
 <div class="fgrid">
 <div class="fbrand">${brandLink()}
 <p>Compare credit cards and loans in India, with honest reviews, ratings and free calculators.</p></div>
-${col('Credit cards', [...cardsSite.footerLinks(), [FEES_HUB, 'Card charges on rent, bills and fuel']])}
+${col('Credit cards', [...cardsSite.footerLinks(), [FEES_HUB, 'Card charges on rent, bills and fuel'], ...(guidesSite.guides.length ? [[GUIDES_HUB, 'Credit card guides']] : [])])}
 ${col('Loan rates', [...loans.map((l) => [`/${l.slug}/`, `${l.name} rates`, l.slug]), [FD_URL, 'Loan Against FD rates', 'loan-against-fd'], ['/loan-interest-rates/', 'All bank loan rates']])}
 ${col('Loan calculators', [...TOOLS.map((t) => [t.url, t.name.replace(/^Home loan /, '').replace(/^./, (c) => c.toUpperCase())]), ['/calculators/', 'All calculators']])}
 ${col('Company', [['/about/', 'About and how we check rates'], ['/embed/', 'Free calculator for your website'], ['/privacy/', 'Privacy policy']])}
@@ -190,7 +191,7 @@ ${cardPage ? `<a class="cta-top" href="${href(CARD_FINDER)}">Find my card</a>` :
 ${cardPage ? '' : ticker()}
 <main>
 ${url === '/' ? '' : `<p class="crumbs">${trail.map((c, i) => (i === trail.length - 1 ? esc(c.name) : `<a href="${href(c.url)}">${esc(c.name)}</a>`)).join(' › ')}</p>`}
-${body}
+${body}${guidesSite.linksFor(url)}
 </main>
 ${footer()}
 ${cardPage
@@ -1643,12 +1644,14 @@ ${leadForm({ loan: 'loan-against-fd', heading: 'Get a call back about a loan aga
 // ---------- build ----------
 
 const feesSite = feeSite({ layout, esc, href, faqLd, faqHtml, fmtDate, write, avatar, field, data: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cardfees.json'), 'utf8')) });
-const cardsSite = cardSite({ layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today, feeLink: feesSite.linkForIssuer });
+const cardsSite = cardSite({ layout, esc, href, field, faqLd, faqHtml, fmtDate, monthOf, write, avatar, cfg, cards, today, feeLink: feesSite.linkForIssuer, guidesUrl: readGuides().length ? GUIDES_HUB : null });
+const guidesSite = guideSite({ layout, esc, href, faqLd, faqHtml, fmtDate, write, cfg, cards, allCards: readJson('data/cards.json').cards, stars: cardsSite.stars });
 
 fs.rmSync(OUT, { recursive: true, force: true });
 write('index.html', homePage());
 cardsSite.writeAll();
 feesSite.writeAll();
+guidesSite.writeAll();
 write('about/index.html', aboutPage());
 write('privacy/index.html', privacyPage());
 write('calculators/index.html', calculatorsPage());

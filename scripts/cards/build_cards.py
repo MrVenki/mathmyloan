@@ -240,6 +240,8 @@ def enrich(c, extra=None):
 def main():
     path = os.path.join(ROOT, 'data', 'cards.json')
     data = json.load(open(path, encoding='utf8'))
+    # Cards re-checked since CHECKED: {slug: 'YYYY-MM-DD'}, written by scripts/team/mark-checked.mjs.
+    checks = json.load(open(os.path.join(ROOT, 'data', 'card-checks.json'), encoding='utf8'))
     keep = [c for c in data['cards'] if not c.get('generated')]
     have_issuers = {i['slug'] for i in data['issuers']}
     for slug, name, short in NEW_ISSUERS:
@@ -284,11 +286,12 @@ def main():
         if not official: c['sourceName'] = SOURCE_NAMES[host]
         if extra.get('official'): c['officialUrl'] = extra['official']
         if sp.get('bullet'): c['extraSource'] = CARDMAVEN
-        c['retrievedOn'] = CHECKED
+        c['retrievedOn'] = checks.get(slug, CHECKED)
         out.append(c)
     for c in keep:
         c.setdefault('sourceType', 'official')
         for k in ('perks', 'eligibility', 'transfer'): c.pop(k, None)
+        c['retrievedOn'] = checks.get(c['slug'], c['retrievedOn'])
         enrich(c)
     data['cards'] = keep + out
     with open(path, 'w', encoding='utf8') as fh:
