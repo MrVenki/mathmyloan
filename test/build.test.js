@@ -51,6 +51,14 @@ test('build produces the keyword-target pages with no broken values', () => {
   assert.ok(fs.readFileSync(dist('embed/emi/index.html'), 'utf8').includes('noindex'));
 });
 
+test('the pros list words a fee waiver the way the card does', () => {
+  const cards = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'cards.json'), 'utf8')).cards;
+  for (const c of cards.filter((x) => x.annualFee && x.waiverSpend != null && /more than|over|above/i.test(x.feeWaiver ?? ''))) {
+    const f = dist(`credit-cards/${c.issuer}/${c.slug}/index.html`);
+    if (fs.existsSync(f)) assert.match(fs.readFileSync(f, 'utf8'), /Annual fee waived if you spend more than ₹/, c.slug);
+  }
+});
+
 test('every page carries the security policy and inline data cannot close its script tag', () => {
   if (!fs.existsSync(dist('index.html'))) execFileSync(process.execPath, [path.join(ROOT, 'src', 'build.js')], { cwd: ROOT, stdio: 'pipe' });
   for (const p of ['index.html', 'home-loan/index.html', 'credit-cards/index.html', 'embed/emi/index.html', 'loan-against-fd/index.html']) {

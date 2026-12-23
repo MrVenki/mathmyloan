@@ -94,7 +94,7 @@ Chasing the waiver leaves you ₹900 better off than paying when the other card 
 
 The waiver row assumes you get the GST back or never pay it. If the fee is charged first and only the ₹1,000 is reversed, take ₹180 off that row.
 
-**A quick test:** divide the fee with GST by the amount you must move. Here, ₹1,180 divided by ₹56,000 is about 2.1%. Moving the spending beats paying the fee only if the other card's reward rate is less than about 2.1 percentage points higher. If the GST won't come back, use the fee without GST, which makes it about 1.8%.
+**A quick test:** divide the fee with GST by the amount you must move. Here, ₹1,180 divided by ₹56,000 is about 2.1%. Moving the spending beats paying the fee only if the other card's reward rate is less than about 2.1 percentage points higher. So if this card gives 1%, the other must give less than about 3.1%. If the GST won't come back, use the fee without GST, which makes it about 1.8%.
 
 The free card wins in both columns here because it gives the same 1% and has no fee. If your fee card earns more or has benefits you use, put your own numbers in the [rewards calculator](/credit-card-rewards-calculator/).
 

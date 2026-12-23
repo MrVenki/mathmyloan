@@ -634,9 +634,8 @@
     "Annual fee waived if you spend more than ₹2 lakh a year"
    ],
    "eligibility": [
-    "Age 18 to 65",
     "Living in a city where the bank issues cards",
-    "Minimum income: ₹6 lakh a year (salaried) or ₹12 lakh a year (self-employed)"
+    "Age 18 to 65 and income of ₹6 lakh a year if salaried; age 25 to 65 and ₹12 lakh a year if self-employed"
    ],
    "rewardRates": [
     {
@@ -3078,7 +3077,7 @@
     "10 points per ₹150 on shopping",
     "5 points per ₹150 elsewhere"
    ],
-   "lounge": "2 domestic visits a quarter on ₹75,000 quarterly spend, and 3 Priority Pass visits abroad a year",
+   "lounge": "2 domestic visits a quarter if you spent ₹75,000 in the previous quarter, and 3 Priority Pass visits abroad a year",
    "forexMarkupPct": 3.5,
    "features": {
     "online": 0.8,
@@ -3087,7 +3086,7 @@
    "baseReward": "5 points per ₹150 elsewhere",
    "perks": [
     "Bonus points at ₹3 lakh and ₹6 lakh yearly spend",
-    "2 domestic lounge visits a quarter on ₹75,000 quarterly spend, and 3 international visits a year"
+    "2 domestic lounge visits a quarter if you spent ₹75,000 in the previous quarter, and 3 international visits a year"
    ],
    "eligibility": [
     "Age 18 or older",

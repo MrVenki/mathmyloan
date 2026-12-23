@@ -21,6 +21,7 @@ Reach is the product owner's own estimate, not a measured number.
 | Change | Why | Reach | Value | Effort | Score |
 |---|---|---|---|---|---|
 | Fee waiver filter or column in the card lists | Readers can't sort paid cards by the spend that makes them free | 3 | 3 | 2 | 4.5 |
+| South Indian Bank page: show the two SBI co-branded cards as cards, and avoid "All 2" in headings | They sit in a small line below the list and are easy to miss | 1 | 3 | 1 | 3 |
 | Shorten the roughly 49 remaining long titles, on pages other than card reviews (mostly loan pages) | Google may cut them off | 2 | 2 | 1 | 4 |
 | Fix the 63 search descriptions that are too short or too long | Weak or cut-off text in search results | 2 | 2 | 1 | 4 |
 

@@ -120,7 +120,7 @@ ${cardList(list)}
     const p = [];
     if (c.joiningFee === 0 && c.annualFee === 0) p.push('No joining fee and no annual fee');
     else if (c.joiningFee === 0 && c.annualFee != null) p.push('No joining fee');
-    if (c.annualFee && c.waiverSpend != null) p.push(`Annual fee waived if you spend ${inrTxt(c.waiverSpend)} or more in a year`);
+    if (c.annualFee && c.waiverSpend != null) p.push(/\b(more than|over|above)\b/i.test(c.feeWaiver ?? '') ? `Annual fee waived if you spend more than ${inrTxt(c.waiverSpend)} in a year` : `Annual fee waived if you spend ${inrTxt(c.waiverSpend)} or more in a year`);
     if (c.lounge) p.push(`${/railway/i.test(c.lounge) && !/airport/i.test(c.lounge) ? 'Railway' : 'Airport'} lounge access: ${c.lounge}`);
     if (c.forexMarkupPct === 0) p.push('No foreign currency markup on spends abroad');
     else if (c.forexMarkupPct != null && c.forexMarkupPct <= 2) p.push(`Low foreign currency markup of ${c.forexMarkupPct}%`);

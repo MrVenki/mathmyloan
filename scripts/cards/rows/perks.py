@@ -59,7 +59,7 @@ PERKS = {
  'League Platinum Credit Card': ['5,000 points (worth ₹500) on joining', '8 points per ₹150 spent', 'Cover against fraud on a lost or stolen card'],
  'IndianOil Kotak Credit Card': ['1,000 points when you spend ₹500 in the first 30 days', '₹2 lakh personal accident cover'],
  'Kotak White Credit Card': ['Up to 4 international and 8 domestic lounge visits a year', 'Milestone benefits worth up to ₹27,000 a year'],
- 'Kotak Zen Credit Card': ['Bonus points at ₹3 lakh and ₹6 lakh yearly spend', '2 domestic lounge visits a quarter on ₹75,000 quarterly spend, and 3 international visits a year'],
+ 'Kotak Zen Credit Card': ['Bonus points at ₹3 lakh and ₹6 lakh yearly spend', '2 domestic lounge visits a quarter if you spent ₹75,000 in the previous quarter, and 3 international visits a year'],
  '811 #DreamDifferent Credit Card': ['1% fuel surcharge waiver and a railway surcharge waiver'],
  'Kotak White Reserve Credit Card': ['Milestone benefits worth up to ₹67,000 a year', 'Airport lounge access'],
  'NRI Royale Signature Credit Card': ['Domestic lounge access in India', 'Fuel and railway surcharge waivers'],
@@ -128,7 +128,7 @@ INCOME = {
  'SBI Card PRIME': '₹32,000 a month', 'SimplyCLICK SBI Card': '₹20,000 a month', 'SimplySAVE UPI SBI Card': '₹20,000 a month',
  'BPCL SBI Card': '₹20,000 a month', 'Yatra SBI Card': '₹20,000 a month', 'SBI Card PULSE': '₹2 lakh a year', 'AURUM SBI Card': 'By invitation',
  'Axis Bank SELECT Credit Card': '₹6 lakh a year', 'Axis Bank Atlas Credit Card': '₹12 lakh a year (salaried), ₹15 lakh (self-employed)',
- 'HSBC Visa Platinum Credit Card': '₹4 lakh a year', 'HSBC Live+ Credit Card': '₹6 lakh a year (salaried) or ₹12 lakh a year (self-employed)', 'HSBC TravelOne Credit Card': '₹4 lakh a year',
+ 'HSBC Visa Platinum Credit Card': '₹4 lakh a year', 'HSBC Live+ Credit Card': 'Age 18 to 65 and income of ₹6 lakh a year if salaried; age 25 to 65 and ₹12 lakh a year if self-employed', 'HSBC TravelOne Credit Card': '₹4 lakh a year',
  'YES Private Prime Credit Card': 'By invitation', 'Times Black ICICI Bank Credit Card': 'By invitation',
 }
 ELIG = {
