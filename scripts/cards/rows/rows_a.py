@@ -1,5 +1,7 @@
 # Rows: (issuer, name, joining, annual, waiverSpend, rewards bullets ';'-sep, lounge, forex, sourceUrl, extra dict)
 BB_SBI='https://www.bankbazaar.com/sbi-credit-card.html'
+SBI='https://www.sbicard.com/en/personal/sbi-credit-card.page'
+SBI_EXCL=['Fuel','Rent','Government and tax payments','Wallet loads','Online gaming','EMI purchases']
 BB_ICICI='https://www.bankbazaar.com/icici-credit-card.html'
 BB_AXIS='https://www.bankbazaar.com/axis-credit-card.html'
 BB_KOTAK='https://www.bankbazaar.com/kotak-credit-card.html'
@@ -7,18 +9,26 @@ BB_IDFC='https://www.bankbazaar.com/idfc-first-bank-credit-card.html'
 BB_HDFC='https://www.bankbazaar.com/hdfc-credit-card.html'
 ROWS=[
 # ---- SBI Card ----
-('sbi-card','SimplyCLICK SBI Card',499,499,100000,'10X reward points at partner sites;5X on other online spends;1 point per ₹100 elsewhere',None,None,BB_SBI,{}),
-('sbi-card','SimplySAVE UPI SBI Card',499,499,100000,'10 points per ₹150 on groceries, dining, movies and department stores',None,None,BB_SBI,{'upi':1}),
-('sbi-card','SimplyCLICK Advantage SBI Card',499,499,100000,'10X reward points at partner sites;5X on other online spends',None,None,BB_SBI,{}),
-('sbi-card','SimplySAVE Advantage SBI Card',499,499,100000,'10 points per ₹150 on groceries, department stores, dining and entertainment',None,None,BB_SBI,{}),
-('sbi-card','AURUM SBI Card',9999,9999,None,'40,000 bonus points on paying the joining fee;Golf benefits',None,None,BB_SBI,{'premium':1}),
-('sbi-card','SBI Card ELITE',4999,4999,1000000,'10 points per ₹100 on dining, department stores and groceries;2 points per ₹100 elsewhere','6 international visits a year and 2 domestic a quarter',1.99,BB_SBI,{}),
-("sbi-card","Doctor's SBI Card",1499,1499,None,'5X points on medical, international and travel spends;1X elsewhere','4 international and 4 domestic visits a year',None,BB_SBI,{}),
-('sbi-card','SBI Card PULSE',1499,1499,200000,'10 points per ₹100 at chemists, pharmacies, sports stores, dining and movies;2 points per ₹100 elsewhere','4 domestic visits a year and Priority Pass',None,BB_SBI,{}),
-('sbi-card','SBI Card Elite Advantage',4999,4999,1000000,'5 points per ₹100 on dining, department stores and groceries;2 points elsewhere','6 international visits a year and 2 domestic a quarter',1.99,BB_SBI,{}),
-('sbi-card','SBI Card PRIME',2999,2999,300000,'10 points per ₹100 on movies, groceries, dining and department stores;20 points per ₹100 on your birthday;2 points elsewhere','4 international and 8 domestic visits a year',None,BB_SBI,{}),
-('sbi-card','Tata Neu Infinity SBI Card',1499,1499,300000,'5% NeuCoins on Tata Neu and partner brands;1.5% NeuCoins elsewhere','8 domestic and 4 international visits a year',1.99,BB_SBI,{}),
-('sbi-card','Apollo SBI Card SELECT',1499,1499,300000,'10 points per ₹100 at Apollo;2 points per ₹100 on movies, dining and travel','4 domestic visits a year and Priority Pass',None,BB_SBI,{}),
+# SBI Card rows marked with SBI were checked on 25 Dec 2026: fees, waivers and forex from the key fact statement
+# (https://www.sbicard.com/sbi-card-en/assets/docs/pdf/key-fact-statement.pdf), rewards and lounges from the card data in SBI below.
+('sbi-card','SimplyCLICK SBI Card',499,499,100000,"10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ;5 points per ₹100 on other online spends, up to 10,000 points a month;1 point per ₹100 elsewhere",None,3.5,SBI,{'src':'official'}),
+# SimplySAVE UPI is not in SBI Card's own list or key fact statement by that name: fees and rates from BankBazaar and cardadvisor.in (RuPay version of SimplySAVE).
+('sbi-card','SimplySAVE UPI SBI Card',499,499,100000,'10 points per ₹150 on groceries, dining, movies and department stores;1 point per ₹150 elsewhere',None,3.5,BB_SBI,{'upi':1}),
+('sbi-card','SimplyCLICK Advantage SBI Card',499,499,100000,"10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ;5 points per ₹100 on other online spends, up to 10,000 points a month;1 point per ₹100 elsewhere",None,3.5,SBI,{'src':'official'}),
+('sbi-card','SimplySAVE Advantage SBI Card',499,499,100000,'10 points per ₹150 on groceries, department stores, dining and movies;1 point per ₹150 elsewhere',None,3.5,SBI,{'src':'official'}),
+# AURUM earn rate, golf and fuel: https://www.sbicard.com/aurum/ . Points are worth ₹0.25 each.
+('sbi-card','AURUM SBI Card',9999,9999,1200000,'4 points per ₹100 on all spends (fuel excluded);40,000 bonus points on paying the joining fee, worth ₹10,000;16 golf rounds and 12 golf lessons a year','Unlimited international visits and 4 domestic visits a quarter',1.99,SBI,{'src':'official','premium':1,'fuel':0}),
+# ELITE's 10,000 points a month cap: cardinsider.com and cardadvisor.in. Exclusions: SBI Card (fuel, rent, wallet, government, gaming, EMI notices) and cardadvisor.in.
+('sbi-card','SBI Card ELITE',4999,4999,1000000,'10 points per ₹100 on dining, department stores and groceries, up to 10,000 points a month;2 points per ₹100 elsewhere','6 international visits a year and 2 domestic a quarter',1.99,SBI,{'src':'official','excl':SBI_EXCL}),
+("sbi-card","Doctor's SBI Card",1499,1499,200000,"5 points per ₹100 on medical supplies, travel bookings, spends abroad and Doctors' Day (1 July);1 point per ₹100 elsewhere",'4 international and 4 domestic visits a year',3.5,SBI,{'src':'official'}),
+# PULSE lounge: 4 domestic visits, 1 a quarter; every Priority Pass visit is charged (Lounge-Benefits_TnC.pdf, Jan 2026).
+('sbi-card','SBI Card PULSE',1499,1499,200000,'10 points per ₹100 at chemists, pharmacies, sports stores, dining and movies;2 points per ₹100 elsewhere','4 domestic visits a year, 1 a quarter',3.5,SBI,{'src':'official'}),
+# ELITE Advantage: SBI Card says "5X" on a base of 2 points per ₹100; comparison sites say 5 points per ₹100. Until SBI gives the figure, show "5X" with no % back.
+('sbi-card','SBI Card Elite Advantage',4999,4999,1000000,'5X reward points on dining, department stores and groceries;2 points per ₹100 elsewhere','6 international visits a year and 2 domestic a quarter',1.99,SBI,{'src':'official'}),
+('sbi-card','SBI Card PRIME',2999,2999,300000,'10 points per ₹100 on movies, groceries, dining and department stores;20 points per ₹100 on your birthday, up to 2,000 points a year;2 points per ₹100 elsewhere','4 international and 8 domestic visits a year',3.5,SBI,{'src':'official','excl':SBI_EXCL}),
+('sbi-card','Tata Neu Infinity SBI Card',1499,1499,300000,'5% NeuCoins on Tata Neu and partner Tata brands;1.5% NeuCoins elsewhere','8 domestic visits a year (2 a quarter, after ₹75,000 spend in the previous quarter) and 4 international',1.99,SBI,{'src':'official'}),
+# Apollo SELECT rates and point value: Apollo-SBI-Card-SELECT-FAQ.pdf (1 point = 1 Health Credit = ₹1, usable only at Apollo).
+('sbi-card','Apollo SBI Card SELECT',1499,1499,300000,'10 points per ₹100 at Apollo 24|7 and Apollo Pharmacy, up to 5,000 points a month;2 points per ₹100 on movies, dining, entertainment and travel;1 point per ₹200 elsewhere','4 domestic visits a year, 1 a quarter',3.5,SBI,{'src':'official'}),
 ('sbi-card','CASHBACK SBI Card',999,999,200000,'5% cashback on online spends (up to ₹2,000 a statement);1% cashback offline;1% fuel surcharge waiver on ₹500 to ₹3,000',None,None,BB_SBI,{'official':'https://www.sbicard.com/en/faq/cashback-sbi-card-faq.page'}),
 ('sbi-card','Aditya Birla SBI Card SELECT',1499,1499,None,'20 points per ₹100 at Aditya Birla fashion stores','4 domestic visits a year',None,BB_SBI,{}),
 ('sbi-card','Aditya Birla SBI Card',499,499,None,'Extra points at Aditya Birla stores;5 points per ₹100 on dining, hotels and entertainment',None,None,BB_SBI,{}),

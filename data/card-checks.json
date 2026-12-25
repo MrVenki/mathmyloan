@@ -1,7 +1,27 @@
 {
+ "amazon-pay-icici-credit-card": "2026-12-25",
+ "apollo-sbi-card-select-credit-card": "2026-12-25",
+ "aurum-sbi-card": "2026-12-25",
  "coral-credit-card": "2026-12-23",
+ "doctor-s-sbi-card": "2026-12-25",
+ "first-millennia-credit-card": "2026-12-25",
+ "first-select-credit-card": "2026-12-25",
+ "first-wow-credit-card": "2026-12-25",
+ "flipkart-axis-bank-credit-card": "2026-12-25",
  "idfc-first-gaj-credit-card": "2026-12-23",
  "kotak-811-credit-card": "2026-12-23",
  "kotak-zen-credit-card": "2026-12-23",
- "live-plus-credit-card": "2026-12-23"
+ "lit-credit-card": "2026-12-25",
+ "live-plus-credit-card": "2026-12-23",
+ "millennia-credit-card": "2026-12-25",
+ "platinum-chip-credit-card": "2026-12-25",
+ "sbi-card-elite-advantage-credit-card": "2026-12-25",
+ "sbi-card-elite-credit-card": "2026-12-25",
+ "sbi-card-prime-credit-card": "2026-12-25",
+ "sbi-card-pulse-credit-card": "2026-12-25",
+ "simplyclick-advantage-sbi-card": "2026-12-25",
+ "simplyclick-sbi-card": "2026-12-25",
+ "simplysave-advantage-sbi-card": "2026-12-25",
+ "simplysave-upi-sbi-card": "2026-12-25",
+ "tata-neu-infinity-sbi-card": "2026-12-25"
 }

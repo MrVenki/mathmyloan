@@ -56,8 +56,6 @@ SPECIAL = {
     'ICICI Bank Emeralde Credit Card': dict(excl=['Rent', 'Government and tax payments', 'Wallet loads']),
     'HDFC Bank Diners Club Black Credit Card': dict(excl=['Rent', 'Government and tax payments', 'Wallet loads', 'EMI purchases']),
     'HDFC Bank Diners Club Black Metal Edition': dict(excl=['Rent', 'Government and tax payments', 'Wallet loads', 'EMI purchases']),
-    'SBI Card ELITE': dict(excl=['Rent', 'Insurance', 'Government and tax payments', 'Wallet loads', 'EMI purchases']),
-    'SBI Card PRIME': dict(excl=['Rent', 'Insurance', 'Government and tax payments', 'Wallet loads', 'EMI purchases']),
 }
 
 def load_rows():

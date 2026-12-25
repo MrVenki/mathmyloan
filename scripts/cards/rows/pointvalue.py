@@ -58,15 +58,17 @@ CARD = {
     'South Indian Bank SimplySAVE SBI Card': (0.25, None, None),  # SBI Card co-brand
     # BOBCARD leaflet: 1 RP = ₹0.25 as cashback.
     'HPCL ENERGIE BOBCARD': (0.25, 'as cashback', None),
+    # Apollo-SBI-Card-SELECT-FAQ.pdf: 1 point = 1 Health Credit = ₹1.
+    'Apollo SBI Card SELECT': (1, 'as Apollo Health Credits, usable only at Apollo', None),
     'Tata Card': (1, 'on Tata vouchers', None),
     'Tata Card SELECT': (1, 'on Tata vouchers', None),
 }
 
 # Co-brands whose points are worth a different amount at the partner (for example IRCTC,
-# Apollo, Reliance, Landmark, Aditya Birla) or whose value we could not confirm.
+# Reliance, Landmark, Aditya Birla) or whose value we could not confirm.
 # They keep their earn rate in points and show no %.
 SKIP = {
-    'Apollo SBI Card SELECT', 'Aditya Birla SBI Card SELECT', 'Aditya Birla SBI Card',
+    'Aditya Birla SBI Card SELECT', 'Aditya Birla SBI Card',
     'Reliance SBI Card', 'Reliance SBI Card PRIME', 'Landmark Rewards SBI Card',
     'IRCTC SBI Card Premier', 'IRCTC SBI Platinum Card', 'IRCTC RuPay SBI Card',
     'ICICI Bank Emeralde Private Metal Credit Card', 'RBL Bank Lumière Credit Card',
