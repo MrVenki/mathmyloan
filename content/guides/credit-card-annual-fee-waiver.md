@@ -6,7 +6,7 @@
  "query": "credit card annual fee waiver",
  "answer": "Many cards waive the annual fee if you spend a set amount in a year. The target differs from card to card. Divide yours by 12 and compare it with what you already spend each month. If you are close, move some planned spending to the card. If you are far off, pay the fee only when the card's benefits are worth more, or switch to a free card. Never buy extra things to save the fee.",
  "published": "2026-12-23",
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "faq": [
   ["Do I pay GST on the annual fee?", "Yes, 18% GST is added, so a ₹1,000 fee costs ₹1,180. If the fee is never charged, there is no GST on it. If your bank charges the fee and reverses it later, check that the GST came back too."],
   ["Does rent count towards the annual fee waiver?", "It depends on the card. Rent does not count on the {{flipkart-axis-bank-credit-card}}, and it stops counting on many Kotak cards, including the {{kotak-zen-credit-card}}, from 10 January 2027. Check your own card's terms before you pay rent with it, because a rent payment can also carry a charge."],
@@ -110,4 +110,4 @@ Decide before the next fee is billed. You have three choices:
 
 If you decide to close the card, clear your dues and ask before the fee is billed. Don't count on getting a charged fee back, as the RBI's card rules don't require a refund when you close.
 
-Leave some time too. Under RBI rules, commercial banks and card companies such as SBI Card must act on a closure request within seven working days, once your dues are paid.
+Leave some time too. Under RBI rules, commercial banks and card companies such as SBI Card must act on a closure request within seven working days, once your dues are paid. See [how to close a credit card](/credit-cards/guides/how-to-close-a-credit-card/) for the steps, the time limit and what to do if the bank is late.

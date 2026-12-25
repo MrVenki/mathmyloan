@@ -199,13 +199,14 @@ ${transferHtml}
 <p class="small">The bank decides approval and your credit limit from your income, existing loans and credit history.</p>`;
   };
 
-  // Facts from the RBI Master Direction on credit and debit cards (2022), linked on each page that uses them.
-  const RBI_URL = 'https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300';
+  // Facts from the RBI's 2025 card issuance and conduct directions, paras 19, 23(2) and 23(5), checked 25 Dec 2026:
+  // commercial banks (rbi.org.in notification 13155), small finance banks (13123) and NBFCs (master direction 12956).
+  // They replaced the 2022 Master Direction. Sources are not linked on the site (team/rules.md).
   const rights = `<div class="steps">
-<div class="step"><em>1</em><b>Close any time</b><span>The issuer must act on a request to close your card within seven working days, once dues are paid.</span></div>
-<div class="step"><em>2</em><b>Late fee only after 3 days</b><span>A payment is reported as past due, and penal charges apply, only when it is more than three days late.</span></div>
+<div class="step"><em>1</em><b>Close any time</b><span>The issuer must act on a request to close your card within seven working days, once dues are paid. See <a href="${href('/credit-cards/guides/how-to-close-a-credit-card/')}">how to close a credit card</a>.</span></div>
+<div class="step"><em>2</em><b>Late fee only after 3 days</b><span>Your bank can charge a late fee, or report the account as past due, only when a payment is more than three days late. The days are then counted from the due date.</span></div>
 <div class="step"><em>3</em><b>No interest on unpaid fees</b><span>Unpaid charges, levies and taxes cannot be added to the balance to charge interest on them.</span></div>
-</div><p class="small">From the <a rel="noopener" href="${RBI_URL}">RBI Master Direction on credit and debit cards</a>. Read the full rules there.</p>`;
+</div><p class="small">From the RBI's current credit card rules.</p>`;
 
   const calcNote = '<p class="note-line">Use the monthly interest rate and minimum due rule printed on your card statement or the issuer\'s fee page. The defaults are examples only.</p>';
 
@@ -409,9 +410,9 @@ ${toolChips(tool.url)}`,
   // ---------- guide ----------
   const guideQa = [
     ['What is the interest-free period on a credit card?', 'It is the time between a purchase and the payment due date during which no interest is charged, provided you pay the full bill by the due date. Its length depends on when in the billing cycle you buy.'],
-    ['What happens if I pay my credit card bill late?', 'Under RBI rules, a card account is reported as past due, and penal charges can be levied, only when the payment is more than three days past the due date.'],
-    ['Can interest be charged on unpaid fees and taxes?', 'No. RBI rules say unpaid charges, levies and taxes shall not be capitalised for charging or compounding interest.'],
-    ['How quickly must a bank close my credit card?', 'RBI rules say a closure request must be honoured within seven working days, provided all dues are cleared.'],
+    ['What happens if I pay my credit card bill late?', 'Under RBI rules, your bank can charge a late fee, or report the account as past due, only when a payment is more than three days late. The late fee is then worked out from the due date, and only on the amount still unpaid.'],
+    ['Can interest be charged on unpaid fees and taxes?', 'No. Under RBI rules, a bank can\'t charge interest on unpaid fees and taxes.'],
+    ['How quickly must a bank close my credit card?', 'Within seven working days, once all your dues are paid. If the bank is late and you owe nothing on the card, it must pay you ₹500 for each calendar day of delay.'],
   ];
   add(`${CARD_GUIDE.slice(1)}index.html`, () => layout({
     title: titledGuide('How Credit Card Interest Works in India'),
