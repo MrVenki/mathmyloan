@@ -200,6 +200,11 @@ DIRECT = [
  ('spicejet', 'SpiceJet SpiceClub'), ('taj', 'Taj InnerCircle'), ('tata neu', 'Tata NeuCoins'),
 ]
 
+# Points with a single use and no transfer. Text completes "Points can be redeemed only as ...".
+REDEEM_ONLY = {
+ 'Apollo SBI Card SELECT': 'Apollo Health Credits, which you can use only at Apollo',
+}
+
 # Field corrections checked against more than one listing (2026-12-16).
 PATCH = {
  'HSBC Premier Credit Card': {'joiningFee': 12000, 'annualFee': 20000, 'feeWaiver': 'Renewal fee waived while you remain a qualifying HSBC Premier customer',

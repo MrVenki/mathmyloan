@@ -119,3 +119,76 @@ test('the South Indian Bank page links to its co-branded cards from other issuer
     assert.ok(html.includes(`<a href="${cfg.basePath}${cardPath(c)}">`), `no link to ${c.slug}`);
   }
 });
+
+// The cards in a page's lists, read from the built HTML.
+const listedCards = (html) => [...html.matchAll(/<a class="ccard" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)].map(([, link, attrs, body]) => ({
+  path: link.slice(cfg.basePath.length), body, fee: Number(/data-fee="([^"]*)"/.exec(attrs)[1]), waive: /data-waive="([^"]*)"/.exec(attrs)?.[1] ?? null,
+}));
+const hasWaiver = (c) => c.annualFee > 0 && c.waiverSpend != null;
+const feeOptions = (html) => [...(/<select data-cb-fee>([\s\S]*?)<\/select>/.exec(html)?.[1] ?? '').matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]);
+const feeMatch = () => {
+  const src = /function feeMatch\([\s\S]*?\n  \}/.exec(fs.readFileSync(path.join(ROOT, 'src', 'client.js'), 'utf8'));
+  assert.ok(src, 'feeMatch is missing from src/client.js');
+  return new Function(`return ${src[0]}`)();
+};
+
+test('card lists show the yearly spend that waives the fee, only where fee and target are known', () => {
+  ensureBuilt();
+  const rows = new Map(listedCards(fs.readFileSync(pageFile('/credit-cards/'), 'utf8')).map((r) => [r.path, r]));
+  for (const c of liveCards()) {
+    const row = rows.get(cardPath(c));
+    assert.ok(row, `${c.slug} is not on the hub`);
+    const line = /<span class="cc-waive">([^<]*)<\/span>/.exec(row.body)?.[1] ?? null;
+    const spend = `₹${c.waiverSpend?.toLocaleString('en-IN')}`;
+    const wording = /\b(more than|over|above)\b/i.test(c.feeWaiver ?? '') ? `more than ${spend}` : `${spend} or more`;
+    assert.equal(line, hasWaiver(c) ? `Annual fee waived if you spend ${wording} in a year` : null, c.slug);
+    assert.equal(row.waive, hasWaiver(c) ? String(c.waiverSpend) : null, `${c.slug}: data-waive`);
+  }
+});
+
+test('the annual fee filter matches the cards whose data fits each option', () => {
+  ensureBuilt();
+  const html = fs.readFileSync(pageFile('/credit-cards/'), 'utf8');
+  const match = feeMatch(), rows = listedCards(html), live = liveCards();
+  const options = feeOptions(html);
+  for (const o of ['', '0', '1000', '5000']) assert.ok(options.includes(o), `option "${o}" is missing`);
+  for (const o of options) {
+    const fits = (c) => (o === '' ? true : o.startsWith('w') ? hasWaiver(c) && c.waiverSpend <= Number(o.slice(1)) : c.annualFee != null && c.annualFee <= Number(o));
+    assert.deepEqual(rows.filter((r) => match(o, r.fee, r.waive)).map((r) => r.path).sort(), live.filter(fits).map(cardPath).sort(), `option "${o}"`);
+  }
+  // Fixed examples, so the rule is tested whatever cards are live.
+  assert.ok(match('w100000', 500, '100000'));
+  assert.ok(!match('w100000', 500, '100001'));
+  assert.ok(!match('w100000', 0, null));
+  assert.ok(!match('1000', -1, '50000'), 'an unknown fee matches no fee option');
+});
+
+test('each card list offers exactly the waiver options that match a card on it', () => {
+  ensureBuilt();
+  const match = feeMatch();
+  const pages = fs.readdirSync(dist('credit-cards'), { recursive: true }).filter((f) => path.basename(f) === 'index.html');
+  let lists = 0;
+  for (const f of pages) {
+    const html = fs.readFileSync(dist(path.join('credit-cards', f)), 'utf8');
+    const parts = html.split('data-cbrowse>').slice(1);
+    for (const part of parts) {
+      lists++;
+      const rows = listedCards(part.split('data-cb-more')[0]);
+      const want = ['w50000', 'w100000', 'w200000', 'w300000'].filter((o) => rows.some((r) => match(o, r.fee, r.waive)));
+      assert.deepEqual(feeOptions(part).filter((o) => o.startsWith('w')), want, f);
+      assert.equal(part.includes('<optgroup label="Fee waived if you spend">'), want.length > 0, `${f}: option group`);
+    }
+  }
+  assert.ok(lists > 0, 'no filterable card list was found');
+});
+
+test('a card whose points have one use says so instead of the general redemption text', () => {
+  ensureBuilt();
+  for (const c of liveCards().filter((x) => x.transfer?.only)) {
+    const section = /<h2 id="transfer">[\s\S]*?(?=<h2|<\/section>)/.exec(fs.readFileSync(pageFile(cardPath(c)), 'utf8'))[0];
+    assert.ok(section.includes(`Points can be redeemed only as ${escHtml(c.transfer.only)}.`), c.slug);
+    assert.doesNotMatch(section, /statement credit/, c.slug);
+  }
+  const apollo = json('data', 'cards.json').cards.find((c) => c.name === 'Apollo SBI Card SELECT');
+  if (apollo) assert.match(apollo.transfer?.only ?? '', /Apollo Health Credits/);
+});

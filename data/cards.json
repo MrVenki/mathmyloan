@@ -1499,6 +1499,9 @@
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "transfer": {
+    "only": "Apollo Health Credits, which you can use only at Apollo"
+   },
    "rewardRates": [
     {
      "text": "10 points per ₹100 at Apollo 24|7 and Apollo Pharmacy, up to 5,000 points a month",

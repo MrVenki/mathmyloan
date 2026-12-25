@@ -73,7 +73,7 @@ export function publishableCard(c, maxAgeDays, now = Date.now()) {
   if (c.applyUrl != null && !/^https:\/\//.test(c.applyUrl)) reasons.push('applyUrl must be https');
   if ((c.categories ?? []).some((x) => !CARD_CATEGORIES.includes(x))) reasons.push('unknown category');
   for (const [k, v] of Object.entries(c.features ?? {})) if (!FEATURE_KEYS.includes(k) || !Number.isFinite(v) || v < 0 || v > 1) reasons.push(`bad feature ${k}`);
-  if (c.transfer != null && !(typeof c.transfer.direct === 'string' || (typeof c.transfer.programme === 'string' && Array.isArray(c.transfer.partners) && c.transfer.partners.length))) reasons.push('bad transfer');
+  if (c.transfer != null && !(typeof c.transfer.direct === 'string' || (typeof c.transfer.only === 'string' && c.transfer.only) || (typeof c.transfer.programme === 'string' && Array.isArray(c.transfer.partners) && c.transfer.partners.length))) reasons.push('bad transfer');
   if (c.review) reasons.push('held for review');
   return { ok: reasons.length === 0, reasons };
 }

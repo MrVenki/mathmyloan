@@ -24,15 +24,15 @@ Reach is the product owner's own estimate, not a measured number.
 ## Site improvements
 | Change | Why | Reach | Value | Effort | Score |
 |---|---|---|---|---|---|
-| **Chosen.** Show the yearly spend that waives the fee on each card in the lists, and filter by it | The lists show the fee but not how to avoid it, though we hold the target for about half the paid cards | 3 | 4 | 2 | 6 |
 | Rewrite the long search descriptions: card reviews, "best" lists and card charge pages (58 pages) | They run past 200 characters, and three HDFC charge pages are cut off mid-sentence | 3 | 2 | 1 | 6 |
+| Correct how points are redeemed on the Tata cards (card expert first): Tata Neu pages say to use NeuCoins "for flights, stays or upgrades"; Tata Card and Tata Card SELECT show the general redemption text though we value their points on Tata vouchers | Readers may be told the wrong use for their points | 2 | 3 | 1 | 6 |
 | Shorten the 49 long titles (nearly all loan pages; dining is the only card list) | Google may cut them off | 2 | 2 | 1 | 4 |
 | South Indian Bank page: show the two SBI co-branded cards as cards, and avoid "All 2" in headings | They sit in a small line below the list and are easy to miss | 1 | 3 | 1 | 3 |
-| QA check: skip redirect pages when counting description lengths | The two South Indian Bank redirects are counted as empty descriptions | 1 | 1 | 1 | 1 |
 
 ## Cards to re-check first
-- `flipkart-axis-bank-credit-card`: we show no joining fee as a limited offer; Axis's fee documents say ₹500.
 - `phonepe-sbi-card-select-black-credit-card`: rewards changed on 1 July 2026 and the insurance points cap looks out of date.
+- IDFC FIRST: zero forex markup on all its cards since 9 September 2026. Classic, Wealth, Power, SWYP, EA₹N, Digital, IndiGo dual, Quantum+, LIC Classic and LIC Select show no figure.
+- SBI: domestic lounge visits cut from 8 to 4 a year from 10 January 2026 on Air India Platinum, Etihad Guest and SBI Card MILES.
 - `sbi-card-miles-credit-card`: two sources disagree on lounge visits.
 - `kotak-811-credit-card`: confirm the value of a point with Kotak.
 - HSBC cards: minimum age for self-employed applicants is 25 on Live+; check the others.

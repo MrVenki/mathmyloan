@@ -10,7 +10,7 @@ import glob, importlib.util, json, os, re
 
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rows'))
-from perks import PERKS, INCOME, ELIG, TRANSFER, DIRECT, PATCH  # noqa: E402
+from perks import PERKS, INCOME, ELIG, TRANSFER, DIRECT, REDEEM_ONLY, PATCH  # noqa: E402
 from second import SECOND  # noqa: E402
 from pointvalue import ISSUER as PV_ISSUER, CARD as PV_CARD, SKIP as PV_SKIP  # noqa: E402
 
@@ -228,6 +228,8 @@ def enrich(c, extra=None):
     if name in TRANSFER:
         prog, partners, tnote = TRANSFER[name]
         c['transfer'] = {'programme': prog, 'partners': partners, **({'note': tnote} if tnote else {})}
+    elif name in REDEEM_ONLY:
+        c['transfer'] = {'only': REDEEM_ONLY[name]}
     else:
         hit = next((v for k, v in DIRECT if k in name.lower()), None)
         if hit: c['transfer'] = {'direct': hit}
