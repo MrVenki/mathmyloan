@@ -202,7 +202,7 @@
     "fuel": 0.3
    },
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
-   "retrievedOn": "2026-12-16",
+   "retrievedOn": "2026-12-25",
    "sourceType": "official",
    "rewardBullets": [
     "5% back on Amazon for Prime members (3% for others)",
@@ -215,8 +215,9 @@
    "baseReward": "1% back on other spends",
    "baseRewardPct": 1.0,
    "eligibility": [
-    "Age 21 or older",
-    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+    "Age 18 or older",
+    "Income of at least ₹30,000 a month, salaried or self-employed",
+    "By invitation only"
    ],
    "rewardRates": [
     {
@@ -320,7 +321,7 @@
     "easy": 0.4
    },
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
-   "retrievedOn": "2026-12-15",
+   "retrievedOn": "2026-12-25",
    "sourceType": "official",
    "rewardBullets": [
     "2 points per ₹100 on retail spends",
@@ -358,17 +359,17 @@
     "cashback",
     "shopping"
    ],
-   "joiningFee": 0,
+   "joiningFee": 500,
    "annualFee": 500,
-   "feeWaiver": "Joining fee is nil as a limited period offer. Annual fee from the second year is waived on yearly spends above ₹3.5 lakh.",
+   "feeWaiver": "Annual fee of ₹500 from the second year is waived on yearly spends above ₹3.5 lakh. Rent and wallet loads do not count. Some cards are issued with the first year free, so check the fee on your application form.",
    "waiverSpend": 350000,
-   "rewards": "Cashback on Myntra, Flipkart, Cleartrip and preferred merchants. Axis's own example: ₹7,500 back on ₹1 lakh of Myntra spends and ₹800 on ₹80,000 of other spends",
+   "rewards": "7.5% cashback on Myntra, 5% on Flipkart and Cleartrip, 4% on Swiggy, Uber, PVR and FITPASS, 1% elsewhere",
    "rewardRatePct": 1,
    "interestMonthlyPct": 3.75,
    "forexMarkupPct": 3.5,
    "highlights": [
-    "Highest cashback on Myntra, then Flipkart and Cleartrip",
-    "Dining discounts listed on Axis's page"
+    "7.5% cashback on Myntra, then 5% on Flipkart and Cleartrip",
+    "Dining discounts at partner restaurants"
    ],
    "features": {
     "cashback": 1,
@@ -376,18 +377,67 @@
     "travel": 0.2,
     "dining": 0.3
    },
-   "sourceUrl": "https://axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
-   "retrievedOn": "2026-12-16",
+   "sourceUrl": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+   "retrievedOn": "2026-12-25",
    "sourceType": "official",
+   "rewardBullets": [
+    "7.5% cashback on Myntra, up to ₹4,000 a statement quarter",
+    "5% cashback on Flipkart, up to ₹4,000 a statement quarter",
+    "5% cashback on Cleartrip, up to ₹4,000 a statement quarter",
+    "4% cashback on Swiggy food delivery, Uber, PVR and FITPASS, with no cap",
+    "1% cashback on other spends, with no cap"
+   ],
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility and telecom bills",
+    "Insurance",
+    "Education",
+    "Government payments",
+    "Gold and jewellery",
+    "EMI purchases",
+    "Flipkart and Myntra gift cards"
+   ],
+   "exclusionsSource": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf",
+   "baseReward": "1% cashback on other spends",
+   "baseRewardPct": 1.0,
    "perks": [
-    "₹250 Flipkart voucher on your first spend",
-    "Annual fee waived on ₹3.5 lakh yearly spend",
-    "1% fuel surcharge waiver"
+    "₹250 Flipkart voucher on a first spend within 30 days, if you paid the joining fee",
+    "Annual fee waived on yearly spend above ₹3.5 lakh",
+    "1% fuel surcharge waiver, up to ₹400 a month",
+    "Discounts at partner restaurants"
    ],
    "eligibility": [
     "Age 18 to 70",
-    "Resident Indian or NRI",
-    "Most cards need about ₹15,000 a month"
+    "Resident of India"
+   ],
+   "rewardRates": [
+    {
+     "text": "7.5% cashback on Myntra, up to ₹4,000 a statement quarter",
+     "pct": 7.5,
+     "label": "7.5%"
+    },
+    {
+     "text": "5% cashback on Flipkart, up to ₹4,000 a statement quarter",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "5% cashback on Cleartrip, up to ₹4,000 a statement quarter",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "4% cashback on Swiggy food delivery, Uber, PVR and FITPASS, with no cap",
+     "pct": 4.0,
+     "label": "4%"
+    },
+    {
+     "text": "1% cashback on other spends, with no cap",
+     "pct": 1.0,
+     "label": "1%"
+    }
    ]
   },
   {
@@ -400,14 +450,14 @@
    ],
    "joiningFee": 0,
    "annualFee": 0,
-   "rewards": "10X reward points on dining, travel, international spends and on your birthday; 3X on other eligible spends (1X is 1 point per ₹200, and 1 point is worth ₹0.25)",
+   "rewards": "10X reward points on dining, travel, spends abroad and your birthday; 3X on other spends (1X is 1 point per ₹200, and 1 point is worth ₹0.25)",
    "forexMarkupPct": 0,
-   "lounge": "4 complimentary railway lounge visits a quarter (spend ₹20,000 in the calendar month)",
+   "lounge": "4 railway lounge visits a quarter, after ₹20,000 spend in the previous calendar month",
    "highlights": [
     "Zero forex markup on international spends",
     "₹500 welcome voucher when you spend ₹5,000 within 30 days",
     "1% fuel surcharge waiver, up to ₹200 a month",
-    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+    "Interest from 8.5% to 46.2% a year"
    ],
    "features": {
     "rewards": 1,
@@ -417,7 +467,7 @@
     "welcome": 0.6
    },
    "sourceUrl": "https://www.idfcfirst.bank.in/credit-card/millennia",
-   "retrievedOn": "2026-12-16",
+   "retrievedOn": "2026-12-25",
    "sourceType": "official",
    "rewardBullets": [
     "10 points per ₹200 (10X) on dining, travel, spends abroad and on your birthday",
@@ -426,18 +476,19 @@
     "Zero forex markup on international spends",
     "₹500 welcome voucher when you spend ₹5,000 within 30 days",
     "1% fuel surcharge waiver, up to ₹200 a month",
-    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+    "Interest from 8.5% to 46.2% a year"
    ],
    "baseReward": "3 points per ₹200 (3X) on other spends",
    "perks": [
-    "₹500 voucher on ₹50,000 spend in the first 30 days",
+    "₹500 voucher on ₹5,000 spend in the first 30 days",
     "4 railway lounge visits a quarter",
-    "25% off movie tickets every month",
+    "25% off movie tickets, up to ₹100, once a month",
     "₹2 lakh personal accident cover"
    ],
    "eligibility": [
     "Age 18 or older",
-    "Salaried or self-employed"
+    "Salaried or self-employed",
+    "Minimum income: ₹3 lakh a year"
    ],
    "rewardRates": [
     {
@@ -472,14 +523,14 @@
    ],
    "joiningFee": 0,
    "annualFee": 0,
-   "rewards": "10X reward points on dining, travel, international spends and on your birthday; 3X on other eligible spends (1 point is worth ₹0.25)",
+   "rewards": "10X reward points on dining, travel, spends abroad and your birthday; 3X on other spends (1X is 1 point per ₹200, and 1 point is worth ₹0.25)",
    "forexMarkupPct": 0,
-   "lounge": "1 domestic airport lounge visit a quarter when you spend ₹20,000 in the calendar month",
+   "lounge": "1 domestic airport lounge visit a quarter, after ₹20,000 spend in the previous calendar month",
    "highlights": [
     "Zero forex markup on international spends",
     "₹500 gift voucher when you spend ₹5,000 within 30 days",
     "1% fuel surcharge waiver, up to ₹300 a statement cycle",
-    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+    "Interest from 8.5% to 46.2% a year"
    ],
    "features": {
     "rewards": 1,
@@ -489,7 +540,7 @@
     "welcome": 0.6
    },
    "sourceUrl": "https://idfcfirst.bank.in/credit-card/select",
-   "retrievedOn": "2026-12-16",
+   "retrievedOn": "2026-12-25",
    "sourceType": "official",
    "rewardBullets": [
     "10 points per ₹200 (10X) on dining, travel, spends abroad and on your birthday",
@@ -498,18 +549,19 @@
     "Zero forex markup on international spends",
     "₹500 gift voucher when you spend ₹5,000 within 30 days",
     "1% fuel surcharge waiver, up to ₹300 a statement cycle",
-    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+    "Interest from 8.5% to 46.2% a year"
    ],
    "baseReward": "3 points per ₹200 (3X) on other spends",
    "perks": [
     "₹500 voucher on ₹5,000 spend in the first 30 days",
     "Airport and railway lounge visits every quarter",
-    "₹1 crore air accident cover and trip cancellation cover",
-    "Buy one, get one movie tickets"
+    "₹1 crore air accident cover and trip cancellation cover up to ₹10,000",
+    "Buy one, get one movie ticket a month after ₹20,000 spend in the previous month"
    ],
    "eligibility": [
     "Age 18 or older",
-    "Salaried or self-employed"
+    "Salaried or self-employed",
+    "Minimum income: ₹12 lakh a year"
    ],
    "rewardRates": [
     {
@@ -549,7 +601,7 @@
    "highlights": [
     "Issued against a fixed deposit of at least ₹20,000, so it suits first-time card users",
     "Zero forex markup",
-    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+    "Interest from 8.5% to 46.2% a year"
    ],
    "features": {
     "easy": 1,
@@ -557,18 +609,19 @@
     "travel": 0.3
    },
    "sourceUrl": "https://www.idfcfirst.bank.in/credit-card/wow",
-   "retrievedOn": "2026-12-15",
+   "retrievedOn": "2026-12-25",
    "sourceType": "official",
    "rewardBullets": [
     "4 points per ₹200 (4X) on all spends in India and abroad",
     "1 point per ₹200 on utilities, insurance, railways and FASTag",
     "Issued against a fixed deposit of at least ₹20,000, so it suits first-time card users",
     "Zero forex markup",
-    "Interest from 8.5% to 46.2% a year, as stated by IDFC FIRST"
+    "1% fuel surcharge waiver, up to ₹200 a month",
+    "Interest from 8.5% to 46.2% a year"
    ],
    "perks": [
     "No forex markup on spends abroad",
-    "Cashback on your first four UPI payments"
+    "Up to ₹200 cashback on your first four UPI payments with the optional UPI card (₹199 plus GST), for a limited period"
    ],
    "eligibility": [
     "Age 18 or older",
@@ -659,7 +712,7 @@
    ],
    "joiningFee": 0,
    "annualFee": 0,
-   "rewards": "Pick paid features from ₹49 a quarter, such as up to 10X reward points or extra cashback; pay only for what you switch on",
+   "rewards": "1 point per ₹100, plus paid add-ons from ₹49 such as 10X points, cashback or no forex markup; pay only for what you switch on",
    "highlights": [
     "Lifetime free card; features are bought separately, starting at ₹49",
     "1% fuel surcharge waiver (₹400 to ₹5,000) as a ₹49 add-on"
@@ -670,8 +723,28 @@
     "cashback": 0.3
    },
    "sourceUrl": "https://www.au.bank.in/personal-banking/credit-cards/lit-credit-card",
-   "retrievedOn": "2026-12-16",
-   "sourceType": "official"
+   "retrievedOn": "2026-12-25",
+   "sourceType": "official",
+   "rewardBullets": [
+    "1 point per ₹100 on eligible spends, with no add-ons needed",
+    "5X points on online or offline spends for ₹199 plus GST per 90 days, or 10X for ₹299 plus GST, up to 10,000 points a statement",
+    "2% cashback on everything for ₹599 plus GST per 90 days, up to ₹3,000 back",
+    "No forex markup for ₹249 plus GST per 90 days",
+    "A domestic airport lounge visit for ₹399 plus GST if you spend ₹30,000 in the next 90 days, or ₹799 plus GST with no spend condition",
+    "1% fuel surcharge waiver on ₹400 to ₹5,000 for ₹49 plus GST per 90 days, up to ₹1,500 back"
+   ],
+   "exclusions": [
+    "Fuel, rent, transport, education, government payments and EMI purchases earn no reward points"
+   ],
+   "exclusionsSource": "https://www.au.bank.in/campaign/lit-product-guide.pdf",
+   "baseReward": "1 point per ₹100 on eligible spends, with no add-ons needed",
+   "rewardRates": [
+    {
+     "text": "2% cashback on everything for ₹599 plus GST per 90 days, up to ₹3,000 back",
+     "pct": 2.0,
+     "label": "2%"
+    }
+   ]
   },
   {
    "slug": "millennia-credit-card",
@@ -685,28 +758,55 @@
    "annualFee": 1000,
    "feeWaiver": "Renewal fee waived for the next year if you spend ₹1 lakh in 12 months.",
    "waiverSpend": 100000,
-   "rewards": "Cashback on Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber and Zomato (rates and caps on HDFC's card page)",
+   "rewards": "5% cashback on 10 brands including Amazon, Flipkart, Myntra, Swiggy and Zomato; 1% on other spends",
    "features": {
     "cashback": 0.8,
     "online": 0.9,
     "dining": 0.5,
     "movies": 0.5
    },
-   "sourceUrl": "https://v.hdfc.bank.in/htdocs/amp/credit_card/millenia_fees_and_charges.html",
-   "retrievedOn": "2026-12-16",
+   "sourceUrl": "https://hdfc.bank.in/credit-cards/millennia-credit-card",
+   "retrievedOn": "2026-12-25",
    "sourceType": "official",
    "lounge": "₹1,000 voucher or a lounge visit on ₹1 lakh spend in a quarter",
    "forexMarkupPct": 3.5,
+   "baseRewardPct": 1.0,
+   "rewardBullets": [
+    "5% cashback on Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber and Zomato, up to ₹1,000 a month",
+    "1% cashback on other spends, up to ₹1,000 a month"
+   ],
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Government payments",
+    "Wallet loads",
+    "EMI purchases",
+    "Education fees paid through third-party apps"
+   ],
+   "exclusionsSource": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+   "baseReward": "1% cashback on other spends",
    "perks": [
     "1,000 points when you pay the joining fee",
     "₹1,000 voucher or a lounge visit on ₹1 lakh spend in a quarter",
     "Fuel surcharge waiver up to ₹250 a month"
    ],
    "eligibility": [
-    "Age 21 or older",
-    "Salaried or self-employed with a regular income"
+    "Age 21 to 40",
+    "Salaried: net income above ₹35,000 a month",
+    "Self-employed: income tax return above ₹6 lakh a year"
    ],
-   "baseRewardPct": 1.0
+   "rewardRates": [
+    {
+     "text": "5% cashback on Amazon, BookMyShow, Cult.fit, Flipkart, Myntra, Sony LIV, Swiggy, Tata CLiQ, Uber and Zomato, up to ₹1,000 a month",
+     "pct": 5.0,
+     "label": "5%"
+    },
+    {
+     "text": "1% cashback on other spends, up to ₹1,000 a month",
+     "pct": 1.0,
+     "label": "1%"
+    }
+   ]
   },
   {
    "slug": "simplyclick-sbi-card",
@@ -721,13 +821,16 @@
    "annualFee": 499,
    "waiverSpend": 100000,
    "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
-   "rewards": "10X reward points at partner sites",
+   "rewards": "10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ",
    "rewardBullets": [
-    "10X reward points at partner sites",
-    "5X on other online spends",
+    "10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ",
+    "5 points per ₹100 on other online spends, up to 10,000 points a month",
     "1 point per ₹100 elsewhere"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
+    "dining": 0.8,
+    "movies": 0.7,
     "online": 0.8,
     "rewards": 0.8
    },
@@ -744,6 +847,18 @@
    ],
    "rewardRates": [
     {
+     "text": "10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "5 points per ₹100 on other online spends, up to 10,000 points a month",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
      "text": "1 point per ₹100 elsewhere",
      "pct": 0.25,
      "label": "0.25%",
@@ -752,10 +867,9 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.25,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "simplysave-upi-sbi-card",
@@ -771,8 +885,10 @@
    "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
    "rewards": "10 points per ₹150 on groceries, dining, movies and department stores",
    "rewardBullets": [
-    "10 points per ₹150 on groceries, dining, movies and department stores"
+    "10 points per ₹150 on groceries, dining, movies and department stores",
+    "1 point per ₹150 elsewhere"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "dining": 0.8,
@@ -780,6 +896,7 @@
     "rewards": 0.8,
     "upi": 1
    },
+   "baseReward": "1 point per ₹150 elsewhere",
    "perks": [
     "2,000 bonus points when you spend ₹2,000 in the first 60 days",
     "Annual fee reversed on ₹1 lakh yearly spend",
@@ -796,13 +913,20 @@
      "pct": 1.67,
      "label": "1.67%",
      "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.17,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "simplyclick-advantage-sbi-card",
@@ -817,23 +941,54 @@
    "annualFee": 499,
    "waiverSpend": 100000,
    "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
-   "rewards": "10X reward points at partner sites",
+   "rewards": "10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ",
    "rewardBullets": [
-    "10X reward points at partner sites",
-    "5X on other online spends"
+    "10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ",
+    "5 points per ₹100 on other online spends, up to 10,000 points a month",
+    "1 point per ₹100 elsewhere"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
+    "dining": 0.8,
+    "movies": 0.7,
     "online": 0.8,
     "rewards": 0.8
    },
+   "baseReward": "1 point per ₹100 elsewhere",
+   "perks": [
+    "₹500 Amazon gift card on joining",
+    "E-vouchers worth ₹2,000 each when online spends reach ₹1 lakh and ₹2 lakh in a year",
+    "1% fuel surcharge waiver, up to ₹100 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "rewardRates": [
+    {
+     "text": "10 points per ₹100 at partner sites such as Myntra, Swiggy, BookMyShow and Tata CLiQ",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "5 points per ₹100 on other online spends, up to 10,000 points a month",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 elsewhere",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "simplysave-advantage-sbi-card",
@@ -847,18 +1002,21 @@
    "annualFee": 499,
    "waiverSpend": 100000,
    "feeWaiver": "Annual fee waived if you spend ₹1,00,000 or more in a year",
-   "rewards": "10 points per ₹150 on groceries, department stores, dining and entertainment",
+   "rewards": "10 points per ₹150 on groceries, department stores, dining and movies",
    "rewardBullets": [
-    "10 points per ₹150 on groceries, department stores, dining and entertainment"
+    "10 points per ₹150 on groceries, department stores, dining and movies",
+    "1 point per ₹150 elsewhere"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "dining": 0.8,
     "movies": 0.7,
     "rewards": 0.8
    },
+   "baseReward": "1 point per ₹150 elsewhere",
    "perks": [
-    "2,000 bonus points when you spend ₹2,000 in the first 60 days",
+    "500 bonus points when you spend ₹1,000 in the first 30 days",
     "1% fuel surcharge waiver, up to ₹100 a month"
    ],
    "eligibility": [
@@ -867,17 +1025,23 @@
    ],
    "rewardRates": [
     {
-     "text": "10 points per ₹150 on groceries, department stores, dining and entertainment",
+     "text": "10 points per ₹150 on groceries, department stores, dining and movies",
      "pct": 1.67,
      "label": "1.67%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹150 elsewhere",
+     "pct": 0.17,
+     "label": "0.17%",
      "fromPoints": true
     }
    ],
    "pointValue": 0.25,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "baseRewardPct": 0.17,
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "aurum-sbi-card",
@@ -886,26 +1050,38 @@
    "generated": true,
    "categories": [
     "premium",
-    "rewards"
+    "rewards",
+    "travel"
    ],
    "joiningFee": 9999,
    "annualFee": 9999,
-   "rewards": "40,000 bonus points on paying the joining fee",
+   "waiverSpend": 1200000,
+   "feeWaiver": "Annual fee waived if you spend ₹12,00,000 or more in a year",
+   "rewards": "4 points per ₹100 on all spends (fuel excluded)",
    "rewardBullets": [
-    "40,000 bonus points on paying the joining fee",
-    "Golf benefits"
+    "4 points per ₹100 on all spends (fuel excluded)",
+    "40,000 bonus points on paying the joining fee, worth ₹10,000",
+    "16 golf rounds and 12 golf lessons a year"
    ],
+   "lounge": "Unlimited international visits and 4 domestic visits a quarter",
+   "forexMarkupPct": 1.99,
    "features": {
+    "fuel": 0,
     "premium": 1,
     "rewards": 0.6,
     "welcome": 0.6
    },
+   "baseReward": "4 points per ₹100 on all spends (fuel excluded)",
+   "perks": [
+    "4 free movie tickets a month on BookMyShow, up to ₹250 off each",
+    "Club Marriott membership and digital subscriptions to Mint and The Wall Street Journal for a year",
+    "A free airport spa visit every quarter in India",
+    "1% fuel surcharge waiver, up to ₹250 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried, self-employed or a pensioner with a regular income",
-    "By invitation only"
+    "Salaried, self-employed or a pensioner with a regular income"
    ],
-   "waiverSpend": 1200000,
    "transfer": {
     "programme": "SBI Card reward points",
     "partners": [
@@ -914,10 +1090,19 @@
      "Club ITC"
     ]
    },
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "rewardRates": [
+    {
+     "text": "4 points per ₹100 on all spends (fuel excluded)",
+     "pct": 1.0,
+     "label": "1%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 1.0,
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "sbi-card-elite-credit-card",
@@ -932,9 +1117,9 @@
    "annualFee": 4999,
    "waiverSpend": 1000000,
    "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
-   "rewards": "10 points per ₹100 on dining, department stores and groceries",
+   "rewards": "10 points per ₹100 on dining, department stores and groceries, up to 10,000 points a month",
    "rewardBullets": [
-    "10 points per ₹100 on dining, department stores and groceries",
+    "10 points per ₹100 on dining, department stores and groceries, up to 10,000 points a month",
     "2 points per ₹100 elsewhere"
    ],
    "lounge": "6 international visits a year and 2 domestic a quarter",
@@ -945,19 +1130,18 @@
     "rewards": 0.8
    },
    "exclusions": [
+    "Fuel",
     "Rent",
-    "Insurance",
     "Government and tax payments",
     "Wallet loads",
+    "Online gaming",
     "EMI purchases"
    ],
-   "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
    "baseReward": "2 points per ₹100 elsewhere",
    "perks": [
     "Welcome e-gift voucher worth ₹5,000",
     "Free movie tickets worth up to ₹6,000 a year",
-    "Priority Pass membership with international lounge access",
-    "Forex markup of just 1.99%",
+    "Up to 50,000 bonus points a year as spending reaches ₹3 lakh, ₹4 lakh, ₹5 lakh and ₹8 lakh",
     "1% fuel surcharge waiver, up to ₹250 a month"
    ],
    "eligibility": [
@@ -967,7 +1151,7 @@
    ],
    "rewardRates": [
     {
-     "text": "10 points per ₹100 on dining, department stores and groceries",
+     "text": "10 points per ₹100 on dining, department stores and groceries, up to 10,000 points a month",
      "pct": 2.5,
      "label": "2.5%",
      "fromPoints": true
@@ -981,10 +1165,9 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.5,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "doctor-s-sbi-card",
@@ -997,25 +1180,49 @@
    ],
    "joiningFee": 1499,
    "annualFee": 1499,
-   "rewards": "5X points on medical, international and travel spends",
+   "waiverSpend": 200000,
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
+   "rewards": "5 points per ₹100 on medical supplies, travel bookings, spends abroad and Doctors' Day (1 July)",
    "rewardBullets": [
-    "5X points on medical, international and travel spends",
-    "1X elsewhere"
+    "5 points per ₹100 on medical supplies, travel bookings, spends abroad and Doctors' Day (1 July)",
+    "1 point per ₹100 elsewhere"
    ],
    "lounge": "4 international and 4 domestic visits a year",
+   "forexMarkupPct": 3.5,
    "features": {
-    "rewards": 0.8,
+    "rewards": 0.6,
     "travel": 0.7
    },
+   "baseReward": "1 point per ₹100 elsewhere",
+   "perks": [
+    "₹1,500 Yatra voucher on joining",
+    "Professional indemnity cover of ₹20 lakh",
+    "₹5,000 voucher when yearly spend reaches ₹5 lakh",
+    "1% fuel surcharge waiver, up to ₹250 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
-   "waiverSpend": 200000,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "rewardRates": [
+    {
+     "text": "5 points per ₹100 on medical supplies, travel bookings, spends abroad and Doctors' Day (1 July)",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 elsewhere",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "sbi-card-pulse-credit-card",
@@ -1035,13 +1242,20 @@
     "10 points per ₹100 at chemists, pharmacies, sports stores, dining and movies",
     "2 points per ₹100 elsewhere"
    ],
-   "lounge": "4 domestic visits a year and Priority Pass",
+   "lounge": "4 domestic visits a year, 1 a quarter",
+   "forexMarkupPct": 3.5,
    "features": {
     "dining": 0.8,
     "movies": 0.7,
     "rewards": 0.8
    },
    "baseReward": "2 points per ₹100 elsewhere",
+   "perks": [
+    "Noise smartwatch on paying the joining fee",
+    "FITPASS PRO and Netmeds First memberships every year",
+    "₹1,500 voucher when yearly spend reaches ₹4 lakh",
+    "Free Priority Pass membership for two years, with every visit charged"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income",
@@ -1063,10 +1277,9 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.5,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "sbi-card-elite-advantage-credit-card",
@@ -1081,31 +1294,32 @@
    "annualFee": 4999,
    "waiverSpend": 1000000,
    "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
-   "rewards": "5 points per ₹100 on dining, department stores and groceries",
+   "rewards": "5X reward points on dining, department stores and groceries",
    "rewardBullets": [
-    "5 points per ₹100 on dining, department stores and groceries",
-    "2 points elsewhere"
+    "5X reward points on dining, department stores and groceries",
+    "2 points per ₹100 elsewhere"
    ],
    "lounge": "6 international visits a year and 2 domestic a quarter",
    "forexMarkupPct": 1.99,
    "features": {
     "bills": 0.7,
     "dining": 0.8,
-    "rewards": 0.6
+    "rewards": 0.8
    },
+   "baseReward": "2 points per ₹100 elsewhere",
+   "perks": [
+    "Welcome e-gift voucher worth ₹5,000",
+    "Free movie tickets worth up to ₹6,000 a year",
+    "Up to 50,000 bonus points a year as spending reaches ₹3 lakh, ₹4 lakh, ₹5 lakh and ₹8 lakh",
+    "1% fuel surcharge waiver, up to ₹250 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "rewardRates": [
     {
-     "text": "5 points per ₹100 on dining, department stores and groceries",
-     "pct": 1.25,
-     "label": "1.25%",
-     "fromPoints": true
-    },
-    {
-     "text": "2 points elsewhere",
+     "text": "2 points per ₹100 elsewhere",
      "pct": 0.5,
      "label": "0.5%",
      "fromPoints": true
@@ -1113,10 +1327,9 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.5,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "sbi-card-prime-credit-card",
@@ -1134,10 +1347,11 @@
    "rewards": "10 points per ₹100 on movies, groceries, dining and department stores",
    "rewardBullets": [
     "10 points per ₹100 on movies, groceries, dining and department stores",
-    "20 points per ₹100 on your birthday",
-    "2 points elsewhere"
+    "20 points per ₹100 on your birthday, up to 2,000 points a year",
+    "2 points per ₹100 elsewhere"
    ],
    "lounge": "4 international and 8 domestic visits a year",
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "dining": 0.8,
@@ -1145,16 +1359,18 @@
     "rewards": 0.8
    },
    "exclusions": [
+    "Fuel",
     "Rent",
-    "Insurance",
     "Government and tax payments",
     "Wallet loads",
+    "Online gaming",
     "EMI purchases"
    ],
-   "exclusionsSource": "https://cardtrail.in/rewards/credit-card-category-exclusions-india/",
+   "baseReward": "2 points per ₹100 elsewhere",
    "perks": [
     "Welcome e-gift voucher worth ₹3,000 from brands such as Pantaloons, Shoppers Stop and Yatra",
     "8 domestic and 4 international lounge visits a year",
+    "₹1,000 Pizza Hut voucher when you spend ₹50,000 in a quarter",
     "₹7,000 voucher when yearly spend reaches ₹5 lakh",
     "1% fuel surcharge waiver, up to ₹250 a month"
    ],
@@ -1171,13 +1387,13 @@
      "fromPoints": true
     },
     {
-     "text": "20 points per ₹100 on your birthday",
+     "text": "20 points per ₹100 on your birthday, up to 2,000 points a year",
      "pct": 5.0,
      "label": "5%",
      "fromPoints": true
     },
     {
-     "text": "2 points elsewhere",
+     "text": "2 points per ₹100 elsewhere",
      "pct": 0.5,
      "label": "0.5%",
      "fromPoints": true
@@ -1185,10 +1401,9 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.5,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "tata-neu-infinity-sbi-card",
@@ -1203,18 +1418,23 @@
    "annualFee": 1499,
    "waiverSpend": 300000,
    "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
-   "rewards": "5% NeuCoins on Tata Neu and partner brands",
+   "rewards": "5% NeuCoins on Tata Neu and partner Tata brands",
    "rewardBullets": [
-    "5% NeuCoins on Tata Neu and partner brands",
+    "5% NeuCoins on Tata Neu and partner Tata brands",
     "1.5% NeuCoins elsewhere"
    ],
-   "lounge": "8 domestic and 4 international visits a year",
+   "lounge": "8 domestic visits a year (2 a quarter, after ₹75,000 spend in the previous quarter) and 4 international",
    "forexMarkupPct": 1.99,
    "features": {
     "rewards": 0.6
    },
    "baseReward": "1.5% NeuCoins elsewhere",
    "baseRewardPct": 1.5,
+   "perks": [
+    "1,499 NeuCoins (worth ₹1,499) once you pay the joining fee",
+    "Works with UPI apps if you choose the RuPay version",
+    "1% fuel surcharge waiver, up to ₹500 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
@@ -1224,7 +1444,7 @@
    },
    "rewardRates": [
     {
-     "text": "5% NeuCoins on Tata Neu and partner brands",
+     "text": "5% NeuCoins on Tata Neu and partner Tata brands",
      "pct": 5.0,
      "label": "5%"
     },
@@ -1234,10 +1454,9 @@
      "label": "1.5%"
     }
    ],
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "apollo-sbi-card-select-credit-card",
@@ -1252,26 +1471,39 @@
    "annualFee": 1499,
    "waiverSpend": 300000,
    "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
-   "rewards": "10 points per ₹100 at Apollo",
+   "rewards": "10 points per ₹100 at Apollo 24|7 and Apollo Pharmacy, up to 5,000 points a month",
    "rewardBullets": [
-    "10 points per ₹100 at Apollo",
-    "2 points per ₹100 on movies, dining and travel"
+    "10 points per ₹100 at Apollo 24|7 and Apollo Pharmacy, up to 5,000 points a month",
+    "2 points per ₹100 on movies, dining, entertainment and travel",
+    "1 point per ₹200 elsewhere"
    ],
-   "lounge": "4 domestic visits a year and Priority Pass",
+   "lounge": "4 domestic visits a year, 1 a quarter",
+   "forexMarkupPct": 3.5,
    "features": {
-    "dining": 0.8,
-    "movies": 0.7,
+    "dining": 0.2,
+    "movies": 0.2,
     "rewards": 0.8,
-    "travel": 0.7
+    "travel": 0.3
    },
+   "baseReward": "1 point per ₹200 elsewhere",
+   "perks": [
+    "₹1,500 Apollo 24|7 voucher on paying the joining fee",
+    "FITPASS PRO membership for a year",
+    "Free health check-up when you spend ₹50,000 in the first 90 days",
+    "Noise smartwatch when yearly spend reaches ₹6 lakh",
+    "Works with UPI apps if you choose the RuPay version",
+    "1% fuel surcharge waiver, up to ₹100 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "transfer": {
+    "only": "Apollo Health Credits, which you can use only at Apollo"
+   },
+   "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
+   "sourceType": "official",
+   "retrievedOn": "2026-12-25"
   },
   {
    "slug": "cashback-sbi-card",

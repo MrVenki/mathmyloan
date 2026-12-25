@@ -90,23 +90,30 @@ export function cardSite(h) {
     `<details class="nav-more"><summary>${svg(CARD_ICON).replace('<svg ', '<svg class="li" style="--c:#C4520A;--cd:#E8650A" ')}Credit cards</summary><div class="nav-menu"><a href="${href(CARD_FINDER)}">${mi('finder')}Card finder: match my top 5</a><a href="${href(CARD_COMPARE)}">${mi('compare')}Compare cards side by side</a><a href="${href(CARD_HUB)}">${mi('all')}All credit cards</a><a href="${href(CARD_BANKS)}">${mi('banks')}Credit cards by bank</a>${liveCats.map((k) => `<a href="${href(catUrl(k))}">${mi(k)}${esc(CATEGORY_INFO[k].name)}</a>`).join('')}${['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => `<a href="${href(useUrl(k))}">${mi(k === 'upi' ? 'finder' : 'lifetime-free')}${esc(USE_PAGES[k].name)}</a>`).join('')}<a href="${href(CARD_GUIDE)}">${mi('guide')}How card interest works</a>${guidesUrl ? `<a href="${href(guidesUrl)}">${mi('guide')}Credit card guides</a>` : ''}</div></details><details class="nav-more"><summary>Card calculators</summary><div class="nav-menu">${CARD_TOOLS.map((t, i) => `<a href="${href(t.url)}">${toolIcon(i)}${esc(t.name)}</a>`).join('')}</div></details>`;
   const footerLinks = () => [[CARD_FINDER, 'Credit card finder'], [CARD_COMPARE, 'Compare cards side by side'], [CARD_HUB, 'All credit cards'], [CARD_BANKS, 'Credit cards by bank'], ...liveCats.map((k) => [catUrl(k), CATEGORY_INFO[k].name]), ...['students', 'easy', 'upi'].filter((k) => liveUses.includes(k)).map((k) => [useUrl(k), USE_PAGES[k].name]), ...CARD_TOOLS.map((t) => [t.url, t.name]), [CARD_GUIDE, 'How card interest works']];
 
+  // The yearly spend that waives the fee; null when the card is free or a figure is unknown.
+  const waiverText = (c) => (!c.annualFee || c.waiverSpend == null ? null
+    : /\b(more than|over|above)\b/i.test(c.feeWaiver ?? '') ? `Annual fee waived if you spend more than ${inrTxt(c.waiverSpend)} in a year` : `Annual fee waived if you spend ${inrTxt(c.waiverSpend)} or more in a year`);
+  const WAIVER_STEPS = [[50000, '₹50,000'], [100000, '₹1 lakh'], [200000, '₹2 lakh'], [300000, '₹3 lakh']];
+
   // One card in a list.
-  const cardRow = (c) => `<a class="ccard" href="${href(cardUrl(c))}" data-bank="${c.issuer}" data-fee="${c.joiningFee === 0 && c.annualFee === 0 ? 0 : c.annualFee ?? -1}" data-cats="${c.categories.join(' ')}" data-name="${esc(`${c.name} ${c.issuerInfo.short}`.toLowerCase())}">
+  const cardRow = (c) => `<a class="ccard" href="${href(cardUrl(c))}" data-bank="${c.issuer}" data-fee="${c.joiningFee === 0 && c.annualFee === 0 ? 0 : c.annualFee ?? -1}"${waiverText(c) ? ` data-waive="${c.waiverSpend}"` : ''} data-cats="${c.categories.join(' ')}" data-name="${esc(`${c.name} ${c.issuerInfo.short}`.toLowerCase())}">
 <span class="cc-top">${avatar(c.issuerInfo.short, c.issuer)}<span><b>${esc(c.name)}</b><span class="small">${esc(c.issuerInfo.name)}</span></span></span>
 ${stars(ratingOf(c))}
 <span class="cc-fees">${c.joiningFee != null ? `<span><i>Joining fee</i><b>${fee(c.joiningFee)}</b></span>` : ''}${c.annualFee != null ? `<span><i>Annual fee</i><b>${fee(c.annualFee)}</b></span>` : ''}${c.forexMarkupPct != null ? `<span><i>Forex</i><b>${c.forexMarkupPct}%</b></span>` : ''}</span>
-${c.rewards ? `<span class="cc-perk">${esc(c.rewards)}</span>` : ''}
+${waiverText(c) ? `<span class="cc-waive">${waiverText(c)}</span>
+` : ''}${c.rewards ? `<span class="cc-perk">${esc(c.rewards)}</span>` : ''}
 ${c.status ? `<span class="cc-warn">${esc(c.status)}</span>` : ''}</a>`;
   const cardList = (list) => `<div class="cgrid">${byRating(list).map(cardRow).join('\n')}</div>`;
   // A filterable list: search box, bank, fee and type filters (the script shows 24 at a time).
   const cardBrowser = (list, { bank = true } = {}) => {
     const banks = [...new Set(list.map((c) => c.issuer))].map((k) => list.find((c) => c.issuer === k).issuerInfo).sort((a, b) => a.name.localeCompare(b.name));
     const cats = CARD_CATEGORIES.filter((k) => list.some((c) => c.categories.includes(k)));
+    const steps = WAIVER_STEPS.filter(([n]) => list.some((c) => waiverText(c) && c.waiverSpend <= n));
     return `<div class="cbrowse" data-cbrowse>
 <div class="cb-bar" hidden><label class="cb-q"><span class="sr">Search cards</span><input type="search" placeholder="Search ${list.length} cards by name or bank" data-cb-q autocomplete="off"></label>
 ${bank && banks.length > 1 ? `<label><span class="sr">Bank</span><select data-cb-bank><option value="">All banks</option>${banks.map((i) => `<option value="${i.slug}">${esc(i.name)}</option>`).join('')}</select></label>` : ''}
-<label><span class="sr">Annual fee</span><select data-cb-fee><option value="">Any annual fee</option><option value="0">Lifetime free</option><option value="1000">Up to ₹1,000</option><option value="5000">Up to ₹5,000</option></select></label>
 ${cats.length > 1 ? `<label><span class="sr">Card type</span><select data-cb-cat><option value="">Any type</option>${cats.map((k) => `<option value="${k}">${esc(CATEGORY_INFO[k].short)}</option>`).join('')}</select></label>` : ''}
+<label class="cb-fee"><span class="sr">Annual fee</span><select data-cb-fee><option value="">Any annual fee</option><option value="0">Lifetime free</option><option value="1000">Up to ₹1,000</option><option value="5000">Up to ₹5,000</option>${steps.length ? `<optgroup label="Fee waived if you spend">${steps.map(([n, t]) => `<option value="w${n}">Waived at ${t} or less</option>`).join('')}</optgroup>` : ''}</select></label>
 </div>
 <p class="cb-count small" aria-live="polite"></p>
 ${cardList(list)}
@@ -120,7 +127,8 @@ ${cardList(list)}
     const p = [];
     if (c.joiningFee === 0 && c.annualFee === 0) p.push('No joining fee and no annual fee');
     else if (c.joiningFee === 0 && c.annualFee != null) p.push('No joining fee');
-    if (c.annualFee && c.waiverSpend != null) p.push(/\b(more than|over|above)\b/i.test(c.feeWaiver ?? '') ? `Annual fee waived if you spend more than ${inrTxt(c.waiverSpend)} in a year` : `Annual fee waived if you spend ${inrTxt(c.waiverSpend)} or more in a year`);
+    const waiver = waiverText(c);
+    if (waiver) p.push(waiver);
     if (c.lounge) p.push(`${/railway/i.test(c.lounge) && !/airport/i.test(c.lounge) ? 'Railway' : 'Airport'} lounge access: ${c.lounge}`);
     if (c.forexMarkupPct === 0) p.push('No foreign currency markup on spends abroad');
     else if (c.forexMarkupPct != null && c.forexMarkupPct <= 2) p.push(`Low foreign currency markup of ${c.forexMarkupPct}%`);
@@ -147,6 +155,7 @@ ${cardList(list)}
     const k = [];
     if (c.status) k.push(c.status);
     k.push(...(c.cons ?? []));
+    if (c.transfer?.only) k.push(`Points have one use: ${c.transfer.only}`);
     if (c.annualFee >= 5000) k.push(`High annual fee of ${inrTxt(c.annualFee)} plus GST, worth it only if you use the benefits`);
     else if (c.annualFee > 0 && c.waiverSpend == null) k.push(`Annual fee of ${inrTxt(c.annualFee)} plus GST every year`);
     if (c.forexMarkupPct != null && c.forexMarkupPct >= 3) k.push(`Foreign currency markup of ${c.forexMarkupPct}% makes it costly abroad`);
@@ -167,6 +176,8 @@ ${cardList(list)}
       ? `<p>${esc(c.name)} earns ${esc(tr.programme)}, which you can move to these airline and hotel programmes:</p><p class="chips static">${tr.partners.map((x) => `<span>${esc(x)}</span>`).join('')}</p>${tr.note ? `<p class="small">${esc(tr.note)} Transfer rates differ by partner and are shown in the bank's rewards portal.</p>` : `<p class="small">Transfer rates differ by partner and are shown in the bank's rewards portal.</p>`}`
       : tr?.direct
         ? `<p>This is a co-branded card: what you earn goes straight into your <b>${esc(tr.direct)}</b> account, so there is nothing to transfer. Use it for flights, stays or upgrades with that programme.</p>`
+        : tr?.only
+          ? `<p>Points can be redeemed only as ${esc(tr.only)}. This card has no airline or hotel points transfer.</p>`
         : (c.features?.cashback ?? 0) >= 0.8 && !/point|miles|neucoin/i.test((c.rewardBullets ?? []).join(' ') + (c.rewards ?? ''))
           ? `<p>This card pays cashback rather than points, so there are no points to transfer. Cashback is credited to your card statement.</p>`
           : `<p>Points are redeemed through ${esc(c.issuerInfo.name)}'s rewards catalogue for vouchers, products, travel bookings or statement credit. This card has no airline or hotel points transfer.</p>`;
@@ -189,13 +200,14 @@ ${transferHtml}
 <p class="small">The bank decides approval and your credit limit from your income, existing loans and credit history.</p>`;
   };
 
-  // Facts from the RBI Master Direction on credit and debit cards (2022), linked on each page that uses them.
-  const RBI_URL = 'https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300';
+  // Facts from the RBI's 2025 card issuance and conduct directions, paras 19, 23(2) and 23(5), checked 25 Dec 2026:
+  // commercial banks (rbi.org.in notification 13155), small finance banks (13123) and NBFCs (master direction 12956).
+  // They replaced the 2022 Master Direction. Sources are not linked on the site (team/rules.md).
   const rights = `<div class="steps">
-<div class="step"><em>1</em><b>Close any time</b><span>The issuer must act on a request to close your card within seven working days, once dues are paid.</span></div>
-<div class="step"><em>2</em><b>Late fee only after 3 days</b><span>A payment is reported as past due, and penal charges apply, only when it is more than three days late.</span></div>
+<div class="step"><em>1</em><b>Close any time</b><span>The issuer must close your card within seven working days of your request, once dues are paid. See <a href="${href('/credit-cards/guides/how-to-close-a-credit-card/')}">how to close a credit card</a>.</span></div>
+<div class="step"><em>2</em><b>Late fee only after 3 days</b><span>Your bank can charge a late fee, or report your payment as late, only when a payment is more than three days late. The days are then counted from the due date.</span></div>
 <div class="step"><em>3</em><b>No interest on unpaid fees</b><span>Unpaid charges, levies and taxes cannot be added to the balance to charge interest on them.</span></div>
-</div><p class="small">From the <a rel="noopener" href="${RBI_URL}">RBI Master Direction on credit and debit cards</a>. Read the full rules there.</p>`;
+</div><p class="small">From the RBI's current credit card rules.</p>`;
 
   const calcNote = '<p class="note-line">Use the monthly interest rate and minimum due rule printed on your card statement or the issuer\'s fee page. The defaults are examples only.</p>';
 
@@ -399,9 +411,9 @@ ${toolChips(tool.url)}`,
   // ---------- guide ----------
   const guideQa = [
     ['What is the interest-free period on a credit card?', 'It is the time between a purchase and the payment due date during which no interest is charged, provided you pay the full bill by the due date. Its length depends on when in the billing cycle you buy.'],
-    ['What happens if I pay my credit card bill late?', 'Under RBI rules, a card account is reported as past due, and penal charges can be levied, only when the payment is more than three days past the due date.'],
-    ['Can interest be charged on unpaid fees and taxes?', 'No. RBI rules say unpaid charges, levies and taxes shall not be capitalised for charging or compounding interest.'],
-    ['How quickly must a bank close my credit card?', 'RBI rules say a closure request must be honoured within seven working days, provided all dues are cleared.'],
+    ['What happens if I pay my credit card bill late?', 'Under RBI rules, your bank can charge a late fee, or report your payment as late, only when a payment is more than three days late. The late fee is then worked out from the due date, and only on the amount still unpaid.'],
+    ['Can interest be charged on unpaid fees and taxes?', 'No. Under RBI rules, a bank can\'t charge interest on unpaid fees and taxes.'],
+    ['How quickly must a bank close my credit card?', 'Within seven working days, once all your dues are paid. If the bank is late and you owe nothing on the card, it must pay you ₹500 for each calendar day of delay.'],
   ];
   add(`${CARD_GUIDE.slice(1)}index.html`, () => layout({
     title: titledGuide('How Credit Card Interest Works in India'),
@@ -906,7 +918,7 @@ ${trust(list)}`,
       c.lounge && ['Lounge access', esc(c.lounge)],
     ].filter(Boolean);
     const feeAns = c.annualFee == null ? null
-      : `${c.annualFee === 0 ? 'There is no annual fee' : `The annual fee is ${fee(c.annualFee)} plus GST`}${c.joiningFee == null ? '' : c.joiningFee ? `, and the joining fee is ${fee(c.joiningFee)} plus GST` : ', and no joining fee'}.${c.feeWaiver ? ` ${c.feeWaiver}.` : ''}`;
+      : `${c.annualFee === 0 ? 'There is no annual fee' : `The annual fee is ${fee(c.annualFee)} plus GST`}${c.joiningFee == null ? '' : c.joiningFee ? `, and the joining fee is ${fee(c.joiningFee)} plus GST` : ', and no joining fee'}.${c.feeWaiver ? ` ${c.feeWaiver.replace(/\.$/, '')}.` : ''}`;
     const pros = prosOf(c);
     const qa = [
       ...(feeAns ? [[`What is the annual fee of the ${c.name}?`, feeAns]] : []),
@@ -933,7 +945,7 @@ ${goodFor(c).length ? `<p class="goodfor"><span class="small">Good for</span> ${
 ${rankChips(c)}
 <p class="ctas">${link ? `<a class="btn-lg primary" rel="nofollow noopener" href="${esc(link)}">Apply on ${esc(c.issuerInfo.short)}'s website</a>` : ''}<a class="btn-lg ${link ? 'ghost' : 'primary'}" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
 ${reviewHtml(c)}
-${c.annualFee != null ? `<h2>Is it worth it for you?</h2>
+${c.annualFee != null && !c.transfer?.only ? `<h2>Is it worth it for you?</h2>
 <p>Enter your monthly spending to see the yearly value of this card after its fee.</p>
 ${rewardsWidget(c)}` : ''}
 <h2>Frequently asked questions</h2>

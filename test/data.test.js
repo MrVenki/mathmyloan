@@ -158,6 +158,8 @@ test('only sourced, fresh cards with real fees are published', () => {
   assert.ok(!publishableCard({ ...card, review: true }, 90, NOW).ok);
   assert.ok(!publishableCard({ ...card, categories: ['made-up'] }, 90, NOW).ok);
   assert.ok(publishableCard({ ...card, categories: CARD_CATEGORIES }, 90, NOW).ok);
+  assert.ok(publishableCard({ ...card, transfer: { only: 'Store vouchers' } }, 90, NOW).ok);
+  assert.ok(!publishableCard({ ...card, transfer: { only: '' } }, 90, NOW).ok);
   assert.ok(!publishableCard({ ...card, applyUrl: 'http://bank.example' }, 90, NOW).ok);
 });
 

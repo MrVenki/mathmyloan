@@ -63,10 +63,12 @@ CARD = {
 }
 
 # Co-brands whose points are worth a different amount at the partner (for example IRCTC,
-# Apollo, Reliance, Landmark, Aditya Birla) or whose value we could not confirm.
+# Reliance, Landmark, Aditya Birla) or whose value we could not confirm.
 # They keep their earn rate in points and show no %.
 SKIP = {
-    'Apollo SBI Card SELECT', 'Aditya Birla SBI Card SELECT', 'Aditya Birla SBI Card',
+    # Points usable at one store only: Apollo Health Credits (₹1 each, but only at Apollo).
+    'Apollo SBI Card SELECT',
+    'Aditya Birla SBI Card SELECT', 'Aditya Birla SBI Card',
     'Reliance SBI Card', 'Reliance SBI Card PRIME', 'Landmark Rewards SBI Card',
     'IRCTC SBI Card Premier', 'IRCTC SBI Platinum Card', 'IRCTC RuPay SBI Card',
     'ICICI Bank Emeralde Private Metal Credit Card', 'RBL Bank Lumière Credit Card',

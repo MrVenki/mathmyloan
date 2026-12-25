@@ -134,7 +134,7 @@ export function guideSite({ layout, esc, href, faqLd, faqHtml, fmtDate, write, c
     if (h) return `<h${h[1].length}>${inline(h[2])}</h${h[1].length}>${lines.length > 1 ? markdown(lines.slice(1).join('\n')) : ''}`;
     if (lines.every((l) => /^- /.test(l))) return `<ul class="clean">${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
     if (lines.every((l) => /^\d+\. /.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
-    if (lines.length > 2 && lines[0].startsWith('|') && /^\|[\s|:-]+\|$/.test(lines[1])) return `<div class="scroll"><table><thead><tr>${cells(lines[0]).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${cardRows(lines.slice(2)).map((l) => `<tr>${cells(l).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (lines.length > 2 && lines[0].startsWith('|') && /^\|[\s|:-]+\|$/.test(lines[1])) return `<div class="scroll"><table${lines.slice(2).some((l) => l.split('|').slice(2).some((c) => c.replace(TAG, '').trim().length > 30)) ? ' class="txt"' : ''}><thead><tr>${cells(lines[0]).map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${cardRows(lines.slice(2)).map((l) => `<tr>${cells(l).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     return `<p>${inline(lines.join(' '))}</p>`;
   }).join('\n');
 

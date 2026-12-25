@@ -1165,6 +1165,11 @@
   });
 
   // ---------- card list filters ----------
+  function feeMatch(want, fee, waive) {
+    if (want === '') return true;
+    if (want.charAt(0) === 'w') return waive != null && Number(waive) <= Number(want.slice(1));
+    return fee >= 0 && fee <= Number(want);
+  }
   document.querySelectorAll('[data-cbrowse]').forEach(function (box) {
     var bar = $('.cb-bar', box), items = [].slice.call(box.querySelectorAll('.ccard')), more = $('[data-cb-more]', box), count = $('.cb-count', box);
     var q = $('[data-cb-q]', box), bank = $('[data-cb-bank]', box), fee = $('[data-cb-fee]', box), cat = $('[data-cb-cat]', box);
@@ -1177,7 +1182,7 @@
       var match = items.filter(function (el) {
         var name = el.getAttribute('data-name'), fv = Number(el.getAttribute('data-fee'));
         if (b && el.getAttribute('data-bank') !== b) return false;
-        if (f !== '' && (fv < 0 || fv > Number(f))) return false;
+        if (!feeMatch(f, fv, el.getAttribute('data-waive'))) return false;
         if (k && (' ' + el.getAttribute('data-cats') + ' ').indexOf(' ' + k + ' ') < 0) return false;
         return words.every(function (w) { return name.indexOf(w) >= 0; });
       });
