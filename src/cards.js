@@ -945,7 +945,7 @@ ${goodFor(c).length ? `<p class="goodfor"><span class="small">Good for</span> ${
 ${rankChips(c)}
 <p class="ctas">${link ? `<a class="btn-lg primary" rel="nofollow noopener" href="${esc(link)}">Apply on ${esc(c.issuerInfo.short)}'s website</a>` : ''}<a class="btn-lg ${link ? 'ghost' : 'primary'}" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
 ${reviewHtml(c)}
-${c.annualFee != null ? `<h2>Is it worth it for you?</h2>
+${c.annualFee != null && !c.transfer?.only ? `<h2>Is it worth it for you?</h2>
 <p>Enter your monthly spending to see the yearly value of this card after its fee.</p>
 ${rewardsWidget(c)}` : ''}
 <h2>Frequently asked questions</h2>

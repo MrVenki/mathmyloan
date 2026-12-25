@@ -731,7 +731,7 @@
     "2% cashback on everything for ₹599 plus GST per 90 days, up to ₹3,000 back",
     "No forex markup for ₹249 plus GST per 90 days",
     "A domestic airport lounge visit for ₹399 plus GST if you spend ₹30,000 in the next 90 days, or ₹799 plus GST with no spend condition",
-    "1% fuel surcharge waiver on ₹400 to ₹5,000 for ₹49 plus GST per 90 days"
+    "1% fuel surcharge waiver on ₹400 to ₹5,000 for ₹49 plus GST per 90 days, up to ₹1,500 back"
    ],
    "exclusions": [
     "Fuel, rent, transport, education, government payments and EMI purchases earn no reward points"
@@ -1294,9 +1294,9 @@
    "annualFee": 4999,
    "waiverSpend": 1000000,
    "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
-   "rewards": "5X reward points on dining, department stores and groceries, more than the 2 points per ₹100 you earn elsewhere",
+   "rewards": "5X reward points on dining, department stores and groceries",
    "rewardBullets": [
-    "5X reward points on dining, department stores and groceries, more than the 2 points per ₹100 you earn elsewhere",
+    "5X reward points on dining, department stores and groceries",
     "2 points per ₹100 elsewhere"
    ],
    "lounge": "6 international visits a year and 2 domestic a quarter",
@@ -1306,7 +1306,7 @@
     "dining": 0.8,
     "rewards": 0.8
    },
-   "baseReward": "More than the 2 points per ₹100 you earn elsewhere",
+   "baseReward": "2 points per ₹100 elsewhere",
    "perks": [
     "Welcome e-gift voucher worth ₹5,000",
     "Free movie tickets worth up to ₹6,000 a year",
@@ -1318,12 +1318,6 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "rewardRates": [
-    {
-     "text": "5X reward points on dining, department stores and groceries, more than the 2 points per ₹100 you earn elsewhere",
-     "pct": 0.5,
-     "label": "0.5%",
-     "fromPoints": true
-    },
     {
      "text": "2 points per ₹100 elsewhere",
      "pct": 0.5,

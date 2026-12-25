@@ -24,7 +24,7 @@ ROWS=[
 # PULSE lounge: 4 domestic visits, 1 a quarter; every Priority Pass visit is charged (Lounge-Benefits_TnC.pdf, Jan 2026).
 ('sbi-card','SBI Card PULSE',1499,1499,200000,'10 points per ₹100 at chemists, pharmacies, sports stores, dining and movies;2 points per ₹100 elsewhere','4 domestic visits a year, 1 a quarter',3.5,SBI,{'src':'official'}),
 # ELITE Advantage: SBI Card says "5X" on a base of 2 points per ₹100; comparison sites say 5 points per ₹100. Until SBI gives the figure, show "5X" with no % back.
-('sbi-card','SBI Card Elite Advantage',4999,4999,1000000,'5X reward points on dining, department stores and groceries, more than the 2 points per ₹100 you earn elsewhere;2 points per ₹100 elsewhere','6 international visits a year and 2 domestic a quarter',1.99,SBI,{'src':'official'}),
+('sbi-card','SBI Card Elite Advantage',4999,4999,1000000,'5X reward points on dining, department stores and groceries;2 points per ₹100 elsewhere','6 international visits a year and 2 domestic a quarter',1.99,SBI,{'src':'official'}),
 ('sbi-card','SBI Card PRIME',2999,2999,300000,'10 points per ₹100 on movies, groceries, dining and department stores;20 points per ₹100 on your birthday, up to 2,000 points a year;2 points per ₹100 elsewhere','4 international and 8 domestic visits a year',3.5,SBI,{'src':'official','excl':SBI_EXCL}),
 ('sbi-card','Tata Neu Infinity SBI Card',1499,1499,300000,'5% NeuCoins on Tata Neu and partner Tata brands;1.5% NeuCoins elsewhere','8 domestic visits a year (2 a quarter, after ₹75,000 spend in the previous quarter) and 4 international',1.99,SBI,{'src':'official'}),
 # Apollo SELECT rates: Apollo-SBI-Card-SELECT-FAQ.pdf. No ticket or dining offers, so low movies, dining and travel scores.

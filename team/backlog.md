@@ -21,6 +21,8 @@ Reach is the product owner's own estimate, not a measured number.
 |---|---|---|---|---|---|
 | Rewrite the long search descriptions: card reviews, "best" lists and card charge pages (58 pages) | They run past 200 characters, and three HDFC charge pages are cut off mid-sentence | 3 | 2 | 1 | 6 |
 | Correct how points are redeemed on the Tata cards (card expert first): Tata Neu pages say to use NeuCoins "for flights, stays or upgrades"; Tata Card and Tata Card SELECT show the general redemption text though we value their points on Tata vouchers | Readers may be told the wrong use for their points | 2 | 3 | 1 | 6 |
+| Card pages with no known value back: start the "Is it worth it for you?" calculator empty instead of at 1% (many of the 254 pages that start at 1%) | It shows yearly earnings that no source supports | 3 | 5 | 2 | 7.5 |
+| Movies list: Marriott Bonvoy HDFC shows its hotel rate as the movie benefit, because the page picks the wrong reward line. Check the other lists too | Readers see the wrong benefit | 2 | 3 | 1 | 6 |
 | Shorten the 49 long titles (nearly all loan pages; dining is the only card list) | Google may cut them off | 2 | 2 | 1 | 4 |
 | South Indian Bank page: show the two SBI co-branded cards as cards, and avoid "All 2" in headings | They sit in a small line below the list and are easy to miss | 1 | 3 | 1 | 3 |
 
@@ -34,6 +36,8 @@ Reach is the product owner's own estimate, not a measured number.
 - Missing cards: South Indian Bank SBI PRIME.
 - `aurum-sbi-card`: sites disagree on whether it is by invitation only; SBI's page has an Apply button, so the line was removed.
 - Store-only points: we value Tata points at ₹1 on Tata vouchers but give Apollo, Aditya Birla, Reliance and Landmark points no value. Set one rule and re-rate them together.
+- Elite Advantage: SBI Card gives "5X" without the points per ₹100. Explain it once confirmed, without a wrong % back.
+- `lit-credit-card`: add that bill payments through BBPS earn no points and utilities earn at most 100 points a payment.
 - `au-small-finance-bank` LIT: forex markup without the add-on is not confirmed.
 - The finder's "Up to X% back" shows a card's top rate even when it is for another kind of spend. Check it for every priority.
 
