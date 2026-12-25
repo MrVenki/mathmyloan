@@ -6,14 +6,9 @@ Score = reach (1 to 5) x value to the reader (1 to 5), divided by effort (1 to 3
 
 Reach is the product owner's own estimate, not a measured number.
 
-## Chosen for the 25 December 2026 run
-- **Guide:** how to close a credit card (`how-to-close-a-credit-card`).
-- **Site:** yearly spend that waives the fee, shown on each card in the lists, with a filter for it.
-
 ## Guides
 | Topic | Search it answers | Reach | Value | Effort | Score |
 |---|---|---|---|---|---|
-| **Chosen.** How to close a credit card: steps, the RBI seven-working-day rule and the penalty for delay | how to close a credit card | 4 | 4 | 2 | 8 |
 | Billing cycle, statement date and due date, with a dated example (the interest page covers this in one short paragraph with no dates; banks' own pages already rank, so ours needs the worked example) | credit card billing cycle and due date | 4 | 4 | 2 | 8 |
 | RuPay credit card on UPI: who pays charges, daily limits, what is not allowed (improve `/credit-cards/rupay-upi/` first; new page only if it doesn't fit) | RuPay credit card UPI charges | 4 | 4 | 2 | 8 |
 | How many credit cards to hold, and how to split spending between two | how many credit cards should I have | 3 | 4 | 2 | 6 |
@@ -37,5 +32,9 @@ Reach is the product owner's own estimate, not a measured number.
 - `kotak-811-credit-card`: confirm the value of a point with Kotak.
 - HSBC cards: minimum age for self-employed applicants is 25 on Live+; check the others.
 - Missing cards: South Indian Bank SBI PRIME.
+- `aurum-sbi-card`: sites disagree on whether it is by invitation only; SBI's page has an Apply button, so the line was removed.
+- Store-only points: we value Tata points at ₹1 on Tata vouchers but give Apollo, Aditya Birla, Reliance and Landmark points no value. Set one rule and re-rate them together.
+- `au-small-finance-bank` LIT: forex markup without the add-on is not confirmed.
+- The finder's "Up to X% back" shows a card's top rate even when it is for another kind of spend. Check it for every priority.
 
 ## Waiting on the owner

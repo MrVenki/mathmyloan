@@ -110,4 +110,4 @@ Decide before the next fee is billed. You have three choices:
 
 If you decide to close the card, clear your dues and ask before the fee is billed. Don't count on getting a charged fee back, as the RBI's card rules don't require a refund when you close.
 
-Leave some time too. Under RBI rules, commercial banks and card companies such as SBI Card must act on a closure request within seven working days, once your dues are paid. See [how to close a credit card](/credit-cards/guides/how-to-close-a-credit-card/) for the steps, the time limit and what to do if the bank is late.
+Leave some time too. Under RBI rules, commercial banks and card companies such as SBI Card must close your card within seven working days of your request, once your dues are paid. See [how to close a credit card](/credit-cards/guides/how-to-close-a-credit-card/) for the steps, the time limit and what to do if the bank is late.

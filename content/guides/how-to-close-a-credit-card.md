@@ -4,7 +4,7 @@
  "h1": "How to close a credit card and check it is really closed",
  "desc": "Clear your dues, ask in a way that leaves proof, and know the date your bank must close the card by. Includes a dated example and how to complain.",
  "query": "how to close a credit card",
- "answer": "Pay everything you owe on the card. Then ask the bank to close it by email, app or another way that leaves proof. Once your dues are paid, the bank must close the card within seven working days under RBI rules. Save the request number and the closing message. If the bank is late, complain to it first, then to the RBI Ombudsman.",
+ "answer": "Pay everything you owe on the card. Then ask the bank to close it by email, app or another way that leaves proof. Once your dues are paid, the bank must close the card within seven working days under RBI rules. Save the request number and the closing message. If the bank is late, complain to it first, then to the RBI Ombudsman, a free service that settles complaints against banks.",
  "published": "2026-12-25",
  "updated": "2026-12-25",
  "faq": [
@@ -20,8 +20,10 @@
   {"url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12956", "checkedOn": "2026-12-25", "supports": "NBFC card companies such as SBI Card: the same closure rules"},
   {"url": "https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=153", "checkedOn": "2026-12-25", "supports": "RBI Ombudsman, scheme from 1 July 2026: issuer first, 30 days, 90 days, free, proof needed, cms.rbi.org.in, 14448, who is covered"},
   {"url": "https://rbi.org.in/Scripts/HolidayMatrixDisplay.aspx", "checkedOn": "2026-12-25", "supports": "Second and fourth Saturdays are bank holidays; no bank holiday listed in any city from 21 February to 4 March 2027"},
-  {"url": "https://www.kotak.bank.in/en/stories-in-focus/cards/credit-cards/does-closing-credit-card-affect-credit-score.html", "checkedOn": "2026-12-25", "supports": "Closing a card may cause a small, temporary drop in credit score and lowers the total credit limit"},
-  {"url": "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/closing-credit-card-effect-credit-score", "checkedOn": "2026-12-25", "supports": "Closing an older card may have a negative impact on credit score"}
+  {"url": "https://www.kotak.bank.in/en/stories-in-focus/cards/credit-cards/does-closing-credit-card-affect-credit-score.html", "checkedOn": "2026-12-25", "supports": "Closing a card may cause a small, temporary drop in credit score and lowers the total credit limit; check the credit report afterwards to see the account marked closed"},
+  {"url": "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/closing-credit-card-effect-credit-score", "checkedOn": "2026-12-25", "supports": "Closing an older card may have a negative impact on credit score"},
+  {"url": "https://www.kotak.bank.in/en/terms-conditions/transaction-emi-facility.html", "checkedOn": "2026-12-25", "supports": "If the card is closed before all EMIs are charged, the outstanding EMI amount is debited to the card account"},
+  {"url": "https://www.sbicard.com/convert2emi-tnc.pdf", "checkedOn": "2026-12-25", "supports": "If the card is closed before all EMIs are charged, the outstanding EMI amount is debited to the card account"}
  ]
 }
 ---
@@ -84,13 +86,15 @@ You can call 14448 to ask how it works, but you can't file a complaint on that n
 
 ## Should you close it at all?
 
+Your credit limit is the most you can borrow on a card. Closing a card lowers your total limit.
+
 | Closing may suit you if | Keeping may suit you if |
 |---|---|
 | You pay a yearly fee and don't get it back in benefits | The card has no yearly fee |
 | You don't use the card | It is your oldest card |
 | You find it hard to track the bills | You owe money on other cards and need the credit limit |
 
-Your credit limit is the most you can borrow on a card. Closing a card lowers your total limit, so what you owe on other cards becomes a bigger share of it. That may cause a small, temporary drop in your credit score.
+With a lower total limit, what you owe on other cards becomes a bigger share of it. That may cause a small, temporary drop in your credit score.
 
 **Leaving because a charge went up?** The bank can't add an extra charge for closing the card for that reason, once your dues are paid.
 

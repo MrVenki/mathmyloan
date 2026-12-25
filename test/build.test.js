@@ -188,6 +188,7 @@ test('a card whose points have one use says so instead of the general redemption
     const section = /<h2 id="transfer">[\s\S]*?(?=<h2|<\/section>)/.exec(fs.readFileSync(pageFile(cardPath(c)), 'utf8'))[0];
     assert.ok(section.includes(`Points can be redeemed only as ${escHtml(c.transfer.only)}.`), c.slug);
     assert.doesNotMatch(section, /statement credit/, c.slug);
+    assert.ok(fs.readFileSync(pageFile(cardPath(c)), 'utf8').includes(`Points have one use: ${escHtml(c.transfer.only)}`), `${c.slug} cons`);
   }
   const apollo = json('data', 'cards.json').cards.find((c) => c.name === 'Apollo SBI Card SELECT');
   if (apollo) assert.match(apollo.transfer?.only ?? '', /Apollo Health Credits/);

@@ -155,6 +155,7 @@ ${cardList(list)}
     const k = [];
     if (c.status) k.push(c.status);
     k.push(...(c.cons ?? []));
+    if (c.transfer?.only) k.push(`Points have one use: ${c.transfer.only}`);
     if (c.annualFee >= 5000) k.push(`High annual fee of ${inrTxt(c.annualFee)} plus GST, worth it only if you use the benefits`);
     else if (c.annualFee > 0 && c.waiverSpend == null) k.push(`Annual fee of ${inrTxt(c.annualFee)} plus GST every year`);
     if (c.forexMarkupPct != null && c.forexMarkupPct >= 3) k.push(`Foreign currency markup of ${c.forexMarkupPct}% makes it costly abroad`);
@@ -203,8 +204,8 @@ ${transferHtml}
   // commercial banks (rbi.org.in notification 13155), small finance banks (13123) and NBFCs (master direction 12956).
   // They replaced the 2022 Master Direction. Sources are not linked on the site (team/rules.md).
   const rights = `<div class="steps">
-<div class="step"><em>1</em><b>Close any time</b><span>The issuer must act on a request to close your card within seven working days, once dues are paid. See <a href="${href('/credit-cards/guides/how-to-close-a-credit-card/')}">how to close a credit card</a>.</span></div>
-<div class="step"><em>2</em><b>Late fee only after 3 days</b><span>Your bank can charge a late fee, or report the account as past due, only when a payment is more than three days late. The days are then counted from the due date.</span></div>
+<div class="step"><em>1</em><b>Close any time</b><span>The issuer must close your card within seven working days of your request, once dues are paid. See <a href="${href('/credit-cards/guides/how-to-close-a-credit-card/')}">how to close a credit card</a>.</span></div>
+<div class="step"><em>2</em><b>Late fee only after 3 days</b><span>Your bank can charge a late fee, or report your payment as late, only when a payment is more than three days late. The days are then counted from the due date.</span></div>
 <div class="step"><em>3</em><b>No interest on unpaid fees</b><span>Unpaid charges, levies and taxes cannot be added to the balance to charge interest on them.</span></div>
 </div><p class="small">From the RBI's current credit card rules.</p>`;
 
@@ -410,7 +411,7 @@ ${toolChips(tool.url)}`,
   // ---------- guide ----------
   const guideQa = [
     ['What is the interest-free period on a credit card?', 'It is the time between a purchase and the payment due date during which no interest is charged, provided you pay the full bill by the due date. Its length depends on when in the billing cycle you buy.'],
-    ['What happens if I pay my credit card bill late?', 'Under RBI rules, your bank can charge a late fee, or report the account as past due, only when a payment is more than three days late. The late fee is then worked out from the due date, and only on the amount still unpaid.'],
+    ['What happens if I pay my credit card bill late?', 'Under RBI rules, your bank can charge a late fee, or report your payment as late, only when a payment is more than three days late. The late fee is then worked out from the due date, and only on the amount still unpaid.'],
     ['Can interest be charged on unpaid fees and taxes?', 'No. Under RBI rules, a bank can\'t charge interest on unpaid fees and taxes.'],
     ['How quickly must a bank close my credit card?', 'Within seven working days, once all your dues are paid. If the bank is late and you owe nothing on the card, it must pay you ₹500 for each calendar day of delay.'],
   ];
@@ -917,7 +918,7 @@ ${trust(list)}`,
       c.lounge && ['Lounge access', esc(c.lounge)],
     ].filter(Boolean);
     const feeAns = c.annualFee == null ? null
-      : `${c.annualFee === 0 ? 'There is no annual fee' : `The annual fee is ${fee(c.annualFee)} plus GST`}${c.joiningFee == null ? '' : c.joiningFee ? `, and the joining fee is ${fee(c.joiningFee)} plus GST` : ', and no joining fee'}.${c.feeWaiver ? ` ${c.feeWaiver}.` : ''}`;
+      : `${c.annualFee === 0 ? 'There is no annual fee' : `The annual fee is ${fee(c.annualFee)} plus GST`}${c.joiningFee == null ? '' : c.joiningFee ? `, and the joining fee is ${fee(c.joiningFee)} plus GST` : ', and no joining fee'}.${c.feeWaiver ? ` ${c.feeWaiver.replace(/\.$/, '')}.` : ''}`;
     const pros = prosOf(c);
     const qa = [
       ...(feeAns ? [[`What is the annual fee of the ${c.name}?`, feeAns]] : []),

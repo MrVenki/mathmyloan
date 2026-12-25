@@ -727,10 +727,10 @@
    "sourceType": "official",
    "rewardBullets": [
     "1 point per ₹100 on eligible spends, with no add-ons needed",
-    "5X points on online or offline spends for ₹199 plus GST per 90 days, or 10X for ₹299 plus GST",
-    "2% cashback on everything for ₹599 plus GST per 90 days",
+    "5X points on online or offline spends for ₹199 plus GST per 90 days, or 10X for ₹299 plus GST, up to 10,000 points a statement",
+    "2% cashback on everything for ₹599 plus GST per 90 days, up to ₹3,000 back",
     "No forex markup for ₹249 plus GST per 90 days",
-    "A domestic airport lounge visit from ₹399 plus GST",
+    "A domestic airport lounge visit for ₹399 plus GST if you spend ₹30,000 in the next 90 days, or ₹799 plus GST with no spend condition",
     "1% fuel surcharge waiver on ₹400 to ₹5,000 for ₹49 plus GST per 90 days"
    ],
    "exclusions": [
@@ -740,7 +740,7 @@
    "baseReward": "1 point per ₹100 on eligible spends, with no add-ons needed",
    "rewardRates": [
     {
-     "text": "2% cashback on everything for ₹599 plus GST per 90 days",
+     "text": "2% cashback on everything for ₹599 plus GST per 90 days, up to ₹3,000 back",
      "pct": 2.0,
      "label": "2%"
     }
@@ -1080,8 +1080,7 @@
    ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried, self-employed or a pensioner with a regular income",
-    "By invitation only"
+    "Salaried, self-employed or a pensioner with a regular income"
    ],
    "transfer": {
     "programme": "SBI Card reward points",
@@ -1295,9 +1294,9 @@
    "annualFee": 4999,
    "waiverSpend": 1000000,
    "feeWaiver": "Annual fee waived if you spend ₹10,00,000 or more in a year",
-   "rewards": "5X reward points on dining, department stores and groceries",
+   "rewards": "5X reward points on dining, department stores and groceries, more than the 2 points per ₹100 you earn elsewhere",
    "rewardBullets": [
-    "5X reward points on dining, department stores and groceries",
+    "5X reward points on dining, department stores and groceries, more than the 2 points per ₹100 you earn elsewhere",
     "2 points per ₹100 elsewhere"
    ],
    "lounge": "6 international visits a year and 2 domestic a quarter",
@@ -1307,7 +1306,7 @@
     "dining": 0.8,
     "rewards": 0.8
    },
-   "baseReward": "2 points per ₹100 elsewhere",
+   "baseReward": "More than the 2 points per ₹100 you earn elsewhere",
    "perks": [
     "Welcome e-gift voucher worth ₹5,000",
     "Free movie tickets worth up to ₹6,000 a year",
@@ -1319,6 +1318,12 @@
     "Salaried, self-employed or a pensioner with a regular income"
    ],
    "rewardRates": [
+    {
+     "text": "5X reward points on dining, department stores and groceries, more than the 2 points per ₹100 you earn elsewhere",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
     {
      "text": "2 points per ₹100 elsewhere",
      "pct": 0.5,
@@ -1481,10 +1486,10 @@
    "lounge": "4 domestic visits a year, 1 a quarter",
    "forexMarkupPct": 3.5,
    "features": {
-    "dining": 0.8,
-    "movies": 0.7,
+    "dining": 0.2,
+    "movies": 0.2,
     "rewards": 0.8,
-    "travel": 0.7
+    "travel": 0.3
    },
    "baseReward": "1 point per ₹200 elsewhere",
    "perks": [
@@ -1502,29 +1507,6 @@
    "transfer": {
     "only": "Apollo Health Credits, which you can use only at Apollo"
    },
-   "rewardRates": [
-    {
-     "text": "10 points per ₹100 at Apollo 24|7 and Apollo Pharmacy, up to 5,000 points a month",
-     "pct": 10.0,
-     "label": "10%",
-     "fromPoints": true
-    },
-    {
-     "text": "2 points per ₹100 on movies, dining, entertainment and travel",
-     "pct": 2.0,
-     "label": "2%",
-     "fromPoints": true
-    },
-    {
-     "text": "1 point per ₹200 elsewhere",
-     "pct": 0.5,
-     "label": "0.5%",
-     "fromPoints": true
-    }
-   ],
-   "pointValue": 1,
-   "pointValueNote": "as Apollo Health Credits, usable only at Apollo",
-   "baseRewardPct": 0.5,
    "sourceUrl": "https://www.sbicard.com/en/personal/sbi-credit-card.page",
    "sourceType": "official",
    "retrievedOn": "2026-12-25"

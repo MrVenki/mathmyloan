@@ -134,7 +134,7 @@ INCOME = {
  'IDFC FIRST Millennia Credit Card': '₹3 lakh a year', 'IDFC FIRST Select Credit Card': '₹12 lakh a year',  # card pages, 25 Dec 2026
  'SBI Card ELITE': '₹60,000 a month', 'Air India SBI Signature Credit Card': '₹60,000 a month', 'Etihad Guest SBI Card': '₹40,000 a month',
  'SBI Card PRIME': '₹32,000 a month', 'SimplyCLICK SBI Card': '₹20,000 a month', 'SimplySAVE UPI SBI Card': '₹20,000 a month',
- 'BPCL SBI Card': '₹20,000 a month', 'Yatra SBI Card': '₹20,000 a month', 'SBI Card PULSE': '₹2 lakh a year', 'AURUM SBI Card': 'By invitation',
+ 'BPCL SBI Card': '₹20,000 a month', 'Yatra SBI Card': '₹20,000 a month', 'SBI Card PULSE': '₹2 lakh a year',
  'Axis Bank SELECT Credit Card': '₹6 lakh a year', 'Axis Bank Atlas Credit Card': '₹12 lakh a year (salaried), ₹15 lakh (self-employed)',
  'HSBC Visa Platinum Credit Card': '₹4 lakh a year', 'HSBC Live+ Credit Card': 'Age 18 to 65 and income of ₹6 lakh a year if salaried; age 25 to 65 and ₹12 lakh a year if self-employed', 'HSBC TravelOne Credit Card': '₹4 lakh a year',
  'YES Private Prime Credit Card': 'By invitation', 'Times Black ICICI Bank Credit Card': 'By invitation',
@@ -238,7 +238,7 @@ PATCH = {
    'exclusionsSource': 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf'},
  # AU's LIT Credit Card Guide v2.0 (Nov 2026), https://www.au.bank.in/campaign/lit-product-guide.pdf . Feature prices exclude GST.
  'AU Bank LIT Credit Card': {'rewards': '1 point per ₹100, plus paid add-ons from ₹49 such as 10X points, cashback or no forex markup; pay only for what you switch on',
-   'rewardBullets': ['1 point per ₹100 on eligible spends, with no add-ons needed', '5X points on online or offline spends for ₹199 plus GST per 90 days, or 10X for ₹299 plus GST', '2% cashback on everything for ₹599 plus GST per 90 days', 'No forex markup for ₹249 plus GST per 90 days', 'A domestic airport lounge visit from ₹399 plus GST', '1% fuel surcharge waiver on ₹400 to ₹5,000 for ₹49 plus GST per 90 days'],
+   'rewardBullets': ['1 point per ₹100 on eligible spends, with no add-ons needed', '5X points on online or offline spends for ₹199 plus GST per 90 days, or 10X for ₹299 plus GST, up to 10,000 points a statement', '2% cashback on everything for ₹599 plus GST per 90 days, up to ₹3,000 back', 'No forex markup for ₹249 plus GST per 90 days', 'A domestic airport lounge visit for ₹399 plus GST if you spend ₹30,000 in the next 90 days, or ₹799 plus GST with no spend condition', '1% fuel surcharge waiver on ₹400 to ₹5,000 for ₹49 plus GST per 90 days'],
    'exclusions': ['Fuel, rent, transport, education, government payments and EMI purchases earn no reward points'],
    'exclusionsSource': 'https://www.au.bank.in/campaign/lit-product-guide.pdf'},
  'ICICI Bank Coral Credit Card': {'rewardBullets': ["2 points per ₹100 on retail spends", "1 point per ₹100 on utilities and insurance", "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter", "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"]},

@@ -542,6 +542,7 @@ select.has-icon{background-image:var(--icon),url("data:image/svg+xml,%3Csvg xmln
 .ccard .cc-tags span{font-size:.75rem;font-weight:600;background:var(--accent50);color:var(--accent);border-radius:99px;padding:3px 9px}
 table.kv th{text-align:left;width:40%;font-weight:600}
 table.kv td{text-align:left}
+table.txt th,table.txt td{text-align:left;vertical-align:top}
 .loan-quick{max-width:620px}
 
 /* ================= 2026-12 redesign: indiapropertytalk palette ================= */
