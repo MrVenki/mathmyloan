@@ -80,6 +80,14 @@ for (const g of guides) {
   if (typed.length) warnings.push(`guide ${g.slug}: ${typed.length} figure(s) typed by hand, check each against its sources: ${[...new Set(typed)].join(', ')}`);
 }
 
+// Bad entries already stop the build (checkPageAnswer); this only reminds the team to check sources again.
+for (const [k, a] of Object.entries(readJson('data/page-answers.json'))) {
+  for (const [id, s] of Object.entries(a.sources)) {
+    const age = Math.floor((Date.now() - Date.parse(s.checkedOn)) / DAY);
+    if (age > 90) warnings.push(`page answer ${k}: source ${id} was last checked ${age} days ago`);
+  }
+}
+
 // Cards disappear from the site when their check date is older than maxAgeDays.
 const left = (c) => cfg.maxAgeDays - Math.floor((Date.now() - Date.parse(c.retrievedOn)) / DAY);
 const oldest = [...cards].sort((a, b) => a.retrievedOn.localeCompare(b.retrievedOn));

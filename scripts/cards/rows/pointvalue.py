@@ -58,18 +58,24 @@ CARD = {
     'South Indian Bank SimplySAVE SBI Card': (0.25, None, None),  # SBI Card co-brand
     # BOBCARD leaflet: 1 RP = ₹0.25 as cashback.
     'HPCL ENERGIE BOBCARD': (0.25, 'as cashback', None),
+    # phonepe.com card page: 1 reward point = ₹1 as statement credit or vouchers (29 Dec 2026).
+    'PhonePe SBI Card SELECT BLACK': (1, 'as statement credit or vouchers', None),
+    # Store-only points at the rupee value SBI's own booklets give (read 29 Dec 2026).
+    'Reliance SBI Card': (0.25, 'as Reliance Retail vouchers', None),
+    'Reliance SBI Card PRIME': (0.25, 'as Reliance Retail vouchers', None),
+    'IRCTC SBI Card Premier': (1, 'on IRCTC train tickets', None),
+    'IRCTC SBI Platinum Card': (1, 'on IRCTC train tickets', None),
     'Tata Card': (1, 'on Tata vouchers', None),
     'Tata Card SELECT': (1, 'on Tata vouchers', None),
 }
 
-# Co-brands whose points are worth a different amount at the partner (for example IRCTC,
-# Reliance, Landmark, Aditya Birla) or whose value we could not confirm.
+# Co-brands whose points are worth a different amount at the partner (for example
+# Landmark, Aditya Birla) or whose value we could not confirm.
 # They keep their earn rate in points and show no %.
 SKIP = {
     # Points usable at one store only: Apollo Health Credits (₹1 each, but only at Apollo).
     'Apollo SBI Card SELECT',
     'Aditya Birla SBI Card SELECT', 'Aditya Birla SBI Card',
-    'Reliance SBI Card', 'Reliance SBI Card PRIME', 'Landmark Rewards SBI Card',
-    'IRCTC SBI Card Premier', 'IRCTC SBI Platinum Card', 'IRCTC RuPay SBI Card',
+    'Landmark Rewards SBI Card', 'IRCTC RuPay SBI Card',
     'ICICI Bank Emeralde Private Metal Credit Card', 'RBL Bank Lumière Credit Card',
 }

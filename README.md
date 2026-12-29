@@ -46,6 +46,8 @@ Most cards are generated from `scripts/cards/rows/*.py` by `python3 scripts/card
 
 When a page moves or a duplicate card is removed, add `"/old/address/": "/new/address/"` to `data/redirects.json`. The build writes a small page at the old address that sends readers and search engines to the new one, and leaves the old address out of the sitemap and search. It skips the entry, with a warning, if the new page isn't built or the old page still is. `npm run qa` fails if a redirect is missing or any page still links to the old address.
 
+`data/page-answers.json` adds a sourced answer to a "best cards" page: a quick answer box and jump links under the intro, and a full section after "Best by type". It is keyed by the page's name in `DEEP` in `src/cards.js` (`upi` is `/credit-cards/rupay-upi/`). Everything is plain text. The short answer (60 words at most), every table row and every block list the `sources` they rest on in `src`; sources are never shown. `checkPageAnswer` in `src/data.js` holds the rules, a bad entry stops the build, and `npm run qa` warns when a source was checked over 90 days ago.
+
 `issuers` lists card issuers (`slug`, `name`, `short`; a slug that matches a bank in `banks.json` reuses its logo). Each entry in `cards`:
 
 ```json

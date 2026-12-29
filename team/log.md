@@ -2,6 +2,14 @@
 
 Newest first. One entry per run: what changed, what QA found, what was held back and why.
 
+## 2026-12-29
+- **Improved:** `/credit-cards/rupay-upi/` now answers "will I be charged?" first: who pays, what ₹2,000 means, the shop fee planned for 15 October 2026 and put off, which payments fail, and limits. The answers and their sources live in `data/page-answers.json`. This took the guide slot; no new page.
+- **Improved:** card pages without a known everyday rate start the value calculator empty instead of at 1%. Cards no longer issued have no Apply button. "Before monthly caps" is now "before caps".
+- **Card data:** re-checked 20 cards, all corrected. SBI Card no longer issues Paytm, Paytm SELECT, OLA Money, Air India Signature or Yatra; all are flagged. Etihad Guest SBI was withdrawn and its page redirects to SBI Card MILES. Large moves: PhonePe SBI SELECT BLACK 3.2 to 4.2, MakeMyTrip ICICI 3.3 to 4.2, Air India Signature 3.9 to 3.0.
+- **QA:** failed the first round on redemption text (IRCTC, Reliance PRIME), IRCTC Platinum's 60-day bonus, the calculator line and Reliance's point value. Failed the second on an Apply button on OLA Money, a missing condition on Reliance's vouchers and PhonePe's redemption text. All three were taken out.
+- **Product owner:** rejected the first version for an undated October answer, no reason why personal-type QRs fail, and PhonePe's app condition being hard to find; accepted the second.
+- **Held back:** what each RuPay card earns on UPI where the bank doesn't say, one daily UPI limit (banks differ), and Reliance's yearly vouchers.
+
 ## 2026-12-25
 - **New:** guide "How to close a credit card and check it is really closed".
 - **Improved:** card lists show the yearly spend that waives the fee, and the Annual fee filter can pick cards by it. The cardholder rights block follows RBI's 2025 rules (the 2022 ones it cited are repealed) and no longer links out.

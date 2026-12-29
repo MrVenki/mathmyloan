@@ -63,13 +63,17 @@ ROWS=[
 ('sbi-card','Titan SBI Card',None,2999,None,vb('1.5% to 7.5%'),L(8),None,CT_SBI,{}),
 ('sbi-card','IndiGo SBI Card ELITE',None,4999,None,vb('1% to 5%'),L(8),None,CT_SBI,{'travel':1}),
 ('sbi-card','IndiGo SBI Card',None,None,None,'IndiGo BluChips on spends',None,None,'https://www.sbicard.com/en/personal/sbi-credit-card.page',{'src':'official','travel':1}),
-('sbi-card','Etihad Guest SBI Card',None,4999,None,vb('1% to 6%'),L(8),None,CT_SBI,{'travel':1}),
 ('sbi-card','IRCTC RuPay SBI Card',None,500,None,vb('1% to 10%')+';Works on UPI','4 railway lounge visits a year',None,CT_SBI,{'rail':1,'upi':1}),
-('sbi-card','SBI Card MILES PRIME',None,2999,None,vb('0.75% to 3%'),L(4),None,CT_SBI,{'travel':1}),
-('sbi-card','SBI Card MILES',None,None,None,'Travel credits on spends',None,None,'https://www.sbicard.com/en/personal/sbi-credit-card.page',{'src':'official','travel':1}),
-('sbi-card','Air India SBI Signature Credit Card',None,4999,None,vb('1.5% to 4%'),L(8),None,CT_SBI,{'travel':1}),
+# MILES PRIME and MILES, 29 Dec 2026: earn rates, exclusions and ₹0.50 a credit on travel bookings: SBI's rewards-program-TnC-miles.pdf. PRIME lounges: BankBazaar and cardadvisor.in.
+# MILES domestic visits: 4 a year from 10 Jan 2026 (SBI's lounge-benefits.pdf). Forex and fees: key fact statement.
+('sbi-card','SBI Card MILES PRIME',2999,2999,1000000,'4 Travel Credits per ₹200 on travel, about 1% back when used for travel bookings;2 credits per ₹200 elsewhere, about 0.5% back','8 domestic and 4 international visits a year, up to 2 of each a quarter',2.5,'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf',{'src':'official','official':'https://www.sbicard.com/en/personal/credit-cards/travel/sbi-card-miles-prime.page','excl':['Fuel','Wallet loads','Rent','School and education fees','Utility bills','Insurance','Government payments','EMI purchases','Cash withdrawals']}),
+('sbi-card','SBI Card MILES',1499,1499,600000,'2 Travel Credits per ₹200 on travel, about 0.5% back when used for travel bookings;1 credit per ₹200 elsewhere, about 0.25% back','4 domestic visits a year',3,'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/rewards-program-TnC-miles.pdf',{'src':'official','official':'https://www.sbicard.com/en/personal/credit-cards/travel/sbi-card-miles.page','excl':['Fuel','Wallet loads','Rent','School and education fees','Utility bills','Insurance','Government payments','EMI purchases','Cash withdrawals']}),
+# Air India Signature and Yatra: issuance dates from SBI's customer-notices.page, read 29 Dec 2026.
+('sbi-card','Air India SBI Signature Credit Card',None,4999,None,vb('1.5% to 4%'),L(8),None,CT_SBI,{'travel':1,'status':'SBI Card stopped issuing this card on 10 October 2024'}),
 ('sbi-card','Fabindia SBI Card',None,499,None,vb('1% to 5%'),None,None,CT_SBI,{}),
-('sbi-card','Yatra SBI Card',None,499,None,vb('0.25% to 5%'),None,None,CT_SBI,{'travel':0.8}),
-('sbi-card','PhonePe SBI Card SELECT BLACK',None,1499,300000,'PhonePe rewards on spends',None,None,'https://www.sbicard.com/en/personal/sbi-credit-card.page',{'src':'official','upi':0.6}),
+('sbi-card','Yatra SBI Card',None,499,None,vb('0.25% to 5%'),None,None,CT_SBI,{'travel':0.8,'status':'SBI Card stopped issuing this card on 28 March 2025'}),
+# PhonePe SELECT BLACK: caps and exclusions from SBI's notice effective 1 Jul 2026 (PhonePe-Black-pdf-27Apr2026.pdf; read with cardinsider.com and cardadvisor.in).
+# Point value and lounges: phonepe.com. Its reward lines are in PATCH (perks.py), which replaces the old insurance line.
+('sbi-card','PhonePe SBI Card SELECT BLACK',1499,1499,300000,'10 points per ₹100 on recharges, bills and travel in the PhonePe app;5 points per ₹100 on online spends;1 point per ₹100 on other spends','4 domestic visits a year, 1 a quarter',3.5,'https://www.sbicard.com/en/personal/sbi-credit-card.page',{'src':'official','official':'https://www.sbicard.com/en/personal/credit-cards/rewards/phonepe-sbi-card-select-black.page','upi':0.6,'excl':['Fuel','Rent','Wallet loads','Education','Jewellery','Tolls','Gift shops','Government payments','EMI purchases','Utilities, insurance and UPI paid outside the PhonePe app']}),
 ('sbi-card','PhonePe SBI Card PURPLE',None,None,None,'PhonePe rewards on spends',None,None,'https://www.sbicard.com/en/personal/sbi-credit-card.page',{'src':'official','upi':0.6}),
 ]

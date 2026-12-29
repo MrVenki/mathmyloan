@@ -194,3 +194,61 @@ test('a card whose points have one use says so instead of the general redemption
   const apollo = json('data', 'cards.json').cards.find((c) => c.name === 'Apollo SBI Card SELECT');
   if (apollo) assert.match(apollo.transfer?.only ?? '', /Apollo Health Credits/);
 });
+
+const sitePage = (p) => { ensureBuilt(); return fs.readFileSync(pageFile(p), 'utf8'); };
+
+test('the value calculator starts empty, with a message, when a card has no known value back', () => {
+  const src = /function valueBack\([\s\S]*?\n  \}/.exec(fs.readFileSync(path.join(ROOT, 'src', 'client.js'), 'utf8'));
+  assert.ok(src, 'valueBack is missing from src/client.js');
+  const valueBack = new Function(`return ${src[0]}`)();
+  for (const [raw, want] of [['', null], ['abc', null], ['0', 0], ['1', 1], ['-2', 0], ['1,000', 1000]]) assert.equal(valueBack(raw), want, `"${raw}"`);
+
+  const box = (html) => /<div class="card" data-ccvalue data-ask="([^"]+)">[\s\S]*?name="rpct" value="([^"]*)"[\s\S]*?<div class="out" aria-live="polite">([^<]*)<\/div>/.exec(html).slice(1);
+  let empty = 0;
+  for (const c of liveCards()) {
+    const html = sitePage(cardPath(c));
+    if (!html.includes('data-ccvalue')) continue;
+    const [ask, value, out] = box(html), known = c.baseRewardPct ?? c.rewardRatePct;
+    assert.equal(value, String(known ?? ''), c.slug);
+    if (known == null) { empty++; assert.match(ask, /We don.*t have one value-back figure/, c.slug); }
+    assert.equal(out, known == null ? ask : '', c.slug);
+    assert.equal(/Enter your monthly spending and the value back you expect/.test(html), known == null, c.slug);
+  }
+  assert.ok(empty > 0, 'no card without a known value was tested');
+  const play = sitePage('/credit-cards/rbl-bank/rbl-bank-play-credit-card/');
+  assert.equal(box(play)[1], '');
+  assert.ok(!play.includes('NaN'));
+  for (const p of ['/credit-cards/rbl-bank/rbl-bank-indianoil-xtra-credit-card/', '/credit-card-rewards-calculator/']) assert.deepEqual(box(sitePage(p)), ['Enter a value back to see the yearly value.', '1', ''], p);
+});
+
+test('no page says caps are monthly for every card', () => {
+  ensureBuilt();
+  for (const f of fs.readdirSync(dist(''), { recursive: true }).filter((x) => x.endsWith('.html'))) assert.ok(!fs.readFileSync(dist(f), 'utf8').includes('before monthly caps and excluded'), f);
+});
+
+test('the UPI charges answer is on its page only, near the top, with no sources shown', () => {
+  const a = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'page-answers.json'), 'utf8')).upi;
+  const html = sitePage('/credit-cards/rupay-upi/');
+  const at = (s) => { assert.equal(html.split(s).length, 2, `${s} should appear once`); return html.indexOf(s); };
+  const order = ['<div class="answer">', 'id="compare"', 'id="by-type"', 'id="charges"', 'id="top-picks"'].map(at);
+  assert.deepEqual(order, [...order].sort((x, y) => x - y));
+  for (const l of a.links) at(` id="${l.href.slice(1)}"`);
+  // Box, FAQ and structured data all carry the same answer.
+  assert.equal(html.split(`<p>${escHtml(a.short.text)}</p>`).length, 3);
+  assert.ok(html.includes(JSON.stringify(a.short.text)), 'structured data');
+  for (const s of Object.values(a.sources)) for (const x of [s.url, s.supports, escHtml(s.supports)]) assert.ok(!html.includes(x), x);
+  for (const f of fs.readdirSync(dist('credit-cards'), { recursive: true }).filter((x) => x.endsWith('index.html') && x !== path.join('rupay-upi', 'index.html'))) {
+    assert.ok(!fs.readFileSync(dist(path.join('credit-cards', f)), 'utf8').includes('id="charges"'), f);
+  }
+});
+
+test('cards that are no longer issued have no apply link, and no wrong redemption text', () => {
+  const stopped = liveCards().filter((c) => c.status);
+  assert.ok(stopped.length);
+  for (const c of stopped) assert.doesNotMatch(fs.readFileSync(pageFile(cardPath(c)), 'utf8'), /Apply on /, c.slug);
+  const noCatalogue = liveCards().filter((x) => x.catalogue === false);
+  assert.ok(noCatalogue.length);
+  for (const c of noCatalogue) {
+    assert.doesNotMatch(fs.readFileSync(pageFile(cardPath(c)), 'utf8'), /rewards catalogue for vouchers/, c.slug);
+  }
+});
