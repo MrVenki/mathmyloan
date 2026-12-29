@@ -106,3 +106,58 @@ export function loadCards(cfg, now = Date.now()) {
   }
   return { issuers, cards };
 }
+
+// Problems that stop a sourced page answer (one entry of data/page-answers.json) from being published.
+// `sourceNames` is SOURCE_NAMES from guides.js, passed in because guides.js imports this file.
+export function checkPageAnswer(a, sourceNames, today = new Date().toISOString().slice(0, 10)) {
+  const bad = [];
+  const text = (s) => typeof s === 'string' && s.trim() !== '';
+  const list = (x) => (Array.isArray(x) ? x : []);
+  const id = (s) => /^[a-z][a-z0-9-]*$/.test(s ?? '');
+  const shown = [a.h2, a.short?.text];
+  const cited = (what, x) => {
+    if (!list(x?.src).length) bad.push(`${what} has no source`);
+    for (const s of list(x?.src)) if (!Object.hasOwn(a.sources ?? {}, s)) bad.push(`${what} uses unknown source ${s}`);
+  };
+  const table = (what, t) => {
+    if (t == null) return;
+    if (!list(t.head).length || !list(t.rows).length) bad.push(`${what} needs head and rows`);
+    shown.push(...list(t.head));
+    list(t.rows).forEach((r, i) => {
+      if (list(r.cells).length !== list(t.head).length) bad.push(`${what} row ${i + 1} has ${list(r.cells).length} cells, needs ${list(t.head).length}`);
+      cited(`${what} row ${i + 1}`, r);
+      shown.push(...list(r.cells));
+    });
+  };
+  if (!id(a.id)) bad.push('bad id');
+  cited('short', a.short);
+  const n = (a.short?.text ?? '').split(/\s+/).filter(Boolean).length;
+  if (n > 60) bad.push(`short is ${n} words, needs 60 or fewer`);
+  if (!list(a.links).length) bad.push('needs links');
+  for (const l of list(a.links)) {
+    if (!/^#[a-z][a-z0-9-]*$/.test(l.href ?? '')) bad.push(`link must be a place on the page: ${l.href}`);
+    shown.push(l.text);
+  }
+  table('table', a.table);
+  for (const b of list(a.blocks)) {
+    if (!id(b.id)) bad.push(`bad block id ${b.id}`);
+    for (const k of ['text', 'list']) if (b[k] != null && !Array.isArray(b[k])) bad.push(`block ${b.id}: ${k} must be a list`);
+    if (!list(b.text).length && !list(b.list).length && !b.table) bad.push(`block ${b.id} is empty`);
+    cited(`block ${b.id}`, b);
+    shown.push(b.h3, ...list(b.text), ...list(b.list));
+    table(`block ${b.id} table`, b.table);
+  }
+  for (const [k, s] of Object.entries(a.sources ?? {})) {
+    if (!/^https:\/\/[^\s/]+/.test(s.url ?? '')) bad.push(`source ${k} needs an https url`);
+    // Going through Date catches days that don't exist, such as 31 February.
+    const d = new Date(`${s.checkedOn}T00:00:00Z`);
+    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s.checkedOn || s.checkedOn > today) bad.push(`source ${k} has a bad checkedOn`);
+    if (!text(s.supports)) bad.push(`source ${k} needs supports`);
+  }
+  if (!shown.every(text)) bad.push('every heading, link, cell and paragraph needs text');
+  const all = shown.join('\n');
+  if (/<[a-z!/]/i.test(all)) bad.push('HTML is not allowed');
+  if (/https?:|www\.|\b[a-z0-9-]+\.(?:com|org|net|in)\b/.test(all)) bad.push('outside links are not allowed');
+  if (sourceNames.test(all)) bad.push(`names a source: ${sourceNames.exec(all)[0]}`);
+  return bad;
+}

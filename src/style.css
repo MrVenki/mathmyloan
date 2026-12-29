@@ -89,7 +89,7 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.14);margin:32px 0 0;pad
 .toc span{font-weight:700;color:var(--ink);margin-right:4px}
 .toc a{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
 .toc a:hover{border-color:var(--accent);color:var(--accent2)}
-h2[id]{scroll-margin-top:16px}
+h2[id],h3[id]{scroll-margin-top:80px}
 main > p,main section > p,.lead{max-width:75ch}
 ul.clean{padding-left:20px;max-width:75ch} ul.clean li{margin:8px 0;line-height:1.6}
 .secure{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:.82rem;color:var(--muted)}

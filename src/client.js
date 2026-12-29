@@ -630,10 +630,18 @@
     run();
   });
 
+  // An empty box is "not known", which is different from a typed 0.
+  function valueBack(raw) {
+    var n = parseFloat(String(raw).replace(/,/g, ''));
+    return isNaN(n) ? null : Math.max(0, n);
+  }
   document.querySelectorAll('[data-ccvalue]').forEach(function (box) {
-    var out = $('.out', box);
+    var out = $('.out', box), ask = box.getAttribute('data-ask');
     function run() {
-      var S = num($('[name=income]', box)), pct = num($('[name=rpct]', box)), fee = num($('[name=existing]', box));
+      var pct = valueBack($('[name=rpct]', box).value);
+      // Only write a changed message, so screen readers don't repeat it.
+      if (pct === null) { if (out.textContent !== ask) out.textContent = ask; return; }
+      var S = num($('[name=income]', box)), fee = num($('[name=existing]', box));
       var waiver = num($('[name=outstanding]', box)), g = num($('[name=gst]', box));
       var yearly = S * 12, earned = yearly * pct / 100, waived = waiver > 0 && yearly >= waiver, cost = waived ? 0 : fee * (1 + g / 100), net = earned - cost;
       var be = pct > 0 ? fee * (1 + g / 100) / (12 * pct / 100) : 0;

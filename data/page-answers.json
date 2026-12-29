@@ -1,0 +1,267 @@
+{
+ "upi": {
+  "id": "charges",
+  "h2": "RuPay credit card on UPI: charges, limits and failed payments",
+  "short": {
+   "text": "You pay no UPI fee when you pay a shop with a RuPay credit card, even above ₹2,000. The shop may pay its bank a fee, but that is the shop's cost, not yours. Fuel pumps and a few other merchants can add a surcharge, so check the amount before you enter your UPI PIN.",
+   "src": [
+    "npci",
+    "fuel",
+    "idfc",
+    "shopfee"
+   ]
+  },
+  "links": [
+   {
+    "text": "Charges",
+    "href": "#extra-charges"
+   },
+   {
+    "text": "What fails",
+    "href": "#fails"
+   },
+   {
+    "text": "Limits",
+    "href": "#limits"
+   },
+   {
+    "text": "Best cards",
+    "href": "#compare"
+   }
+  ],
+  "blocks": [
+   {
+    "id": "extra-charges",
+    "h3": "Will I be charged extra above ₹2,000?",
+    "text": [
+     "No, there is no UPI fee for you. If the shop adds no surcharge, a ₹3,000 bill stays ₹3,000. If the shop's bank charges it 1%, for example, that ₹30 comes out of the shop's money.",
+     "The ₹2,000 line matters to the shop. Small offline shops pay no fee on credit card payments up to ₹2,000. Above that, the shop pays its bank a fee, and the rate depends on the bank and the type of shop.",
+     "A surcharge is different. It is an extra amount some merchants add for paying by credit card, and fuel is the common one. If the amount on your screen is more than your bill, ask why before you enter your PIN."
+    ],
+    "src": [
+     "npci",
+     "small",
+     "shopfee",
+     "rbl",
+     "fuel",
+     "idfc"
+    ]
+   },
+   {
+    "id": "october-2026",
+    "h3": "What happened to the 15 October 2026 change?",
+    "text": [
+     "It was put off. As of 24 December 2026, there is no new start date. It was a fee for shops, not for customers."
+    ],
+    "table": {
+     "head": [
+      "How you pay",
+      "What it means now"
+     ],
+     "rows": [
+      {
+       "cells": [
+        "UPI from your bank account",
+        "The planned 0.4% shop fee above ₹2,000 has not started. You pay nothing extra."
+       ],
+       "src": [
+        "pib",
+        "air"
+       ]
+      },
+      {
+       "cells": [
+        "UPI from your RuPay credit card",
+        "Not part of that plan. Shops already pay their bank a separate fee, except small offline shops on payments up to ₹2,000. You pay no UPI fee."
+       ],
+       "src": [
+        "upstox",
+        "npci",
+        "shopfee",
+        "rbl"
+       ]
+      }
+     ]
+    },
+    "src": [
+     "pib",
+     "air"
+    ]
+   },
+   {
+    "id": "fails",
+    "h3": "Which payments will fail?",
+    "text": [
+     "A credit card on UPI is for paying businesses. This list can change, and your bank can block other payments too.",
+     "Some small shops use a personal-type QR. UPI treats it like paying a person, so a credit card does not work there."
+    ],
+    "table": {
+     "head": [
+      "Payment",
+      "Works?",
+      "What to do"
+     ],
+     "rows": [
+      {
+       "cells": [
+        "Shop QR that takes credit cards",
+        "Yes",
+        "Pick your RuPay card in the app and pay"
+       ],
+       "src": [
+        "npci"
+       ]
+      },
+      {
+       "cells": [
+        "Bill above ₹2,000 at a shop that has not turned on credit cards",
+        "May fail",
+        "Pay from your bank account"
+       ],
+       "src": [
+        "gpay"
+       ]
+      },
+      {
+       "cells": [
+        "Small shop using a personal-type QR",
+        "No",
+        "Pay from your bank account"
+       ],
+       "src": [
+        "npci"
+       ]
+      },
+      {
+       "cells": [
+        "Friend or family",
+        "No",
+        "Pay from your bank account"
+       ],
+       "src": [
+        "npci"
+       ]
+      },
+      {
+       "cells": [
+        "Cash from an ATM or a shop",
+        "No",
+        "Use your debit card"
+       ],
+       "src": [
+        "npci",
+        "fuel"
+       ]
+      },
+      {
+       "cells": [
+        "Payment to another credit card",
+        "No",
+        "Pay from your bank account"
+       ],
+       "src": [
+        "small",
+        "fuel"
+       ]
+      },
+      {
+       "cells": [
+        "Mutual funds, IPOs and loan apps",
+        "No",
+        "Pay from your bank account"
+       ],
+       "src": [
+        "npci"
+       ]
+      }
+     ]
+    },
+    "src": [
+     "npci"
+    ]
+   },
+   {
+    "id": "limits",
+    "h3": "How much can I pay?",
+    "text": [
+     "Up to the lowest of three limits: your card's limit, the UPI limit your bank sets for the card, and any limit you set yourself. Say your card has ₹1,50,000 left, but you set a limit of ₹20,000. Then ₹20,000 is the most you can pay.",
+     "A new card can start lower. Some banks allow only ₹5,000 in the first 24 hours. The 24 hours can start when you link the card or when you first pay with it, so link it and make a small payment at least a day before a big one. If a big payment fails later, ask your bank for the card's UPI limit."
+    ],
+    "src": [
+     "limit",
+     "npci",
+     "kotak",
+     "hdfc",
+     "fuel"
+    ]
+   }
+  ],
+  "sources": {
+   "npci": {
+    "url": "https://www.npci.org.in/what-we-do/rupay/rupay-credit-card-on-upi/faqs",
+    "checkedOn": "2026-12-29",
+    "supports": "Customers are not charged for linking a RuPay credit card or paying with it on UPI; surcharge on certain merchant categories; payments not allowed: person to person, P2PM, account opening, lending platforms, cash withdrawal, IPO, mutual funds; limit is the lowest of three"
+   },
+   "small": {
+    "url": "https://www.npci.org.in/PDF/npci/rupay/2022/Operating-circular-for-RuPay-Credit-Cards-linked-to-UPI.pdf",
+    "checkedOn": "2026-12-29",
+    "supports": "No merchant fee up to ₹2,000 at small offline merchants from 4 October 2022; card to card payments not allowed"
+   },
+   "shopfee": {
+    "url": "https://www.canarabank.bank.in/documents/d/guest/mdr-on-rupay-credit-card-on-upi-payments",
+    "checkedOn": "2026-12-29",
+    "supports": "Merchant fee on RuPay credit card UPI payments, 0.50% to 1.75% plus GST by shop type from 1 June 2026"
+   },
+   "rbl": {
+    "url": "https://webassets.rbl.bank.in/document/pdfs/merchant-upi-fee-rate.pdf",
+    "checkedOn": "2026-12-29",
+    "supports": "A second bank's merchant fee, 0.50% to 1.50% plus GST: the rate differs by bank"
+   },
+   "fuel": {
+    "url": "https://www.sbicard.com/en/faq/sbi-upi-faq.page",
+    "checkedOn": "2026-12-29",
+    "supports": "Fuel surcharge applies on UPI; no customer fee; no ATM cash or card to card payments; ₹5,000 cap for 24 hours after the first payment"
+   },
+   "idfc": {
+    "url": "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/making-upi-payments-via-rupay-credit-card-is-it-worth-it",
+    "checkedOn": "2026-12-29",
+    "supports": "Fuel and a few other categories may carry a surcharge, set by the merchant and not the bank"
+   },
+   "gpay": {
+    "url": "https://support.google.com/pay-offline-merchants/answer/13843834",
+    "checkedOn": "2026-12-29",
+    "supports": "Eligible merchants must turn on RuPay credit card acceptance for payments above ₹2,000; that a payment may fail otherwise is our reading"
+   },
+   "pib": {
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310586",
+    "checkedOn": "2026-12-29",
+    "supports": "Announced 15 September 2026: 0.4% shop fee on UPI payments above ₹2,000, not a charge on customers"
+   },
+   "air": {
+    "url": "https://newsonair.gov.in/centre-defers-implementation-of-proposed-mdr-framework-for-upi-transactions/",
+    "checkedOn": "2026-12-29",
+    "supports": "24 December 2026: the fee is deferred, no fresh date announced"
+   },
+   "upstox": {
+    "url": "https://upstox.com/news/personal-finance/latest-updates/new-upi-rules-from-october-15-what-it-means-for-credit-cards-cashback-and-everyday-payments/article-200358/",
+    "checkedOn": "2026-12-29",
+    "supports": "The 0.4% plan covers payments from bank accounts; RuPay credit cards on UPI follow separate card rules"
+   },
+   "limit": {
+    "url": "https://www.npci.org.in/PDF/npci/rupay/2023/RuPay-I-OC022-I-FY-23-24-I-RuPay-Credit-Card-Transaction-limit-for-linked-RuPay-Credit-Card-on-UPI.pdf",
+    "checkedOn": "2026-12-29",
+    "supports": "16 November 2023: the limit is the lowest of the card limit, the issuer's UPI limit and the customer's own limit"
+   },
+   "kotak": {
+    "url": "https://www.kotak.bank.in/en/get-help/rupay-credit-cards-faqs.html",
+    "checkedOn": "2026-12-29",
+    "supports": "₹5,000 cap in the first 24 hours after linking; no customer fee"
+   },
+   "hdfc": {
+    "url": "https://v.hdfc.bank.in/rupay-credit-card/index.html",
+    "checkedOn": "2026-12-29",
+    "supports": "₹5,000 cap in the first 24 hours after setting the UPI PIN for the card"
+   }
+  }
+ }
+}

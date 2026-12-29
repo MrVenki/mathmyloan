@@ -16,9 +16,20 @@ PERKS = {
  'SBI Card PRIME': ['Welcome e-gift voucher worth ₹3,000 from brands such as Pantaloons, Shoppers Stop and Yatra', '8 domestic and 4 international lounge visits a year', '₹1,000 Pizza Hut voucher when you spend ₹50,000 in a quarter', '₹7,000 voucher when yearly spend reaches ₹5 lakh', '1% fuel surcharge waiver, up to ₹250 a month'],
  'SBI Card ELITE': ['Welcome e-gift voucher worth ₹5,000', 'Free movie tickets worth up to ₹6,000 a year', 'Up to 50,000 bonus points a year as spending reaches ₹3 lakh, ₹4 lakh, ₹5 lakh and ₹8 lakh', '1% fuel surcharge waiver, up to ₹250 a month'],
  'IRCTC SBI Platinum Card': ['350 bonus points on a first spend of ₹500 within 60 days', '4 railway lounge visits a year', '1% fuel surcharge waiver, up to ₹100 a month'],
+ 'IRCTC SBI Card Premier': ['1,500 points (worth ₹1,500) once you pay the first-year fee', '2,500 points at ₹50,000 yearly travel spend, and 5,000 points at ₹1 lakh', '1% fuel surcharge waiver, up to ₹250 a month'],  # IRCTCPremiertnc.pdf s.12
  'BPCL SBI Card': ['2,000 bonus points (worth ₹500) on joining', 'Annual fee waived on ₹1 lakh yearly spend', '1% fuel surcharge waiver, up to ₹100 a month'],
  'Flipkart SBI Card': ['₹250 Flipkart voucher on joining', 'Annual fee reversed on ₹3.5 lakh yearly spend', '1% fuel surcharge waiver, up to ₹400 a month'],
- 'CASHBACK SBI Card': ['Up to 2 add-on cards with no annual fee', 'Annual fee reversed on ₹2 lakh yearly spend', '1% fuel surcharge waiver, up to ₹100 a month'],
+ 'CASHBACK SBI Card': ['Up to 2 add-on cards with no annual fee', 'Cashback is credited automatically within two days of your next statement', '1% fuel surcharge waiver on ₹500 to ₹3,000, up to ₹100 a statement'],
+ # Added 29 Dec 2026 from SBI Card's own pages and booklets, unless noted in the row file.
+ 'SBI Card Miles Elite': ['5,000 Travel Credits after you pay the fee and spend ₹1 lakh in 60 days', '20,000 bonus Travel Credits at ₹12 lakh yearly spend', 'An extra domestic lounge visit for every ₹1 lakh you spend, up to 15 a year'],
+ 'SBI Card MILES PRIME': ['3,000 Travel Credits after you pay the fee and spend ₹60,000 in 60 days', '10,000 bonus Travel Credits at ₹8 lakh yearly spend', 'An extra domestic lounge visit for every ₹1 lakh you spend, up to 12 a year'],
+ 'SBI Card MILES': ['1,500 Travel Credits after you pay the fee and spend ₹30,000 in 60 days', '5,000 bonus Travel Credits at ₹5 lakh yearly spend'],
+ 'PhonePe SBI Card SELECT BLACK': ['₹1,500 PhonePe gift voucher after you pay the joining fee', '₹5,000 travel voucher at ₹5 lakh yearly spend', '1% fuel surcharge waiver, up to ₹250 a statement'],
+ 'BPCL SBI Card Octane': ['6,000 bonus points (worth ₹1,500) on joining', '1% fuel surcharge waiver at BPCL pumps, up to ₹100 a month'],
+ 'Shaurya SBI Card': ['1,000 bonus points on paying the first-year fee', '1% fuel surcharge waiver, up to ₹100 a statement'],
+ 'Shaurya SELECT SBI Card': ['₹7,000 Pantaloons or Yatra voucher at ₹5 lakh yearly spend', '₹500 Pizza Hut voucher when you spend ₹50,000 in a quarter', '1,500 points on paying the renewal fee', '1% fuel surcharge waiver, up to ₹250 a statement'],
+ 'Reliance SBI Card': ['₹500 Reliance Retail voucher on joining'],
+ 'Reliance SBI Card PRIME': ['₹3,000 Reliance Retail voucher on joining'],
  'Karnataka Bank SBI Card PRIME': ['Welcome e-gift voucher worth ₹3,000', '8 domestic and 4 international lounge visits a year', '₹1,000 Pizza Hut voucher on ₹50,000 spend in a quarter', 'Annual fee waived on ₹3 lakh yearly spend'],
  'Karnataka Bank SimplySAVE SBI Card': ['2,000 bonus points when you spend ₹2,000 in the first 60 days', 'Annual fee waived on ₹1 lakh yearly spend', '1% fuel surcharge waiver, up to ₹100 a month'],
  'City Union Bank SimplySAVE SBI Card': ['2,000 bonus points when you spend ₹2,000 in the first 60 days', 'Annual fee waived on ₹1 lakh yearly spend', '1% fuel surcharge waiver, up to ₹100 a month'],
@@ -39,9 +50,10 @@ PERKS = {
  'HDFC Bank Regalia Gold Credit Card': ['Swiggy One and MMT Black memberships', '₹1,500 Myntra or Nykaa voucher on ₹1.5 lakh spend in a quarter', 'Flight vouchers worth ₹5,000 at ₹5 lakh and ₹7.5 lakh yearly spend', 'Domestic and Priority Pass international lounge visits', 'Annual fee waived on ₹4 lakh yearly spend'],
  'HDFC Bank Diners Club Black Metal Edition': ['Unlimited airport lounge access', '6 golf games a quarter', '10,000 bonus points on ₹4 lakh spend in a quarter', 'Club Marriott, Amazon Prime and Swiggy One memberships', 'Annual fee waived on ₹8 lakh yearly spend'],
  # ICICI Bank
+ 'MakeMyTrip ICICI Bank Credit Card': ['₹1,000 MakeMyTrip voucher on paying the joining fee', 'You get two cards, a RuPay card you can use on UPI and a Mastercard'],
  'ICICI Bank Emeralde Private Metal Credit Card': ['Taj Epicure Plus and EazyDiner Prime memberships and 12,500 points on joining', 'Unlimited golf rounds or lessons every month', 'EaseMyTrip vouchers at ₹4 lakh and ₹8 lakh yearly spend', 'Buy one, get one movie tickets on BookMyShow twice a month', 'No cancellation charges on domestic flight and hotel bookings up to ₹12,000', 'Annual fee waived on ₹10 lakh yearly spend'],
  'ICICI Bank Coral Credit Card': ['A free railway lounge visit every quarter', 'A free airport lounge visit a quarter if you spent ₹75,000 in the previous quarter', '25% off BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter'],
- 'ICICI Bank Rubyx Credit Card': ['25% off movie tickets, twice a month'],
+ 'ICICI Bank Rubyx Credit Card': ['25% off movie tickets up to ₹150, twice a month, if you spent ₹25,000 in the previous quarter', '3,000 bonus points at ₹3 lakh yearly spend, then 1,500 for every further ₹1 lakh, up to 15,000 a year', '2 railway lounge visits a quarter', '1% fuel surcharge waiver on ₹400 to ₹4,000'],
  'ICICI Bank Sapphiro Credit Card': ['Domestic airport lounge access 4 times a quarter', '2 international lounge visits a year'],
  'ICICI Bank Expressions Credit Card': ['3 points per ₹100 on everyday spends', 'Movie ticket discounts every month'],
  'ICICI Bank HPCL Coral Credit Card': ['Cashback and fuel surcharge savings at HPCL pumps'],
@@ -132,7 +144,7 @@ INCOME = {
  'ICICI Bank Emeralde Private Metal Credit Card': 'By invitation', 'IDFC FIRST Private Credit Card': 'By invitation', 'Axis Bank Burgundy Private Credit Card': 'By invitation',
  'HDFC Bank INFINIA Credit Card': 'By invitation',
  'IDFC FIRST Millennia Credit Card': '₹3 lakh a year', 'IDFC FIRST Select Credit Card': '₹12 lakh a year',  # card pages, 25 Dec 2026
- 'SBI Card ELITE': '₹60,000 a month', 'Air India SBI Signature Credit Card': '₹60,000 a month', 'Etihad Guest SBI Card': '₹40,000 a month',
+ 'SBI Card ELITE': '₹60,000 a month', 'Air India SBI Signature Credit Card': '₹60,000 a month',
  'SBI Card PRIME': '₹32,000 a month', 'SimplyCLICK SBI Card': '₹20,000 a month', 'SimplySAVE UPI SBI Card': '₹20,000 a month',
  'BPCL SBI Card': '₹20,000 a month', 'Yatra SBI Card': '₹20,000 a month', 'SBI Card PULSE': '₹2 lakh a year',
  'Axis Bank SELECT Credit Card': '₹6 lakh a year', 'Axis Bank Atlas Credit Card': '₹12 lakh a year (salaried), ₹15 lakh (self-employed)',
@@ -158,6 +170,8 @@ _AXIS = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airwa
 _HSBC = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airways Privilege Club', 'Etihad Guest', 'Turkish Airlines Miles&Smiles', 'Marriott Bonvoy', 'Accor ALL', 'Shangri-La Circle']
 _AMEX = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airways Privilege Club', 'Cathay Asia Miles', 'Virgin Atlantic Flying Club', 'Marriott Bonvoy']
 _SBIT = ['Air India Maharaja Club', 'Air Canada Aeroplan', 'Cathay Asia Miles', 'Qantas Frequent Flyer', 'Emirates Skywards', 'Turkish Airlines Miles&Smiles', 'United MileagePlus', 'Accor ALL', 'Club ITC']
+# rewards-program-TnC-miles.pdf, read 29 Dec 2026.
+_SBIT_NOTE = 'Air India, Air Canada, Cathay and Qantas are at 1:1; Emirates, Turkish Airlines, United, Accor and Club ITC need 2 credits for 1.'
 _KOTAK = ['Air India Maharaja Club', 'Accor ALL', 'Air Canada Aeroplan', 'Qatar Airways Privilege Club', 'United MileagePlus', 'Marriott Bonvoy']
 TRANSFER = {
  'Equitas PowerMiles Credit Card': ('Equitas reward points', ['Air India Maharaja Club'], 'Points move 1:1.'),
@@ -179,9 +193,9 @@ TRANSFER = {
  'American Express Platinum Travel Credit Card': ('Membership Rewards points', _AMEX, ''),
  'American Express Platinum Reserve Credit Card': ('Membership Rewards points', _AMEX, ''),
  'American Express Platinum Card': ('Membership Rewards points', _AMEX, ''),
- 'SBI Card Miles Elite': ('Travel Credits', _SBIT, 'Most airline partners at 1:1, hotels at 2:1.'),
- 'SBI Card MILES PRIME': ('Travel Credits', _SBIT, 'Most airline partners at 1:1, hotels at 2:1.'),
- 'SBI Card MILES': ('Travel Credits', _SBIT, 'Most airline partners at 1:1, hotels at 2:1.'),
+ 'SBI Card Miles Elite': ('Travel Credits', _SBIT, _SBIT_NOTE),
+ 'SBI Card MILES PRIME': ('Travel Credits', _SBIT, _SBIT_NOTE),
+ 'SBI Card MILES': ('Travel Credits', _SBIT, _SBIT_NOTE),
  'AURUM SBI Card': ('SBI Card reward points', ['Air India Maharaja Club', 'Qatar Airways Privilege Club', 'Club ITC'], ''),
  'Kotak Air Credit Card': ('Air Miles', _KOTAK, 'Minimum 1,000 miles a transfer.'),
  'Kotak Air+ Credit Card': ('Air Miles', _KOTAK, 'Minimum 1,000 miles a transfer.'),
@@ -202,11 +216,28 @@ DIRECT = [
 
 # Points with a single use and no transfer. Text completes "Points can be redeemed only as ...".
 REDEEM_ONLY = {
+ 'MakeMyTrip ICICI Bank Credit Card': 'myCash (₹1 each), which you can use only on MakeMyTrip',
+ # SBI booklets, read 29 Dec 2026: Reliance s.11.6 (both cards), IRCTC s.11.3, OLA s.11.4.
+ 'Reliance SBI Card': 'Reliance Retail vouchers (₹0.25 a point)',
+ 'Reliance SBI Card PRIME': 'Reliance Retail vouchers (₹0.25 a point)',
+ 'IRCTC SBI Card Premier': 'AC train tickets on IRCTC (₹1 a point). They move to your IRCTC loyalty account by the 15th of each month',
+ 'IRCTC SBI Platinum Card': 'AC train tickets on IRCTC (₹1 a point). They move to your IRCTC loyalty account by the 15th of each month',
+ 'OLA Money SBI Card': 'OLA Money wallet balance (₹1 a point), added to your wallet automatically',
  'Apollo SBI Card SELECT': 'Apollo Health Credits, which you can use only at Apollo',
 }
 
 # Field corrections checked against more than one listing (2026-12-16).
 PATCH = {
+ # MakeMyTrip: two cards, RuPay on UPI and 1 myCash = ₹1 from ICICI's 2024 launch notice (about-us/news-room).
+ # ICICI says 'over ₹3 lakh' for both (card pages, 29 Dec 2026).
+ 'MakeMyTrip ICICI Bank Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹3,00,000 in a year', 'cons': ['Spends abroad earn no myCash']},
+ # Reliance s.11.5: UPI at Reliance Retail stores earns the base rate only.
+ 'Reliance SBI Card': {'cons': ['On the RuPay version, UPI payments at Reliance stores earn only 1 point per ₹100']},
+ 'Reliance SBI Card PRIME': {'cons': ['On the RuPay version, UPI payments at Reliance stores earn only 2 points per ₹100']},
+ 'ICICI Bank Rubyx Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹3,00,000 in a year'},
+ # SBI notice from 1 Jul 2026: no points on 'UPI (non-PhonePe App spends)'. 2,000 cap on other spends: cardinsider.com (10 Dec 2026), bankbazaar.com (18 Dec 2026).
+ # catalogue False: the general 'rewards catalogue' text is wrong for this card.
+ 'PhonePe SBI Card SELECT BLACK': {'catalogue': False, 'cons': ['UPI payments earn points only in the PhonePe app'], 'rewardBullets': ['10 points per ₹100 on recharges, bills and travel in the PhonePe app, up to 1,500 points a month', '10 points per ₹100 on insurance paid in the PhonePe app, up to 500 points a month', '5 points per ₹100 on online spends, up to 1,000 points a month', '1 point per ₹100 on other spends, including scan-and-pay UPI in the PhonePe app, up to 2,000 points a month']},
  'HSBC Premier Credit Card': {'joiningFee': 12000, 'annualFee': 20000, 'feeWaiver': 'Renewal fee waived while you remain a qualifying HSBC Premier customer',
    'forexMarkupPct': 0.99, 'lounge': 'Unlimited domestic and international lounge access, plus 8 international guest visits a year', 'baseRewardPct': 3,
    'rewards': '3 reward points per ₹100, and points move 1:1 to airline and hotel partners',

@@ -2,7 +2,8 @@
 // Card facts come only from data/cards.json (see publishableCard in src/data.js). Sources are kept in
 // the data for maintenance but, at the owner's request, are not shown on the site. Unknown fees are
 // left out rather than shown as unknown.
-import { CARD_CATEGORIES } from './data.js';
+import { CARD_CATEGORIES, readJson, checkPageAnswer } from './data.js';
+import { SOURCE_NAMES } from './guides.js';
 import { PRIORITIES, PRIORITY_GROUPS, strength, bestFor, cardsForClient, feeSum, ratingOf, ratingParts } from './finder.js';
 
 export const CARD_HUB = '/credit-cards/';
@@ -180,13 +181,14 @@ ${cardList(list)}
           ? `<p>Points can be redeemed only as ${esc(tr.only)}. This card has no airline or hotel points transfer.</p>`
         : (c.features?.cashback ?? 0) >= 0.8 && !/point|miles|neucoin/i.test((c.rewardBullets ?? []).join(' ') + (c.rewards ?? ''))
           ? `<p>This card pays cashback rather than points, so there are no points to transfer. Cashback is credited to your card statement.</p>`
+          : c.catalogue === false ? '<p>This card has no airline or hotel points transfer.</p>'
           : `<p>Points are redeemed through ${esc(c.issuerInfo.name)}'s rewards catalogue for vouchers, products, travel bookings or statement credit. This card has no airline or hotel points transfer.</p>`;
     return `<h2 id="rating">Our rating</h2>
 <div class="rate-box">${stars(r, true)}<ul class="rate-parts"><li><span>Value back</span><i style="--w:${pct(rp.value)}"></i></li><li><span>Fees</span><i style="--w:${pct(rp.cost)}"></i></li><li><span>Travel</span><i style="--w:${pct(rp.travel)}"></i></li><li><span>Other benefits</span><i style="--w:${pct(rp.perks)}"></i></li></ul></div>
 <details class="small rate-how"><summary>How we rate cards</summary><p>Every card is scored the same way: value back on spending in rupees (45%), what it costs each year after any fee waiver (20%), travel benefits such as lounges, forex markup and points transfer (20%), and other benefits such as welcome gifts, insurance and add-ons (15%). Points are counted at what they are worth when redeemed, so 10X points at ₹0.25 a point count as 1.25% back, not 10%. The total is turned into a rating out of 5. No bank pays for a rating.</p></details>
 <h2 id="review">Review: pros and cons</h2>
 <div class="pc">${pros.length ? `<div class="pc-col pc-pro"><h3>Pros</h3><ul>${pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}<div class="pc-col pc-con"><h3>Cons</h3><ul>${(cons.length ? cons : ['Rewards are usually limited on rent, fuel, wallet loads and similar spends']).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-${bullets.length ? `<h2 id="rewards">Rewards and benefits</h2><ul class="ticks">${bullets.map((x) => { const r = rateOf(c, x); return `<li>${r ? `<b class="ret">${esc(r.label)} back</b> ` : ''}${esc(x)}</li>`; }).join('')}</ul>${c.pointValue != null ? `<p class="small">% back is worked out at ${esc(pointWorth(c))}. Caps and excluded spends can lower it.</p>` : (c.rewardRates ?? []).length ? '<p class="small">% back is before monthly caps and excluded spends.</p>' : ''}` : ''}
+${bullets.length ? `<h2 id="rewards">Rewards and benefits</h2><ul class="ticks">${bullets.map((x) => { const r = rateOf(c, x); return `<li>${r ? `<b class="ret">${esc(r.label)} back</b> ` : ''}${esc(x)}</li>`; }).join('')}</ul>${c.pointValue != null ? `<p class="small">% back is worked out at ${esc(pointWorth(c))}. Caps and excluded spends can lower it.</p>` : (c.rewardRates ?? []).length ? '<p class="small">% back is before caps and excluded spends.</p>' : ''}` : ''}
 <h2>${excl.length ? 'Spends that earn no rewards' : 'Spends that often earn no rewards'}</h2>
 ${excl.length
   ? `<ul class="crosses">${excl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">The card's reward terms have the full list.</p>`
@@ -293,10 +295,14 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
 <div class="row">${field('Purchase amount (₹)', 'amount', 60000)}${field('EMI interest rate (% a year)', 'rate', 15, '0.25')}${field('Tenure (months)', 'months', 12, '1')}</div>
 <div class="row">${field('Processing fee (₹)', 'fees', 199)}${field('GST (%)', 'gst', 18, '1')}${field('Card monthly interest rate if not converted (%)', 'mrate', 3.5, '0.05')}</div>
 <div class="out" aria-live="polite"></div></div>`;
-  const rewardsWidget = (c) => `<div class="card" data-ccvalue>
-<div class="row">${field('Your monthly card spend (₹)', 'income', 30000)}${field('Value back on spend (%)', 'rpct', c ? basePct(c) ?? 1 : 1, '0.05')}${field('Annual fee (₹)', 'existing', c ? c.annualFee : 500)}</div>
+  // Cards with no known value back start empty: the page says so instead of guessing a figure.
+  const ASK_VALUE = 'Enter a value back to see the yearly value.';
+  const NO_VALUE = "We don't have one value-back figure for everyday spends on this card. Enter your own estimate to see the yearly value. The bank's app or reward terms show what its rewards are worth: ₹1 back on ₹100 is 1%.";
+  const noValue = (c) => !!c && basePct(c) == null;
+  const rewardsWidget = (c) => `<div class="card" data-ccvalue data-ask="${esc(noValue(c) ? NO_VALUE : ASK_VALUE)}">
+<div class="row">${field('Your monthly card spend (₹)', 'income', 30000)}${field('Value back on spend (%)', 'rpct', c ? basePct(c) ?? '' : 1, '0.05')}${field('Annual fee (₹)', 'existing', c ? c.annualFee : 500)}</div>
 <div class="row">${field('Fee waived if yearly spend is at least (₹, 0 if none)', 'outstanding', c?.waiverSpend ?? 0)}${field('GST on the fee (%)', 'gst', 18, '1')}</div>
-<div class="out" aria-live="polite"></div></div>`;
+<div class="out" aria-live="polite">${noValue(c) ? esc(NO_VALUE) : ''}</div></div>`;
 
   function calcPage({ tool, title, desc, h1, lead, widget, how, qa }) {
     return layout({
@@ -502,6 +508,8 @@ ${cards.length ? trust(cards) : ''}`,
   const whoCan = (c) => (c.eligibility ?? []).filter((x) => !/fixed deposit/i.test(x)).join(', ') || 'Anyone 18 or older with a fixed deposit';
   const simpleLtf = () => byRating(cards.filter((c) => c.joiningFee === 0 && c.annualFee === 0 && /1% back on all spends/i.test((c.rewardBullets ?? []).join(' '))));
   const linkCard = (c) => `<a href="${href(cardUrl(c))}">${esc(c.name)}</a>`;
+  // Sourced answers for some of these pages (data/page-answers.json); the sources stay in the data file.
+  const answers = readJson('data/page-answers.json');
   const DEEP = {
     fuel: {
       title: 'Best Fuel Credit Cards in India',
@@ -592,7 +600,7 @@ ${cards.length ? trust(cards) : ''}`,
       picked: ['We include every card with no joining fee and no annual fee as standard, not just as a limited-time offer.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits. All of these cards score full marks on cost, so value back and benefits decide the order.', 'Lists are sorted by that rating, highest first.'],
       choose: `<ol class="steps-list">
 <li><b>Lifetime free, not first-year free.</b> A first-year-free card starts charging from the second year. A lifetime free card has no joining or annual fee as long as you hold it.</li>
-<li><b>Pick by where you spend.</b> With no fee to recover, the card that pays most on your biggest spends wins: online shopping, UPI, dining or bills.</li>
+<li><b>Pick by where you spend.</b> With no fee to recover, the card that pays most on your biggest spends wins: online shopping, <a href="${href(useUrl('upi'))}">UPI</a>, dining or bills.</li>
 <li><b>Other charges still apply.</b> Interest on unpaid balances, late payment fees, cash withdrawal fees and forex markup apply on free cards too. Pay the full bill on time.</li>
 <li><b>Check the reward value.</b> Points can be worth as little as ₹0.20 each. Cards that state their value back in rupees or percent are easier to compare.</li>
 <li><b>No credit history?</b> Cards issued against a fixed deposit are often lifetime free and are the easiest way to build a credit score.</li></ol>`,
@@ -674,10 +682,11 @@ ${cards.length ? trust(cards) : ''}`,
       related: ['for-students', 'lifetime-free', 'cashback'],
     },
     upi: {
-      title: 'Best RuPay Credit Cards for UPI in India',
+      title: 'Best RuPay Credit Cards for UPI: Charges and Limits',
+      desc: 'Paying a shop QR with a RuPay credit card? See who pays the UPI charges, what ₹2,000 means, which payments fail, and the best cards for UPI.',
       h1: 'Best RuPay credit cards for UPI in India',
-      col: ['UPI benefit', (c) => bullet(c, /^(?=.*\d)(?=.*(upi|qr))/i) ?? (/\d/.test(mainBenefit(c)) ? mainBenefit(c) : null) ?? bullet(c, /upi|qr/i) ?? mainBenefit(c)],
-      intro: (l) => `Only RuPay credit cards can be linked to UPI apps, to pay merchants by scanning a QR code. ${l.length} cards do this, and ${l.filter((c) => c.joiningFee === 0 && c.annualFee === 0).length} of them are lifetime free. Every list is ranked by our rating, highest first.`,
+      col: ['What it pays', (c) => bullet(c, /^(?=.*\d)(?=.*(upi|qr))/i) ?? bullet(c, /^(?!.*works (on|with) upi).*(upi|qr)/i) ?? (/\d/.test(mainBenefit(c) ?? '') ? `Main reward: ${mainBenefit(c)}` : null) ?? bullet(c, /upi|qr/i) ?? mainBenefit(c)],
+      intro: (l) => `Only RuPay credit cards work on UPI. We rate ${l.length} of them, and ${l.filter((c) => c.joiningFee === 0 && c.annualFee === 0).length} are lifetime free.`,
       types: (l) => [
         ['Best RuPay card for UPI overall', firstBy(l, () => true)],
         ['Best lifetime free card for UPI', firstBy(l, (c) => c.joiningFee === 0 && c.annualFee === 0)],
@@ -691,19 +700,24 @@ ${cards.length ? trust(cards) : ''}`,
       ],
       picked: ['We include RuPay credit cards that can be linked to UPI apps.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits, the same way as every card on the site.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
       choose: `<ol class="steps-list">
-<li><b>It must be RuPay.</b> Visa and Mastercard credit cards cannot be linked to UPI. Check that the card you pick is issued on RuPay.</li>
-<li><b>Check rewards on UPI spends.</b> Some cards give full rewards on UPI, some give less, and some give none. The cards below show what they pay on UPI.</li>
-<li><b>Merchants only.</b> A credit card on UPI pays shops and merchants by QR code. Sending money to a person from your credit card is not allowed.</li>
+<li><b>It must be RuPay.</b> Visa and Mastercard credit cards cannot be linked to UPI. If you want a second card just for UPI, start with a <a href="${href(catUrl('lifetime-free'))}">lifetime free card</a>.</li>
+<li><b>Check the UPI reward.</b> A card can pay less on UPI than on other spends. Where we have it, the table shows the UPI reward, and otherwise the card's main reward. Work out what it is worth to you with the <a href="${href('/credit-card-rewards-calculator/')}">rewards calculator</a>.</li>
 <li><b>Know the app.</b> Some cards work in any UPI app, others are built into one app. If you already use one UPI app every day, a card made for it can pay more.</li>
-<li><b>Same bill, same rules.</b> UPI spends land on your card bill. Pay the full bill by the due date to stay interest free.</li></ol>`,
+<li><b>Buying fuel?</b> A fuel surcharge can apply when you pay on UPI too. Compare the <a href="${href(catUrl('fuel'))}">best credit cards for fuel</a> before you pick one.</li>
+<li><b>It is still a credit card bill.</b> Your UPI payments go on your monthly card statement. Pay it in full by the due date to avoid interest, or see <a href="${href('/credit-card-interest-calculator/')}">what it would cost</a>.</li></ol>
+<p>Not sure which one suits you? The <a href="${href(CARD_FINDER)}">card finder</a> matches cards to what matters most to you.</p>`,
       qa: (l) => {
         const top = byRating(l)[0], ltf = byRating(l).filter((c) => c.joiningFee === 0 && c.annualFee === 0);
         return [
-          ['Which is the best credit card for UPI payments?', `By our rating, the ${top.name} is the best RuPay credit card for UPI right now.${ltf.length ? ` The best lifetime free one is the ${ltf[0].name}.` : ''}`],
+          ['Which is the best credit card for UPI payments?', `By our rating, the ${top.name} is the best RuPay credit card for UPI right now.${ltf[0] === top ? ' It is also lifetime free.' : ltf.length ? ` The best lifetime free one is the ${ltf[0].name}.` : ''}`],
+          // The same text as the answer box, so the two can't disagree.
+          ...(answers.upi ? [['Is there a charge for RuPay credit card UPI payments above ₹2,000?', answers.upi.short.text]] : []),
+          ['Can a shop add a fee when I pay by credit card on UPI?', 'Fuel pumps and a few other merchants can add a surcharge. It is set by the merchant, and it is not a UPI fee. If the amount is more than your bill, ask why before you enter your PIN, or pay from your bank account.'],
+          ['Why did my RuPay credit card UPI payment fail at a small shop?', 'The shop may be using a personal-type QR. UPI treats it like paying a person, so a credit card does not work. The bill may also be above your UPI limit, or the shop may not have turned on credit cards for bigger bills. Pay from your bank account instead.'],
+          ['Can I pay a friend from my credit card on UPI?', 'No. A credit card on UPI can only pay businesses. Send money to a friend from your bank account.'],
+          ['What is the UPI limit on a RuPay credit card?', 'It is the lowest of your card limit, the UPI limit your bank sets, and any limit you set yourself. Some banks allow only ₹5,000 in the first 24 hours after you link the card or first pay with it.'],
           ['Can I link any credit card to UPI?', 'No. Only RuPay credit cards can be linked to UPI apps. Visa and Mastercard credit cards cannot.'],
-          ['Can I send money to a friend from my credit card on UPI?', 'No. A credit card on UPI can pay merchants, usually by scanning a QR code, but not other people.'],
-          ['Do I get rewards on UPI credit card payments?', 'It depends on the card. Many RuPay cards give rewards on UPI spends, some at a lower rate or within a monthly cap. Check the card\'s UPI benefit in the table.'],
-          ['Is there a fee for using a credit card on UPI?', 'You usually pay nothing extra for normal merchant payments. Your card\'s usual interest and fees apply if you do not pay the full bill on time.'],
+          ['Do I get rewards on UPI credit card payments?', 'It depends on the card. Many RuPay cards give rewards on UPI spends, some at a lower rate or within a monthly cap. Where we have it, the table shows the card\'s UPI reward, and otherwise its main reward.'],
           ...(ltf.length ? [['Which lifetime free credit cards work with UPI?', `${ltf.slice(0, 4).map((c) => c.name).join(', ')} and ${Math.max(ltf.length - 4, 0)} more are lifetime free RuPay cards for UPI.`]] : []),
         ];
       },
@@ -820,6 +834,25 @@ ${cards.length ? trust(cards) : ''}`,
   });
   const relLink = (slug) => { const k = Object.keys(CATEGORY_INFO).find((x) => x === slug); if (k && liveCats.includes(k)) return [catUrl(k), CATEGORY_INFO[k].name]; const u = Object.keys(USE_PAGES).find((x) => USE_PAGES[x].slug === slug); return u && liveUses.includes(u) ? [useUrl(u), USE_PAGES[u].name] : null; };
   const deepDesc = (list) => `${byRating(list).slice(0, 3).map((c) => c.name).join(', ')}${list.length > 3 ? ` and ${list.length - 3} more` : ''}, ranked by our rating. Compare fees and benefits, see the best card by type, and learn how to choose.`.slice(0, 300);
+  for (const [k, a] of Object.entries(answers)) {
+    const bad = [...(DEEP[k] ? [] : ['no such page']), ...checkPageAnswer(a, SOURCE_NAMES)];
+    if (bad.length) throw new Error(`data/page-answers.json ${k}: ${bad.join('; ')}`);
+  }
+  const answerTable = (t) => (t ? `<div class="scroll"><table class="txt"><thead><tr>${t.head.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.cells.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
+  const answerBox = (a) => (a ? `\n<div class="answer"><p class="k">Quick answer</p><p>${esc(a.short.text)}</p></div>
+<nav class="chips" aria-label="On this page">${a.links.map((l) => `<a href="${esc(l.href)}">${esc(l.text)}</a>`).join('')}</nav>` : '');
+  const answerSection = (a) => (a ? `\n<h2 id="${esc(a.id)}">${esc(a.h2)}</h2>
+${answerTable(a.table)}
+${(a.blocks ?? []).map((b) => `<h3 id="${esc(b.id)}">${esc(b.h3)}</h3>${(b.text ?? []).map((x) => `<p>${esc(x)}</p>`).join('')}${b.list?.length ? `<ul class="clean">${b.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${answerTable(b.table)}`).join('\n')}` : '');
+  // Every jump link must land somewhere on the finished page, and no id may be used twice.
+  const checkAnchors = (k, body) => {
+    const a = answers[k];
+    if (!a) return body;
+    const count = (id) => body.split(` id="${id}"`).length - 1;
+    const bad = [...a.links.map((l) => l.href.slice(1)), a.id, ...(a.blocks ?? []).map((b) => b.id)].filter((id) => count(id) !== 1);
+    if (bad.length) throw new Error(`data/page-answers.json ${k}: missing or repeated on the page: #${bad.join(', #')}`);
+    return body;
+  };
   const deepBody = (k, list, d) => {
     const ranked = byRating(list);
     const top = ranked.slice(0, 10), picks = ranked.slice(0, 5);
@@ -829,12 +862,12 @@ ${cards.length ? trust(cards) : ''}`,
     const [colName, colOf] = d.col;
     const allFree = list.every((c) => c.joiningFee === 0 && c.annualFee === 0);
     const related = d.related.map(relLink).filter(Boolean);
-    return `<h1>${esc(d.h1)}${month ? ` (${esc(month)})` : ''}</h1>
-<p class="lead">${esc(d.intro(list))}</p>
+    return checkAnchors(k, `<h1>${esc(d.h1)}${month ? ` (${esc(month)})` : ''}</h1>
+<p class="lead">${esc(d.intro(list))}</p>${answerBox(answers[k])}
 <p class="meta-line"><span>Updated ${esc(fmtDate(list.map((c) => c.retrievedOn).sort().at(-1)))}</span><span>${list.length} cards rated</span><span><a href="#all">See all ${list.length}</a></span></p>
 <h2 id="compare">Top ${top.length} compared</h2>
 <div class="scroll deep-wrap"><table class="deep-t dstack"><thead><tr><th>Card</th><th>Our rating</th>${allFree ? '' : '<th>Annual fee</th>'}<th>${esc(colName)}</th></tr></thead><tbody>${top.map((c, i) => `<tr><td><span class="small">${i + 1}.</span> ${linkCard(c)}<span class="small"> · ${esc(c.issuerInfo.short)}</span></td><td><span class="dl">Our rating: </span>${stars(ratingOf(c))}</td>${allFree ? '' : `<td><span class="dl">Annual fee: </span>${yearFee(c) || '—'}</td>`}<td><span class="dl">${esc(colName)}: </span>${esc(colOf(c))}</td></tr>`).join('')}</tbody></table></div>
-${types.length ? `<h2 id="by-type">Best by type</h2><div class="scroll deep-wrap"><table class="deep-t dstack"><tbody>${types.map(([t, c]) => `<tr><th scope="row">${esc(t)}</th><td>${linkCard(c)}<span class="small"> · ${stars(ratingOf(c))}</span></td><td>${esc(colOf(c))}</td></tr>`).join('')}</tbody></table></div>` : ''}
+${types.length ? `<h2 id="by-type">Best by type</h2><div class="scroll deep-wrap"><table class="deep-t dstack"><tbody>${types.map(([t, c]) => `<tr><th scope="row">${esc(t)}</th><td>${linkCard(c)}<span class="small"> · ${stars(ratingOf(c))}</span></td><td>${esc(colOf(c))}</td></tr>`).join('')}</tbody></table></div>` : ''}${answerSection(answers[k])}
 <h2 id="top-picks">Our top picks</h2>
 ${picks.map((c, i) => { const pros = prosOf(c).slice(0, 3), cons = consOf(c).slice(0, 1); return `<section class="pick"><h3><span class="pick-n">${i + 1}</span>${linkCard(c)}</h3>
 <p class="meta-line">${stars(ratingOf(c))}<span>${c.issuerInfo.name ? esc(c.issuerInfo.name) : ''}</span>${c.annualFee != null ? `<span>${c.annualFee ? `${fee(c.annualFee)} a year` : c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee'}</span>` : ''}</p>
@@ -855,14 +888,14 @@ ${faqHtml(d.qa(list))}
 ${related.length ? `<h2>Related lists</h2><p class="chips">${related.map(([u, n]) => `<a href="${href(u)}">${esc(n)}</a>`).join('')}<a href="${href(CARD_FINDER)}">Card finder: match my top 5</a></p>` : ''}
 <h2>Work out the value for your spending</h2>
 ${toolChips('')}
-${trust(list)}`;
+${trust(list)}`);
   };
   for (const k of liveCats) {
     const list = inCat(k);
     const info = CATEGORY_INFO[k];
     add(`${catUrl(k).slice(1)}index.html`, () => layout({
       title: DEEP[k] ? titledGuide(`${DEEP[k].title}${month ? ` (${month})` : ''}`) : titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
-      desc: DEEP[k] ? deepDesc(list) : `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
+      desc: DEEP[k] ? DEEP[k].desc ?? deepDesc(list) : `${info.blurb} Compare ${list.length} card${list.length > 1 ? 's' : ''} by fees and rewards, with pros and cons for each card.`,
       url: catUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.short, url: catUrl(k) }],
       jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byRating(list).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }, ...(DEEP[k] ? [faqLd(DEEP[k].qa(list))] : [])],
@@ -883,7 +916,7 @@ ${trust(list)}`,
     const p = PRIORITIES.find((x) => x.key === k);
     add(`${useUrl(k).slice(1)}index.html`, () => layout({
       title: DEEP[k] ? titledGuide(`${DEEP[k].title}${month ? ` (${month})` : ''}`) : titledGuide(`${info.name} in India${month ? ` ${month}` : ''}`),
-      desc: DEEP[k] ? deepDesc(list) : `${info.blurb} ${list.length} card${list.length > 1 ? 's' : ''} ranked by our rating, with fees, pros and cons.`,
+      desc: DEEP[k] ? DEEP[k].desc ?? deepDesc(list) : `${info.blurb} ${list.length} card${list.length > 1 ? 's' : ''} ranked by our rating, with fees, pros and cons.`,
       url: useUrl(k),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: info.name.replace(/^Credit cards (for|with) /, '').replace(/^./, (x) => x.toUpperCase()), url: useUrl(k) }],
       jsonld: [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }, ...(DEEP[k] ? [faqLd(DEEP[k].qa(list))] : [])],
@@ -927,7 +960,8 @@ ${trust(list)}`,
     ];
     const siblings = byRating(cards.filter((x) => x.issuer === c.issuer && x.slug !== c.slug)).slice(0, 6);
     // Only ever the bank's own card page, as an "apply" link.
-    const link = c.officialUrl ?? (c.sourceType === 'official' ? c.applyUrl ?? c.sourceUrl : null);
+    // A card the bank no longer issues gets no such link.
+    const link = c.status ? null : c.officialUrl ?? (c.sourceType === 'official' ? c.applyUrl ?? c.sourceUrl : null);
     add(`${cardUrl(c).slice(1)}index.html`, () => layout({
       title: reviewTitle(c),
       desc: `${c.name} by ${c.issuerInfo.name}${c.joiningFee != null ? `: joining fee ${fee(c.joiningFee)}` : ''}${c.annualFee != null ? `, annual fee ${fee(c.annualFee)}` : ''}${c.rewards ? `, ${c.rewards}` : ''}. Review with pros, cons and exclusions.`.slice(0, 300),
@@ -946,7 +980,7 @@ ${rankChips(c)}
 <p class="ctas">${link ? `<a class="btn-lg primary" rel="nofollow noopener" href="${esc(link)}">Apply on ${esc(c.issuerInfo.short)}'s website</a>` : ''}<a class="btn-lg ${link ? 'ghost' : 'primary'}" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
 ${reviewHtml(c)}
 ${c.annualFee != null && !c.transfer?.only ? `<h2>Is it worth it for you?</h2>
-<p>Enter your monthly spending to see the yearly value of this card after its fee.</p>
+<p>Enter your monthly spending${noValue(c) ? ' and the value back you expect' : ''} to see the yearly value of this card after its fee.</p>
 ${rewardsWidget(c)}` : ''}
 <h2>Frequently asked questions</h2>
 ${faqHtml(qa)}
