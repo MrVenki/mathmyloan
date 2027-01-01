@@ -76,7 +76,7 @@ PERKS = {
  'Axis Bank NEO Credit Card': ['Up to ₹300 cashback on your first utility bill paid within 30 days of getting the card'],
  'Axis Bank SELECT Credit Card': ['10,000 EDGE points (worth ₹2,000) on your first spend within 30 days', '6 rounds of golf a year', 'Buy one, get one movie ticket on District, up to ₹250 off twice a month, if you spent ₹25,000 in the previous 3 months'],
  'Axis Bank My Zone Credit Card': ['A year of SonyLIV Premium after your first spend within 30 days', '1% fuel surcharge waiver, up to ₹400 a month'],
- 'Axis Bank Magnus Credit Card': ['A ₹12,500 welcome voucher from Luxe, Postcard Hotels or Yatra, if you paid the joining fee', '4 international guest lounge visits a year'],
+ 'Axis Bank Magnus Credit Card': ['4 international guest lounge visits a year'],
  'Axis Bank Reserve Credit Card': ['Unlimited domestic and international lounge access, with guest visits', 'Free golf rounds every year', 'Forex markup of just 1.5%', 'Free movie tickets on BookMyShow'],
  'Axis Bank Atlas Credit Card': ['2,500 EDGE Miles on your first spend', '2,500 EDGE Miles at ₹3 lakh yearly spend, 2,500 more at ₹7.5 lakh and 5,000 more at ₹15 lakh', 'Up to 18 domestic and 12 international lounge visits as you move up its tiers'],
  'Axis Bank Privilege Credit Card': ['12,500 EDGE points on joining', '₹5,000 vouchers for every ₹2.5 lakh spend'],
@@ -256,11 +256,11 @@ PATCH = {
  'Axis Bank SELECT Credit Card': {'eligibility': ['Age 18 to 70', 'Resident Indian or NRI', 'Minimum income: ₹6 lakh a year']},
  'Axis Bank Atlas Credit Card': {'eligibility': ['Age 18 to 70', 'Resident of India', 'Minimum income: ₹12 lakh a year (salaried), ₹15 lakh (self-employed)'], 'cons': ['From 1 July 2027 the annual fee is ₹10,000 plus GST', 'Since 1 January 2027, most airline transfers need 2 EDGE Miles for 1 mile']},
  'Marriott Bonvoy HDFC Bank Credit Card': {'eligibility': ['Age 21 to 60 (salaried) or 21 to 65 (self-employed)', 'Salaried: gross income above ₹1 lakh a month', 'Self-employed: income tax return above ₹15 lakh a year'], 'cons': ['The annual fee cannot be waived by spending']},
- # Magnus: fee terms (MITC) say ₹12,500, nil for a Burgundy Salary Account opened on or after 1 Jul 2026. New waiver rule: Axis's Magnus revision notice.
- # ₹30 lakh (TRV) is that fee waiver, not a condition for getting the card. Residents only: BankBazaar (1 Jan 2027).
- 'Axis Bank Magnus Credit Card': {'eligibility': ['Age 18 to 70', 'Resident of India', 'Minimum income: ₹24 lakh a year'],
-   'feeWaiver': 'Annual fee waived if you spend ₹25,00,000 or more in a year. Customers with a Burgundy salary account opened on or after 1 July 2026 pay no joining or annual fee',
-   'cons': ['From 1 July 2027 the annual fee is ₹15,000 plus GST. Spending will no longer waive it: you will need ₹30 lakh or more with Axis Bank, or a Burgundy salary account with regular salary credits']},
+ # Magnus: joining fee nil and who can get a new card, from Axis's live fee terms (mitc-credit-cards.pdf, replaced 30 Dec 2026; read 1 Jan 2027
+ # with curl, as WebFetch serves the older copy). New waiver rule: Axis's Magnus revision notice. Residents only: BankBazaar.
+ 'Axis Bank Magnus Credit Card': {'eligibility': ['Age 18 to 70', 'Resident of India', '₹30 lakh or more held with Axis Bank, or an active Burgundy salary account with a net salary of ₹2 lakh or more a month'],
+   'feeWaiver': 'Annual fee waived if you spend ₹25,00,000 or more in a year',
+   'cons': ['New cards go only to customers with ₹30 lakh or more with Axis Bank, or a Burgundy salary account with ₹2 lakh or more net salary a month', 'From 1 July 2027 the annual fee is ₹15,000 plus GST. Spending will no longer waive it: you will need ₹30 lakh or more with Axis Bank, or a Burgundy salary account with regular salary credits']},
  # MakeMyTrip: two cards, RuPay on UPI and 1 myCash = ₹1 from ICICI's 2024 launch notice (about-us/news-room).
  # ICICI says 'over ₹3 lakh' for both (card pages, 29 Dec 2026).
  'MakeMyTrip ICICI Bank Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹3,00,000 in a year', 'cons': ['Spends abroad earn no myCash']},

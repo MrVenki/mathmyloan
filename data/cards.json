@@ -3899,10 +3899,10 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": 12500,
+   "joiningFee": 0,
    "annualFee": 12500,
    "waiverSpend": 2500000,
-   "feeWaiver": "Annual fee waived if you spend ₹25,00,000 or more in a year. Customers with a Burgundy salary account opened on or after 1 July 2026 pay no joining or annual fee",
+   "feeWaiver": "Annual fee waived if you spend ₹25,00,000 or more in a year",
    "rewards": "12 EDGE points per ₹200 on spends up to ₹1.5 lakh a month",
    "rewardBullets": [
     "12 EDGE points per ₹200 on spends up to ₹1.5 lakh a month",
@@ -3929,15 +3929,15 @@
    ],
    "baseReward": "12 EDGE points per ₹200 on spends up to ₹1.5 lakh a month",
    "perks": [
-    "A ₹12,500 welcome voucher from Luxe, Postcard Hotels or Yatra, if you paid the joining fee",
     "4 international guest lounge visits a year"
    ],
    "eligibility": [
     "Age 18 to 70",
     "Resident of India",
-    "Minimum income: ₹24 lakh a year"
+    "₹30 lakh or more held with Axis Bank, or an active Burgundy salary account with a net salary of ₹2 lakh or more a month"
    ],
    "cons": [
+    "New cards go only to customers with ₹30 lakh or more with Axis Bank, or a Burgundy salary account with ₹2 lakh or more net salary a month",
     "From 1 July 2027 the annual fee is ₹15,000 plus GST. Spending will no longer waive it: you will need ₹30 lakh or more with Axis Bank, or a Burgundy salary account with regular salary credits"
    ],
    "transfer": {
