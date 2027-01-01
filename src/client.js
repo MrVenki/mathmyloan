@@ -1006,8 +1006,8 @@
           .slice(0, 5)
           // The five best matches, shown highest rated first.
           .sort(function (a, b) { return (b.c.rating || 0) - (a.c.rating || 0) || b.s - a.s || feeSum(a.c) - feeSum(b.c); })
-        // No priorities yet: the five highest rated cards open to applications (ties: lower fees).
-        : CARDS.filter(function (c) { return !c.status; }).map(function (c) { return { c: c, s: null }; })
+        // No priorities yet: the five highest rated cards (ties: lower fees).
+        : CARDS.map(function (c) { return { c: c, s: null }; })
           .sort(function (a, b) { return (b.c.rating || 0) - (a.c.rating || 0) || feeSum(a.c) - feeSum(b.c); })
           .slice(0, 5);
       out.innerHTML = ranked.map(function (x, i) {
@@ -1021,7 +1021,7 @@
         var facts = [];
         if (c.rating) facts.push('<span class="fd-star" aria-label="Rated ' + c.rating.toFixed(1) + ' out of 5"><i aria-hidden="true">★</i>' + c.rating.toFixed(1) + '</span>');
         if (c.annualFee === 0) facts.push('<span class="fd-fee free">No annual fee</span>');
-        else if (c.annualFee != null) facts.push('<span class="fd-fee">' + inr(c.annualFee) + ' a year</span>');
+        else if (c.annualFee != null) facts.push('<span class="fd-fee">' + inr(c.annualFee) + ' a year' + (c.feeFrom || '') + '</span>');
         var best = Math.max.apply(null, (c.rewardPct || []).map(function (l) { return parseFloat(l) || 0; }).concat(0));
         if (best > 0) facts.push('<span class="fd-back">Up to ' + best + '% back</span>');
         var name = c.name.replace(/\s+credit card$/i, '');
@@ -1030,7 +1030,6 @@
           '<span class="fd-body"><span class="fd-nm">' + esc(name) + '</span>' +
           '<span class="fd-facts">' + facts.join('') + '</span>' +
           (hits.length ? '<span class="fd-hits">' + hits.map(function (k) { return '<span class="pill ok">✓ ' + esc(short[k]) + '</span>'; }).join('') + '</span>' : '') +
-          (c.status ? '<span class="fd-perk warn">' + esc(c.status) + '</span>' : '') +
           '</span>' +
           (x.s != null ? '<span class="fd-score" style="--s:' + x.s + '"><b>' + x.s + '%</b><span>match</span></span>' : '<span class="fd-go" aria-hidden="true">›</span>') +
           '</a></li>';
@@ -1049,7 +1048,11 @@
     var jump = $('[data-jump]', box);
     jump.addEventListener('click', function () { $('.fd-out', box).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     render();
-    loadCards(box.getAttribute('data-src')).then(function (d) { CARDS = d.cards || []; render(); });
+    loadCards(box.getAttribute('data-src')).then(function (d) {
+      // Only cards open to new applicants: a status marks one that is closed, paused or by invitation.
+      CARDS = (d.cards || []).filter(function (c) { return !c.status; });
+      render();
+    });
   });
 
   // ---------- compare cards (at most 3) ----------
@@ -1131,7 +1134,7 @@
       ['Our rating', function (c) { return starsHtml(c.rating); }],
       ['Bank', function (c) { return esc(c.issuerName); }],
       ['Joining fee', function (c) { return feeTxt(c.joiningFee); }],
-      ['Annual fee', function (c) { return feeTxt(c.annualFee); }],
+      ['Annual fee', function (c) { return feeTxt(c.annualFee) + (c.feeFrom || ''); }],
       ['Fee waiver', function (c) { return c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—'; }],
       ['Rewards', function (c) { return c.rewards.map(function (b, i) { var p = c.rewardPct && c.rewardPct[i]; return (p ? '<b class="ret">' + esc(p) + '</b> ' : '') + esc(b); }).join('<br>') || '—'; }],
       ['Base reward', function (c) { return c.basePct != null ? c.basePct + '%' : '—'; }],

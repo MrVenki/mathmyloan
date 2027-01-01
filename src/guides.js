@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, CARD_CATEGORIES } from './data.js';
-import { ratingOf, feeSum } from './finder.js';
+import { ratingOf, feeSum, feeFrom } from './finder.js';
 
 export const GUIDES_HUB = '/credit-cards/guides/';
 const DIR = path.join(ROOT, 'content', 'guides');
@@ -16,7 +16,7 @@ const rupees = (n) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 export const FACTS = {
   name: (c) => c.name,
   joiningFee: (c) => (c.joiningFee == null ? null : c.joiningFee === 0 ? 'no joining fee' : `${rupees(c.joiningFee)} + GST`),
-  annualFee: (c) => (c.annualFee == null ? null : c.annualFee === 0 ? 'no annual fee' : `${rupees(c.annualFee)} + GST`),
+  annualFee: (c) => (c.annualFee == null ? null : c.annualFee === 0 ? 'no annual fee' : `${rupees(c.annualFee)} + GST${feeFrom(c)}`),
   waiverSpend: (c) => (c.waiverSpend == null ? null : rupees(c.waiverSpend)),
   monthlyTarget: (c) => (c.waiverSpend == null ? null : rupees(Math.ceil(c.waiverSpend / 12))),
   forexMarkup: (c) => (c.forexMarkupPct == null ? null : `${c.forexMarkupPct}%`),
@@ -103,7 +103,7 @@ export function guideSite({ layout, esc, href, faqLd, faqHtml, fmtDate, write, c
   const table = ({ kind, value, top }) => {
     const list = byRating(kind === 'slugs' ? value.split(',').map((s) => live.get(s)).filter(Boolean) : cards.filter((c) => c.categories.includes(value))).slice(0, kind === 'slugs' ? undefined : top);
     if (!list.length) return '';
-    return `<div class="scroll"><table><thead><tr><th>Card</th><th>Rating</th><th>Annual fee</th><th>Main reward</th></tr></thead><tbody>${list.map((c) => `<tr><td><a href="${href(cardUrl(c))}">${esc(c.name)}</a></td><td>${stars(ratingOf(c))}</td><td>${c.annualFee == null ? '' : c.annualFee === 0 ? 'Free' : rupees(c.annualFee)}</td><td>${esc(c.rewards ?? '')}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="scroll"><table><thead><tr><th>Card</th><th>Rating</th><th>Annual fee</th><th>Main reward</th></tr></thead><tbody>${list.map((c) => `<tr><td><a href="${href(cardUrl(c))}">${esc(c.name)}</a></td><td>${stars(ratingOf(c))}</td><td>${c.annualFee == null ? '' : c.annualFee === 0 ? 'Free' : rupees(c.annualFee) + feeFrom(c)}</td><td>${esc(c.rewards ?? '')}</td></tr>`).join('')}</tbody></table></div>`;
   };
   const tagText = (tag, link) => {
     const [slug, fact] = tag.trim().split(/\s+/);

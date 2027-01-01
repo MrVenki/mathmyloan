@@ -265,3 +265,40 @@ test('fee waiver amounts use Indian digit grouping', () => {
     if (c.generated && c.waiverSpend) assert.ok(c.feeWaiver.includes(`₹${c.waiverSpend.toLocaleString('en-IN')} `), `${c.slug}: waiver text does not match waiverSpend`);
   }
 });
+
+import { openCards, goodTransfer, feeFrom, ratingOf, feeSum } from '../src/finder.js';
+
+test('finder picks leave out cards with a status and keep the order of the rest', () => {
+  const cards = allCards();
+  assert.ok(cards.some((c) => c.status));
+  // The same sort as the finder in src/client.js, before its cut to five.
+  const rank = (list, picks) => list.map((c) => ({ c, s: scoreCard(c, picks) }))
+    .sort((a, b) => b.s - a.s || ratingOf(b.c) - ratingOf(a.c) || feeSum(a.c) - feeSum(b.c)).map((x) => x.c);
+  const slugs = (l) => l.map((c) => c.slug);
+  const picks = PRIORITY_KEYS.flatMap((a) => [[a], ...PRIORITY_KEYS.filter((b) => b !== a).map((b) => [a, b])]);
+  assert.equal(picks.length, 18 * 18);
+  for (const p of picks) {
+    const now = rank(openCards(cards), p);
+    assert.ok(now.slice(0, 5).every((c) => !c.status), p.join());
+    assert.deepEqual(slugs(now), slugs(rank(cards, p).filter((c) => !c.status)), p.join());
+  }
+  for (const k of PRIORITY_KEYS) assert.ok(bestFor(cards, k, 50).every((c) => !c.status), k);
+});
+
+test('only a points transfer at a fair rate counts', () => {
+  const t = { programme: 'P', partners: ['A'] };
+  assert.equal(goodTransfer({ transfer: t }), true);
+  for (const transfer of [undefined, { direct: 'A' }, { only: 'vouchers' }, { ...t, lowValue: true }]) assert.equal(goodTransfer({ transfer }), false);
+  const card = { joiningFee: 500, annualFee: 500, baseRewardPct: 1, transfer: t };
+  assert.ok(ratingOf(card) > ratingOf({ ...card, transfer: { ...t, lowValue: true } }));
+});
+
+test('a fee that starts after some free years is checked and worded', () => {
+  assert.equal(feeFrom({ annualFee: 499, feeFreeYears: 4 }), ' from year 5');
+  assert.equal(feeFrom({ annualFee: 499 }), '');
+  const card = { slug: 'x-card', name: 'X Card', issuer: 'hdfc-bank', joiningFee: 0, annualFee: 499, sourceUrl: 'https://bank.example/x', retrievedOn: '2026-11-01' };
+  const ok = (x) => publishableCard({ ...card, ...x }, 90, NOW).ok;
+  assert.ok(ok({}) && ok({ feeFreeYears: 1 }) && ok({ feeFreeYears: 10 }));
+  for (const feeFreeYears of [0, 11, 1.5, -1, '4', true]) assert.ok(!ok({ feeFreeYears }), String(feeFreeYears));
+  assert.ok(!ok({ feeFreeYears: 4, annualFee: 0 }) && !ok({ feeFreeYears: 4, annualFee: null }));
+});

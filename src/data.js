@@ -70,6 +70,7 @@ export function publishableCard(c, maxAgeDays, now = Date.now()) {
   if (c.rewardRates != null && (!Array.isArray(c.rewardRates) || c.rewardRates.some((r) => typeof r?.text !== 'string' || typeof r.label !== 'string' || !Number.isFinite(r.pct) || r.pct <= 0 || r.pct > 40))) reasons.push('bad rewardRates');
   if (c.pointValue != null && (!Number.isFinite(c.pointValue) || c.pointValue <= 0 || c.pointValue > 5)) reasons.push('bad pointValue');
   if (c.waiverSpend != null && (!Number.isFinite(c.waiverSpend) || c.waiverSpend < 0)) reasons.push('bad waiverSpend');
+  if (c.feeFreeYears != null && !(Number.isInteger(c.feeFreeYears) && c.feeFreeYears >= 1 && c.feeFreeYears <= 10 && c.annualFee > 0)) reasons.push('bad feeFreeYears');
   if (c.applyUrl != null && !/^https:\/\//.test(c.applyUrl)) reasons.push('applyUrl must be https');
   if ((c.categories ?? []).some((x) => !CARD_CATEGORIES.includes(x))) reasons.push('unknown category');
   for (const [k, v] of Object.entries(c.features ?? {})) if (!FEATURE_KEYS.includes(k) || !Number.isFinite(v) || v < 0 || v > 1) reasons.push(`bad feature ${k}`);

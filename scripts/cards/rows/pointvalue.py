@@ -27,6 +27,10 @@ ISSUER = {
 CARD = {
     'Axis Bank SELECT Credit Card': (0.2, None, None),
     'Axis Bank My Zone Credit Card': (0.2, None, None),
+    # Axis terms: INR 0.20 per Reward Point.
+    'Axis Bank NEO Credit Card': (0.2, None, None),
+    # Times Black: ICICI's page gives ₹0.40 against the bill and only 'up to ₹1' elsewhere, so the stated figure is used (1 Jan 2027).
+    'Times Black ICICI Bank Credit Card': (0.4, 'against your card bill', None),
     'Axis Bank Magnus Credit Card': (0.2, None, None),
     'Axis Bank Burgundy Private Credit Card': (0.2, None, None),
     # Atlas: EDGE Miles worth ₹1 on Axis Travel EDGE (CardAdvisor Axis page).
@@ -70,12 +74,13 @@ CARD = {
 }
 
 # Co-brands whose points are worth a different amount at the partner (for example
-# Landmark, Aditya Birla) or whose value we could not confirm.
+# Landmark) or whose value we could not confirm.
 # They keep their earn rate in points and show no %.
 SKIP = {
     # Points usable at one store only: Apollo Health Credits (₹1 each, but only at Apollo).
     'Apollo SBI Card SELECT',
-    'Aditya Birla SBI Card SELECT', 'Aditya Birla SBI Card',
+    # Adani points: ICICI gives no rupee value and sites disagree (1 Jan 2027).
+    'Adani One ICICI Bank Platinum Credit Card', 'Adani One ICICI Bank Signature Credit Card',
     'Landmark Rewards SBI Card', 'IRCTC RuPay SBI Card',
     'ICICI Bank Emeralde Private Metal Credit Card', 'RBL Bank Lumière Credit Card',
 }

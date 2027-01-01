@@ -4,7 +4,7 @@
 // left out rather than shown as unknown.
 import { CARD_CATEGORIES, readJson, checkPageAnswer } from './data.js';
 import { SOURCE_NAMES } from './guides.js';
-import { PRIORITIES, PRIORITY_GROUPS, strength, bestFor, cardsForClient, feeSum, ratingOf, ratingParts } from './finder.js';
+import { PRIORITIES, PRIORITY_GROUPS, strength, bestFor, cardsForClient, feeSum, ratingOf, ratingParts, openCards, feeFrom, goodTransfer } from './finder.js';
 
 export const CARD_HUB = '/credit-cards/';
 export const CARD_GUIDE = '/credit-cards/how-credit-card-interest-works/';
@@ -60,7 +60,7 @@ export function cardSite(h) {
   const basePct = (c) => c.baseRewardPct ?? c.rewardRatePct ?? null;
   // Value back in % for one reward bullet, worked out in scripts/cards/build_cards.py.
   const rateOf = (c, text) => (c.rewardRates ?? []).find((r) => r.text === text) ?? null;
-  const pointWorth = (c) => `₹${c.pointValue} a ${/miles?/i.test((c.rewardRates ?? []).find((r) => r.fromPoints)?.text ?? '') ? 'mile' : 'point'}${c.pointValueNote ? ` ${c.pointValueNote}` : ''}`;
+  const pointWorth = (c) => `₹${Number.isInteger(c.pointValue) ? c.pointValue : c.pointValue.toFixed(2)} a ${/miles?/i.test((c.rewardRates ?? []).find((r) => r.fromPoints)?.text ?? '') ? 'mile' : 'point'}${c.pointValueNote ? ` ${c.pointValueNote}` : ''}`;
   const TERMS_NOTE = 'Card features, fees and offers change from time to time. Confirm the current terms with the card issuer before you apply.';
 
   const toolCards = (tools = CARD_TOOLS) =>
@@ -100,7 +100,7 @@ export function cardSite(h) {
   const cardRow = (c) => `<a class="ccard" href="${href(cardUrl(c))}" data-bank="${c.issuer}" data-fee="${c.joiningFee === 0 && c.annualFee === 0 ? 0 : c.annualFee ?? -1}"${waiverText(c) ? ` data-waive="${c.waiverSpend}"` : ''} data-cats="${c.categories.join(' ')}" data-name="${esc(`${c.name} ${c.issuerInfo.short}`.toLowerCase())}">
 <span class="cc-top">${avatar(c.issuerInfo.short, c.issuer)}<span><b>${esc(c.name)}</b><span class="small">${esc(c.issuerInfo.name)}</span></span></span>
 ${stars(ratingOf(c))}
-<span class="cc-fees">${c.joiningFee != null ? `<span><i>Joining fee</i><b>${fee(c.joiningFee)}</b></span>` : ''}${c.annualFee != null ? `<span><i>Annual fee</i><b>${fee(c.annualFee)}</b></span>` : ''}${c.forexMarkupPct != null ? `<span><i>Forex</i><b>${c.forexMarkupPct}%</b></span>` : ''}</span>
+<span class="cc-fees">${c.joiningFee != null ? `<span><i>Joining fee</i><b>${fee(c.joiningFee)}</b></span>` : ''}${c.annualFee != null ? `<span><i>Annual fee</i><b>${fee(c.annualFee)}${feeFrom(c)}</b></span>` : ''}${c.forexMarkupPct != null ? `<span><i>Forex</i><b>${c.forexMarkupPct}%</b></span>` : ''}</span>
 ${waiverText(c) ? `<span class="cc-waive">${waiverText(c)}</span>
 ` : ''}${c.rewards ? `<span class="cc-perk">${esc(c.rewards)}</span>` : ''}
 ${c.status ? `<span class="cc-warn">${esc(c.status)}</span>` : ''}</a>`;
@@ -141,7 +141,7 @@ ${cardList(list)}
     if (f.education >= 0.6) p.push('Earns rewards on school fees');
     const strong = PRIORITIES.filter((x) => !['nofee', 'forex', 'travel', 'upi', 'easy', 'rail', 'rewards', 'premium', 'insurance', 'education', 'govt'].includes(x.key) && (f[x.key] ?? 0) >= 0.8).slice(0, 2);
     if (strong.length) p.push(`Extra rewards on ${strong.map((x) => x.label.toLowerCase()).join(' and ')}`);
-    if (c.transfer?.partners) p.push(`Points transfer to ${c.transfer.partners.length} airline and hotel programmes`);
+    if (goodTransfer(c)) { const n = c.transfer.partners.length; p.push(`Points transfer to ${n} airline ${n > 1 ? 'and hotel programmes' : 'or hotel programme'}`); }
     const seen = p.join(' ').toLowerCase();
     for (const x of c.perks ?? []) if (!(/annual fee waived|lounge/i.test(x) && /annual fee waived|lounge/.test(seen) && (/lounge/i.test(x) ? /lounge/.test(seen) : /annual fee waived/.test(seen)))) p.push(x);
     const base = basePct(c);
@@ -157,10 +157,10 @@ ${cardList(list)}
     if (c.status) k.push(c.status);
     k.push(...(c.cons ?? []));
     if (c.transfer?.only) k.push(`Points have one use: ${c.transfer.only}`);
-    if (c.annualFee >= 5000) k.push(`High annual fee of ${inrTxt(c.annualFee)} plus GST, worth it only if you use the benefits`);
-    else if (c.annualFee > 0 && c.waiverSpend == null) k.push(`Annual fee of ${inrTxt(c.annualFee)} plus GST every year`);
+    if (c.annualFee >= 5000) k.push(`High annual fee of ${inrTxt(c.annualFee)} plus GST${feeFrom(c)}, worth it only if you use the benefits`);
+    else if (c.annualFee > 0 && c.waiverSpend == null) k.push(`Annual fee of ${inrTxt(c.annualFee)} plus GST${feeFrom(c) || ' every year'}`);
     if (c.forexMarkupPct != null && c.forexMarkupPct >= 3) k.push(`Foreign currency markup of ${c.forexMarkupPct}% makes it costly abroad`);
-    if (c.note) k.push(`Eligibility: ${c.note}`);
+    if (c.note && !c.status) k.push(`Eligibility: ${c.note}`);
     if (c.interestMonthlyPct != null && c.interestMonthlyPct >= 3.5) k.push(`Interest of ${c.interestMonthlyPct}% a month if you carry a balance`);
     return k;
   };
@@ -171,10 +171,10 @@ ${cardList(list)}
     const excl = c.exclusions ?? [];
     const rp = ratingParts(c), r = ratingOf(c);
     const pct = (x) => `${Math.round(x * 100)}%`;
-    const elig = [...(c.eligibility ?? ['Age 18 or older', 'Indian resident with a regular income from salary or business']), 'A good credit history; a score of 750 or more improves your chances'];
+    const elig = [...(c.eligibility ?? ['Age 18 or older', 'Indian resident with a regular income from salary or business']), ...((c.features?.easy ?? 0) >= 0.9 ? [] : ['A good credit history; a score of 750 or more improves your chances'])];
     const tr = c.transfer;
     const transferHtml = tr?.partners
-      ? `<p>${esc(c.name)} earns ${esc(tr.programme)}, which you can move to these airline and hotel programmes:</p><p class="chips static">${tr.partners.map((x) => `<span>${esc(x)}</span>`).join('')}</p>${tr.note ? `<p class="small">${esc(tr.note)} Transfer rates differ by partner and are shown in the bank's rewards portal.</p>` : `<p class="small">Transfer rates differ by partner and are shown in the bank's rewards portal.</p>`}`
+      ? `<p>${esc(c.name)} earns ${esc(tr.programme)}, which you can move to ${tr.partners.length === 1 ? 'this airline or hotel programme' : 'these airline and hotel programmes'}:</p><p class="chips static">${tr.partners.map((x) => `<span>${esc(x)}</span>`).join('')}</p>${tr.note ? `<p class="small">${esc(tr.note)} Transfer rates differ by partner and are shown in the bank's rewards portal.</p>` : `<p class="small">Transfer rates differ by partner and are shown in the bank's rewards portal.</p>`}`
       : tr?.direct
         ? `<p>This is a co-branded card: what you earn goes straight into your <b>${esc(tr.direct)}</b> account, so there is nothing to transfer. Use it for flights, stays or upgrades with that programme.</p>`
         : tr?.only
@@ -185,7 +185,7 @@ ${cardList(list)}
           : `<p>Points are redeemed through ${esc(c.issuerInfo.name)}'s rewards catalogue for vouchers, products, travel bookings or statement credit. This card has no airline or hotel points transfer.</p>`;
     return `<h2 id="rating">Our rating</h2>
 <div class="rate-box">${stars(r, true)}<ul class="rate-parts"><li><span>Value back</span><i style="--w:${pct(rp.value)}"></i></li><li><span>Fees</span><i style="--w:${pct(rp.cost)}"></i></li><li><span>Travel</span><i style="--w:${pct(rp.travel)}"></i></li><li><span>Other benefits</span><i style="--w:${pct(rp.perks)}"></i></li></ul></div>
-<details class="small rate-how"><summary>How we rate cards</summary><p>Every card is scored the same way: value back on spending in rupees (45%), what it costs each year after any fee waiver (20%), travel benefits such as lounges, forex markup and points transfer (20%), and other benefits such as welcome gifts, insurance and add-ons (15%). Points are counted at what they are worth when redeemed, so 10X points at ₹0.25 a point count as 1.25% back, not 10%. The total is turned into a rating out of 5. No bank pays for a rating.</p></details>
+<details class="small rate-how"><summary>How we rate cards</summary><p>Every card is scored the same way: value back on spending in rupees (45%), what it costs each year after any fee waiver (20%), travel benefits such as lounges, forex markup and points transfer at a fair rate (20%), and other benefits such as welcome gifts, insurance and add-ons (15%). Points are counted at what they are worth when redeemed, so 10X points at ₹0.25 a point count as 1.25% back, not 10%. The total is turned into a rating out of 5. No bank pays for a rating.</p></details>
 <h2 id="review">Review: pros and cons</h2>
 <div class="pc">${pros.length ? `<div class="pc-col pc-pro"><h3>Pros</h3><ul>${pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}<div class="pc-col pc-con"><h3>Cons</h3><ul>${(cons.length ? cons : ['Rewards are usually limited on rent, fuel, wallet loads and similar spends']).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
 ${bullets.length ? `<h2 id="rewards">Rewards and benefits</h2><ul class="ticks">${bullets.map((x) => { const r = rateOf(c, x); return `<li>${r ? `<b class="ret">${esc(r.label)} back</b> ` : ''}${esc(x)}</li>`; }).join('')}</ul>${c.pointValue != null ? `<p class="small">% back is worked out at ${esc(pointWorth(c))}. Caps and excluded spends can lower it.</p>` : (c.rewardRates ?? []).length ? '<p class="small">% back is before caps and excluded spends.</p>' : ''}` : ''}
@@ -194,12 +194,12 @@ ${excl.length
   ? `<ul class="crosses">${excl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">The card's reward terms have the full list.</p>`
   : `<ul class="crosses">${COMMON_EXCL.filter((x) => !(/insurance/i.test(x) && (c.features?.insurance ?? 0) >= 0.5) && !(/school/i.test(x) && (c.features?.education ?? 0) >= 0.5) && !(/fuel/i.test(x) && (c.features?.fuel ?? 0) >= 0.7)).map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="small">These are commonly left out of rewards on Indian credit cards. The card's reward terms have the full list.</p>`}
 <h2 id="transfer">Points transfer</h2>
-${transferHtml}
+${transferHtml}${c.status ? '' : `
 <h2 id="eligibility">Eligibility</h2>
 <ul class="ticks">${elig.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 <h3>Documents you need</h3>
 <ul><li>Identity proof: PAN card, plus Aadhaar, passport, voter ID or driving licence</li><li>Address proof: Aadhaar, passport, driving licence or a recent utility bill</li><li>Income proof: latest salary slips or ITR, and recent bank statements</li><li>A recent passport-size photo</li></ul>
-<p class="small">The bank decides approval and your credit limit from your income, existing loans and credit history.</p>`;
+<p class="small">The bank decides approval and your credit limit from your income, existing loans and credit history.</p>`}`;
   };
 
   // Facts from the RBI's 2025 card issuance and conduct directions, paras 19, 23(2) and 23(5), checked 25 Dec 2026:
@@ -219,7 +219,7 @@ ${transferHtml}
   // finder fits one laptop screen. `head` replaces the default heading (the home page puts its h1 there).
   const finderWidget = ({ heading = 'h2', head = null, cls = '' } = {}) => cards.length ? `<div class="finder${cls ? ` ${cls}` : ''}" data-finder data-src="${href(CARDS_DATA)}" data-compare="${href(CARD_COMPARE)}">
 <div class="fd-pick">
-${head ?? `<div class="fd-head"><span class="fd-k">Card finder</span><${heading} class="fd-h">What matters most to you?</${heading}><p class="fd-sub">Tap up to <b>5 priorities</b>, most important first. We find the 5 of all ${cards.length} cards that match best and show them highest rated first.</p></div>`}
+${head ?? `<div class="fd-head"><span class="fd-k">Card finder</span><${heading} class="fd-h">What matters most to you?</${heading}><p class="fd-sub">Tap up to <b>5 priorities</b>, most important first. From ${openCards(cards).length} cards, some by invitation only, we find the 5 that match best and show them highest rated first.</p></div>`}
 ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.label)}</p><div class="fd-chips" role="group" aria-label="${esc(g.label)}">${PRIORITIES.filter((p) => p.group === g.key).map((p) => `<button type="button" class="fd-chip" data-p="${p.key}" data-s="${esc(p.short ?? p.label)}" aria-pressed="false"${p.note ? ` data-note="${esc(p.note)}"` : ''}><span class="fd-n" aria-hidden="true"></span>${picon(p)}<span class="fd-l">${esc(p.label)}</span></button>`).join('')}</div></div>`).join('')}
 <div class="fd-bar"><p class="fd-order" aria-live="polite">Pick your first priority.</p><button type="button" class="fd-reset" data-reset hidden>Start again</button><button type="button" class="fd-jump" data-jump hidden>See matches ↓</button></div>
 <p class="fd-note" hidden></p>
@@ -273,7 +273,7 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
     const blocks = PRIORITIES.map((p) => [p, byRating(bestFor(cards, p.key, 3))]);
     const lounge = byRating(loungeBest());
     if (lounge.length) blocks.splice(blocks.findIndex(([p]) => p.key === 'travel') + 1, 0, [LOUNGE, lounge]);
-    return blocks.filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>${bfHead(p)}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${[c.annualFee == null ? '' : c.annualFee ? `${fee(c.annualFee)} a year` : 'No annual fee', c.forexMarkupPct != null && p.key === 'forex' ? `${c.forexMarkupPct}% forex markup` : '', (p.key === 'travel' || p.key === 'lounge') && c.lounge ? esc(c.lounge) : ''].filter(Boolean).join(' · ')}</span></li>`).join('')}</ol></section>`).join('\n');
+    return blocks.filter(([, l]) => l.length).map(([p, l]) => `<section class="bf" id="best-${p.key}"><h3><span class="bf-i">${picon(p)}</span>${bfHead(p)}</h3><ol>${l.map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${[c.annualFee == null ? '' : c.annualFee ? `${fee(c.annualFee)} a year${feeFrom(c)}` : 'No annual fee', c.forexMarkupPct != null && p.key === 'forex' ? `${c.forexMarkupPct}% forex markup` : '', (p.key === 'travel' || p.key === 'lounge') && c.lounge ? esc(c.lounge) : ''].filter(Boolean).join(' · ')}</span></li>`).join('')}</ol></section>`).join('\n');
   };
   const goodFor = (c) => PRIORITIES.filter((p) => strength(c, p.key) >= 0.6);
   // Bank tiles (all banks page and home page).
@@ -304,7 +304,7 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
 <div class="row">${field('Fee waived if yearly spend is at least (₹, 0 if none)', 'outstanding', c?.waiverSpend ?? 0)}${field('GST on the fee (%)', 'gst', 18, '1')}</div>
 <div class="out" aria-live="polite">${noValue(c) ? esc(NO_VALUE) : ''}</div></div>`;
 
-  function calcPage({ tool, title, desc, h1, lead, widget, how, qa }) {
+  function calcPage({ tool, title, desc, h1, lead, widget, how, qa, note = calcNote }) {
     return layout({
       title, desc, url: tool.url,
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: tool.short, url: tool.url }],
@@ -313,7 +313,7 @@ ${PRIORITY_GROUPS.map((g) => `<div class="fd-group"><p class="fd-gl">${esc(g.lab
       body: `<div class="h1row"><span class="ltile big" style="--c:#C4520A;--t:#FFF0E5">${svg(TOOL_ICONS[CARD_TOOLS.indexOf(tool)])}</span><h1>${esc(h1)}</h1></div>
 <p class="lead">${lead}</p>
 ${widget}
-${calcNote}
+${note}
 <h2>How it works</h2>
 ${how}
 <h2>Frequently asked questions</h2>
@@ -405,6 +405,7 @@ ${toolChips(tool.url)}`,
     h1: 'Credit card rewards calculator',
     lead: 'A card with a fee can still be the better deal if you spend enough on it. Enter your spending and the card\'s value back to see the net gain for a year.',
     widget: rewardsWidget(null),
+    note: '<p class="note-line">The figures filled in are examples. Use your own card\'s numbers.</p>',
     how: `<p>Value back is what the card returns per ₹100 spent, as cashback or as reward points at the value the issuer gives them. Reward points are often worth different amounts depending on how you redeem them, so use the value for the way you will redeem.</p>
 <p>The annual fee is counted with GST, unless your yearly spend reaches the waiver level you enter.</p>`,
     qa: [
@@ -432,7 +433,7 @@ ${toolChips(tool.url)}`,
     body: `<h1>How credit card interest works in India</h1>
 <div class="answer"><p class="k">Quick answer</p><p>Pay the <b>full statement balance</b> by the due date and purchases cost no interest. Leave any part unpaid and interest is charged at your card's monthly rate, with GST on top, and usually on new purchases too until the balance is cleared.</p></div>
 <h2>The interest-free period</h2>
-<p>Purchases made during a billing cycle appear on the next statement, which has a due date some weeks later. If you pay the whole statement balance by then, no interest is charged on those purchases. Buy early in the cycle and you get the longest wait before payment; buy just before the statement date and you get the shortest.</p>
+<p>Purchases made during a <a href="${href('/credit-cards/guides/credit-card-billing-cycle-due-date/')}">billing cycle</a> appear on the next statement, which has a due date some weeks later. If you pay the whole statement balance by then, no interest is charged on those purchases. Buy early in the cycle and you get the longest wait before payment; buy just before the statement date and you get the shortest.</p>
 <h2>When interest starts</h2>
 <p>Interest is charged when you carry part of the bill past the due date. Issuers quote it as a monthly rate. Many also charge interest on new purchases from the date you make them for as long as a balance is carried, and on cash withdrawals from the day you take them. The exact rules for your card are in its most important terms and conditions (MITC) on the issuer's site. Try the <a href="${href(CARD_TOOLS[0].url)}">credit card interest calculator</a> to see what a balance costs.</p>
 <h2>The minimum amount due</h2>
@@ -469,7 +470,7 @@ ${toolChips('')}`,
     jsonld: [faqLd(hubQa), ...(cards.length ? [{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: byRating(cards).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: cfg.siteUrl + cardUrl(c) })) }] : [])],
     updated: latest ?? today,
     body: `<div class="h1row"><span class="ltile big" style="--c:#C4520A;--t:#FFF0E5">${svg(CARD_ICON)}</span><h1>Compare credit cards in India</h1></div>
-<p class="lead">${cards.length} cards from ${issuers.length} banks, each with fees, rewards, pros and cons. Filter by bank or fee, or let the finder rank them for you.</p>
+<p class="lead">${cards.length} cards from ${issuers.length} banks, each with fees, rewards, pros and cons. Filter by bank or fee, or let the finder pick for you.</p>
 <p class="chips"><a href="${href(CARD_BANKS)}">All banks</a>${issuers.slice(0, 8).map((i) => `<a href="${href(bankUrl(i.slug))}">${esc(i.short)} (${i.list.length})</a>`).join('')}</p>
 ${liveCats.length ? `<p class="chips">${liveCats.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)} (${inCat(k).length})</a>`).join('')}<a href="${href(CARD_COMPARE)}">Compare side by side</a></p>` : ''}
 ${liveUses.length ? `<p class="chips">${liveUses.map((k) => `<a href="${href(useUrl(k))}">${esc(USE_PAGES[k].name)} (${useList(k).length})</a>`).join('')}</p>` : ''}
@@ -490,12 +491,12 @@ ${cards.length ? trust(cards) : ''}`,
   const loungeTable = (list) => {
     return `<h2>Lounge visits on each card</h2>
 <p>${list.length} cards include airport lounge visits. Many banks now give the visits only after you spend a set amount, often in the previous quarter, so check the condition before you count on it.</p>
-<div class="scroll"><table><thead><tr><th>Card</th><th>Lounge access</th><th>Annual fee</th></tr></thead><tbody>${byRating(list).map((c) => `<tr><td><a href="${href(cardUrl(c))}">${esc(c.name)}</a></td><td>${esc(c.lounge)}</td><td>${c.annualFee == null ? '' : fee(c.annualFee)}</td></tr>`).join('')}</tbody></table></div>`;
+<div class="scroll"><table><thead><tr><th>Card</th><th>Lounge access</th><th>Annual fee</th></tr></thead><tbody>${byRating(list).map((c) => `<tr><td><a href="${href(cardUrl(c))}">${esc(c.name)}</a></td><td>${esc(c.lounge)}</td><td>${c.annualFee == null ? '' : fee(c.annualFee) + feeFrom(c)}</td></tr>`).join('')}</tbody></table></div>`;
   };
   // ---------- deep "best ... credit cards" pages ----------
   // Search-style guide pages: quick comparison, top picks with reasons, best by type, how to choose and FAQs.
   // Every list is highest rated first. Wording is general; card facts come only from the card data.
-  const yearFee = (c) => (c.annualFee == null ? '' : c.annualFee === 0 ? (c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee') : `${fee(c.annualFee)} + GST${c.waiverSpend != null ? `<span class="small">, waived on ${inrTxt(c.waiverSpend)} spend</span>` : ''}`);
+  const yearFee = (c) => (c.annualFee == null ? '' : c.annualFee === 0 ? (c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee') : `${fee(c.annualFee)} + GST${feeFrom(c)}${c.waiverSpend != null ? `<span class="small">, waived on ${inrTxt(c.waiverSpend)} spend</span>` : ''}`);
   const bullet = (c, re) => (c.rewardBullets ?? c.highlights ?? []).find((b) => (typeof re === 'function' ? re(b) : re.test(b)));
   const GENERIC = /^(lifetime free|no joining|no annual|secured|issued against|rupay card)/i;
   const mainBenefit = (c) => (c.rewardBullets ?? []).find((b) => !GENERIC.test(b)) ?? (c.rewards && !GENERIC.test(c.rewards) ? c.rewards : null) ?? (c.highlights ?? []).find((b) => !GENERIC.test(b)) ?? '';
@@ -559,7 +560,7 @@ ${cards.length ? trust(cards) : ''}`,
         ['Credit cards with international lounge access', l.filter(isIntl)],
         ['Credit cards with unlimited lounge access', l.filter((c) => /unlimited/i.test(c.lounge))],
       ],
-      picked: ['We include every card whose benefits include airport lounge visits in India or abroad.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits. Lounge visits, low forex markup and points transfer all count towards travel.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
+      picked: ['We include every card whose benefits include airport lounge visits in India or abroad.', 'Each card is rated on value back, yearly cost, travel benefits and other benefits. Lounge visits, low forex markup and points transfer at a fair rate all count towards travel.', 'Lists are sorted by that rating, highest first. Ties go to the card with the lower yearly fee.'],
       choose: `<ol class="steps-list">
 <li><b>Count the visits you will really use.</b> Two or three trips a year are covered by most cards with 4 to 8 domestic visits. Frequent flyers should look at cards with unlimited visits.</li>
 <li><b>Read the spend condition.</b> Many cards now unlock lounge visits only after a set spend, often in the previous quarter. If you will not reach it, the visits are worth nothing to you.</li>
@@ -762,13 +763,13 @@ ${cards.length ? trust(cards) : ''}`,
       related: ['shopping', 'lifetime-free', 'groceries-and-bills'] }),
     rewards: mkDeep({ title: 'Best Reward Points Credit Cards in India', h1: 'Best reward points credit cards in India', colName: 'Rewards', re: /point|miles|neucoin|\d+x\b/i, noun: 'rewards credit card', what: 'cards that earn reward points, miles or coins on spending',
       intro: (l) => `${l.length} cards earn reward points, miles or coins that you redeem for vouchers, flights, products or statement credit.`,
-      extraTypes: (l) => [['Best rewards card with points transfer', firstBy(l, (c) => !!c.transfer?.partners)]],
+      extraTypes: (l) => [['Best rewards card with points transfer', firstBy(l, goodTransfer)]],
       choose: [['Work out what a point is worth.', 'A point can be worth anything from about ₹0.20 to ₹1 or more, depending on the card and how you redeem it. Compare the value back in rupees, not the number of points.'], ['Check how you can redeem.', 'Air miles and hotel points usually give the most value. Statement credit and catalogue products usually give less.'], ['Watch for caps, expiry and fees.', 'Some cards cap points by category, let points expire, or charge a fee to redeem.'], ['Match the bonus categories to your spending.', 'Accelerated points on dining, travel or online shopping only help if that is where you spend.']],
       qa: [['What is the value of one credit card reward point?', 'It differs by card and by how you redeem: from about ₹0.20 to ₹1 or more a point. Each card review on this site shows the value back where it is known.'], ['Do credit card reward points expire?', 'On many cards they do, often after two or three years. Some cards have points that never expire.'], ['Are cashback cards better than reward cards?', 'Cashback is simpler and needs no redemption. Reward points can be worth more if you redeem them for flights or hotels.']],
       related: ['cashback', 'travel', 'premium'] }),
     travel: mkDeep({ title: 'Best Travel Credit Cards in India', h1: 'Best travel credit cards in India', fallback: (c) => (c.lounge ? `Lounge access: ${c.lounge}` : null), colName: 'Travel benefit', re: /miles|flight|hotel|travel|airline|lounge|abroad|forex|markup/i, noun: 'travel credit card', what: 'cards with air miles, hotel points, lounge access or low forex markup',
       intro: (l) => `${l.length} cards give travel benefits: air miles, hotel points, lounge visits or lower charges abroad.`,
-      extraTypes: (l) => [['Best travel card with points transfer', firstBy(l, (c) => !!c.transfer?.partners)], ['Best travel card for spends abroad', firstBy(l, (c) => c.forexMarkupPct != null && c.forexMarkupPct <= 2)]],
+      extraTypes: (l) => [['Best travel card with points transfer', firstBy(l, goodTransfer)], ['Best travel card for spends abroad', firstBy(l, (c) => c.forexMarkupPct != null && c.forexMarkupPct <= 2)]],
       choose: [['Airline or bank points.', 'A co-branded airline or hotel card earns that programme\'s points directly. A bank\'s own points can move to several airlines and hotels, which is more flexible.'], ['Count the lounge visits you will use.', 'Check the number of visits and any spend condition before you count on them.'], ['Check the forex markup.', 'Most cards add a markup, often around 3.5%, plus GST, on spends in foreign currency. Cards with 2% or less save a lot abroad.'], ['Set the fee against what you get.', 'A higher-fee travel card pays off only if you fly often enough to use its miles, lounges and vouchers.']],
       qa: [['Which credit card is best for international travel?', 'A card with a low or zero forex markup and lounge access abroad. The forex column on each card shows its markup.'], ['What is forex markup on a credit card?', 'A charge, a percentage of the amount, on spends in a foreign currency. GST of 18% is charged on the markup too.'], ['Can I transfer credit card points to airlines?', 'On some cards, yes. Their reviews list the airline and hotel partners you can move points to.']],
       related: ['lounge-access', 'low-forex-markup', 'premium'] }),
@@ -800,7 +801,7 @@ ${cards.length ? trust(cards) : ''}`,
       choose: [['Bills are regular spends.', 'Electricity, phone and broadband bills come every month, so even a few percent back adds up over a year.'], ['Check the fee on utility payments.', 'Some banks now charge a fee on utility payments above a monthly amount. Check your card\'s charges.'], ['Watch the cap.', 'Rewards on groceries and bills are usually capped each month.']],
       qa: [['Is there a fee for paying utility bills by credit card?', 'Some banks charge a fee on utility payments above a set monthly amount. Our card charges pages list these by bank.']],
       related: ['cashback', 'dining', 'fuel'] }),
-    movies: mkDeep({ title: 'Best Credit Cards for Movies in India', h1: 'Best credit cards for movies in India', colName: 'Movie benefit', re: /movie|bookmyshow|pvr|inox|ott|entertainment/i, noun: 'credit card for movies', what: 'cards with free or discounted movie tickets and entertainment offers',
+    movies: mkDeep({ title: 'Best Credit Cards for Movies in India', h1: 'Best credit cards for movies in India', colName: 'Movie benefit', re: /movie|bookmyshow|pvr|inox|\bott\b|entertainment/i, noun: 'credit card for movies', what: 'cards with free or discounted movie tickets and entertainment offers',
       intro: (l) => `${l.length} cards give movie ticket offers or extra rewards on entertainment.`,
       choose: [['Check the booking platform.', 'Movie offers usually work on one ticketing app or one cinema chain.'], ['Count the free tickets.', 'Offers are capped, often to a few tickets a month.'], ['Look beyond movies.', 'A card that also pays well on dining or shopping may be worth more overall.']],
       qa: [['Which credit card gives free movie tickets?', 'Several cards give buy-one-get-one or discounted tickets each month. The table shows each card\'s movie benefit.']],
@@ -870,7 +871,7 @@ ${(a.blocks ?? []).map((b) => `<h3 id="${esc(b.id)}">${esc(b.h3)}</h3>${(b.text 
 ${types.length ? `<h2 id="by-type">Best by type</h2><div class="scroll deep-wrap"><table class="deep-t dstack"><tbody>${types.map(([t, c]) => `<tr><th scope="row">${esc(t)}</th><td>${linkCard(c)}<span class="small"> · ${stars(ratingOf(c))}</span></td><td>${esc(colOf(c))}</td></tr>`).join('')}</tbody></table></div>` : ''}${answerSection(answers[k])}
 <h2 id="top-picks">Our top picks</h2>
 ${picks.map((c, i) => { const pros = prosOf(c).slice(0, 3), cons = consOf(c).slice(0, 1); return `<section class="pick"><h3><span class="pick-n">${i + 1}</span>${linkCard(c)}</h3>
-<p class="meta-line">${stars(ratingOf(c))}<span>${c.issuerInfo.name ? esc(c.issuerInfo.name) : ''}</span>${c.annualFee != null ? `<span>${c.annualFee ? `${fee(c.annualFee)} a year` : c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee'}</span>` : ''}</p>
+<p class="meta-line">${stars(ratingOf(c))}<span>${c.issuerInfo.name ? esc(c.issuerInfo.name) : ''}</span>${c.annualFee != null ? `<span>${c.annualFee ? `${fee(c.annualFee)} a year${feeFrom(c)}` : c.joiningFee === 0 ? 'Lifetime free' : 'No annual fee'}</span>` : ''}</p>
 ${colOf(c) ? `<p><b>${esc(colName)}:</b> ${esc(colOf(c))}</p>` : ''}
 <div class="pc${cons.length ? '' : ' one'}"><div class="pc-col pc-pro"><h4>Why we like it</h4><ul>${pros.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>${cons.length ? `<div class="pc-col pc-con"><h4>Keep in mind</h4><ul>${cons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}</div>
 <p class="pick-links"><a href="${href(cardUrl(c))}">Read the full review</a><a href="${href(CARD_COMPARE)}#c=${c.slug}">Compare it</a></p></section>`; }).join('\n')}
@@ -925,10 +926,10 @@ ${trust(list)}`,
 <p class="lead">${esc(info.blurb)}</p>
 ${p?.note ? `<p class="note-line">${esc(p.note)}</p>` : ''}
 <h2>Top picks</h2>
-<ol class="toplist">${list.slice(0, 3).map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? `${fee(c.annualFee)} a year` : 'No annual fee'}</span></li>`).join('')}</ol>
+<ol class="toplist">${list.slice(0, 3).map((c) => `<li><a href="${href(cardUrl(c))}">${esc(c.name)}</a><span class="small">${c.annualFee == null ? '' : c.annualFee ? `${fee(c.annualFee)} a year${feeFrom(c)}` : 'No annual fee'}</span></li>`).join('')}</ol>
 <h2>All ${list.length} card${list.length > 1 ? 's' : ''}</h2>
 ${list.length > 12 ? cardBrowser(list) : cardList(list)}
-<p class="note-line">Want a ranking for more than one need? The <a href="${href(CARD_FINDER)}">card finder</a> ranks every card by your own top priorities.</p>
+<p class="note-line">Want a ranking for more than one need? The <a href="${href(CARD_FINDER)}">card finder</a> ranks cards by your own top priorities and leaves out closed ones.</p>
 <h2>Work out the value for your spending</h2>
 ${toolChips('')}
 ${trust(list)}`,
@@ -943,14 +944,16 @@ ${trust(list)}`,
   for (const c of cards) {
     const rows = [
       c.joiningFee != null && ['Joining fee', fee(c.joiningFee) + (c.joiningFee ? ' + GST' : '')],
-      c.annualFee != null && ['Annual fee', fee(c.annualFee) + (c.annualFee ? ' + GST' : '')],
+      c.annualFee != null && ['Annual fee', fee(c.annualFee) + (c.annualFee ? ` + GST${feeFrom(c)}` : '')],
       c.feeWaiver && ['Annual fee waiver', esc(c.feeWaiver)],
       basePct(c) != null && ['Base reward', `${basePct(c)}% on everyday spends`],
       c.interestMonthlyPct != null && ['Interest on unpaid balance', `${c.interestMonthlyPct}% a month`],
       c.forexMarkupPct != null && ['Foreign currency markup', `${c.forexMarkupPct}%`],
       c.lounge && ['Lounge access', esc(c.lounge)],
     ].filter(Boolean);
+    const freeYears = c.feeFreeYears === 1 ? 'first year' : `first ${c.feeFreeYears} years`;
     const feeAns = c.annualFee == null ? null
+      : c.feeFreeYears ? `There is no annual fee for the ${freeYears}. From year ${c.feeFreeYears + 1} it is ${fee(c.annualFee)} plus GST.${c.joiningFee ? ` The joining fee is ${fee(c.joiningFee)} plus GST.` : ''}`
       : `${c.annualFee === 0 ? 'There is no annual fee' : `The annual fee is ${fee(c.annualFee)} plus GST`}${c.joiningFee == null ? '' : c.joiningFee ? `, and the joining fee is ${fee(c.joiningFee)} plus GST` : ', and no joining fee'}.${c.feeWaiver ? ` ${c.feeWaiver.replace(/\.$/, '')}.` : ''}`;
     const pros = prosOf(c);
     const qa = [
@@ -964,7 +967,7 @@ ${trust(list)}`,
     const link = c.status ? null : c.officialUrl ?? (c.sourceType === 'official' ? c.applyUrl ?? c.sourceUrl : null);
     add(`${cardUrl(c).slice(1)}index.html`, () => layout({
       title: reviewTitle(c),
-      desc: `${c.name} by ${c.issuerInfo.name}${c.joiningFee != null ? `: joining fee ${fee(c.joiningFee)}` : ''}${c.annualFee != null ? `, annual fee ${fee(c.annualFee)}` : ''}${c.rewards ? `, ${c.rewards}` : ''}. Review with pros, cons and exclusions.`.slice(0, 300),
+      desc: `${c.name} by ${c.issuerInfo.name}${c.joiningFee != null ? `: joining fee ${fee(c.joiningFee)}` : ''}${c.annualFee != null ? `, annual fee ${fee(c.annualFee)}${feeFrom(c)}` : ''}${c.rewards ? `, ${c.rewards}` : ''}. Review with pros, cons and exclusions.`.slice(0, 300),
       url: cardUrl(c),
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: c.issuerInfo.short, url: bankUrl(c.issuer) }, { name: c.name, url: cardUrl(c) }],
       // Our own editorial review of the card (no user ratings, so no AggregateRating).
@@ -979,13 +982,13 @@ ${goodFor(c).length ? `<p class="goodfor"><span class="small">Good for</span> ${
 ${rankChips(c)}
 <p class="ctas">${link ? `<a class="btn-lg primary" rel="nofollow noopener" href="${esc(link)}">Apply on ${esc(c.issuerInfo.short)}'s website</a>` : ''}<a class="btn-lg ${link ? 'ghost' : 'primary'}" href="${href(CARD_COMPARE)}#c=${c.slug}">Compare with other cards</a></p>
 ${reviewHtml(c)}
-${c.annualFee != null && !c.transfer?.only ? `<h2>Is it worth it for you?</h2>
-<p>Enter your monthly spending${noValue(c) ? ' and the value back you expect' : ''} to see the yearly value of this card after its fee.</p>
+${c.annualFee != null && !c.transfer?.only && !c.status ? `<h2>Is it worth it for you?</h2>
+<p>Enter your monthly spending${noValue(c) ? ' and the value back you expect' : ''} to see the yearly value of this card after its fee.${c.feeFreeYears ? ` For the ${freeYears}, enter 0 as the annual fee.` : ''}</p>
 ${rewardsWidget(c)}` : ''}
 <h2>Frequently asked questions</h2>
 ${faqHtml(qa)}
 ${siblings.length ? `<h2>More ${esc(c.issuerInfo.short)} credit cards</h2><p class="chips">${siblings.map((x) => `<a href="${href(cardUrl(x))}">${esc(x.name)}</a>`).join('')}<a href="${href(bankUrl(c.issuer))}">All ${cards.filter((x) => x.issuer === c.issuer).length} ${esc(c.issuerInfo.short)} cards</a></p>` : ''}
-<p class="note-line">Weighing it up against other cards? The <a href="${href(CARD_FINDER)}">card finder</a> ranks every card we list by your own top priorities.</p>
+<p class="note-line">Weighing it up against other cards? The <a href="${href(CARD_FINDER)}">card finder</a> ranks cards by your own top priorities and leaves out closed ones.</p>
 ${c.categories.length ? `<h2>Similar cards</h2><p class="chips">${c.categories.map((k) => `<a href="${href(catUrl(k))}">${esc(CATEGORY_INFO[k].name)}</a>`).join('')}</p>` : ''}
 ${trust([c])}`,
     }));
@@ -1044,7 +1047,7 @@ ${bankGrid()}
     ];
     add(`${CARD_FINDER.slice(1)}index.html`, () => layout({
       title: titledGuide('Credit Card Finder: Match Cards to Your Top 5 Priorities'),
-      desc: `Pick what matters most, like no annual fee, cashback, UPI, insurance or lounges, and see which of ${cards.length} credit cards in India match best.`,
+      desc: `Pick what matters most, like no annual fee, cashback, UPI, insurance or lounges, and see which of ${openCards(cards).length} cards match best.`,
       url: CARD_FINDER,
       crumbs: [{ name: 'Credit cards', url: CARD_HUB }, { name: 'Card finder', url: CARD_FINDER }],
       jsonld: [faqLd(finderQa), { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Credit card finder', url: cfg.siteUrl + CARD_FINDER, applicationCategory: 'FinanceApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' } }],
@@ -1053,7 +1056,7 @@ ${bankGrid()}
 <p class="lead">Choose up to five things you want from a card, in order. Cards that do best on your top priorities rise to the top.</p>
 ${finderWidget()}
 <h2>Best cards for each priority</h2>
-<p class="sub">From all ${cards.length} cards we list, each list shown highest rated first.</p>
+<p class="sub">From ${openCards(cards).length} cards, some by invitation only, each list shown highest rated first.</p>
 <div class="bf-grid">${bestForBlocks()}</div>
 <h2>Frequently asked questions</h2>
 ${faqHtml(finderQa)}
@@ -1067,7 +1070,7 @@ ${trust(cards)}`,
       ['Our rating', (c) => stars(ratingOf(c))],
       ['Bank', (c) => esc(c.issuerInfo.name)],
       ['Joining fee', (c) => fee(c.joiningFee)],
-      ['Annual fee', (c) => fee(c.annualFee)],
+      ['Annual fee', (c) => fee(c.annualFee) + feeFrom(c)],
       ['Fee waiver', (c) => (c.feeWaiver ? esc(c.feeWaiver) : c.annualFee === 0 ? 'Not needed' : '—')],
       ['Rewards', (c) => ((c.rewardBullets ?? [c.rewards]).filter(Boolean).slice(0, 4).map((x) => { const r = rateOf(c, x); return (r ? `<b class="ret">${esc(r.label)}</b> ` : '') + esc(x); }).join('<br>') || '—')],
       ['Base reward', (c) => (basePct(c) != null ? `${basePct(c)}%` : '—')],

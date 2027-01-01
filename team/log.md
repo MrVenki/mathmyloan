@@ -2,6 +2,14 @@
 
 Newest first. One entry per run: what changed, what QA found, what was held back and why.
 
+## 2027-01-01
+- **New:** guide "Credit card billing cycle and due date: which bill is my purchase on?", with a dated example.
+- **Improved:** the card finder never suggests the 16 cards that are closed, paused or marked as restricted (they have a `status`), and their pages no longer show eligibility, documents or the value calculator. A transfer at a poor rate (`transfer.lowValue`, such as 6 ICICI points to 1 Air India point) no longer raises a rating. The movies list no longer takes "Marriott" for OTT. The rewards calculator note now fits the page. Cards for people with no credit history no longer ask for a 750 score.
+- **Card data:** re-checked 22 cards; the two Axis and ICICI notes shared by other cards were corrected too. Axis Atlas is not taking new applications (4.4 to 3.0). SBI Unnati is free for 4 years. Magnus earns 24 points instead of 35 above ₹1.5 lakh from today. Emirates Skywards ICICI Rubyx is closed to applications.
+- **QA:** the first round passed the guide and the finder and failed six card details: Adani Signature's utilities rate, Magnus's fee and cap wording, Axis transfer limits, Times Black at 2% although ICICI gives ₹0.40 a point, and a missing Marriott cap. All fixed. The second round passed everything except Magnus: Axis's fee terms changed on 30 December 2026 and now limit new cards to customers with ₹30 lakh with the bank or a Burgundy salary account. The old joining fee, income, voucher and Burgundy lines were taken out, and the bank's new condition, read again in its live document, was put in.
+- **Product owner:** rejected "open to new applicants", since some finder cards are by invitation, and the wording of the Atlas notice. Both changed.
+- **Held back:** a rupee value for Adani points, and whether SBI Unnati is still issued (sites disagree).
+
 ## 2026-12-29
 - **Improved:** `/credit-cards/rupay-upi/` now answers "will I be charged?" first: who pays, what ₹2,000 means, the shop fee planned for 15 October 2026 and put off, which payments fail, and limits. The answers and their sources live in `data/page-answers.json`. This took the guide slot; no new page.
 - **Improved:** card pages without a known everyday rate start the value calculator empty instead of at 1%. Cards no longer issued have no Apply button. "Before monthly caps" is now "before caps".

@@ -252,3 +252,65 @@ test('cards that are no longer issued have no apply link, and no wrong redemptio
     assert.doesNotMatch(fs.readFileSync(pageFile(cardPath(c)), 'utf8'), /rewards catalogue for vouchers/, c.slug);
   }
 });
+
+test('pages of cards with a status drop how to get the card and keep the review', () => {
+  for (const c of liveCards().filter((x) => x.status)) {
+    const html = sitePage(cardPath(c));
+    for (const gone of ['>Eligibility<', 'Documents you need', 'Is it worth it for you?', 'Eligibility:', 'data-ccvalue']) assert.ok(!html.includes(gone), `${c.slug}: ${gone}`);
+    for (const kept of [`<p class="warn-box">${escHtml(c.status)}.</p>`, 'id="rating"', 'id="rewards"', 'id="transfer"', 'Compare with other cards']) assert.ok(html.includes(kept), `${c.slug}: ${kept}`);
+    const faq = html.slice(html.indexOf('<h2>Frequently asked questions'), html.indexOf('<h2>', html.indexOf('<h2>Frequently asked questions') + 4));
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join();
+    assert.doesNotMatch(faq + ld, /eligib|how to apply|documents/i, c.slug);
+  }
+  const open = sitePage(cardPath(liveCards().find((c) => !c.status && c.annualFee != null && !c.transfer?.only)));
+  for (const kept of ['id="eligibility"', 'Documents you need', 'Is it worth it for you?']) assert.ok(open.includes(kept), kept);
+});
+
+test('the finder is described with the count of open cards, and card lists with all of them', () => {
+  const all = liveCards(), open = all.filter((c) => !c.status);
+  const banks = new Set(open.map((c) => c.issuer)).size;
+  const home = sitePage('/');
+  assert.ok(home.includes(`We rank ${open.length} cards from ${banks} banks, leave out closed ones, and`));
+  assert.ok(home.includes(`<b>${all.length} cards</b>`));
+  const finder = sitePage('/credit-cards/card-finder/');
+  assert.ok(finder.includes(`${open.length} cards, some by invitation only, each list`) && finder.includes(`which of ${open.length} cards match best`));
+  assert.ok(!finder.includes(`${all.length} cards`));
+  for (const html of [home, finder]) {
+    const blocks = [...html.matchAll(/<section class="bf"[\s\S]*?<\/section>/g)].map((m) => m[0]).join();
+    assert.ok(blocks);
+    for (const c of all.filter((x) => x.status)) assert.ok(!blocks.includes(cardPath(c)), c.slug);
+  }
+  const data = JSON.parse(fs.readFileSync(dist('cards-data.json'), 'utf8')).cards;
+  assert.equal(data.length, all.length, 'compare still offers every card');
+  assert.match(fs.readFileSync(path.join(ROOT, 'src', 'client.js'), 'utf8'), /CARDS = \(d\.cards \|\| \[\]\)\.filter\(function \(c\) \{ return !c\.status; \}\)/);
+});
+
+test('hotel lines are not shown as a movie benefit', () => {
+  const html = sitePage('/credit-cards/movies/');
+  // A line that names Marriott may appear only when it is really about movies or entertainment.
+  const lines = [/<span class="dl">Movie benefit: <\/span>([^<]*)/g, /<b>Movie benefit:<\/b>([^<]*)/g, /<\/span><\/td><td>([^<]*)<\/td>/g, /\d\/5 · ([^<]*)/g].flatMap((re) => [...html.matchAll(re)].map((m) => m[1]));
+  assert.ok(lines.length > 10);
+  for (const b of lines.filter((x) => /marriott/i.test(x))) assert.match(b, /movie|entertainment/i);
+});
+
+test('the rewards calculator has its own note and the others keep theirs', () => {
+  const general = 'Use the monthly interest rate and minimum due rule';
+  const html = sitePage('/credit-card-rewards-calculator/');
+  assert.ok(html.includes("The figures filled in are examples. Use your own card's numbers."));
+  assert.ok(!html.includes(general));
+  for (const p of ['interest', 'minimum-due', 'emi']) assert.ok(sitePage(`/credit-card-${p}-calculator/`).includes(general), p);
+});
+
+test('a fee that starts after some free years is never shown as a fee every year', () => {
+  const later = liveCards().filter((c) => c.feeFreeYears);
+  assert.ok(later.length);
+  for (const c of later) {
+    const html = sitePage(cardPath(c)), fee = `₹${c.annualFee.toLocaleString('en-IN')}`, from = `from year ${c.feeFreeYears + 1}`;
+    assert.doesNotMatch(html, /every year/, c.slug);
+    for (const s of [`<td>${fee} + GST ${from}</td>`, `Annual fee of ${fee} plus GST ${from}`, `There is no annual fee for the first ${c.feeFreeYears} years. From year ${c.feeFreeYears + 1} it is ${fee} plus GST.`, `For the first ${c.feeFreeYears} years, enter 0 as the annual fee.`, `annual fee ${fee} ${from}`]) assert.ok(html.includes(s), `${c.slug}: ${s}`);
+    assert.ok(sitePage(`/credit-cards/${c.issuer}/`).includes(`<b>${fee} ${from}</b>`));
+    assert.equal(JSON.parse(fs.readFileSync(dist('cards-data.json'), 'utf8')).cards.find((x) => x.slug === c.slug).feeFrom, ` ${from}`);
+  }
+  const fixed = liveCards().find((c) => !c.feeFreeYears && c.annualFee > 0 && c.annualFee < 5000 && c.waiverSpend == null);
+  assert.match(sitePage(cardPath(fixed)), /plus GST every year/);
+});

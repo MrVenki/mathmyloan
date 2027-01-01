@@ -5,6 +5,7 @@ import { ROOT, readJson, loadData, loadCards } from './data.js';
 import { cardSite, CARD_HUB, CARD_TOOLS, CARD_FINDER, CARD_COMPARE, CARD_BANKS } from './cards.js';
 import { feeSite, FEES_HUB } from './cardfees.js';
 import { guideSite, readGuides, GUIDES_HUB } from './guides.js';
+import { openCards } from './finder.js';
 
 const OUT = path.join(ROOT, 'dist');
 const cfg = readJson('config.json');
@@ -827,6 +828,7 @@ function rankRowsHtml(list, P, y, limit = Infinity) {
 function homePage() {
   // Credit cards only: loan pages stay on the site and in the menu, but not on the home page.
   const nCards = cardsSite.cards.length;
+  const open = openCards(cardsSite.cards);
   const qa = [
     ['Which credit card is best for me?', 'The one that gives the most back on your own spending after its annual fee and GST. Pick your top priorities in the card finder to see the cards that fit you best, then check the yearly value in the rewards calculator.'],
     ['How do you rate credit cards?', 'Every card is scored the same way: value back on spending in rupees (points counted at what they are worth), what it costs each year after any fee waiver, travel benefits, and other benefits such as welcome gifts and insurance. The total becomes a rating out of 5. No bank pays for a rating.'],
@@ -845,7 +847,7 @@ function homePage() {
     // The finder is the hero: priorities on the left, matches on the right, all on one laptop screen.
     body: `<section class="hero hero-fd">
 ${nCards ? `<div class="hero-head"><h1>Find the credit card that <em>fits how you spend</em></h1>
-<p class="lead">Tap up to <b>5 priorities</b>, most important first. We rank all ${nCards} cards from ${cardsSite.issuers.length} banks and show your 5 best matches.</p></div>` : ''}
+<p class="lead">Tap up to <b>5 priorities</b>, most important first. We rank ${open.length} cards from ${new Set(open.map((c) => c.issuer)).size} banks, leave out closed ones, and show your 5 best matches.</p></div>` : ''}
 ${cardsSite.finderWidget({ cls: 'fd-hero', head: '' }) || `<div class="hero-grid"><div class="copy"><h1>Find the credit card that <em>fits how you spend</em></h1></div><div class="card"><p class="hc-k">What if I only pay the minimum due?</p>${cardsSite.minWidget()}</div></div>`}
 </section>
 <nav class="quick" aria-label="Popular">

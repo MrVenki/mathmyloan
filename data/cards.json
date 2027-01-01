@@ -202,7 +202,7 @@
     "fuel": 0.3
    },
    "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
-   "retrievedOn": "2026-12-25",
+   "retrievedOn": "2027-01-01",
    "sourceType": "official",
    "rewardBullets": [
     "5% back on Amazon for Prime members (3% for others)",
@@ -214,6 +214,9 @@
    ],
    "baseReward": "1% back on other spends",
    "baseRewardPct": 1.0,
+   "cons": [
+    "By invitation only, so not everyone can apply"
+   ],
    "eligibility": [
     "Age 18 or older",
     "Income of at least ₹30,000 a month, salaried or self-employed",
@@ -281,6 +284,14 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
    "rewardRates": [
     {
      "text": "2 points per ₹100 on retail spends",
@@ -334,6 +345,14 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
    "rewardRates": [
     {
      "text": "2 points per ₹100 on retail spends",
@@ -1576,27 +1595,63 @@
    "name": "Aditya Birla SBI Card SELECT",
    "generated": true,
    "categories": [
-    "rewards",
-    "travel"
+    "rewards"
    ],
    "joiningFee": 1499,
    "annualFee": 1499,
    "rewards": "20 points per ₹100 at Aditya Birla fashion stores",
    "rewardBullets": [
-    "20 points per ₹100 at Aditya Birla fashion stores"
+    "20 points per ₹100 at Aditya Birla fashion stores",
+    "10 points per ₹100 on dining, entertainment and hotels",
+    "2 points per ₹200 elsewhere"
    ],
-   "lounge": "4 domestic visits a year",
+   "forexMarkupPct": 3.5,
    "features": {
-    "rewards": 0.6
+    "dining": 0.8,
+    "movies": 0.7,
+    "rewards": 0.8,
+    "travel": 0.3
    },
+   "exclusions": [
+    "Fuel",
+    "Utility bills",
+    "Wallet loads"
+   ],
+   "baseReward": "2 points per ₹200 elsewhere",
+   "perks": [
+    "6,000 points (worth ₹1,500) after you pay the joining fee",
+    "1% fuel surcharge waiver, up to ₹100 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
+   "rewardRates": [
+    {
+     "text": "20 points per ₹100 at Aditya Birla fashion stores",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "10 points per ₹100 on dining, entertainment and hotels",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹200 elsewhere",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
+   "sourceUrl": "https://www.bankbazaar.com/credit-card/aditya-birla-sbi-card-select.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "aditya-birla-sbi-card",
@@ -1604,30 +1659,66 @@
    "name": "Aditya Birla SBI Card",
    "generated": true,
    "categories": [
-    "rewards",
-    "travel"
+    "rewards"
    ],
    "joiningFee": 499,
    "annualFee": 499,
-   "rewards": "Extra points at Aditya Birla stores",
+   "rewards": "10 points per ₹100 at Aditya Birla partners such as Louis Philippe and Van Heusen",
    "rewardBullets": [
-    "Extra points at Aditya Birla stores",
-    "5 points per ₹100 on dining, hotels and entertainment"
+    "10 points per ₹100 at Aditya Birla partners such as Louis Philippe and Van Heusen",
+    "5 points per ₹100 on dining, entertainment and hotels",
+    "1 point per ₹200 elsewhere"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
     "dining": 0.8,
     "movies": 0.7,
-    "rewards": 0.6,
-    "travel": 0.7
+    "rewards": 0.8,
+    "travel": 0.3
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Utility bills",
+    "Wallet loads",
+    "Government payments",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "1 point per ₹200 elsewhere",
+   "perks": [
+    "2,000 welcome points (worth ₹500) within 60 days of paying the fee"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried, self-employed or a pensioner with a regular income"
    ],
+   "rewardRates": [
+    {
+     "text": "10 points per ₹100 at Aditya Birla partners such as Louis Philippe and Van Heusen",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "5 points per ₹100 on dining, entertainment and hotels",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹200 elsewhere",
+     "pct": 0.12,
+     "label": "0.12%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.12,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "ola-money-sbi-card",
@@ -1677,39 +1768,59 @@
    "name": "SBI Card PRIME Advantage",
    "generated": true,
    "categories": [
-    "rewards",
-    "travel"
+    "rewards"
    ],
    "joiningFee": 2999,
    "annualFee": 2999,
    "waiverSpend": 300000,
    "feeWaiver": "Annual fee waived if you spend ₹3,00,000 or more in a year",
-   "rewards": "20 points per ₹100 on birthday and utility standing instructions",
+   "rewards": "10 points per ₹100 on dining, department stores, groceries and movies",
    "rewardBullets": [
-    "20 points per ₹100 on birthday and utility standing instructions",
-    "10 points on dining, department stores, groceries and movies",
-    "2 points elsewhere"
+    "10 points per ₹100 on dining, department stores, groceries and movies",
+    "20 points per ₹100 on utility bills paid by standing instruction, up to 3,000 points a month",
+    "20 points per ₹100 on your birthday and the day before and after, up to 2,000 points a year",
+    "2 points per ₹100 elsewhere"
    ],
-   "lounge": "4 international and 8 domestic visits a year",
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "dining": 0.8,
+    "easy": 0.9,
     "movies": 0.7,
     "rewards": 0.8
    },
+   "exclusions": [
+    "Fuel"
+   ],
+   "baseReward": "2 points per ₹100 elsewhere",
+   "perks": [
+    "A ₹3,000 e-gift voucher after you pay the joining fee"
+   ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried, self-employed or a pensioner with a regular income"
+    "A fixed deposit with SBI, which secures the card"
    ],
    "rewardRates": [
     {
-     "text": "20 points per ₹100 on birthday and utility standing instructions",
+     "text": "10 points per ₹100 on dining, department stores, groceries and movies",
+     "pct": 2.5,
+     "label": "2.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "20 points per ₹100 on utility bills paid by standing instruction, up to 3,000 points a month",
      "pct": 5.0,
      "label": "5%",
      "fromPoints": true
     },
     {
-     "text": "2 points elsewhere",
+     "text": "20 points per ₹100 on your birthday and the day before and after, up to 2,000 points a year",
+     "pct": 5.0,
+     "label": "5%",
+     "fromPoints": true
+    },
+    {
+     "text": "2 points per ₹100 elsewhere",
      "pct": 0.5,
      "label": "0.5%",
      "fromPoints": true
@@ -1717,10 +1828,10 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.5,
-   "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
+   "sourceUrl": "https://www.paisabazaar.com/sbi-bank/sbi-card-prime-advantage/",
    "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceName": "Paisabazaar",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "paytm-sbi-card-select-credit-card",
@@ -2073,40 +2184,52 @@
    "name": "SBI Unnati Credit Card",
    "generated": true,
    "categories": [
-    "cashback",
     "rewards"
    ],
    "joiningFee": 0,
    "annualFee": 499,
-   "rewards": "Free for the first 4 years",
+   "rewards": "1 point per ₹100 on eligible spends",
    "rewardBullets": [
-    "Free for the first 4 years",
-    "1 point per ₹100",
-    "₹500 cashback on ₹50,000 yearly spend"
+    "1 point per ₹100 on eligible spends",
+    "₹500 cashback when you spend ₹50,000 in a year",
+    "No annual fee for the first 4 years"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
-    "cashback": 0.8,
+    "cashback": 0.3,
     "easy": 1,
     "rewards": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Cash withdrawals",
+    "EMI purchases"
+   ],
+   "baseReward": "1 point per ₹100 on eligible spends",
+   "perks": [
+    "1% fuel surcharge waiver on ₹500 to ₹3,000, up to ₹100 a month"
+   ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried, self-employed or a pensioner with a regular income",
-    "A fixed deposit with the bank, which secures the card"
+    "A fixed deposit of ₹25,000 or more with SBI, which secures the card"
    ],
+   "feeFreeYears": 4,
+   "feeWaiver": "No annual fee for the first 4 years",
    "rewardRates": [
     {
-     "text": "1 point per ₹100",
+     "text": "1 point per ₹100 on eligible spends",
      "pct": 0.25,
      "label": "0.25%",
      "fromPoints": true
     }
    ],
    "pointValue": 0.25,
+   "baseRewardPct": 0.25,
    "sourceUrl": "https://www.bankbazaar.com/sbi-credit-card.html",
    "sourceType": "comparison",
    "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "shaurya-sbi-card",
@@ -2705,6 +2828,14 @@
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
    "rewardRates": [
     {
      "text": "2 points per ₹100 on spends in India",
@@ -2742,30 +2873,74 @@
    ],
    "joiningFee": 6500,
    "annualFee": 3500,
-   "rewards": "Reward points on retail spends",
+   "waiverSpend": 600000,
+   "feeWaiver": "Annual fee waived if you spend more than ₹6,00,000 in a year",
+   "rewards": "2 points per ₹100 on spends in India",
    "rewardBullets": [
-    "Reward points on retail spends",
-    "Movie and dining offers"
+    "2 points per ₹100 on spends in India",
+    "4 points per ₹100 on spends abroad",
+    "1 point per ₹100 on utilities and insurance",
+    "Buy one, get up to ₹500 off the second BookMyShow ticket, twice a month, if you spent ₹25,000 in the previous quarter"
    ],
-   "lounge": "2 international visits a year and domestic airport lounges each quarter",
+   "lounge": "4 domestic visits a quarter if you spent ₹75,000 in the previous quarter, and 2 international visits a year with Priority Pass",
+   "forexMarkupPct": 3.5,
    "features": {
-    "dining": 0.8,
+    "bills": 0.3,
+    "insurance": 0.3,
     "movies": 0.7,
     "rewards": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "2 points per ₹100 on spends in India",
    "perks": [
-    "Domestic airport lounge access 4 times a quarter",
-    "2 international lounge visits a year"
+    "Welcome vouchers from Tata CLiQ, EaseMyTrip, Croma and EazyDiner",
+    "1 round of golf for every ₹50,000 spent in the previous month, up to 4 a month",
+    "1% fuel surcharge waiver on fuel up to ₹4,000"
    ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+    "Salaried: ₹75,000 a month",
+    "Self-employed: ₹9 lakh a year"
    ],
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
-   "retrievedOn": "2026-12-16"
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100 on spends in India",
+     "pct": 0.5,
+     "label": "0.5%",
+     "fromPoints": true
+    },
+    {
+     "text": "4 points per ₹100 on spends abroad",
+     "pct": 1.0,
+     "label": "1%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 on utilities and insurance",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.5,
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "icici-bank-hpcl-coral-credit-card",
@@ -2779,27 +2954,48 @@
    ],
    "joiningFee": 199,
    "annualFee": 199,
-   "rewards": "2.5% cashback on fuel at HPCL pumps",
+   "waiverSpend": 50000,
+   "feeWaiver": "Annual fee waived if you spend ₹50,000 or more in a year",
+   "rewards": "2.5% cashback on fuel at HPCL pumps, up to ₹100 a month",
    "rewardBullets": [
-    "2.5% cashback on fuel at HPCL pumps",
-    "2 points per ₹100 on other retail spends"
+    "2.5% cashback on fuel at HPCL pumps, up to ₹100 a month",
+    "2 points per ₹100 on other retail spends",
+    "1 point per ₹100 on utility bills",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
+    "bills": 0.3,
     "cashback": 0.8,
     "fuel": 0.75,
+    "movies": 0.7,
     "rewards": 0.6
    },
+   "exclusions": [
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
    "baseReward": "2 points per ₹100 on other retail spends",
    "perks": [
-    "Cashback and fuel surcharge savings at HPCL pumps"
+    "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps"
    ],
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
    "rewardRates": [
     {
-     "text": "2.5% cashback on fuel at HPCL pumps",
+     "text": "2.5% cashback on fuel at HPCL pumps, up to ₹100 a month",
      "pct": 2.5,
      "label": "2.5%"
     },
@@ -2808,15 +3004,19 @@
      "pct": 0.5,
      "label": "0.5%",
      "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 on utility bills",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
     }
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.5,
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-coral-credit-card",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-coral-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "icici-bank-expressions-credit-card",
@@ -2824,42 +3024,70 @@
    "name": "ICICI Bank Expressions Credit Card",
    "generated": true,
    "categories": [
-    "rewards"
+    "rewards",
+    "travel"
    ],
    "joiningFee": 499,
    "annualFee": 499,
-   "rewards": "3 points per ₹100 (not on fuel)",
+   "waiverSpend": 150000,
+   "feeWaiver": "Annual fee waived if you spend more than ₹1,50,000 in a year",
+   "rewards": "3 points per ₹100 on retail spends",
    "rewardBullets": [
-    "3 points per ₹100 (not on fuel)",
-    "Movie discounts twice a month"
+    "3 points per ₹100 on retail spends",
+    "1 point per ₹100 on utilities and insurance",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter"
    ],
+   "lounge": "1 domestic visit a quarter if you spent ₹75,000 in the previous quarter",
+   "forexMarkupPct": 3.5,
    "features": {
+    "bills": 0.3,
+    "insurance": 0.3,
     "movies": 0.7,
     "rewards": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "3 points per ₹100 on retail spends",
    "perks": [
-    "3 points per ₹100 on everyday spends",
-    "Movie ticket discounts every month"
+    "1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps",
+    "Choose from over 175 card designs"
    ],
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
-   "lounge": "Lounge access, ₹75k/quarter spend",
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
    "rewardRates": [
     {
-     "text": "3 points per ₹100 (not on fuel)",
+     "text": "3 points per ₹100 on retail spends",
      "pct": 0.75,
      "label": "0.75%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 on utilities and insurance",
+     "pct": 0.25,
+     "label": "0.25%",
      "fromPoints": true
     }
    ],
    "pointValue": 0.25,
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/expressions-card",
-   "retrievedOn": "2026-12-16"
+   "baseRewardPct": 0.75,
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/expressions-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "icici-bank-hpcl-super-saver-credit-card",
@@ -2869,10 +3097,13 @@
    "categories": [
     "cashback",
     "fuel",
-    "rewards"
+    "rewards",
+    "travel"
    ],
    "joiningFee": 500,
    "annualFee": 500,
+   "waiverSpend": 150000,
+   "feeWaiver": "Annual fee waived if you spend more than ₹1,50,000 in a year",
    "rewards": "4% cashback on fuel at HPCL pumps and the HP Pay app, up to ₹200 a month, plus a 1% fuel surcharge waiver",
    "rewardBullets": [
     "4% cashback on fuel at HPCL pumps and the HP Pay app, up to ₹200 a month, plus a 1% fuel surcharge waiver",
@@ -2880,21 +3111,37 @@
     "20 points per ₹100 on groceries, department stores and utilities, up to 400 points a month",
     "2 points per ₹100 elsewhere"
    ],
+   "lounge": "1 domestic visit a quarter if you spent ₹75,000 in the previous quarter",
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "cashback": 0.8,
     "fuel": 0.85,
     "rewards": 0.6
    },
+   "exclusions": [
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
    "baseReward": "2 points per ₹100 elsewhere",
    "perks": [
-    "Free roadside assistance",
-    "Extra rewards on groceries, department stores and utility bills"
+    "2,000 reward points as a joining benefit",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter"
    ],
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
    "rewardRates": [
     {
      "text": "4% cashback on fuel at HPCL pumps and the HP Pay app, up to ₹200 a month, plus a 1% fuel surcharge waiver",
@@ -2921,11 +3168,9 @@
    ],
    "pointValue": 0.25,
    "baseRewardPct": 0.5,
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "icici-bank-parakram-credit-card",
@@ -2933,31 +3178,65 @@
    "name": "ICICI Bank Parakram Credit Card",
    "generated": true,
    "categories": [
+    "rewards",
     "travel"
    ],
    "joiningFee": 0,
    "annualFee": 0,
-   "rewards": "Card for defence personnel",
+   "rewards": "5 points per ₹100 at grocery stores, department stores and CSD canteens, up to 1,000 points a month",
    "rewardBullets": [
-    "Card for defence personnel"
+    "5 points per ₹100 at grocery stores, department stores and CSD canteens, up to 1,000 points a month",
+    "1 point per ₹100 on other spends in India"
    ],
-   "lounge": "2 domestic railway lounge visits",
-   "features": {},
-   "note": "For defence personnel",
+   "lounge": "1 domestic visit a quarter if you spent ₹75,000 in the previous quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "bills": 0.7,
+    "rewards": 0.6
+   },
+   "exclusions": [
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "note": "For defence and paramilitary personnel",
+   "baseReward": "1 point per ₹100 on other spends in India",
    "perks": [
-    "Up to 3 free add-on cards",
-    "2 free railway lounge visits"
+    "1% fuel surcharge waiver"
    ],
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year",
-    "For defence personnel"
+    "For defence and paramilitary personnel"
    ],
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram",
-   "retrievedOn": "2026-12-16"
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "lowValue": true,
+    "note": "6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products."
+   },
+   "rewardRates": [
+    {
+     "text": "5 points per ₹100 at grocery stores, department stores and CSD canteens, up to 1,000 points a month",
+     "pct": 1.25,
+     "label": "1.25%",
+     "fromPoints": true
+    },
+    {
+     "text": "1 point per ₹100 on other spends in India",
+     "pct": 0.25,
+     "label": "0.25%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.25,
+   "baseRewardPct": 0.25,
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/parakram-cards/parakram",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "adani-one-icici-bank-platinum-credit-card",
@@ -2970,24 +3249,46 @@
    ],
    "joiningFee": 750,
    "annualFee": 750,
-   "rewards": "Reward points on Adani One, airports and travel",
+   "waiverSpend": 300000,
+   "feeWaiver": "Annual fee waived if you spend more than ₹3,00,000 in a year",
+   "rewards": "3 points per ₹100 on Adani One and other Adani services",
    "rewardBullets": [
-    "Reward points on Adani One, airports and travel"
+    "3 points per ₹100 on Adani One and other Adani services",
+    "1.5 points per ₹100 on spends abroad",
+    "1 point per ₹100 on other spends in India",
+    "0.5 points per ₹100 on utilities and insurance"
    ],
+   "lounge": "2 domestic visits a quarter if you spent ₹75,000 in the previous quarter",
+   "forexMarkupPct": 3.5,
    "features": {
-    "rewards": 0.6,
-    "travel": 0.7
+    "bills": 0.3,
+    "insurance": 0.3,
+    "rewards": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "1 point per ₹100 on other spends in India",
+   "perks": [
+    "Flight vouchers worth ₹2,000 if you spend ₹10,000 within 60 days of activation",
+    "8 premium lounge upgrades a year",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter",
+    "1% fuel surcharge waiver on fuel up to ₹4,000"
+   ],
    "eligibility": [
     "Age 21 or older",
     "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
    ],
-   "lounge": "Lounge access, ₹75k/quarter spend",
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card",
-   "retrievedOn": "2026-12-16"
+   "transfer": {
+    "only": "payment on the Adani One app or website, for flights, hotels, duty-free shopping and other Adani services"
+   },
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "adani-one-icici-bank-signature-credit-card",
@@ -3001,25 +3302,50 @@
    ],
    "joiningFee": 5000,
    "annualFee": 5000,
-   "rewards": "Reward points on Adani One, airports and travel",
+   "waiverSpend": 600000,
+   "feeWaiver": "Annual fee waived if you spend more than ₹6,00,000 in a year",
+   "rewards": "7 points per ₹100 on Adani One and other Adani services",
    "rewardBullets": [
-    "Reward points on Adani One, airports and travel"
+    "7 points per ₹100 on Adani One and other Adani services",
+    "2 points per ₹100 on spends abroad",
+    "1.5 points per ₹100 on other spends in India",
+    "0.5 points per ₹100 on utilities and insurance"
    ],
+   "lounge": "4 domestic visits a quarter if you spent ₹75,000 in the previous quarter, and 2 international visits a year with Priority Pass",
+   "forexMarkupPct": 3.5,
    "features": {
+    "bills": 0.3,
+    "insurance": 0.3,
     "premium": 0.8,
-    "rewards": 0.6,
-    "travel": 0.7
+    "rewards": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "1.5 points per ₹100 on other spends in India",
+   "perks": [
+    "Flight vouchers worth ₹5,000 if you spend ₹25,000 within 60 days of activation",
+    "16 premium lounge upgrades a year",
+    "2 Pranaam airport assistance services a year, the second after ₹3 lakh spend",
+    "4 valet parking uses a year",
+    "Buy one, get up to ₹500 off the second BookMyShow ticket, twice a month, if you spent ₹25,000 in the previous quarter",
+    "1% fuel surcharge waiver on fuel up to ₹4,000"
+   ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+    "Salaried: ₹75,000 a month",
+    "Self-employed: ₹9 lakh a year"
    ],
-   "lounge": "16 lounge visits at Adani-run airports",
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card",
-   "retrievedOn": "2026-12-16"
+   "transfer": {
+    "only": "payment on the Adani One app or website, for flights, hotels, duty-free shopping and other Adani services"
+   },
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "times-black-icici-bank-credit-card",
@@ -3028,29 +3354,73 @@
    "generated": true,
    "categories": [
     "premium",
+    "rewards",
     "travel"
    ],
-   "joiningFee": null,
+   "joiningFee": 20000,
    "annualFee": 20000,
-   "rewards": "Super-premium lifestyle and travel benefits",
+   "waiverSpend": 2500000,
+   "feeWaiver": "Annual fee waived if you spend more than ₹25,00,000 in a year",
+   "rewards": "2 points per ₹100 on spends in India",
    "rewardBullets": [
-    "Super-premium lifestyle and travel benefits"
+    "2 points per ₹100 on spends in India",
+    "2.5 points per ₹100 on spends abroad",
+    "A point is worth ₹0.40 against your card bill, and can be worth up to ₹1 when redeemed in other ways",
+    "Utilities, insurance, education and government payments earn up to 5,000 points a statement"
    ],
+   "lounge": "Unlimited domestic and international visits",
+   "forexMarkupPct": 1.49,
    "features": {
+    "bills": 0.3,
+    "education": 0.5,
+    "insurance": 0.5,
     "premium": 1,
+    "rewards": 0.6,
     "travel": 0.7
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "2 points per ₹100 on spends in India",
    "eligibility": [
     "Age 21 or older",
-    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year",
-    "By invitation only"
+    "Salaried: ₹2 lakh a month",
+    "Self-employed: ₹24 lakh a year"
    ],
-   "lounge": "Unlimited lounges in India and abroad",
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
-   "retrievedOn": "2026-12-16"
+   "cons": [
+    "Points are worth only ₹0.40 each against your card bill"
+   ],
+   "transfer": {
+    "programme": "ICICI Bank reward points",
+    "partners": [
+     "Air India Maharaja Club"
+    ],
+    "note": "Points move 1:1."
+   },
+   "rewardRates": [
+    {
+     "text": "2 points per ₹100 on spends in India",
+     "pct": 0.8,
+     "label": "0.8%",
+     "fromPoints": true
+    },
+    {
+     "text": "2.5 points per ₹100 on spends abroad",
+     "pct": 1.0,
+     "label": "1%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.4,
+   "pointValueNote": "against your card bill",
+   "baseRewardPct": 0.8,
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "emirates-skywards-icici-bank-emeralde-credit-card",
@@ -3064,32 +3434,51 @@
    ],
    "joiningFee": 10000,
    "annualFee": 10000,
-   "rewards": "2 Skywards Miles per ₹100",
+   "rewards": "2 Skywards Miles per ₹100 on eligible spends",
    "rewardBullets": [
-    "2 Skywards Miles per ₹100"
+    "2 Skywards Miles per ₹100 on eligible spends",
+    "10,000 welcome miles and Skywards Silver membership when you join",
+    "10,000 miles every year on renewal"
    ],
-   "lounge": "Domestic and international airport lounges",
+   "lounge": "Unlimited domestic and international visits for the main cardholder",
+   "forexMarkupPct": 3.5,
    "features": {
     "premium": 0.8,
     "rewards": 0.6,
-    "travel": 0.7
+    "travel": 0.7,
+    "welcome": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility bills",
+    "Insurance",
+    "Government payments",
+    "Education",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "2 Skywards Miles per ₹100 on eligible spends",
    "perks": [
-    "Free domestic and international lounge access",
-    "Spa sessions at airports"
+    "Skywards Gold membership if you spend ₹15 lakh in a card year, with at least ₹50,000 of it on Emirates.com",
+    "Buy one, get up to ₹750 off the second BookMyShow ticket, 4 times a month, if you spent ₹25,000 in the previous quarter",
+    "1% fuel surcharge waiver on fuel up to ₹4,000"
    ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+    "Salaried: ₹2.5 lakh a month",
+    "Self-employed: ₹30 lakh a year"
+   ],
+   "cons": [
+    "The annual fee cannot be waived by spending"
    ],
    "transfer": {
     "direct": "Emirates Skywards"
    },
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-emeralde-credit-card",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-emeralde-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "emirates-skywards-icici-bank-sapphiro-credit-card",
@@ -3103,33 +3492,51 @@
    ],
    "joiningFee": 5000,
    "annualFee": 5000,
-   "rewards": "1.5 Skywards Miles per ₹100",
+   "rewards": "1.5 Skywards Miles per ₹100 on eligible spends",
    "rewardBullets": [
-    "1.5 Skywards Miles per ₹100",
-    "5,000 bonus miles every year"
+    "1.5 Skywards Miles per ₹100 on eligible spends",
+    "5,000 welcome miles and Skywards Silver membership when you join",
+    "5,000 miles every year on renewal"
    ],
+   "lounge": "2 domestic visits a quarter if you spent ₹75,000 in the previous quarter, and 2 international visits a year with Priority Pass",
+   "forexMarkupPct": 3.5,
    "features": {
     "premium": 0.8,
     "rewards": 0.6,
     "travel": 0.7,
     "welcome": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility bills",
+    "Insurance",
+    "Government payments",
+    "Education",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "1.5 Skywards Miles per ₹100 on eligible spends",
    "perks": [
-    "5,000 Skywards Miles every year"
+    "Silver membership continues each year you spend ₹5 lakh",
+    "Buy one, get up to ₹500 off the second BookMyShow ticket, twice a month, if you spent ₹25,000 in the previous quarter",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000"
    ],
    "eligibility": [
     "Age 21 or older",
-    "Salaried applicants usually need about ₹20,000 a month; self-employed about ₹2.4 lakh a year"
+    "Salaried: ₹1.5 lakh a month",
+    "Self-employed: ₹18 lakh a year"
    ],
-   "lounge": "Domestic and international lounges",
+   "cons": [
+    "The annual fee cannot be waived by spending"
+   ],
    "transfer": {
     "direct": "Emirates Skywards"
    },
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-sapphiro",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-sapphiro",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "emirates-skywards-icici-bank-rubyx-credit-card",
@@ -3141,14 +3548,32 @@
    ],
    "joiningFee": 1000,
    "annualFee": 1000,
-   "rewards": "1 Skywards Mile per ₹100",
+   "rewards": "1 Skywards Mile per ₹100 on eligible spends",
    "rewardBullets": [
-    "1 Skywards Mile per ₹100"
+    "1 Skywards Mile per ₹100 on eligible spends",
+    "25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter"
    ],
-   "lounge": "1 domestic visit a quarter",
-   "features": {},
+   "lounge": "1 domestic visit a quarter if you spent ₹75,000 in the previous quarter",
+   "forexMarkupPct": 3.5,
+   "features": {
+    "movies": 0.7
+   },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility bills",
+    "Insurance",
+    "Government payments",
+    "Education",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "status": "ICICI Bank is not accepting applications for this card at present",
+   "baseReward": "1 Skywards Mile per ₹100 on eligible spends",
    "perks": [
-    "A free domestic lounge visit every quarter"
+    "Skywards Blue membership",
+    "1% fuel surcharge waiver on ₹400 to ₹4,000"
    ],
    "eligibility": [
     "Age 21 or older",
@@ -3157,11 +3582,9 @@
    "transfer": {
     "direct": "Emirates Skywards"
    },
-   "sourceUrl": "https://www.bankbazaar.com/icici-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "officialUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-rubyx-credit-card",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-rubyx-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "axis-bank-ace-credit-card",
@@ -3174,23 +3597,39 @@
    ],
    "joiningFee": 499,
    "annualFee": 499,
+   "waiverSpend": 200000,
+   "feeWaiver": "Annual fee waived if you spend ₹2,00,000 or more in a year",
    "rewards": "5% cashback on bill payments and recharges through Google Pay",
    "rewardBullets": [
     "5% cashback on bill payments and recharges through Google Pay",
-    "4% on Swiggy, Zomato and Ola",
-    "1.5% on other spends"
+    "4% cashback on Swiggy, Zomato and Ola",
+    "The 5% and 4% rates share a cap of ₹500 a statement",
+    "1.5% cashback on other spends, with no cap"
    ],
-   "lounge": "4 domestic visits a year",
+   "lounge": "4 domestic visits a year; each needs ₹50,000 spend in the previous 3 months",
+   "forexMarkupPct": 3.5,
    "features": {
     "bills": 0.7,
     "cashback": 0.8,
     "dining": 0.8
    },
-   "baseReward": "1.5% on other spends",
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility bills paid outside Google Pay",
+    "Insurance",
+    "Education",
+    "Government payments",
+    "Gold and jewellery",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "1.5% cashback on other spends",
    "baseRewardPct": 1.5,
    "perks": [
-    "4 domestic lounge visits a year",
-    "1% fuel surcharge waiver, up to ₹500 a month"
+    "1% fuel surcharge waiver, up to ₹500 a month",
+    "Joining fee returned if you spend ₹10,000 within 45 days"
    ],
    "eligibility": [
     "Age 18 to 70",
@@ -3202,13 +3641,22 @@
      "text": "5% cashback on bill payments and recharges through Google Pay",
      "pct": 5.0,
      "label": "5%"
+    },
+    {
+     "text": "4% cashback on Swiggy, Zomato and Ola",
+     "pct": 4.0,
+     "label": "4%"
+    },
+    {
+     "text": "1.5% cashback on other spends, with no cap",
+     "pct": 1.5,
+     "label": "1.5%"
     }
    ],
-   "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
+   "sourceUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf?sfvrsn=aba4dce4_39",
+   "sourceType": "official",
    "officialUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "axis-bank-neo-credit-card",
@@ -3220,27 +3668,57 @@
    ],
    "joiningFee": 250,
    "annualFee": 250,
-   "rewards": "2 points per ₹200",
+   "rewards": "1 EDGE point per ₹200 on eligible spends",
    "rewardBullets": [
-    "2 points per ₹200",
-    "10% off on select partner spends"
+    "1 EDGE point per ₹200 on eligible spends",
+    "₹120 off Zomato orders of ₹499 or more, twice a month (not on the RuPay card)",
+    "10% off Blinkit orders of ₹750 or more, up to ₹250, once a month",
+    "10% off BookMyShow tickets, up to ₹100 a month, if you spent ₹25,000 in the previous 3 months"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
-    "rewards": 0.6
+    "bills": 0.3,
+    "dining": 0.6,
+    "movies": 0.4,
+    "rewards": 0.6,
+    "upi": 0
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility and telecom bills",
+    "Insurance",
+    "Education",
+    "Government payments",
+    "Gold and jewellery",
+    "Gift cards",
+    "Tolls and road fees",
+    "Cash withdrawals"
+   ],
+   "baseReward": "1 EDGE point per ₹200 on eligible spends",
    "perks": [
-    "₹300 cashback on your first utility bill payment"
+    "Up to ₹300 cashback on your first utility bill paid within 30 days of getting the card"
    ],
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
     "Most cards need about ₹15,000 a month"
    ],
-   "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
+   "rewardRates": [
+    {
+     "text": "1 EDGE point per ₹200 on eligible spends",
+     "pct": 0.1,
+     "label": "0.1%",
+     "fromPoints": true
+    }
+   ],
+   "pointValue": 0.2,
+   "baseRewardPct": 0.1,
+   "sourceUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf?sfvrsn=aba4dce4_39",
+   "sourceType": "official",
    "officialUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "axis-bank-select-credit-card",
@@ -3249,62 +3727,103 @@
    "generated": true,
    "categories": [
     "rewards",
-    "shopping",
     "travel"
    ],
    "joiningFee": 3000,
    "annualFee": 3000,
    "waiverSpend": 800000,
    "feeWaiver": "Annual fee waived if you spend ₹8,00,000 or more in a year",
-   "rewards": "10 EDGE points per ₹200",
+   "rewards": "20 EDGE points per ₹200 at grocery, department and clothing stores, for the first ₹20,000 a month",
    "rewardBullets": [
-    "10 EDGE points per ₹200",
-    "2X on retail shopping"
+    "20 EDGE points per ₹200 at grocery, department and clothing stores, for the first ₹20,000 a month",
+    "10 EDGE points per ₹200 elsewhere",
+    "₹200 off Swiggy orders of ₹1,000 or more, twice a month",
+    "₹500 off a BigBasket order of ₹2,500 or more, once a month"
    ],
-   "lounge": "Priority Pass: up to 12 international and 8 domestic visits a year",
+   "lounge": "2 domestic visits a quarter if you spent ₹50,000 in the previous 3 months, and 6 international visits a year with Priority Pass",
+   "forexMarkupPct": 3.5,
    "features": {
-    "online": 0.8,
+    "bills": 0.7,
+    "dining": 0.6,
     "rewards": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility and telecom bills",
+    "Insurance",
+    "Education",
+    "Government payments",
+    "Gold and jewellery",
+    "Gift cards",
+    "Tolls and road fees",
+    "Cash withdrawals"
+   ],
+   "baseReward": "10 EDGE points per ₹200 elsewhere",
    "perks": [
-    "10,000 EDGE points (worth ₹2,000) on your first spend",
-    "Up to 8 domestic and 12 international lounge visits a year",
-    "Annual fee waived on ₹8 lakh yearly spend"
+    "10,000 EDGE points (worth ₹2,000) on your first spend within 30 days",
+    "6 rounds of golf a year",
+    "Buy one, get one movie ticket on District, up to ₹250 off twice a month, if you spent ₹25,000 in the previous 3 months"
    ],
    "eligibility": [
     "Age 18 to 70",
     "Resident Indian or NRI",
-    "Most cards need about ₹15,000 a month",
     "Minimum income: ₹6 lakh a year"
    ],
    "transfer": {
     "programme": "EDGE Reward Points",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
-    "note": "Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit."
+    "note": "Most partners give 1 mile for 10 points. You can move up to 4 lakh points a year to AirAsia, Hilton, IHG, IndiGo, Lufthansa, Orchid, Postcard, Radisson and SpiceJet, and 1 lakh to all the others together."
    },
    "rewardRates": [
     {
-     "text": "10 EDGE points per ₹200",
+     "text": "20 EDGE points per ₹200 at grocery, department and clothing stores, for the first ₹20,000 a month",
+     "pct": 2.0,
+     "label": "2%",
+     "fromPoints": true
+    },
+    {
+     "text": "10 EDGE points per ₹200 elsewhere",
      "pct": 1.0,
      "label": "1%",
      "fromPoints": true
     }
    ],
    "pointValue": 0.2,
-   "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
+   "baseRewardPct": 1.0,
+   "sourceUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf?sfvrsn=aba4dce4_39",
+   "sourceType": "official",
    "officialUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "axis-bank-my-zone-credit-card",
@@ -3317,19 +3836,38 @@
    ],
    "joiningFee": 500,
    "annualFee": 500,
-   "rewards": "4 EDGE points per ₹200",
+   "rewards": "4 EDGE points per ₹200 on eligible spends",
    "rewardBullets": [
-    "4 EDGE points per ₹200"
+    "4 EDGE points per ₹200 on eligible spends",
+    "Buy one, get one movie ticket on District, up to ₹200 off once a month, if you spent ₹25,000 in the previous 3 months",
+    "₹120 off Swiggy orders of ₹500 or more, twice a month"
    ],
-   "lounge": "4 domestic visits a year",
+   "lounge": "1 domestic visit a quarter if you spent ₹50,000 in the previous 3 months",
    "forexMarkupPct": 3.5,
    "features": {
+    "dining": 0.6,
+    "movies": 0.7,
     "rewards": 0.6
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility and telecom bills",
+    "Insurance",
+    "Education",
+    "Government payments",
+    "Gold and jewellery",
+    "Gift cards",
+    "Tolls and road fees",
+    "Movie tickets",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "4 EDGE points per ₹200 on eligible spends",
    "perks": [
-    "Buy one, get one movie tickets on the District app",
-    "SonyLIV subscription",
-    "4 domestic lounge visits a year"
+    "A year of SonyLIV Premium after your first spend within 30 days",
+    "1% fuel surcharge waiver, up to ₹400 a month"
    ],
    "eligibility": [
     "Age 18 to 70",
@@ -3338,18 +3876,18 @@
    ],
    "rewardRates": [
     {
-     "text": "4 EDGE points per ₹200",
+     "text": "4 EDGE points per ₹200 on eligible spends",
      "pct": 0.4,
      "label": "0.4%",
      "fromPoints": true
     }
    ],
    "pointValue": 0.2,
-   "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
+   "baseRewardPct": 0.4,
+   "sourceUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf?sfvrsn=aba4dce4_39",
+   "sourceType": "official",
    "officialUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "axis-bank-magnus-credit-card",
@@ -3361,66 +3899,106 @@
     "rewards",
     "travel"
    ],
-   "joiningFee": 12500,
+   "joiningFee": 0,
    "annualFee": 12500,
    "waiverSpend": 2500000,
    "feeWaiver": "Annual fee waived if you spend ₹25,00,000 or more in a year",
-   "rewards": "12 EDGE points per ₹200 up to ₹1.5 lakh a month",
+   "rewards": "12 EDGE points per ₹200 on spends up to ₹1.5 lakh a month",
    "rewardBullets": [
-    "12 EDGE points per ₹200 up to ₹1.5 lakh a month",
-    "35 points per ₹200 above that"
+    "12 EDGE points per ₹200 on spends up to ₹1.5 lakh a month",
+    "24 EDGE points per ₹200 above ₹1.5 lakh a month, until the extra 12 points reach 20,000 a month or your spending reaches your credit limit plus ₹1.5 lakh, then 12 again",
+    "60 EDGE points per ₹200 on Travel EDGE bookings, on up to ₹50,000 a month"
    ],
-   "lounge": "Unlimited domestic (with spend) and international via Priority Pass",
+   "lounge": "Unlimited domestic visits if you spent ₹50,000 in the previous 3 months, and unlimited international visits with Priority Pass",
    "forexMarkupPct": 2.0,
    "features": {
     "premium": 1,
-    "rewards": 0.6
+    "rewards": 0.6,
+    "travel": 0.7
    },
+   "exclusions": [
+    "Fuel",
+    "Wallet loads",
+    "Utility and telecom bills",
+    "Insurance",
+    "Government payments",
+    "Gold and jewellery",
+    "Gift cards",
+    "Tolls and road fees",
+    "Cash withdrawals"
+   ],
+   "baseReward": "12 EDGE points per ₹200 on spends up to ₹1.5 lakh a month",
    "perks": [
-    "Unlimited international lounge access with Priority Pass",
-    "Unlimited domestic lounge access on ₹50,000 spend in the last 3 months",
-    "Forex markup of just 2%",
-    "Annual fee waived on ₹25 lakh yearly spend"
+    "4 international guest lounge visits a year"
    ],
    "eligibility": [
     "Age 18 to 70",
-    "Resident Indian or NRI",
-    "Most cards need about ₹15,000 a month"
+    "Resident of India",
+    "₹30 lakh or more held with Axis Bank, or an active Burgundy salary account with a net salary of ₹2 lakh or more a month"
+   ],
+   "cons": [
+    "New cards go only to customers with ₹30 lakh or more with Axis Bank, or a Burgundy salary account with ₹2 lakh or more net salary a month",
+    "From 1 July 2027 the annual fee is ₹15,000 plus GST. Spending will no longer waive it: you will need ₹30 lakh or more with Axis Bank, or a Burgundy salary account with regular salary credits"
    ],
    "transfer": {
     "programme": "EDGE Reward Points",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
-    "note": "Yearly transfer limits apply."
+    "note": "Most partners give 2 miles for 5 points; some, including Accor and Qatar Airways, give 1 for 5. You can move up to 4 lakh points a year to AirAsia, Hilton, IHG, IndiGo, Lufthansa, Orchid, Postcard, Radisson and SpiceJet, and 1 lakh to all the others together."
    },
    "rewardRates": [
     {
-     "text": "12 EDGE points per ₹200 up to ₹1.5 lakh a month",
+     "text": "12 EDGE points per ₹200 on spends up to ₹1.5 lakh a month",
      "pct": 1.2,
      "label": "1.2%",
      "fromPoints": true
     },
     {
-     "text": "35 points per ₹200 above that",
-     "pct": 3.5,
-     "label": "3.5%",
+     "text": "24 EDGE points per ₹200 above ₹1.5 lakh a month, until the extra 12 points reach 20,000 a month or your spending reaches your credit limit plus ₹1.5 lakh, then 12 again",
+     "pct": 2.4,
+     "label": "2.4%",
+     "fromPoints": true
+    },
+    {
+     "text": "60 EDGE points per ₹200 on Travel EDGE bookings, on up to ₹50,000 a month",
+     "pct": 6.0,
+     "label": "6%",
      "fromPoints": true
     }
    ],
    "pointValue": 0.2,
-   "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
+   "baseRewardPct": 1.2,
+   "sourceUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf?sfvrsn=aba4dce4_39",
+   "sourceType": "official",
    "officialUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
-   "retrievedOn": "2026-12-16"
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "axis-bank-reserve-credit-card",
@@ -3459,14 +4037,33 @@
    "transfer": {
     "programme": "EDGE Reward Points",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
     "note": "Yearly transfer limits apply."
    },
@@ -3487,9 +4084,9 @@
    ],
    "joiningFee": 5000,
    "annualFee": 5000,
-   "rewards": "5 EDGE Miles per ₹100 on Travel EDGE and direct airline and hotel spends",
+   "rewards": "5 EDGE Miles per ₹100 on Travel EDGE and direct airline and hotel spends, on up to ₹2 lakh a month",
    "rewardBullets": [
-    "5 EDGE Miles per ₹100 on Travel EDGE and direct airline and hotel spends",
+    "5 EDGE Miles per ₹100 on Travel EDGE and direct airline and hotel spends, on up to ₹2 lakh a month",
     "2 EDGE Miles per ₹100 elsewhere"
    ],
    "lounge": "8 to 18 domestic and 4 to 12 international visits a year by tier",
@@ -3499,34 +4096,67 @@
     "rewards": 0.6,
     "travel": 0.7
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Utility and telecom bills",
+    "Insurance",
+    "Government payments",
+    "Gold and jewellery"
+   ],
+   "status": "The bank is not taking new applications for this card right now",
    "baseReward": "2 EDGE Miles per ₹100 elsewhere",
    "perks": [
     "2,500 EDGE Miles on your first spend",
+    "2,500 EDGE Miles at ₹3 lakh yearly spend, 2,500 more at ₹7.5 lakh and 5,000 more at ₹15 lakh",
     "Up to 18 domestic and 12 international lounge visits as you move up its tiers"
    ],
    "eligibility": [
     "Age 18 to 70",
-    "Resident Indian or NRI",
-    "Most cards need about ₹15,000 a month",
+    "Resident of India",
     "Minimum income: ₹12 lakh a year (salaried), ₹15 lakh (self-employed)"
+   ],
+   "cons": [
+    "From 1 July 2027 the annual fee is ₹10,000 plus GST",
+    "Since 1 January 2027, most airline transfers need 2 EDGE Miles for 1 mile"
    ],
    "transfer": {
     "programme": "EDGE Miles",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
-    "note": "Yearly transfer limits apply."
+    "note": "Since 1 January 2027, 2 EDGE Miles become 1 mile with most partners. AirAsia, Hilton, IHG, IndiGo, Lufthansa, Orchid, Postcard, Radisson and SpiceJet give 1 for 1. You can move up to 1.2 lakh EDGE Miles a year to those nine and 30,000 to all the others together, and each transfer costs ₹199 plus GST."
    },
    "rewardRates": [
     {
-     "text": "5 EDGE Miles per ₹100 on Travel EDGE and direct airline and hotel spends",
+     "text": "5 EDGE Miles per ₹100 on Travel EDGE and direct airline and hotel spends, on up to ₹2 lakh a month",
      "pct": 5.0,
      "label": "5%",
      "fromPoints": true
@@ -3541,10 +4171,9 @@
    "pointValue": 1,
    "pointValueNote": "on travel booked through Axis Travel EDGE",
    "baseRewardPct": 2.0,
-   "sourceUrl": "https://www.bankbazaar.com/axis-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "kotak-upi-rupay-credit-card",
@@ -5133,18 +5762,29 @@
    ],
    "joiningFee": 3000,
    "annualFee": 3000,
-   "rewards": "8 Marriott Bonvoy points per ₹150 at Marriott hotels",
+   "rewards": "8 Marriott Bonvoy points per ₹150 at Marriott hotels, on up to ₹10 lakh a month, then 2",
    "rewardBullets": [
-    "8 Marriott Bonvoy points per ₹150 at Marriott hotels",
-    "4 on travel, dining and entertainment",
-    "2 elsewhere"
+    "8 Marriott Bonvoy points per ₹150 at Marriott hotels, on up to ₹10 lakh a month, then 2",
+    "4 Marriott Bonvoy points per ₹150 on travel, dining and entertainment, on up to ₹5 lakh a month, then 2",
+    "2 Marriott Bonvoy points per ₹150 on other spends, on up to ₹1.5 lakh a month"
    ],
+   "forexMarkupPct": 3.5,
    "features": {
     "dining": 0.8,
     "movies": 0.7,
     "rewards": 0.6,
     "travel": 0.7
    },
+   "exclusions": [
+    "Fuel",
+    "Rent",
+    "Wallet loads",
+    "Gift cards and vouchers",
+    "Government payments",
+    "EMI purchases",
+    "Cash withdrawals"
+   ],
+   "baseReward": "2 Marriott Bonvoy points per ₹150 on other spends",
    "perks": [
     "A free hotel night each year, plus up to 3 more on ₹6, 9 and 15 lakh spend",
     "Marriott Silver Elite status and 10 Elite Night Credits",
@@ -5153,17 +5793,19 @@
    ],
    "lounge": "12 domestic and 12 international lounge visits a year",
    "eligibility": [
-    "Age 21 or older",
-    "Salaried or self-employed with a regular income"
+    "Age 21 to 60 (salaried) or 21 to 65 (self-employed)",
+    "Salaried: gross income above ₹1 lakh a month",
+    "Self-employed: income tax return above ₹15 lakh a year"
    ],
-   "forexMarkupPct": 3.5,
+   "cons": [
+    "The annual fee cannot be waived by spending"
+   ],
    "transfer": {
     "direct": "Marriott Bonvoy"
    },
-   "sourceUrl": "https://www.bankbazaar.com/hdfc-credit-card.html",
-   "sourceType": "comparison",
-   "sourceName": "BankBazaar",
-   "retrievedOn": "2026-12-16"
+   "sourceUrl": "https://v.hdfc.bank.in/marriott/index.html",
+   "sourceType": "official",
+   "retrievedOn": "2027-01-01"
   },
   {
    "slug": "hdfc-bank-regalia-gold-credit-card",
@@ -11069,14 +11711,33 @@
    "transfer": {
     "programme": "EDGE Reward Points",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
     "note": "Yearly transfer limits apply."
    },
@@ -11255,14 +11916,33 @@
    "transfer": {
     "programme": "EDGE Reward Points",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
     "note": "Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit."
    },
@@ -11658,14 +12338,33 @@
    "transfer": {
     "programme": "EDGE Reward Points",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
     "note": "Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit."
    },
@@ -13991,14 +14690,33 @@
    "transfer": {
     "programme": "EDGE Reward Points",
     "partners": [
-     "Air India Maharaja Club",
-     "Singapore Airlines KrisFlyer",
-     "Qatar Airways Privilege Club",
-     "Etihad Guest",
-     "Air Canada Aeroplan",
-     "Marriott Bonvoy",
      "Accor ALL",
-     "Club ITC"
+     "Air Canada Aeroplan",
+     "Flying Blue",
+     "Air India Maharaja Club",
+     "The British Airways Club",
+     "Cathay Asia Miles",
+     "Ethiopian ShebaMiles",
+     "Etihad Guest",
+     "Finnair Plus",
+     "JAL Mileage Bank",
+     "Qantas Frequent Flyer",
+     "Qatar Airways Privilege Club",
+     "Singapore Airlines KrisFlyer",
+     "Thai Royal Orchid Plus",
+     "Turkish Airlines Miles&Smiles",
+     "United MileagePlus",
+     "Vietnam Airlines Lotusmiles",
+     "Wyndham Rewards",
+     "AirAsia Rewards",
+     "Hilton Honors",
+     "IHG One Rewards",
+     "IndiGo BluChip",
+     "Lufthansa Miles & More",
+     "Orchid Rewards",
+     "Postcard Sunshine Club",
+     "Radisson Rewards",
+     "SpiceJet SpiceClub"
     ],
     "note": "Points move at 5 to 4, the best rate on any Axis card."
    },
