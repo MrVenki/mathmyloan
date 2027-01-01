@@ -54,24 +54,31 @@ PERKS = {
  'ICICI Bank Emeralde Private Metal Credit Card': ['Taj Epicure Plus and EazyDiner Prime memberships and 12,500 points on joining', 'Unlimited golf rounds or lessons every month', 'EaseMyTrip vouchers at ₹4 lakh and ₹8 lakh yearly spend', 'Buy one, get one movie tickets on BookMyShow twice a month', 'No cancellation charges on domestic flight and hotel bookings up to ₹12,000', 'Annual fee waived on ₹10 lakh yearly spend'],
  'ICICI Bank Coral Credit Card': ['A free railway lounge visit every quarter', 'A free airport lounge visit a quarter if you spent ₹75,000 in the previous quarter', '25% off BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter'],
  'ICICI Bank Rubyx Credit Card': ['25% off movie tickets up to ₹150, twice a month, if you spent ₹25,000 in the previous quarter', '3,000 bonus points at ₹3 lakh yearly spend, then 1,500 for every further ₹1 lakh, up to 15,000 a year', '2 railway lounge visits a quarter', '1% fuel surcharge waiver on ₹400 to ₹4,000'],
- 'ICICI Bank Sapphiro Credit Card': ['Domestic airport lounge access 4 times a quarter', '2 international lounge visits a year'],
- 'ICICI Bank Expressions Credit Card': ['3 points per ₹100 on everyday spends', 'Movie ticket discounts every month'],
- 'ICICI Bank HPCL Coral Credit Card': ['Cashback and fuel surcharge savings at HPCL pumps'],
- 'ICICI Bank HPCL Super Saver Credit Card': ['Free roadside assistance', 'Extra rewards on groceries, department stores and utility bills'],
- 'ICICI Bank Parakram Credit Card': ['Up to 3 free add-on cards', '2 free railway lounge visits'],
- 'Emirates Skywards ICICI Bank Emeralde Credit Card': ['Free domestic and international lounge access', 'Spa sessions at airports'],
- 'Emirates Skywards ICICI Bank Sapphiro Credit Card': ['5,000 Skywards Miles every year'],
- 'Emirates Skywards ICICI Bank Rubyx Credit Card': ['A free domestic lounge visit every quarter'],
+ # Re-checked 1 Jan 2027; sources are noted beside the rows in rows_a.py.
+ 'Aditya Birla SBI Card SELECT': ['6,000 points (worth ₹1,500) after you pay the joining fee', '1% fuel surcharge waiver, up to ₹100 a month'],
+ 'Aditya Birla SBI Card': ['2,000 welcome points (worth ₹500) within 60 days of paying the fee'],
+ 'SBI Card PRIME Advantage': ['A ₹3,000 e-gift voucher after you pay the joining fee'],
+ 'SBI Unnati Credit Card': ['1% fuel surcharge waiver on ₹500 to ₹3,000, up to ₹100 a month'],
+ 'Adani One ICICI Bank Platinum Credit Card': ['Flight vouchers worth ₹2,000 if you spend ₹10,000 within 60 days of activation', '8 premium lounge upgrades a year', '25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter', '1% fuel surcharge waiver on fuel up to ₹4,000'],
+ 'Adani One ICICI Bank Signature Credit Card': ['Flight vouchers worth ₹5,000 if you spend ₹25,000 within 60 days of activation', '16 premium lounge upgrades a year', '2 Pranaam airport assistance services a year, the second after ₹3 lakh spend', '4 valet parking uses a year', 'Buy one, get up to ₹500 off the second BookMyShow ticket, twice a month, if you spent ₹25,000 in the previous quarter', '1% fuel surcharge waiver on fuel up to ₹4,000'],
+ 'ICICI Bank Sapphiro Credit Card': ['Welcome vouchers from Tata CLiQ, EaseMyTrip, Croma and EazyDiner', '1 round of golf for every ₹50,000 spent in the previous month, up to 4 a month', '1% fuel surcharge waiver on fuel up to ₹4,000'],
+ 'ICICI Bank Expressions Credit Card': ['1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps', 'Choose from over 175 card designs'],
+ 'ICICI Bank HPCL Coral Credit Card': ['1% fuel surcharge waiver on ₹400 to ₹4,000 at HPCL pumps'],
+ 'ICICI Bank HPCL Super Saver Credit Card': ['2,000 reward points as a joining benefit', '25% off, up to ₹100, on BookMyShow movie tickets twice a month if you spent ₹25,000 in the previous quarter'],
+ 'ICICI Bank Parakram Credit Card': ['1% fuel surcharge waiver'],
+ 'Emirates Skywards ICICI Bank Emeralde Credit Card': ['Skywards Gold membership if you spend ₹15 lakh in a card year, with at least ₹50,000 of it on Emirates.com', 'Buy one, get up to ₹750 off the second BookMyShow ticket, 4 times a month, if you spent ₹25,000 in the previous quarter', '1% fuel surcharge waiver on fuel up to ₹4,000'],
+ 'Emirates Skywards ICICI Bank Sapphiro Credit Card': ['Silver membership continues each year you spend ₹5 lakh', 'Buy one, get up to ₹500 off the second BookMyShow ticket, twice a month, if you spent ₹25,000 in the previous quarter', '1% fuel surcharge waiver on ₹400 to ₹4,000'],
+ 'Emirates Skywards ICICI Bank Rubyx Credit Card': ['Skywards Blue membership', '1% fuel surcharge waiver on ₹400 to ₹4,000'],
  # Axis Bank
  'Axis Bank Burgundy Private Credit Card': ['No annual fee while you hold an Axis Burgundy Private relationship', 'No forex markup on spends abroad', '50 domestic and 4 international golf rounds or lessons a year', '8 airport meet-and-assist services a year'],
- 'Axis Bank ACE Credit Card': ['4 domestic lounge visits a year', '1% fuel surcharge waiver, up to ₹500 a month'],
+ 'Axis Bank ACE Credit Card': ['1% fuel surcharge waiver, up to ₹500 a month', 'Joining fee returned if you spend ₹10,000 within 45 days'],
  'Flipkart Axis Bank Credit Card': ['₹250 Flipkart voucher on a first spend within 30 days, if you paid the joining fee', 'Annual fee waived on yearly spend above ₹3.5 lakh', '1% fuel surcharge waiver, up to ₹400 a month', 'Discounts at partner restaurants'],
- 'Axis Bank NEO Credit Card': ['₹300 cashback on your first utility bill payment'],
- 'Axis Bank SELECT Credit Card': ['10,000 EDGE points (worth ₹2,000) on your first spend', 'Up to 8 domestic and 12 international lounge visits a year', 'Annual fee waived on ₹8 lakh yearly spend'],
- 'Axis Bank My Zone Credit Card': ['Buy one, get one movie tickets on the District app', 'SonyLIV subscription', '4 domestic lounge visits a year'],
- 'Axis Bank Magnus Credit Card': ['Unlimited international lounge access with Priority Pass', 'Unlimited domestic lounge access on ₹50,000 spend in the last 3 months', 'Forex markup of just 2%', 'Annual fee waived on ₹25 lakh yearly spend'],
+ 'Axis Bank NEO Credit Card': ['Up to ₹300 cashback on your first utility bill paid within 30 days of getting the card'],
+ 'Axis Bank SELECT Credit Card': ['10,000 EDGE points (worth ₹2,000) on your first spend within 30 days', '6 rounds of golf a year', 'Buy one, get one movie ticket on District, up to ₹250 off twice a month, if you spent ₹25,000 in the previous 3 months'],
+ 'Axis Bank My Zone Credit Card': ['A year of SonyLIV Premium after your first spend within 30 days', '1% fuel surcharge waiver, up to ₹400 a month'],
+ 'Axis Bank Magnus Credit Card': ['A ₹12,500 welcome voucher from Luxe, Postcard Hotels or Yatra, if you paid the joining fee', '4 international guest lounge visits a year'],
  'Axis Bank Reserve Credit Card': ['Unlimited domestic and international lounge access, with guest visits', 'Free golf rounds every year', 'Forex markup of just 1.5%', 'Free movie tickets on BookMyShow'],
- 'Axis Bank Atlas Credit Card': ['2,500 EDGE Miles on your first spend', 'Up to 18 domestic and 12 international lounge visits as you move up its tiers'],
+ 'Axis Bank Atlas Credit Card': ['2,500 EDGE Miles on your first spend', '2,500 EDGE Miles at ₹3 lakh yearly spend, 2,500 more at ₹7.5 lakh and 5,000 more at ₹15 lakh', 'Up to 18 domestic and 12 international lounge visits as you move up its tiers'],
  'Axis Bank Privilege Credit Card': ['12,500 EDGE points on joining', '₹5,000 vouchers for every ₹2.5 lakh spend'],
  # Kotak
  'Kotak 811 Credit Card': ['500 points when you spend ₹3,000 in the first 30 days', 'Annual fee waived on ₹50,000 yearly spend', 'Free PVR tickets on ₹75,000 yearly spend'],
@@ -149,7 +156,7 @@ INCOME = {
  'BPCL SBI Card': '₹20,000 a month', 'Yatra SBI Card': '₹20,000 a month', 'SBI Card PULSE': '₹2 lakh a year',
  'Axis Bank SELECT Credit Card': '₹6 lakh a year', 'Axis Bank Atlas Credit Card': '₹12 lakh a year (salaried), ₹15 lakh (self-employed)',
  'HSBC Visa Platinum Credit Card': '₹4 lakh a year', 'HSBC Live+ Credit Card': 'Age 18 to 65 and income of ₹6 lakh a year if salaried; age 25 to 65 and ₹12 lakh a year if self-employed', 'HSBC TravelOne Credit Card': '₹4 lakh a year',
- 'YES Private Prime Credit Card': 'By invitation', 'Times Black ICICI Bank Credit Card': 'By invitation',
+ 'YES Private Prime Credit Card': 'By invitation',
 }
 ELIG = {
  'sbi-card': ['Age 21 or older', 'Salaried, self-employed or a pensioner with a regular income'],
@@ -166,7 +173,8 @@ ELIG = {
 
 # Points transfer: card name -> (programme, partners, note). Partners are airline and hotel programmes.
 _HDFC = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airways Privilege Club', 'Etihad Guest', 'Air Canada Aeroplan', 'Marriott Bonvoy', 'Accor ALL']
-_AXIS = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airways Privilege Club', 'Etihad Guest', 'Air Canada Aeroplan', 'Marriott Bonvoy', 'Accor ALL', 'Club ITC']
+# Axis list after the April and September 2026 changes: Marriott Bonvoy and Club ITC left, Accor and Qatar came back (pointsfly.ai and pointsmath.com partner tables, Dec 2026).
+_AXIS = ['Accor ALL', 'Air Canada Aeroplan', 'Flying Blue', 'Air India Maharaja Club', 'The British Airways Club', 'Cathay Asia Miles', 'Ethiopian ShebaMiles', 'Etihad Guest', 'Finnair Plus', 'JAL Mileage Bank', 'Qantas Frequent Flyer', 'Qatar Airways Privilege Club', 'Singapore Airlines KrisFlyer', 'Thai Royal Orchid Plus', 'Turkish Airlines Miles&Smiles', 'United MileagePlus', 'Vietnam Airlines Lotusmiles', 'Wyndham Rewards', 'AirAsia Rewards', 'Hilton Honors', 'IHG One Rewards', 'IndiGo BluChip', 'Lufthansa Miles & More', 'Orchid Rewards', 'Postcard Sunshine Club', 'Radisson Rewards', 'SpiceJet SpiceClub']
 _HSBC = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airways Privilege Club', 'Etihad Guest', 'Turkish Airlines Miles&Smiles', 'Marriott Bonvoy', 'Accor ALL', 'Shangri-La Circle']
 _AMEX = ['Air India Maharaja Club', 'Singapore Airlines KrisFlyer', 'Qatar Airways Privilege Club', 'Cathay Asia Miles', 'Virgin Atlantic Flying Club', 'Marriott Bonvoy']
 _SBIT = ['Air India Maharaja Club', 'Air Canada Aeroplan', 'Cathay Asia Miles', 'Qantas Frequent Flyer', 'Emirates Skywards', 'Turkish Airlines Miles&Smiles', 'United MileagePlus', 'Accor ALL', 'Club ITC']
@@ -174,17 +182,20 @@ _SBIT = ['Air India Maharaja Club', 'Air Canada Aeroplan', 'Cathay Asia Miles', 
 _SBIT_NOTE = 'Air India, Air Canada, Cathay and Qantas are at 1:1; Emirates, Turkish Airlines, United, Accor and Club ITC need 2 credits for 1.'
 _KOTAK = ['Air India Maharaja Club', 'Accor ALL', 'Air Canada Aeroplan', 'Qatar Airways Privilege Club', 'United MileagePlus', 'Marriott Bonvoy']
 TRANSFER = {
+ # airindia.com partner page (read 1 Jan 2027): Times Black 1:1. The ICICI cards at 6:1 are at the end of this file.
+ 'Times Black ICICI Bank Credit Card': ('ICICI Bank reward points', ['Air India Maharaja Club'], 'Points move 1:1.'),
  'Equitas PowerMiles Credit Card': ('Equitas reward points', ['Air India Maharaja Club'], 'Points move 1:1.'),
  'Axis Bank Burgundy Private Credit Card': ('EDGE Reward Points', _AXIS, 'Points move at 5 to 4, the best rate on any Axis card.'),
  'HDFC Bank INFINIA Credit Card': ('HDFC reward points', _HDFC, 'Up to 1.5 lakh points a month across transfers and SmartBuy redemptions.'),
  'HDFC Bank Diners Club Black Credit Card': ('HDFC reward points', _HDFC, ''),
  'HDFC Bank Diners Club Black Metal Edition': ('HDFC reward points', _HDFC, ''),
  'HDFC Bank Regalia Gold Credit Card': ('HDFC reward points', _HDFC, 'Transfer rates are lower than on Infinia and Diners Black.'),
- 'Axis Bank Atlas Credit Card': ('EDGE Miles', _AXIS, 'Yearly transfer limits apply.'),
- 'Axis Bank Magnus Credit Card': ('EDGE Reward Points', _AXIS, 'Yearly transfer limits apply.'),
+ 'Axis Bank Atlas Credit Card': ('EDGE Miles', _AXIS, 'Since 1 January 2027, 2 EDGE Miles become 1 mile with most partners. AirAsia, Hilton, IHG, IndiGo, Lufthansa, Orchid, Postcard, Radisson and SpiceJet give 1 for 1. You can move up to 1.2 lakh EDGE Miles a year to those nine and 30,000 to all the others together, and each transfer costs ₹199 plus GST.'),
+ # Magnus and SELECT yearly limits: Card Insider (16 Dec 2026), CardAdvisor; same split in Axis's transfer terms. Partner groups as in the Atlas notice.
+ 'Axis Bank Magnus Credit Card': ('EDGE Reward Points', _AXIS, 'Most partners give 2 miles for 5 points; some, including Accor and Qatar Airways, give 1 for 5. You can move up to 4 lakh points a year to AirAsia, Hilton, IHG, IndiGo, Lufthansa, Orchid, Postcard, Radisson and SpiceJet, and 1 lakh to all the others together.'),
  'Axis Bank Reserve Credit Card': ('EDGE Reward Points', _AXIS, 'Yearly transfer limits apply.'),
  'Axis Bank Olympus Credit Card': ('EDGE Reward Points', _AXIS, 'Yearly transfer limits apply.'),
- 'Axis Bank SELECT Credit Card': ('EDGE Reward Points', _AXIS, 'Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit.'),
+ 'Axis Bank SELECT Credit Card': ('EDGE Reward Points', _AXIS, 'Most partners give 1 mile for 10 points. You can move up to 4 lakh points a year to AirAsia, Hilton, IHG, IndiGo, Lufthansa, Orchid, Postcard, Radisson and SpiceJet, and 1 lakh to all the others together.'),
  'Axis Bank Privilege Credit Card': ('EDGE Reward Points', _AXIS, 'Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit.'),
  'Axis Bank Rewards Credit Card': ('EDGE Reward Points', _AXIS, 'Transfers are at a lower rate than on Magnus and Reserve, with a yearly limit.'),
  'HSBC TravelOne Credit Card': ('HSBC reward points', _HSBC, 'Most partners at 1:1.'),
@@ -216,6 +227,8 @@ DIRECT = [
 
 # Points with a single use and no transfer. Text completes "Points can be redeemed only as ...".
 REDEEM_ONLY = {
+ 'Adani One ICICI Bank Platinum Credit Card': 'payment on the Adani One app or website, for flights, hotels, duty-free shopping and other Adani services',
+ 'Adani One ICICI Bank Signature Credit Card': 'payment on the Adani One app or website, for flights, hotels, duty-free shopping and other Adani services',
  'MakeMyTrip ICICI Bank Credit Card': 'myCash (₹1 each), which you can use only on MakeMyTrip',
  # SBI booklets, read 29 Dec 2026: Reliance s.11.6 (both cards), IRCTC s.11.3, OLA s.11.4.
  'Reliance SBI Card': 'Reliance Retail vouchers (₹0.25 a point)',
@@ -228,6 +241,26 @@ REDEEM_ONLY = {
 
 # Field corrections checked against more than one listing (2026-12-16).
 PATCH = {
+ # Re-checked 1 Jan 2027; sources are noted beside the rows in rows_a.py.
+ 'ICICI Bank Sapphiro Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹6,00,000 in a year', 'eligibility': ['Age 21 or older', 'Salaried: ₹75,000 a month', 'Self-employed: ₹9 lakh a year']},
+ 'ICICI Bank Expressions Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹1,50,000 in a year'},
+ 'ICICI Bank HPCL Super Saver Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹1,50,000 in a year'},
+ 'Adani One ICICI Bank Platinum Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹3,00,000 in a year'},
+ 'Adani One ICICI Bank Signature Credit Card': {'eligibility': ['Age 21 or older', 'Salaried: ₹75,000 a month', 'Self-employed: ₹9 lakh a year'], 'feeWaiver': 'Annual fee waived if you spend more than ₹6,00,000 in a year'},
+ 'Times Black ICICI Bank Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹25,00,000 in a year', 'eligibility': ['Age 21 or older', 'Salaried: ₹2 lakh a month', 'Self-employed: ₹24 lakh a year'], 'cons': ['Points are worth only ₹0.40 each against your card bill']},
+ 'Emirates Skywards ICICI Bank Emeralde Credit Card': {'eligibility': ['Age 21 or older', 'Salaried: ₹2.5 lakh a month', 'Self-employed: ₹30 lakh a year'], 'cons': ['The annual fee cannot be waived by spending']},
+ 'Emirates Skywards ICICI Bank Sapphiro Credit Card': {'eligibility': ['Age 21 or older', 'Salaried: ₹1.5 lakh a month', 'Self-employed: ₹18 lakh a year'], 'cons': ['The annual fee cannot be waived by spending']},
+ # feeFreeYears: years before the annual fee starts, read by consOf in src/cards.js.
+ 'SBI Unnati Credit Card': {'feeFreeYears': 4, 'feeWaiver': 'No annual fee for the first 4 years', 'eligibility': ['Age 21 or older', 'A fixed deposit of ₹25,000 or more with SBI, which secures the card']},
+ 'SBI Card PRIME Advantage': {'eligibility': ['Age 21 or older', 'A fixed deposit with SBI, which secures the card']},
+ 'Axis Bank SELECT Credit Card': {'eligibility': ['Age 18 to 70', 'Resident Indian or NRI', 'Minimum income: ₹6 lakh a year']},
+ 'Axis Bank Atlas Credit Card': {'eligibility': ['Age 18 to 70', 'Resident of India', 'Minimum income: ₹12 lakh a year (salaried), ₹15 lakh (self-employed)'], 'cons': ['From 1 July 2027 the annual fee is ₹10,000 plus GST', 'Since 1 January 2027, most airline transfers need 2 EDGE Miles for 1 mile']},
+ 'Marriott Bonvoy HDFC Bank Credit Card': {'eligibility': ['Age 21 to 60 (salaried) or 21 to 65 (self-employed)', 'Salaried: gross income above ₹1 lakh a month', 'Self-employed: income tax return above ₹15 lakh a year'], 'cons': ['The annual fee cannot be waived by spending']},
+ # Magnus: fee terms (MITC) say ₹12,500, nil for a Burgundy Salary Account opened on or after 1 Jul 2026. New waiver rule: Axis's Magnus revision notice.
+ # ₹30 lakh (TRV) is that fee waiver, not a condition for getting the card. Residents only: BankBazaar (1 Jan 2027).
+ 'Axis Bank Magnus Credit Card': {'eligibility': ['Age 18 to 70', 'Resident of India', 'Minimum income: ₹24 lakh a year'],
+   'feeWaiver': 'Annual fee waived if you spend ₹25,00,000 or more in a year. Customers with a Burgundy salary account opened on or after 1 July 2026 pay no joining or annual fee',
+   'cons': ['From 1 July 2027 the annual fee is ₹15,000 plus GST. Spending will no longer waive it: you will need ₹30 lakh or more with Axis Bank, or a Burgundy salary account with regular salary credits']},
  # MakeMyTrip: two cards, RuPay on UPI and 1 myCash = ₹1 from ICICI's 2024 launch notice (about-us/news-room).
  # ICICI says 'over ₹3 lakh' for both (card pages, 29 Dec 2026).
  'MakeMyTrip ICICI Bank Credit Card': {'feeWaiver': 'Annual fee waived if you spend more than ₹3,00,000 in a year', 'cons': ['Spends abroad earn no myCash']},
@@ -252,7 +285,9 @@ PATCH = {
  'IDFC FIRST WOW! Credit Card': {'baseRewardPct': 0.5, 'rewardBullets': ["4 points per ₹200 (4X) on all spends in India and abroad", "1 point per ₹200 on utilities, insurance, railways and FASTag", "Issued against a fixed deposit of at least ₹20,000, so it suits first-time card users", "Zero forex markup", "1% fuel surcharge waiver, up to ₹200 a month", "Interest from 8.5% to 46.2% a year"]},
  'Amazon Pay ICICI Bank Credit Card': {'rewardBullets': ["5% back on Amazon for Prime members (3% for others)", "2% back at 100+ Amazon Pay partner merchants", "1% back on other spends", "No joining fee and no annual fee", "1% fuel surcharge waiver", "Forex markup of 1.99% on international spends"],
    # Eligibility from the card's page (25 Dec 2026).
-   'eligibility': ['Age 18 or older', 'Income of at least ₹30,000 a month, salaried or self-employed', 'By invitation only']},
+   'eligibility': ['Age 18 or older', 'Income of at least ₹30,000 a month, salaried or self-employed', 'By invitation only'],
+   # ICICI's page and FAQ, 1 Jan 2027: 'This is an invite-only programme.' It still has an apply link, so no status.
+   'cons': ['By invitation only, so not everyone can apply']},
  # Axis Bank's card page, cashback terms (Jun 2026) and preferred partners list (Jul 2026), checked 25 Dec 2026.
  'Flipkart Axis Bank Credit Card': {'joiningFee': 500, 'annualFee': 500,
    'feeWaiver': 'Annual fee of ₹500 from the second year is waived on yearly spends above ₹3.5 lakh. Rent and wallet loads do not count. Some cards are issued with the first year free, so check the fee on your application form.',
@@ -280,3 +315,10 @@ PATCH = {
    'features': {'online': 0.8, 'rewards': 0.8, 'insurance': 0.6, 'education': 0.6, 'bills': 0.6, 'travel': 0.6},
    'cons': ['Lounge visits are unlocked only after ₹60,000 spend in the previous quarter']},
 }
+
+# ICICI points move to Air India at 6 to 1, minimum 2,000 (airindia.com ICICI partner page, 1 Jan 2027: all ICICI credit cards).
+# lowValue: so poor a rate that it should not raise the rating (read by ratingParts in src/finder.js).
+for _n in ('ICICI Bank Sapphiro Credit Card', 'ICICI Bank HPCL Coral Credit Card', 'ICICI Bank Expressions Credit Card', 'ICICI Bank HPCL Super Saver Credit Card',
+           'ICICI Bank Parakram Credit Card', 'ICICI Bank Coral Credit Card', 'ICICI Bank Platinum Chip Credit Card', 'ICICI Bank Rubyx Credit Card'):
+    PATCH.setdefault(_n, {})['transfer'] = {'programme': 'ICICI Bank reward points', 'partners': ['Air India Maharaja Club'], 'lowValue': True,
+        'note': '6 points become 1 Maharaja Point, with a minimum of 2,000 points. You can also redeem points for vouchers and products.'}

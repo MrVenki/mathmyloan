@@ -9,7 +9,6 @@ Reach is the product owner's own estimate, not a measured number.
 ## Guides
 | Topic | Search it answers | Reach | Value | Effort | Score |
 |---|---|---|---|---|---|
-| Billing cycle, statement date and due date, with a dated example (the interest page covers this in one short paragraph with no dates; banks' own pages already rank, so ours needs the worked example) | credit card billing cycle and due date | 4 | 4 | 2 | 8 |
 | How many credit cards to hold, and how to split spending between two | how many credit cards should I have | 3 | 4 | 2 | 6 |
 | What using a credit card abroad really costs: markup plus GST, worked per ₹1 lakh spent | credit card foreign transaction fee | 3 | 4 | 2 | 6 |
 | Credit card charged or sent without asking: what the RBI rules give you (unsolicited cards, one month's notice of new charges) | unsolicited credit card complaint RBI | 2 | 4 | 2 | 4 |
@@ -18,17 +17,27 @@ Reach is the product owner's own estimate, not a measured number.
 ## Site improvements
 | Change | Why | Reach | Value | Effort | Score |
 |---|---|---|---|---|---|
+| Invitation-only cards (15, such as Amazon Pay ICICI and HDFC INFINIA): show "By invitation only" beside the name in lists and the finder, and above the Apply button. Settle why Freecharge Plus and CRED IndusInd have a `status` for the same reason | Amazon Pay ICICI is named best lifetime free card for cashback, but not everyone can get it | 4 | 4 | 2 | 8 |
 | Rewrite the long search descriptions: card reviews, "best" lists and card charge pages (58 pages) | They run past 200 characters, and three HDFC charge pages are cut off mid-sentence | 3 | 2 | 1 | 6 |
 | Correct how points are redeemed on the Tata cards (card expert first): Tata Neu pages say to use NeuCoins "for flights, stays or upgrades"; Tata Card and Tata Card SELECT show the general redemption text though we value their points on Tata vouchers | Readers may be told the wrong use for their points | 2 | 3 | 1 | 6 |
-| Movies list: Marriott Bonvoy HDFC shows its hotel rate as the movie benefit, because the page picks the wrong reward line. Check the other lists too | Readers see the wrong benefit | 2 | 3 | 1 | 6 |
+| RuPay UPI page: put the note on what the table shows directly above it, explain myCash on the MakeMyTrip pick, and show a cashback figure or rename the slice row | Product owner's notes from 29 December 2026 | 3 | 2 | 1 | 6 |
 | Shorten the 49 long titles (nearly all loan pages; dining is the only card list) | Google may cut them off | 2 | 2 | 1 | 4 |
 | South Indian Bank page: show the two SBI co-branded cards as cards, and avoid "All 2" in headings | They sit in a small line below the list and are easy to miss | 1 | 3 | 1 | 3 |
-| RuPay UPI page: put the note on what the table shows directly above it, explain myCash on the MakeMyTrip pick, and show a cashback figure or rename the slice row | Product owner's notes from 29 December 2026 | 3 | 2 | 1 | 6 |
-| Cards no longer issued: hide eligibility, documents and calculator, and keep them out of the finder after priorities are picked too (`src/client.js`) | Readers can't get these cards | 2 | 3 | 1 | 6 |
-| Rewards calculator page: remove the note about monthly interest and minimum due | It has nothing to do with rewards | 2 | 2 | 1 | 4 |
 
 ## Cards to re-check first
-- `aditya-birla-sbi-card-select-credit-card`, `aditya-birla-sbi-card`, `sbi-card-prime-advantage-credit-card`, `sbi-unnati-credit-card`: due on 29 December 2026 but swapped out for the priority cards, so first next time. SBI's booklet gives Aditya Birla 10 points per ₹100 at partner stores and 5 on dining, entertainment and hotels.
+- `axis-bank-magnus-credit-card`: joining fee kept at ₹12,500. Axis's fee terms say so, and nil only for a Burgundy salary account opened on or after 1 July 2026. Card Insider shows ₹15,000 in one place and ₹12,500 in another. No source says a new card needs ₹30 lakh with Axis: that is the fee waiver rule from 1 July 2027. Axis's card page could not be read; check both there, and the residents-only rule (BankBazaar only).
+- Adani One ICICI cards: the value of a point is held back. ICICI gives none and sites disagree. Add it only with a bank figure. The 0.5 rate on utilities and insurance comes from comparison sites; ICICI's page does not list it.
+- `times-black-icici-bank-credit-card`: counted at ₹0.40 a point, the only exact figure ICICI gives. Recount if ICICI publishes a rate for a named use.
+- `marriott-bonvoy-hdfc-bank-credit-card`: HDFC's card page caps the 2-point rate at ₹1.5 lakh a month on all other spends; Marriott's terms put that cap on groceries only. We follow HDFC. Confirm.
+- `axis-bank-reserve-credit-card`, `axis-bank-burgundy-private-credit-card`, `axis-bank-olympus-credit-card`: yearly transfer limits not shown. Axis's readable terms are from 2024 (Reserve 1 lakh and 4 lakh, Burgundy Private 3 lakh and 12 lakh, Olympus not listed). Axis's fee terms also give Olympus a ₹20,000 joining fee and 1.8% forex markup; add them at its re-check.
+- Secured cards (`sbi-unnati-credit-card`, `sbi-card-prime-advantage-credit-card` and others): the "score of 750 or more" line is added to every card by `reviewHtml` in `src/cards.js`. Leave it out when `features.easy` is 0.9 or more.
+- `sbi-unnati-credit-card`: the fee starts in year 5; `feeFreeYears: 4` is in the data for `consOf` to read. Card Insider marks this card and `aditya-birla-sbi-card-select-credit-card` as discontinued; SBI's notices don't, though its card list shows neither. Confirm.
+- `aditya-birla-sbi-card-select-credit-card`, `sbi-card-prime-advantage-credit-card`: lounge visits taken out. Comparison sites give 4 and 8 a year, but SBI's lounge list of January 2026 names neither card.
+- ICICI cards still without the Air India transfer (Emeralde, Manchester United, Platinum, RuPay and others): add them to the 6 to 1 list at the end of `perks.py` when each is re-checked. The 8 cards on it carry `transfer.lowValue`, which `ratingParts` must honour.
+- `axis-bank-my-zone-credit-card`, `axis-bank-neo-credit-card`: Air India lists "other eligible cards" at 20 to 1. Find out whether these two count.
+- `axis-bank-magnus-credit-card`: on 1 July 2027 the fee becomes ₹15,000 and spending no longer waives it. `axis-bank-atlas-credit-card`: on 1 July 2027 the fee becomes ₹10,000. Magnus for Burgundy: transfer rates were cut on 1 January 2027.
+- Axis NEO and My Zone were offered lifetime free until 31 December 2026; check whether the offer was extended.
+- Aditya Birla, Sapphiro and PRIME Advantage: yearly spend bonuses left out until the spends that count are confirmed.
 - `irctc-rupay-sbi-card`: still shows "1% to 10%" and the general redemption text. SBI's terms for the IRCTC card pay 4% for most of the year and 10% only in two periods, with points used only for train tickets; check that they cover the RuPay card.
 - `phonepe-sbi-card-purple-credit-card`: rewards also changed on 1 July 2026. SBI's page gives 3 points per ₹100 on PhonePe and 2 online; ours shows no rates.
 - IDFC FIRST: zero forex markup on all its cards since 9 September 2026. Classic, Wealth, Power, SWYP, EA₹N, Digital, IndiGo dual, Quantum+, LIC Classic and LIC Select show no figure.
@@ -38,7 +47,7 @@ Reach is the product owner's own estimate, not a measured number.
 - HSBC cards: minimum age for self-employed applicants is 25 on Live+; check the others.
 - Missing cards: South Indian Bank SBI PRIME.
 - `aurum-sbi-card`: sites disagree on whether it is by invitation only; SBI's page has an Apply button, so the line was removed.
-- Store-only points: Reliance (₹0.25), IRCTC (₹1), OLA Money and MakeMyTrip points are now valued at the rupee figure the bank or two sites give, and their pages hide the calculator. Still to bring in line: Tata cards (valued, but the calculator shows), and Apollo, Aditya Birla, Landmark (no value). Re-rate them together.
+- Store-only points: Reliance (₹0.25), IRCTC (₹1), OLA Money and MakeMyTrip points are now valued at the rupee figure the bank or two sites give, and their pages hide the calculator. Still to bring in line: Tata cards (valued, but the calculator shows), and Apollo, Landmark (no value). Re-rate them together.
 - Elite Advantage: SBI Card gives "5X" without the points per ₹100. Explain it once confirmed, without a wrong % back.
 - `lit-credit-card`: add that bill payments through BBPS earn no points and utilities earn at most 100 points a payment.
 - `au-small-finance-bank` LIT: forex markup without the add-on is not confirmed.

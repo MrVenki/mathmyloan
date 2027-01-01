@@ -64,9 +64,18 @@ export function scoreCard(c, picks) {
 // Yearly cost for sorting; cards whose fees are not stated go last.
 export const feeSum = (c) => (c.joiningFee == null || c.annualFee == null ? 1e9 : c.joiningFee + c.annualFee);
 
-// Ranked cards for one priority, best first; ties go to the lower yearly fee.
+// Cards people can apply for now. A `status` marks a card that is closed, paused or by invitation only.
+export const openCards = (cards) => cards.filter((c) => !c.status);
+
+// When the yearly fee starts, for a card whose first years are free (`feeFreeYears`): " from year 5", else "".
+export const feeFrom = (c) => (c.feeFreeYears ? ` from year ${c.feeFreeYears + 1}` : '');
+
+// Points that move to an airline or hotel programme at a rate worth using (`lowValue` marks a poor one).
+export const goodTransfer = (c) => !!c.transfer?.partners?.length && !c.transfer.lowValue;
+
+// Ranked cards for one priority, best first; ties go to the lower yearly fee. Only cards open to new applicants.
 export function bestFor(cards, key, n = 3) {
-  return cards
+  return openCards(cards)
     .map((c) => ({ c, s: strength(c, key) }))
     .filter((x) => x.s >= 0.5)
     .sort((a, b) => b.s - a.s || (a.c.sourceType === 'official' ? 0 : 1) - (b.c.sourceType === 'official' ? 0 : 1) || feeSum(a.c) - feeSum(b.c) || a.c.name.localeCompare(b.c.name))
@@ -87,6 +96,7 @@ export function cardsForClient(cards, cardUrl, href) {
     if (pcts.some(Boolean)) o.rewardPct = pcts;
     if (c.waiverSpend != null) o.waiverSpend = c.waiverSpend;
     if (c.feeWaiver) o.feeWaiver = c.feeWaiver;
+    if (feeFrom(c)) o.feeFrom = feeFrom(c);
     if (c.forexMarkupPct != null) o.forexMarkupPct = c.forexMarkupPct;
     if (c.lounge) o.lounge = c.lounge;
     if (c.baseRewardPct ?? c.rewardRatePct) o.basePct = c.baseRewardPct ?? c.rewardRatePct;
@@ -123,7 +133,7 @@ export function ratingParts(c) {
   else if (c.annualFee <= 1000) cost = 0.7;
   else if (c.annualFee <= 5000) cost = c.waiverSpend != null ? 0.6 : 0.5;
   else cost = c.lounge || (f.premium ?? 0) >= 0.8 ? 0.45 : 0.3;
-  const travel = Math.min(1, (c.lounge ? (/railway/i.test(c.lounge) ? 0.2 : 0.45) : 0) + (c.forexMarkupPct != null && c.forexMarkupPct <= 2 ? 0.3 : 0) + (f.travel ?? 0) * 0.3 + (c.transfer?.partners ? 0.25 : 0) + ((f.premium ?? 0) >= 0.8 ? 0.15 : 0));
+  const travel = Math.min(1, (c.lounge ? (/railway/i.test(c.lounge) ? 0.2 : 0.45) : 0) + (c.forexMarkupPct != null && c.forexMarkupPct <= 2 ? 0.3 : 0) + (f.travel ?? 0) * 0.3 + (goodTransfer(c) ? 0.25 : 0) + ((f.premium ?? 0) >= 0.8 ? 0.15 : 0));
   const perks = Math.min(1, (c.perks?.length ?? c.highlights?.length ?? 0) * 0.15 + (f.welcome ?? 0) * 0.2 + (f.insurance ?? 0) * 0.2 + (f.easy ?? 0) * 0.3 + (f.upi ?? 0) * 0.2);
   return { value, cost, travel, perks };
 }
